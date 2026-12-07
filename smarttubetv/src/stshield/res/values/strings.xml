@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Media Shield TV : nom de l'appli -->
+<resources>
+    <string translatable="false" name="app_name"><![CDATA[Media Shield TV]]></string>
+    <string translatable="false" name="browse_title"><![CDATA[Media Shield TV]]></string>
+    <string name="search_label">Media Shield TV</string>
+    <string name="settings_description">Vidéos Media Shield TV</string>
+    <string translatable="false" name="search_authority">be.mediashield.tv</string>
+</resources>

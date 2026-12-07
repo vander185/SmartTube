@@ -1,0 +1,12 @@
+# Media Shield TV
+
+Appli YouTube pour Android TV / Google TV, basée sur [SmartTube](https://github.com/yuliskov/SmartTube) (licence MIT).
+
+- **Fabrication** : `.github/workflows/mediashield-build.yml` fabrique l'appli et la publie dans la version
+  [`latest`](https://github.com/vander185/SmartTube/releases/tag/latest).
+- **Robot de mise à jour** : `.github/workflows/mediashield-sync.yml` récupère chaque lundi les corrections de SmartTube
+  (avec 4 jours d'attente de sécurité) et relance la fabrication.
+- **L'appli sur la télé** vérifie toute seule `mediashield_tv.json` et propose la mise à jour.
+- **Changements par rapport à SmartTube** : uniquement le dossier `smarttubetv/src/stshield/` (nom, icônes, couleurs,
+  adresse des mises à jour), quelques lignes dans `smarttubetv/build.gradle`, et ces fichiers de robot.
+- **Signature** : clé chiffrée dans `signing/mediashield.jks.enc`, mot de passe dans le secret GitHub `KEYSTORE_PASS`.

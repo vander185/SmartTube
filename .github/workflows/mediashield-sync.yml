@@ -1,0 +1,52 @@
+# Media Shield TV : le robot de mise à jour.
+# Chaque semaine, il récupère les corrections de SmartTube (yuliskov/SmartTube) publiées depuis au moins 4 jours
+# (délai de sécurité), les ajoute à ton appli, puis relance la fabrication.
+name: Media Shield TV - Robot de mise à jour
+
+on:
+  schedule:
+    - cron: "37 3 * * 1"   # chaque lundi vers 4h37 (heure de Bruxelles en hiver)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.repository == 'vander185/SmartTube'
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.merge.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Récupérer les corrections de SmartTube
+        id: merge
+        run: |
+          git config user.name "Media Shield TV robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/yuliskov/SmartTube.git
+          git fetch --no-tags upstream master
+          TARGET=$(git rev-list -1 --before="4 days ago" upstream/master)
+          if [ -z "$TARGET" ] || git merge-base --is-ancestor "$TARGET" HEAD; then
+            echo "Rien de nouveau (ou trop récent : attente de sécurité de 4 jours)."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "Nouvelle version de SmartTube : $(git log -1 --format='%h %ad %s' --date=short "$TARGET")"
+          if ! git merge --no-edit "$TARGET"; then
+            git merge --abort || true
+            echo "::error::Conflit entre les changements de SmartTube et ceux de Media Shield TV : intervention nécessaire."
+            exit 1
+          fi
+          git push origin HEAD:master
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/mediashield-build.yml
+    secrets: inherit

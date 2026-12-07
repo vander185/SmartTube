@@ -163,6 +163,12 @@ android {
             applicationId "org.smarttube.beta"
             targetSdkVersion project.properties.compileSdkVersion
         }
+        // Media Shield TV : appli personnelle (ressources dans src/stshield, le reste vient de « stbeta »)
+        stshield {
+            applicationId "be.mediashield.tv"
+            targetSdkVersion project.properties.compileSdkVersion
+            matchingFallbacks = ['stbeta']
+        }
         ststable {
             applicationId "org.smarttube.stable"
             targetSdkVersion project.properties.compileSdkVersion

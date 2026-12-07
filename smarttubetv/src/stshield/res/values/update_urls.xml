@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Media Shield TV : les mises à jour viennent uniquement des versions publiées sur GitHub vander185/SmartTube -->
+<resources>
+    <string-array name="update_urls">
+        <item>https://github.com/vander185/SmartTube/releases/download/latest/mediashield_tv.json</item>
+    </string-array>
+</resources>
