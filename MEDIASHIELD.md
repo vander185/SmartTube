@@ -9,4 +9,5 @@ Appli YouTube pour Android TV / Google TV, basée sur [SmartTube](https://github
 - **L'appli sur la télé** vérifie toute seule `mediashield_tv.json` et propose la mise à jour.
 - **Changements par rapport à SmartTube** : uniquement le dossier `smarttubetv/src/stshield/` (nom, icônes, couleurs,
   adresse des mises à jour), quelques lignes dans `smarttubetv/build.gradle`, et ces fichiers de robot.
-- **Signature** : clé chiffrée dans `signing/mediashield.jks.enc`, mot de passe dans le secret GitHub `KEYSTORE_PASS`.
+- **Signature** : clé `signing/mediashield.jks` rangée dans le dépôt, mot de passe `mediashield-public` (aucun secret GitHub à ajouter).
+  Elle est publique : n'installer l'appli que depuis la version `latest` de ce dépôt.
