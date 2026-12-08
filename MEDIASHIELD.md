@@ -1,0 +1,12 @@
+# Media Shield Tube (téléphone et tablette)
+
+Appli YouTube sans publicité pour Android (téléphone et tablette), basée sur [NewPipe](https://github.com/TeamNewPipe/NewPipe) 0.29.3,
+logiciel libre sous licence GPLv3. Cette branche contient le code source complet, comme le demande la licence.
+
+- **Fabrication** : `.github/workflows/mediashield-tube.yml` fabrique l'appli et la publie dans la version
+  [`mobile-latest`](https://github.com/vander185/SmartTube/releases/tag/mobile-latest).
+- **Mises à jour** : l'appli lit `mediashield_tube.json` et prévient quand une nouvelle version est disponible.
+- **Changements par rapport à NewPipe** : nom et identifiant (`com.mediashield.tube`), icône Media Shield, thème noir #0F0F0F,
+  barre du haut sombre, vue en cartes, onglets en bas, adresse des mises à jour, signature
+  (`signing/mediashield.jks`, mot de passe `mediashield-public`).
+- Appli TV : voir la branche `master` (Media Shield TV).

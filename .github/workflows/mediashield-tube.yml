@@ -1,0 +1,78 @@
+# Media Shield Tube (téléphone / tablette) : fabrique l'appli, la signe et la publie dans la version « mobile-latest »
+# (c'est là que l'appli installée sur le téléphone va chercher ses mises à jour).
+name: Media Shield Tube - Fabrication
+
+on:
+  push:
+    branches: [ "mobile" ]
+    paths-ignore: [ "**.md" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mediashield-tube
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+
+      - name: Numéro de version
+        id: ver
+        run: |
+          UP_CODE=$(grep -m1 "NEWPIPE_VERSION_CODE" buildSrc/src/main/kotlin/ProjectConfig.kt | grep -o '[0-9]*$')
+          UP_NAME=$(grep -m1 "NEWPIPE_VERSION_NAME" buildSrc/src/main/kotlin/ProjectConfig.kt | awk -F'"' '{print $2}')
+          # heures écoulées depuis le 1er janvier 2026 : chaque fabrication a un numéro plus grand
+          H=$(( ( $(date +%s) - 1767225600 ) / 3600 ))
+          CODE=$(( UP_CODE * 100000 + H ))
+          echo "code=${CODE}" >> "$GITHUB_OUTPUT"
+          echo "name=${UP_NAME}-ms${H}" >> "$GITHUB_OUTPUT"
+          echo "suffix=-ms${H}" >> "$GITHUB_OUTPUT"
+
+      - name: Fabriquer l'appli
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease -DversionCodeOverride=${{ steps.ver.outputs.code }} -DversionNameSuffix=${{ steps.ver.outputs.suffix }}
+
+      - name: Rassembler les fichiers
+        env:
+          CODE: ${{ steps.ver.outputs.code }}
+          NAME: ${{ steps.ver.outputs.name }}
+        run: |
+          mkdir -p dist
+          ls -la app/build/outputs/apk/release/
+          cp "$(ls app/build/outputs/apk/release/*.apk | head -n 1)" dist/mediashield_tube.apk
+          python3 - <<'PY'
+          import json, os
+          url = "https://github.com/vander185/SmartTube/releases/download/mobile-latest/mediashield_tube.apk"
+          data = {"flavors": {"newpipe": {"version": os.environ["NAME"], "version_code": int(os.environ["CODE"]), "apk": url}}}
+          json.dump(data, open("dist/mediashield_tube.json", "w"), indent=2)
+          PY
+          cat dist/mediashield_tube.json
+          sha256sum dist/*.apk | tee dist/SHA256SUMS_tube.txt
+
+      - name: Publier la version « mobile-latest »
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.ver.outputs.name }}
+        run: |
+          NOTES="Media Shield Tube ${NAME} — appli pour téléphone et tablette : installer mediashield_tube.apk. Basée sur NewPipe (GPLv3), code source dans la branche « mobile »."
+          if gh release view mobile-latest >/dev/null 2>&1; then
+            gh release edit mobile-latest --title "Media Shield Tube ${NAME}" --notes "$NOTES"
+          else
+            gh release create mobile-latest --target mobile --title "Media Shield Tube ${NAME}" --notes "$NOTES" --latest=false
+          fi
+          gh release upload mobile-latest dist/mediashield_tube.apk dist/SHA256SUMS_tube.txt --clobber
+          # le fichier de version en dernier : le téléphone ne voit la mise à jour qu'une fois l'APK en ligne
+          gh release upload mobile-latest dist/mediashield_tube.json --clobber
