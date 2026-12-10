@@ -36,6 +36,8 @@ import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.FormatItem;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.track.SubtitleTrack;
 import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.ScreensaverManager;
+import com.liskovsoft.smartyoutubetv2.common.prefs.AppPrefs;
+import com.liskovsoft.smartyoutubetv2.common.prefs.MediaShieldPlayer;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.SearchData;
 import com.liskovsoft.smartyoutubetv2.common.utils.AppDialogUtil;
@@ -134,7 +136,7 @@ public class PlayerUIController extends BasePlayerController {
         }
 
         boolean isHandled = handleBackKey(keyCode) || handleMenuKey(keyCode)
-                || handleConfirmKey(keyCode) || handleStopKey(keyCode) || handleNumKeys(keyCode)
+                || handleMediaShieldAnyKey(keyCode) || handleConfirmKey(keyCode) || handleStopKey(keyCode) || handleNumKeys(keyCode)
                 || handlePlayPauseKey(keyCode) || handleLeftRightSkip(keyCode) || handleUpDownSkip(keyCode)
                 || handleUpSkip(keyCode);
 
@@ -744,6 +746,32 @@ public class PlayerUIController extends BasePlayerController {
         }
 
         return false;
+    }
+
+    /**
+     * KMS TV : quand les commandes sont cachées, OK ou n'importe quelle flèche = lecture/pause
+     * (et les commandes s'affichent). Quand les commandes sont visibles, les touches gardent leur rôle habituel.
+     */
+    private boolean handleMediaShieldAnyKey(int keyCode) {
+        if (getPlayer() == null || getPlayer().isOverlayShown() || !MediaShieldPlayer.isOn(AppPrefs.instance(getContext()))) {
+            return false;
+        }
+
+        switch (keyCode) {
+            case KeyEvent.KEYCODE_DPAD_CENTER:
+            case KeyEvent.KEYCODE_ENTER:
+            case KeyEvent.KEYCODE_NUMPAD_ENTER:
+            case KeyEvent.KEYCODE_DPAD_UP:
+            case KeyEvent.KEYCODE_DPAD_DOWN:
+            case KeyEvent.KEYCODE_DPAD_LEFT:
+            case KeyEvent.KEYCODE_DPAD_RIGHT:
+                getPlayer().setPlayWhenReady(!getPlayer().getPlayWhenReady());
+                getPlayer().showOverlay(true);
+                enableUiAutoHideTimeout();
+                return true;
+            default:
+                return false;
+        }
     }
 
     private boolean handleConfirmKey(int keyCode) {
