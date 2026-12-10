@@ -100,12 +100,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NAME: ${{ steps.ver.outputs.name }}
         run: |
-          NOTES="Media Shield TV ${NAME} — à installer sur la télé : mediashield_tv_arm64-v8a.apk (ou armeabi-v7a pour les appareils plus anciens)."
+          NOTES="KMS TV ${NAME} — à installer sur la télé : mediashield_tv_arm64-v8a.apk (ou armeabi-v7a pour les appareils plus anciens)."
           if gh release view latest >/dev/null 2>&1; then
-            gh release edit latest --title "Media Shield TV ${NAME}" --notes "$NOTES"
+            gh release edit latest --title "KMS TV ${NAME}" --notes "$NOTES"
           else
             git tag -f latest && git push -f origin latest
-            gh release create latest --title "Media Shield TV ${NAME}" --notes "$NOTES" --latest
+            gh release create latest --title "KMS TV ${NAME}" --notes "$NOTES" --latest
           fi
           # le fichier de version en dernier : la télé ne voit la mise à jour qu'une fois les APK en ligne
           gh release upload latest dist/*.apk dist/SHA256SUMS.txt --clobber

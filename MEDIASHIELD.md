@@ -1,4 +1,7 @@
-# Media Shield TV
+# KMS TV (ex-Media Shield TV)
+
+Nom affiché sur la télé : **KMS TV** (`smarttubetv/src/stshield/res/values/strings.xml`). Les fichiers gardent le nom
+`mediashield_tv_*.apk` pour que les mises à jour et le raccourci is.gd/mstv185 continuent de marcher.
 
 Appli YouTube pour Android TV / Google TV, basée sur [SmartTube](https://github.com/yuliskov/SmartTube) (licence MIT).
 
