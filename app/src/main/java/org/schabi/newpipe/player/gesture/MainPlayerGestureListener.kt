@@ -63,9 +63,28 @@ class MainPlayerGestureListener(
         super.onSingleTapConfirmed(e)
 
         if (player.currentState != Player.STATE_BLOCKED) {
-            onSingleTap()
+            onSingleTapPlayPause()
         }
         return true
+    }
+
+    /**
+     * KMS : un seul toucher n'importe où sur la vidéo = lecture/pause (les boutons restent utilisables).
+     * En pause, les commandes restent affichées ; en lecture, elles s'affichent puis se cachent.
+     * Le double toucher à gauche/à droite garde son rôle (reculer/avancer de quelques secondes).
+     */
+    private fun onSingleTapPlayPause() {
+        if (playerUi.isSomePopupMenuVisible) {
+            onSingleTap()
+            return
+        }
+        val wasPlaying = player.playWhenReady && player.currentState != Player.STATE_COMPLETED
+        player.playPause()
+        if (wasPlaying) {
+            playerUi.showControls(0)
+        } else {
+            playerUi.showControlsThenHide()
+        }
     }
 
     private fun onScrollVolume(distanceY: Float) {
