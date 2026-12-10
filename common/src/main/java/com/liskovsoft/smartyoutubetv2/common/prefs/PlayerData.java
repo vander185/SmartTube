@@ -862,6 +862,13 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
         if (mSubtitleStyleIndex >= mSubtitleStyles.size()) {
             mSubtitleStyleIndex = yellowOnSemiBgSubIdx;
         }
+
+        // Media Shield TV : écran du lecteur épuré, comme YouTube : sans horloge ni étiquette de qualité (une seule fois)
+        if (MediaShieldPlayer.firstTime(mPrefs, "ms_minimal_player_screen_v1")) {
+            mIsClockEnabled = false;
+            mIsQualityInfoEnabled = false;
+            persistNow();
+        }
     }
 
     public void persistNow() {

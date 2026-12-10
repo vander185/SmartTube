@@ -792,6 +792,12 @@ public class PlayerTweaksData implements ProfileChangeListener {
         mIsQuickSkipChaptersEnabled = Helpers.parseBoolean(split, 63, false);
 
         updateDefaultValues();
+
+        // Media Shield TV : boutons du lecteur réduits à l'essentiel, comme YouTube (une seule fois)
+        if (MediaShieldPlayer.firstTime(mPrefs, "ms_minimal_player_buttons_v1")) {
+            mPlayerButtons = MediaShieldPlayer.BUTTONS;
+            persistNow();
+        }
     }
 
     public void persistNow() {
