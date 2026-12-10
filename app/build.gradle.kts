@@ -41,7 +41,7 @@ configure<ApplicationExtension> {
 
     defaultConfig {
         applicationId = "com.mediashield.tube"
-        resValue("string", "app_name", "Media Shield Tube")
+        resValue("string", "app_name", "KMS")
         minSdk {
             version = release(NEWPIPE_VERSION_SDK_MIN)
         }

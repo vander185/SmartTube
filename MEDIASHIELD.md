@@ -1,4 +1,7 @@
-# Media Shield Tube (téléphone et tablette)
+# KMS (téléphone et tablette, ex-Media Shield Tube)
+
+Nom affiché : **KMS** ; icône : logo rond des enfants (`outils/logo_kms_mobile.py`). Les fichiers gardent le nom
+`mediashield_tube.apk` pour que les mises à jour continuent de marcher.
 
 Appli YouTube sans publicité pour Android (téléphone et tablette), basée sur [NewPipe](https://github.com/TeamNewPipe/NewPipe) 0.29.3,
 logiciel libre sous licence GPLv3. Cette branche contient le code source complet, comme le demande la licence.
