@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Media Shield TV : lecteur simple (valeur remplacée par true dans smarttubetv/src/stshield) -->
+<!-- Media Shield TV / KMS TV : réglages et textes propres à l'appli (lecteur simple : valeur remplacée par true dans smarttubetv/src/stshield) -->
 <resources>
     <bool name="ms_minimal_player">false</bool>
+    <!-- Bouton « Favoris » du lecteur : la vidéo va dans la liste YouTube « À regarder plus tard » -->
+    <item name="action_favorite" type="id"/>
+    <string name="ms_favorite_add">Add to favorites</string>
+    <string name="ms_favorite_remove">Remove from favorites</string>
+    <string name="ms_favorite_added">Added to favorites (Watch later)</string>
+    <string name="ms_favorite_removed">Removed from favorites</string>
 </resources>

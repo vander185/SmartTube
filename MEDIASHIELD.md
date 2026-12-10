@@ -15,7 +15,8 @@ Appli YouTube pour Android TV / Google TV, basée sur [SmartTube](https://github
 - **Lecteur simple, comme YouTube** : `common/.../prefs/MediaShieldPlayer.java` + quelques lignes dans `PlayerData.java`
   et `PlayerTweaksData.java`, activé par `ms_minimal_player` (`smarttubetv/src/stshield/res/values/mediashield.xml`).
   Boutons : lecture/pause, précédente, suivante, qualité, j'aime, je n'aime pas, sous-titres,
-  chaîne de la vidéo, ajouter à une playlist, playlist en cours ; horloge et étiquette
+  chaîne de la vidéo, ajouter à une playlist, playlist en cours, Favoris (étoile → « À regarder plus tard » ;
+  `FavoriteAction.java`, `action_favorite.png`, `values*/mediashield.xml`) ; horloge et étiquette
   de qualité gardées en haut. Appliqué une seule fois : tout reste réglable dans Réglages → Lecteur.
 - **Signature** : clé `signing/mediashield.jks` rangée dans le dépôt, mot de passe `mediashield-public` (aucun secret GitHub à ajouter).
   Elle est publique : n'installer l'appli que depuis la version `latest` de ce dépôt.

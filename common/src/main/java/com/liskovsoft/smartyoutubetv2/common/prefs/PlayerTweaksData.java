@@ -43,6 +43,7 @@ public class PlayerTweaksData implements ProfileChangeListener {
     public static final int PLAYER_BUTTON_SOUND_OFF = 1 << 25;
     public static final int PLAYER_BUTTON_AFR = 1 << 26;
     public static final int PLAYER_BUTTON_VIDEO_FLIP = 1 << 27;
+    public static final int PLAYER_BUTTON_FAVORITE = 1 << 28; // KMS TV : bouton « Favoris »
     public static final int PLAYER_BUTTON_DEFAULT = PLAYER_BUTTON_SEARCH | PLAYER_BUTTON_PIP | PLAYER_BUTTON_SCREEN_DIMMING | PLAYER_BUTTON_VIDEO_SPEED |
             PLAYER_BUTTON_VIDEO_STATS | PLAYER_BUTTON_OPEN_CHANNEL | PLAYER_BUTTON_SUBTITLES | PLAYER_BUTTON_SUBSCRIBE |
             PLAYER_BUTTON_LIKE | PLAYER_BUTTON_DISLIKE | PLAYER_BUTTON_ADD_TO_PLAYLIST | PLAYER_BUTTON_PLAY_PAUSE |
@@ -802,6 +803,12 @@ public class PlayerTweaksData implements ProfileChangeListener {
         // Media Shield TV : boutons de la chaîne et des playlists ajoutés au lecteur (une seule fois, sans toucher aux autres)
         if (MediaShieldPlayer.firstTime(mPrefs, "ms_player_channel_playlists_v2")) {
             mPlayerButtons |= MediaShieldPlayer.CHANNEL_AND_PLAYLISTS;
+            persistNow();
+        }
+
+        // KMS TV : bouton « Favoris » ajouté au lecteur (une seule fois)
+        if (MediaShieldPlayer.firstTime(mPrefs, "ms_player_favorite_v3")) {
+            mPlayerButtons |= PLAYER_BUTTON_FAVORITE;
             persistNow();
         }
     }

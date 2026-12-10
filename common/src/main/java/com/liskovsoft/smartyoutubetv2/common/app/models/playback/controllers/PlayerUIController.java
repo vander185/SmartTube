@@ -247,6 +247,25 @@ public class PlayerUIController extends BasePlayerController {
         settingsPresenter.showDialog(subtitlesOrigCategoryTitle, mSetSubtitleButtonState);
     }
 
+    /** KMS TV : bouton « Favoris » (étoile) : ajoute ou retire la vidéo de « À regarder plus tard » */
+    private void onFavoriteClicked(int buttonState) {
+        if (getPlayer() == null || getVideo() == null) {
+            return;
+        }
+
+        if (!YouTubeSignInService.instance().isSigned()) {
+            getPlayer().setButtonState(R.id.action_favorite, PlayerUI.BUTTON_OFF);
+            MessageHelpers.showMessage(getContext(), R.string.msg_signed_users_only);
+            return;
+        }
+
+        boolean add = buttonState != PlayerUI.BUTTON_ON;
+
+        MediaServiceManager.instance().addRemoveFromWatchLaterPlaylist(getVideo(), add);
+        getPlayer().setButtonState(R.id.action_favorite, add ? PlayerUI.BUTTON_ON : PlayerUI.BUTTON_OFF);
+        MessageHelpers.showMessage(getContext(), add ? R.string.ms_favorite_added : R.string.ms_favorite_removed);
+    }
+
     private void onPlaylistAddClicked() {
         fitVideoIntoDialog();
 
@@ -349,6 +368,7 @@ public class PlayerUIController extends BasePlayerController {
         getPlayer().setButtonState(R.id.action_thumbs_down, PlayerUI.BUTTON_OFF);
         getPlayer().setChannelIcon(null);
         getPlayer().setButtonState(R.id.action_playlist_add, PlayerUI.BUTTON_OFF);
+        getPlayer().setButtonState(R.id.action_favorite, PlayerUI.BUTTON_OFF);
         getPlayer().setButtonState(R.id.lb_control_closed_captioning, PlayerUI.BUTTON_OFF);
         getPlayer().setButtonState(R.id.action_video_speed, PlayerUI.BUTTON_OFF);
         getPlayer().setButtonState(R.id.action_chat, PlayerUI.BUTTON_OFF);
@@ -615,6 +635,8 @@ public class PlayerUIController extends BasePlayerController {
             onDebugInfoClicked(buttonState);
         } else if (buttonId == R.id.action_playlist_add) {
             onPlaylistAddClicked();
+        } else if (buttonId == R.id.action_favorite) {
+            onFavoriteClicked(buttonState);
         } else if (buttonId == R.id.lb_control_closed_captioning) {
             onSubtitleClicked(buttonState);
         } else if (buttonId == R.id.action_thumbs_down) {

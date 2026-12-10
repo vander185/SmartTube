@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KMS TV : textes du bouton « Favoris » en français -->
+<resources>
+    <string name="ms_favorite_add">Ajouter aux favoris</string>
+    <string name="ms_favorite_remove">Retirer des favoris</string>
+    <string name="ms_favorite_added">Ajouté aux favoris (À regarder plus tard)</string>
+    <string name="ms_favorite_removed">Retiré des favoris</string>
+</resources>
