@@ -798,6 +798,12 @@ public class PlayerTweaksData implements ProfileChangeListener {
             mPlayerButtons = MediaShieldPlayer.BUTTONS;
             persistNow();
         }
+
+        // Media Shield TV : boutons de la chaîne et des playlists ajoutés au lecteur (une seule fois, sans toucher aux autres)
+        if (MediaShieldPlayer.firstTime(mPrefs, "ms_player_channel_playlists_v2")) {
+            mPlayerButtons |= MediaShieldPlayer.CHANNEL_AND_PLAYLISTS;
+            persistNow();
+        }
     }
 
     public void persistNow() {
