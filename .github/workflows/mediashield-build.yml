@@ -101,12 +101,15 @@ jobs:
           NAME: ${{ steps.ver.outputs.name }}
         run: |
           NOTES="KMS TV ${NAME} — à installer sur la télé : mediashield_tv_arm64-v8a.apk (ou armeabi-v7a pour les appareils plus anciens)."
+          # GitHub répond parfois « HTTP 500 » : on réessaie jusqu'à 4 fois avant d'abandonner
+          retry() { for i in 1 2 3 4; do "$@" && return 0; echo "Échec ($i/4), nouvel essai dans 20 s…"; sleep 20; done; return 1; }
           if gh release view latest >/dev/null 2>&1; then
-            gh release edit latest --title "KMS TV ${NAME}" --notes "$NOTES"
+            # le titre n'est qu'un affichage : un échec ici ne bloque pas la mise à jour des télés
+            retry gh release edit latest --title "KMS TV ${NAME}" --notes "$NOTES" || echo "::warning::Titre de la version non modifié"
           else
             git tag -f latest && git push -f origin latest
-            gh release create latest --title "KMS TV ${NAME}" --notes "$NOTES" --latest
+            retry gh release create latest --title "KMS TV ${NAME}" --notes "$NOTES" --latest
           fi
           # le fichier de version en dernier : la télé ne voit la mise à jour qu'une fois les APK en ligne
-          gh release upload latest dist/*.apk dist/SHA256SUMS.txt --clobber
-          gh release upload latest dist/mediashield_tv.json --clobber
+          retry gh release upload latest dist/*.apk dist/SHA256SUMS.txt --clobber
+          retry gh release upload latest dist/mediashield_tv.json --clobber
