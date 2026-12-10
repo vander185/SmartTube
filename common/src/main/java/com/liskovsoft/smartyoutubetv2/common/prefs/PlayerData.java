@@ -863,10 +863,11 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
             mSubtitleStyleIndex = yellowOnSemiBgSubIdx;
         }
 
-        // Media Shield TV : écran du lecteur épuré, comme YouTube : sans horloge ni étiquette de qualité (une seule fois)
-        if (MediaShieldPlayer.firstTime(mPrefs, "ms_minimal_player_screen_v1")) {
-            mIsClockEnabled = false;
-            mIsQualityInfoEnabled = false;
+        // Media Shield TV : horloge et étiquette de qualité gardées en haut du lecteur
+        // (remises une seule fois pour les télés qui les avaient perdues avec la version 32.89-ms8247)
+        if (MediaShieldPlayer.firstTime(mPrefs, "ms_player_screen_v2")) {
+            mIsClockEnabled = true;
+            mIsQualityInfoEnabled = true;
             persistNow();
         }
     }
