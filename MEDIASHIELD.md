@@ -18,5 +18,8 @@ Appli YouTube pour Android TV / Google TV, basée sur [SmartTube](https://github
   chaîne de la vidéo, ajouter à une playlist, playlist en cours, Favoris (étoile → « À regarder plus tard » ;
   `FavoriteAction.java`, `action_favorite.png`, `values*/mediashield.xml`) ; horloge et étiquette
   de qualité gardées en haut. Appliqué une seule fois : tout reste réglable dans Réglages → Lecteur.
+- **Réglages de départ KMS TV** (`common/.../misc/MediaShieldDefaults.java`, appelé dans `SplashPresenter`, une seule fois) :
+  Shorts cachés partout, vidéos déjà vues cachées (Accueil, Abonnements), titres et miniatures DeArrow, démarrage sur
+  les Abonnements, menu réduit (Accueil, Abonnements, Chaînes, Playlists, Historique, Réglages), image fluide (AFR).
 - **Signature** : clé `signing/mediashield.jks` rangée dans le dépôt, mot de passe `mediashield-public` (aucun secret GitHub à ajouter).
   Elle est publique : n'installer l'appli que depuis la version `latest` de ce dépôt.

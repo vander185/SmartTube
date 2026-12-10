@@ -91,6 +91,7 @@ public class SplashPresenter extends BasePresenter<SplashView> {
             sRunOnce = true;
             RxHelper.setupGlobalErrorHandler();
             initGlobalPrefs();
+            com.liskovsoft.smartyoutubetv2.common.misc.MediaShieldDefaults.apply(getContext()); // KMS TV : réglages de départ (une fois)
             initProxy();
             initVideoStateService();
             initStreamReminderService();

@@ -10,7 +10,7 @@ import com.liskovsoft.smartyoutubetv2.common.R;
  * Appliqué une seule fois (nouvelle installation comme mise à jour) ; ensuite tout reste réglable
  * dans Réglages → Lecteur → Boutons du lecteur.
  */
-final class MediaShieldPlayer {
+public final class MediaShieldPlayer {
     /** Chaîne de la vidéo, ajouter à une playlist, playlist en cours (liste de lecture) */
     static final int CHANNEL_AND_PLAYLISTS = PlayerTweaksData.PLAYER_BUTTON_OPEN_CHANNEL |
             PlayerTweaksData.PLAYER_BUTTON_ADD_TO_PLAYLIST | PlayerTweaksData.PLAYER_BUTTON_PLAYBACK_QUEUE;
@@ -24,7 +24,7 @@ final class MediaShieldPlayer {
     private MediaShieldPlayer() {
     }
 
-    static boolean isOn(AppPrefs prefs) {
+    public static boolean isOn(AppPrefs prefs) {
         try {
             Context context = prefs.getContext();
             return context != null && context.getResources().getBoolean(R.bool.ms_minimal_player);
@@ -34,7 +34,7 @@ final class MediaShieldPlayer {
     }
 
     /** true la première fois seulement pour cette clé (puis false pour toujours) */
-    static boolean firstTime(AppPrefs prefs, String key) {
+    public static boolean firstTime(AppPrefs prefs, String key) {
         if (!isOn(prefs) || prefs.getBoolean(key, false)) {
             return false;
         }
