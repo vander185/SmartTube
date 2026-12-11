@@ -15,3 +15,5 @@ for dens, k in {'mdpi': 1, 'hdpi': 1.5, 'xhdpi': 2, 'xxhdpi': 3, 'xxxhdpi': 4}.i
     c = Image.new('RGBA', (f, f), (0,0,0,0)); o = (f-b)//2
     c.alpha_composite(badge.resize((b, b), Image.LANCZOS), (o, o)); c.save(d + 'ic_launcher_foreground.png')
 print('ok')
+# Logo du menu latéral et de l'écran de démarrage : drawable-nodpi/splash_foreground.png (badge rond 384 px)
+badge.resize((384, 384), Image.LANCZOS).save(RES + '/drawable-nodpi/splash_foreground.png')
