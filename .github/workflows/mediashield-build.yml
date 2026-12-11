@@ -77,16 +77,16 @@ jobs:
           ls -la "$OUT"
           for abi in armeabi-v7a arm64-v8a x86 universal; do
             f=$(ls "$OUT"/*_"$abi".apk 2>/dev/null | head -n 1)
-            if [ -n "$f" ]; then cp "$f" "dist/mediashield_tv_${abi}.apk"; fi
+            if [ -n "$f" ]; then cp "$f" "dist/KMS_TV_${abi}.apk"; fi
           done
-          test -f dist/mediashield_tv_arm64-v8a.apk || { echo "::error::APK arm64 introuvable"; exit 1; }
+          test -f dist/KMS_TV_arm64-v8a.apk || { echo "::error::APK arm64 introuvable"; exit 1; }
           python3 - <<'PY'
           import json, os
           base = "https://github.com/vander185/SmartTube/releases/download/latest/"
-          pkg = {"downloadUrlList": [base + "mediashield_tv_armeabi-v7a.apk"]}
+          pkg = {"downloadUrlList": [base + "KMS_TV_armeabi-v7a.apk"]}
           for abi in ("arm64-v8a", "x86"):
-              if os.path.exists(f"dist/mediashield_tv_{abi}.apk"):
-                  pkg["downloadUrlList_" + abi] = [base + f"mediashield_tv_{abi}.apk"]
+              if os.path.exists(f"dist/KMS_TV_{abi}.apk"):
+                  pkg["downloadUrlList_" + abi] = [base + f"KMS_TV_{abi}.apk"]
           data = {"package": pkg, os.environ["NAME"]: {
               "versionCode": int(os.environ["CODE"]),
               "changelog": ["Mise à jour automatique : corrections de SmartTube " + os.environ["UP"]]}}
@@ -100,7 +100,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NAME: ${{ steps.ver.outputs.name }}
         run: |
-          NOTES="KMS TV ${NAME} — à installer sur la télé : mediashield_tv_arm64-v8a.apk (ou armeabi-v7a pour les appareils plus anciens)."
+          NOTES="KMS TV ${NAME} — à installer sur la télé : KMS_TV_universal.apk (ou KMS_TV_arm64-v8a.apk / KMS_TV_armeabi-v7a.apk selon l'appareil)."
           # GitHub répond parfois « HTTP 500 » : on réessaie jusqu'à 4 fois avant d'abandonner
           retry() { for i in 1 2 3 4; do "$@" && return 0; echo "Échec ($i/4), nouvel essai dans 20 s…"; sleep 20; done; return 1; }
           if gh release view latest >/dev/null 2>&1; then
@@ -113,3 +113,5 @@ jobs:
           # le fichier de version en dernier : la télé ne voit la mise à jour qu'une fois les APK en ligne
           retry gh release upload latest dist/*.apk dist/SHA256SUMS.txt --clobber
           retry gh release upload latest dist/mediashield_tv.json --clobber
+          # anciens noms des fichiers (avant KMS) : retirés pour ne pas laisser traîner une vieille version
+          for abi in armeabi-v7a arm64-v8a x86 universal; do gh release delete-asset latest "mediashield_tv_${abi}.apk" -y 2>/dev/null || true; done
