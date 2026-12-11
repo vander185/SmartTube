@@ -9,6 +9,7 @@ import io.reactivex.rxjava3.disposables.Disposable
 import io.reactivex.rxjava3.schedulers.Schedulers
 import org.schabi.newpipe.NewPipeDatabase
 import org.schabi.newpipe.R
+import org.schabi.newpipe.database.subscription.SubscriptionEntity
 import org.schabi.newpipe.extractor.Image
 import org.schabi.newpipe.util.image.CoilHelper
 
@@ -32,9 +33,9 @@ object KmsCard {
         synchronized(this) {
             if (watcher != null) return
             watcher = NewPipeDatabase.getInstance(view.context.applicationContext)
-                .subscriptionDAO().all
+                .subscriptionDAO().getAll()
                 .subscribeOn(Schedulers.io())
-                .subscribe({ list ->
+                .subscribe({ list: List<SubscriptionEntity> ->
                     subscriptionAvatars = list
                         .filter { !it.url.isNullOrEmpty() && !it.avatarUrl.isNullOrEmpty() }
                         .associate { key(it.url!!) to it.avatarUrl!! }
