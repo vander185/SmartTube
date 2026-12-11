@@ -43,11 +43,12 @@ object ReleaseVersionUtil {
      * @return Epoch second of expiry date time
      */
     fun coerceUpdateCheckExpiry(expiryString: String?): Long {
-        val nowPlus6Hours = ZonedDateTime.now().plusHours(6)
+        // KMS : on revérifie les mises à jour au plus tôt 1 heure après, au plus tard 6 heures après
+        val nowPlus1Hour = ZonedDateTime.now().plusHours(1)
         val expiry = expiryString?.let {
             ZonedDateTime.from(DateTimeFormatter.RFC_1123_DATE_TIME.parse(it))
-                .coerceIn(nowPlus6Hours, nowPlus6Hours.plusHours(66))
-        } ?: nowPlus6Hours
+                .coerceIn(nowPlus1Hour, nowPlus1Hour.plusHours(5))
+        } ?: nowPlus1Hour
         return expiry.toEpochSecond()
     }
 }
