@@ -13,6 +13,7 @@ import org.schabi.newpipe.R
 import org.schabi.newpipe.database.stream.StreamWithState
 import org.schabi.newpipe.database.stream.model.StreamEntity
 import org.schabi.newpipe.databinding.ListStreamItemBinding
+import org.schabi.newpipe.kms.KmsCard
 import org.schabi.newpipe.extractor.stream.StreamType.AUDIO_LIVE_STREAM
 import org.schabi.newpipe.extractor.stream.StreamType.AUDIO_STREAM
 import org.schabi.newpipe.extractor.stream.StreamType.LIVE_STREAM
@@ -106,6 +107,11 @@ data class StreamItem(
         if (itemVersion != ItemVersion.MINI) {
             viewBinding.itemAdditionalDetails.text =
                 getStreamInfoDetailLine(viewBinding.itemAdditionalDetails.context)
+        }
+
+        if (itemVersion == ItemVersion.CARD) {
+            // KMS : avatar de la chaîne, séparateur, bouton ⋮ (style YouTube)
+            KmsCard.bind(viewBinding.root, stream.uploader, stream.uploaderUrl)
         }
 
         execBindEnd?.accept(viewBinding)

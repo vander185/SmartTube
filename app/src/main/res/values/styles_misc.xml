@@ -107,4 +107,10 @@
         <item name="cornerSize">50%</item>
     </style>
 
+    <!-- KMS : petits libellés sous les icônes des onglets du bas -->
+    <style name="KmsTabText" parent="TextAppearance.Design.Tab">
+        <item name="android:textSize">10sp</item>
+        <item name="textAllCaps">false</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
 </resources>

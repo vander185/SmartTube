@@ -13,6 +13,8 @@
         android:background="?attr/colorPrimary"
         app:tabRippleColor="@color/white"
         app:tabIconTint="@color/white"
+        app:tabInlineLabel="false"
+        app:tabTextAppearance="@style/KmsTabText"
         app:tabIndicatorColor="@color/white"
         app:tabGravity="fill"
         app:tabMinWidth="60dp" />

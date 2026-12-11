@@ -10,7 +10,10 @@ import static com.google.android.material.tabs.TabLayout.INDICATOR_GRAVITY_TOP;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.graphics.drawable.BitmapDrawable;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -124,11 +127,22 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
             setupTabs();
         }
 
+        showKmsLogo(true);
+        if (binding != null && !tabsList.isEmpty()) {
+            updateTitleForTab(binding.pager.getCurrentItem());
+        }
+
         final boolean newMainTabsPosition = prefs.getBoolean(mainTabsPositionKey, true);
         if (mainTabsPositionBottom != newMainTabsPosition) {
             mainTabsPositionBottom = newMainTabsPosition;
             updateTabLayoutPosition();
         }
+    }
+
+    @Override
+    public void onPause() {
+        showKmsLogo(false);
+        super.onPause();
     }
 
     @Override
@@ -210,12 +224,43 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
                 final Tab tab = tabsList.get(i);
                 tabToSet.setIcon(tab.getTabIconRes(requireContext()));
                 tabToSet.setContentDescription(tab.getTabName(requireContext()));
+                // KMS : libellé sous l'icône, comme la barre du bas de YouTube
+                tabToSet.setText(tab.getTabName(requireContext()));
             }
         }
     }
 
     private void updateTitleForTab(final int tabPosition) {
-        setTitle(tabsList.get(tabPosition).getTabName(requireContext()));
+        // KMS : en haut, le logo et le nom de l'appli (comme YouTube) ; l'onglet ouvert se lit en bas
+        setTitle(getString(R.string.app_name));
+    }
+
+    private int kmsSavedDisplayOptions = -1;
+
+    /** KMS : petit logo rond des enfants à gauche du titre, seulement sur l'écran principal */
+    private void showKmsLogo(final boolean show) {
+        final ActionBar ab = activity != null ? activity.getSupportActionBar() : null;
+        if (ab == null) {
+            return;
+        }
+        if (show) {
+            if (kmsSavedDisplayOptions == -1) {
+                kmsSavedDisplayOptions = ab.getDisplayOptions();
+            }
+            final int px = (int) (30 * getResources().getDisplayMetrics().density);
+            final Bitmap b = BitmapFactory.decodeResource(getResources(),
+                    R.drawable.splash_foreground);
+            if (b != null) {
+                ab.setLogo(new BitmapDrawable(getResources(),
+                        Bitmap.createScaledBitmap(b, px, px, true)));
+                ab.setDisplayOptions(ActionBar.DISPLAY_SHOW_HOME | ActionBar.DISPLAY_USE_LOGO,
+                        ActionBar.DISPLAY_SHOW_HOME | ActionBar.DISPLAY_USE_LOGO);
+            }
+        } else if (kmsSavedDisplayOptions != -1) {
+            ab.setDisplayOptions(kmsSavedDisplayOptions);
+            ab.setLogo(null);
+            kmsSavedDisplayOptions = -1;
+        }
     }
 
     public void commitPlaylistTabs() {
@@ -254,6 +299,19 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
         tabLayout.setTabRippleColor(ColorStateList.valueOf(iconColor).withAlpha(32));
         tabLayout.setTabIconTint(ColorStateList.valueOf(iconColor));
         tabLayout.setSelectedTabIndicatorColor(iconColor);
+
+        if (bottom) {
+            // KMS : barre du bas comme YouTube : onglet ouvert en blanc, les autres en gris, sans trait
+            final ColorStateList kmsTint = new ColorStateList(
+                    new int[][]{{android.R.attr.state_selected}, {}},
+                    new int[]{Color.WHITE, 0xFFAAAAAA});
+            tabLayout.setTabIconTint(kmsTint);
+            tabLayout.setTabTextColors(kmsTint);
+            tabLayout.setTabRippleColor(ColorStateList.valueOf(Color.WHITE).withAlpha(32));
+            tabLayout.setSelectedTabIndicatorColor(Color.TRANSPARENT);
+        } else {
+            tabLayout.setTabTextColors(ColorStateList.valueOf(Color.WHITE));
+        }
     }
 
     @Override
