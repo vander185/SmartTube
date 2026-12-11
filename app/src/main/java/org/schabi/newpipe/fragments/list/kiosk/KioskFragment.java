@@ -19,7 +19,11 @@ import androidx.appcompat.app.ActionBar;
 
 import com.evernote.android.state.State;
 
+import org.schabi.newpipe.NewPipeDatabase;
 import org.schabi.newpipe.R;
+import org.schabi.newpipe.database.feed.model.FeedGroupEntity;
+import org.schabi.newpipe.database.stream.StreamWithState;
+import org.schabi.newpipe.database.stream.model.StreamEntity;
 import org.schabi.newpipe.database.subscription.SubscriptionEntity;
 import org.schabi.newpipe.error.ErrorInfo;
 import org.schabi.newpipe.error.UserAction;
@@ -34,6 +38,7 @@ import org.schabi.newpipe.extractor.linkhandler.ListLinkHandlerFactory;
 import org.schabi.newpipe.extractor.localization.ContentCountry;
 import org.schabi.newpipe.extractor.services.media_ccc.extractors.MediaCCCLiveStreamKiosk;
 import org.schabi.newpipe.extractor.stream.StreamInfoItem;
+import org.schabi.newpipe.extractor.stream.StreamType;
 import org.schabi.newpipe.fragments.list.BaseListInfoFragment;
 import org.schabi.newpipe.local.subscription.SubscriptionManager;
 import org.schabi.newpipe.util.ExtractorHelper;
@@ -138,65 +143,68 @@ public class KioskFragment extends BaseListInfoFragment<StreamInfoItem, KioskInf
     @Override
     public Single<KioskInfo> loadResult(final boolean forceReload) {
         contentCountry = Localization.getPreferredContentCountry(requireContext());
+        if (!kmsIsLiveTab()) {
+            return ExtractorHelper.getKioskInfo(serviceId, url, forceReload);
+        }
         final Context appContext = requireContext().getApplicationContext();
         final int sid = serviceId;
         final String kioskUrl = url;
-        // KMS : les pages de découverte (En direct, Musique...) cachent les chaînes
-        // auxquelles on est déjà abonné, pour montrer d'autres chaînes.
+        // KMS : l'onglet « En direct » n'affiche que les directs des chaînes suivies.
         return ExtractorHelper.getKioskInfo(serviceId, url, forceReload).map(info -> {
             final Set<String> subscribed = kmsSubscribedChannels(appContext, sid);
-            if (subscribed.isEmpty()) {
-                return info;
-            }
-            final List<StreamInfoItem> kept = kmsWithoutSubscribed(info.getRelatedItems(),
-                    subscribed);
+            final List<StreamInfoItem> kept = new ArrayList<>();
+            final Set<String> seen = new HashSet<>();
+            // 1. directs du moment (page publique YouTube) venant de chaînes suivies
+            kmsAddSubscribed(info.getRelatedItems(), subscribed, kept, seen);
             Page next = info.getNextPage();
             int extraPages = 0;
-            while (kept.size() < KMS_MIN_ITEMS && Page.isValid(next)
+            while (!subscribed.isEmpty() && Page.isValid(next)
                     && extraPages < KMS_MAX_EXTRA_PAGES) {
-                final ListExtractor.InfoItemsPage<StreamInfoItem> more =
-                        ExtractorHelper.getMoreKioskItems(sid, kioskUrl, next).blockingGet();
-                kept.addAll(kmsWithoutSubscribed(more.getItems(), subscribed));
-                next = more.getNextPage();
+                try {
+                    final ListExtractor.InfoItemsPage<StreamInfoItem> more =
+                            ExtractorHelper.getMoreKioskItems(sid, kioskUrl, next).blockingGet();
+                    kmsAddSubscribed(more.getItems(), subscribed, kept, seen);
+                    next = more.getNextPage();
+                } catch (final Exception e) {
+                    break;
+                }
                 extraPages++;
             }
+            // 2. directs trouvés lors de la dernière mise à jour des abonnements
+            kmsAddFeedLives(appContext, sid, kept, seen);
             info.setRelatedItems(kept);
-            info.setNextPage(next);
+            info.setNextPage(null);
             return info;
         });
     }
 
     @Override
     public Single<ListExtractor.InfoItemsPage<StreamInfoItem>> loadMoreItemsLogic() {
+        if (!kmsIsLiveTab()) {
+            return ExtractorHelper.getMoreKioskItems(serviceId, url, currentNextPage);
+        }
         final Context appContext = requireContext().getApplicationContext();
         final int sid = serviceId;
-        final String kioskUrl = url;
         return ExtractorHelper.getMoreKioskItems(serviceId, url, currentNextPage).map(page -> {
-            final Set<String> subscribed = kmsSubscribedChannels(appContext, sid);
-            if (subscribed.isEmpty()) {
-                return page;
-            }
-            final List<StreamInfoItem> kept = kmsWithoutSubscribed(page.getItems(), subscribed);
-            Page next = page.getNextPage();
-            int extraPages = 0;
-            while (kept.isEmpty() && Page.isValid(next) && extraPages < KMS_MAX_EXTRA_PAGES) {
-                final ListExtractor.InfoItemsPage<StreamInfoItem> more =
-                        ExtractorHelper.getMoreKioskItems(sid, kioskUrl, next).blockingGet();
-                kept.addAll(kmsWithoutSubscribed(more.getItems(), subscribed));
-                next = more.getNextPage();
-                extraPages++;
-            }
-            return new ListExtractor.InfoItemsPage<>(kept, next, page.getErrors());
+            final List<StreamInfoItem> kept = new ArrayList<>();
+            kmsAddSubscribed(page.getItems(), kmsSubscribedChannels(appContext, sid), kept,
+                    new HashSet<>());
+            return new ListExtractor.InfoItemsPage<>(kept, page.getNextPage(), page.getErrors());
         });
     }
 
     /*//////////////////////////////////////////////////////////////////////////
-    // KMS : chaînes déjà suivies cachées des pages de découverte
+    // KMS : onglet « En direct » limité aux chaînes suivies
     //////////////////////////////////////////////////////////////////////////*/
 
-    private static final int KMS_MIN_ITEMS = 12;
-    private static final int KMS_MAX_EXTRA_PAGES = 3;
+    private static final String KMS_LIVE_KIOSK_ID = "live";
+    private static final int KMS_MAX_EXTRA_PAGES = 4;
     private static final Pattern KMS_CHANNEL_ID = Pattern.compile("(UC[\\w-]{22})");
+
+    private boolean kmsIsLiveTab() {
+        return KMS_LIVE_KIOSK_ID.equals(kioskId)
+                && serviceId == ServiceList.YouTube.getServiceId();
+    }
 
     private static String kmsChannelKey(@Nullable final String channelUrl) {
         if (channelUrl == null) {
@@ -227,20 +235,45 @@ public class KioskFragment extends BaseListInfoFragment<StreamInfoItem, KioskInf
                 }
             }
         } catch (final Exception ignored) {
-            // si les abonnements ne peuvent pas être lus, on affiche tout
+            // abonnements illisibles : liste vide
         }
         return keys;
     }
 
-    private static List<StreamInfoItem> kmsWithoutSubscribed(final List<StreamInfoItem> items,
-                                                            final Set<String> subscribed) {
-        final List<StreamInfoItem> kept = new ArrayList<>();
+    private static void kmsAddSubscribed(final List<StreamInfoItem> items,
+                                         final Set<String> subscribed,
+                                         final List<StreamInfoItem> kept,
+                                         final Set<String> seen) {
         for (final StreamInfoItem item : items) {
-            if (!subscribed.contains(kmsChannelKey(item.getUploaderUrl()))) {
+            if (subscribed.contains(kmsChannelKey(item.getUploaderUrl()))
+                    && seen.add(item.getUrl())) {
                 kept.add(item);
             }
         }
-        return kept;
+    }
+
+    private static void kmsAddFeedLives(final Context context, final int sid,
+                                        final List<StreamInfoItem> kept,
+                                        final Set<String> seen) {
+        try {
+            final List<StreamWithState> streams = NewPipeDatabase.getInstance(context).feedDAO()
+                    .getStreams(FeedGroupEntity.GROUP_ALL_ID, true, true, null)
+                    .blockingGet();
+            if (streams == null) {
+                return;
+            }
+            for (final StreamWithState s : streams) {
+                final StreamEntity e = s.getStream();
+                final StreamType type = e.getStreamType();
+                if (e.getServiceId() == sid
+                        && (type == StreamType.LIVE_STREAM || type == StreamType.AUDIO_LIVE_STREAM)
+                        && seen.add(e.getUrl())) {
+                    kept.add(e.toStreamInfoItem());
+                }
+            }
+        } catch (final Exception ignored) {
+            // flux des abonnements illisible : on garde seulement la page publique
+        }
     }
 
     /*//////////////////////////////////////////////////////////////////////////
@@ -259,6 +292,9 @@ public class KioskFragment extends BaseListInfoFragment<StreamInfoItem, KioskInf
     public void showEmptyState() {
         // show "no live streams" for live stream kiosk
         super.showEmptyState();
+        if (kmsIsLiveTab()) {
+            setEmptyStateMessage(R.string.no_live_streams);
+        }
         if (MediaCCCLiveStreamKiosk.KIOSK_ID.equals(currentInfo.getId())
                 && ServiceList.MediaCCC.getServiceId() == currentInfo.getServiceId()) {
             setEmptyStateMessage(R.string.no_live_streams);

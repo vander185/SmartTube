@@ -12,6 +12,7 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
 - **Changements par rapport à NewPipe** : nom et identifiant (`com.mediashield.tube`), icône Media Shield, thème noir #0F0F0F,
   barre du haut sombre, vue en cartes, onglets en bas, adresse des mises à jour, signature
   (`signing/mediashield.jks`, mot de passe `mediashield-public`).
-- **Pages de découverte** (En direct, Musique, Jeux…) : les chaînes déjà suivies sont cachées pour montrer
-  d'autres chaînes (`fragments/list/kiosk/KioskFragment.java`, partie « KMS »).
+- **Onglet « En direct »** : n'affiche que les directs des chaînes suivies (directs du moment repérés sur la page
+  publique YouTube + directs trouvés à la dernière mise à jour des abonnements) ;
+  `fragments/list/kiosk/KioskFragment.java`, partie « KMS ». Les autres onglets de découverte ne sont pas filtrés.
 - Appli TV : voir la branche `master` (Media Shield TV).
