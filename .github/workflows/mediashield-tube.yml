@@ -52,10 +52,10 @@ jobs:
         run: |
           mkdir -p dist
           ls -la app/build/outputs/apk/release/
-          cp "$(ls app/build/outputs/apk/release/*.apk | head -n 1)" dist/mediashield_tube.apk
+          cp "$(ls app/build/outputs/apk/release/*.apk | head -n 1)" dist/KMS.apk
           python3 - <<'PY'
           import json, os
-          url = "https://github.com/vander185/SmartTube/releases/download/mobile-latest/mediashield_tube.apk"
+          url = "https://github.com/vander185/SmartTube/releases/download/mobile-latest/KMS.apk"
           data = {"flavors": {"newpipe": {"version": os.environ["NAME"], "version_code": int(os.environ["CODE"]), "apk": url}}}
           json.dump(data, open("dist/mediashield_tube.json", "w"), indent=2)
           PY
@@ -67,12 +67,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NAME: ${{ steps.ver.outputs.name }}
         run: |
-          NOTES="KMS ${NAME} — appli pour téléphone et tablette : installer mediashield_tube.apk. Basée sur NewPipe (GPLv3), code source dans la branche « mobile »."
+          NOTES="KMS ${NAME} — appli pour téléphone et tablette : installer KMS.apk. Basée sur NewPipe (GPLv3), code source dans la branche « mobile »."
           if gh release view mobile-latest >/dev/null 2>&1; then
             gh release edit mobile-latest --title "KMS ${NAME}" --notes "$NOTES"
           else
             gh release create mobile-latest --target mobile --title "KMS ${NAME}" --notes "$NOTES" --latest=false
           fi
-          gh release upload mobile-latest dist/mediashield_tube.apk dist/SHA256SUMS_tube.txt --clobber
+          gh release upload mobile-latest dist/KMS.apk dist/SHA256SUMS_tube.txt --clobber
+          # ancien nom du fichier (avant KMS) : retiré pour ne pas laisser traîner une vieille version
+          gh release delete-asset mobile-latest mediashield_tube.apk -y 2>/dev/null || true
           # le fichier de version en dernier : le téléphone ne voit la mise à jour qu'une fois l'APK en ligne
           gh release upload mobile-latest dist/mediashield_tube.json --clobber
