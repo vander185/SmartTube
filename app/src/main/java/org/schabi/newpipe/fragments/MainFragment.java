@@ -10,11 +10,14 @@ import static com.google.android.material.tabs.TabLayout.INDICATOR_GRAVITY_TOP;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Color;
-import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.DynamicDrawableSpan;
+import android.text.style.ImageSpan;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -28,6 +31,7 @@ import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentStatePagerAdapterMenuWorkaround;
@@ -127,7 +131,6 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
             setupTabs();
         }
 
-        showKmsLogo(true);
         if (binding != null && !tabsList.isEmpty()) {
             updateTitleForTab(binding.pager.getCurrentItem());
         }
@@ -137,12 +140,6 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
             mainTabsPositionBottom = newMainTabsPosition;
             updateTabLayoutPosition();
         }
-    }
-
-    @Override
-    public void onPause() {
-        showKmsLogo(false);
-        super.onPause();
     }
 
     @Override
@@ -225,42 +222,38 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
                 tabToSet.setIcon(tab.getTabIconRes(requireContext()));
                 tabToSet.setContentDescription(tab.getTabName(requireContext()));
                 // KMS : libellé sous l'icône, comme la barre du bas de YouTube
-                tabToSet.setText(tab.getTabName(requireContext()));
+                tabToSet.setText(kmsShortTabName(tab.getTabName(requireContext())));
             }
         }
     }
 
     private void updateTitleForTab(final int tabPosition) {
-        // KMS : en haut, le logo et le nom de l'appli (comme YouTube) ; l'onglet ouvert se lit en bas
+        // KMS : en haut, le logo rond et le nom de l'appli (comme YouTube) ; l'onglet ouvert se lit en bas
         setTitle(getString(R.string.app_name));
-    }
-
-    private int kmsSavedDisplayOptions = -1;
-
-    /** KMS : petit logo rond des enfants à gauche du titre, seulement sur l'écran principal */
-    private void showKmsLogo(final boolean show) {
         final ActionBar ab = activity != null ? activity.getSupportActionBar() : null;
         if (ab == null) {
             return;
         }
-        if (show) {
-            if (kmsSavedDisplayOptions == -1) {
-                kmsSavedDisplayOptions = ab.getDisplayOptions();
-            }
-            final int px = (int) (30 * getResources().getDisplayMetrics().density);
-            final Bitmap b = BitmapFactory.decodeResource(getResources(),
-                    R.drawable.splash_foreground);
-            if (b != null) {
-                ab.setLogo(new BitmapDrawable(getResources(),
-                        Bitmap.createScaledBitmap(b, px, px, true)));
-                ab.setDisplayOptions(ActionBar.DISPLAY_SHOW_HOME | ActionBar.DISPLAY_USE_LOGO,
-                        ActionBar.DISPLAY_SHOW_HOME | ActionBar.DISPLAY_USE_LOGO);
-            }
-        } else if (kmsSavedDisplayOptions != -1) {
-            ab.setDisplayOptions(kmsSavedDisplayOptions);
-            ab.setLogo(null);
-            kmsSavedDisplayOptions = -1;
+        final Drawable logo = ContextCompat.getDrawable(requireContext(),
+                R.drawable.splash_foreground);
+        if (logo == null) {
+            return;
         }
+        final int px = (int) (30 * getResources().getDisplayMetrics().density);
+        logo.setBounds(0, 0, px, px);
+        final SpannableString title = new SpannableString("L  " + getString(R.string.app_name));
+        title.setSpan(new ImageSpan(logo, Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+                        ? DynamicDrawableSpan.ALIGN_CENTER : DynamicDrawableSpan.ALIGN_BOTTOM),
+                0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        ab.setTitle(title);
+    }
+
+    /** KMS : libellé court sous l'icône d'un onglet du bas (« Playlists enregistrées » → « Playlists ») */
+    private static String kmsShortTabName(final String name) {
+        if (name == null || name.length() <= 12 || name.indexOf(' ') < 0) {
+            return name;
+        }
+        return name.substring(0, name.indexOf(' '));
     }
 
     public void commitPlaylistTabs() {
@@ -308,9 +301,11 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
             tabLayout.setTabIconTint(kmsTint);
             tabLayout.setTabTextColors(kmsTint);
             tabLayout.setTabRippleColor(ColorStateList.valueOf(Color.WHITE).withAlpha(32));
-            tabLayout.setSelectedTabIndicatorColor(Color.TRANSPARENT);
+            tabLayout.setSelectedTabIndicatorHeight(0);
         } else {
             tabLayout.setTabTextColors(ColorStateList.valueOf(Color.WHITE));
+            tabLayout.setSelectedTabIndicatorHeight(
+                    (int) (2 * getResources().getDisplayMetrics().density));
         }
     }
 
