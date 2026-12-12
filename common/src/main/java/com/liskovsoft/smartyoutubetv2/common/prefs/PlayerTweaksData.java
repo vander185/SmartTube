@@ -811,6 +811,12 @@ public class PlayerTweaksData implements ProfileChangeListener {
             mPlayerButtons |= PLAYER_BUTTON_FAVORITE;
             persistNow();
         }
+
+        // KMS TV : bouton « S'abonner » ajouté au lecteur (une seule fois)
+        if (MediaShieldPlayer.firstTime(mPrefs, "ms_player_subscribe_v4")) {
+            mPlayerButtons |= PLAYER_BUTTON_SUBSCRIBE;
+            persistNow();
+        }
     }
 
     public void persistNow() {
