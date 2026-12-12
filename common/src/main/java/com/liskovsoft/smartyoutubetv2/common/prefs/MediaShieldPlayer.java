@@ -19,7 +19,8 @@ public final class MediaShieldPlayer {
     static final int BUTTONS = PlayerTweaksData.PLAYER_BUTTON_PLAY_PAUSE | PlayerTweaksData.PLAYER_BUTTON_PREVIOUS |
             PlayerTweaksData.PLAYER_BUTTON_NEXT | PlayerTweaksData.PLAYER_BUTTON_HIGH_QUALITY |
             PlayerTweaksData.PLAYER_BUTTON_LIKE | PlayerTweaksData.PLAYER_BUTTON_DISLIKE |
-            PlayerTweaksData.PLAYER_BUTTON_SUBTITLES | CHANNEL_AND_PLAYLISTS | PlayerTweaksData.PLAYER_BUTTON_FAVORITE;
+            PlayerTweaksData.PLAYER_BUTTON_SUBTITLES | CHANNEL_AND_PLAYLISTS | PlayerTweaksData.PLAYER_BUTTON_FAVORITE |
+            PlayerTweaksData.PLAYER_BUTTON_SUBSCRIBE;
 
     private MediaShieldPlayer() {
     }
