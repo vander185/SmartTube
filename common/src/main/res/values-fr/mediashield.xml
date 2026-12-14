@@ -5,4 +5,5 @@
     <string name="ms_favorite_remove">Retirer des favoris</string>
     <string name="ms_favorite_added">Ajouté aux favoris (À regarder plus tard)</string>
     <string name="ms_favorite_removed">Retiré des favoris</string>
+    <string name="ms_search_hint">Rechercher</string>
 </resources>

@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- KMS TV : thème Dark Grey de SmartTube, avec la loupe de recherche en turquoise KMS.
-     Copie du style de smarttubetv/src/main/res/values/styles.xml : seule la ligne brandAccentColor change. -->
-<resources>
+<!-- KMS TV : thème Dark Grey de SmartTube (thème par défaut) aux couleurs KMS.
+     Copies des styles de smarttubetv/src/main/res/values/styles.xml : seules les couleurs changent
+     (rouge YouTube → turquoise KMS). -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="App.Theme.DarkGrey.Player" parent="App.Theme.Leanback.Player">
+        <item name="playbackProgressPrimaryColor">@color/kms_brand_accent</item>
+        <item name="playbackProgressSecondaryColor">@color/kms_accent_light</item>
+        <item name="playbackControlsIconHighlightColor">@color/kms_brand_accent</item>
+        <item name="cardProgressStyle">@style/ProgressBarHorizontal.Dark</item>
+        <item name="shelfBackground">@color/scheme_grey_shelf_background_dark</item>
+        <item name="cardDefaultBackground">@color/scheme_grey_card_background_dark</item>
+        <item name="android:colorAccent" tools:targetApi="21">@color/kms_brand_accent</item>
+    </style>
     <style name="App.Theme.DarkGrey.Browse" parent="App.Theme.Leanback.Browse">
         <item name="android:windowBackground">@color/scheme_grey_shelf_background_dark</item>
         <item name="brandColor">@color/scheme_grey_background_dark</item>
@@ -10,5 +20,12 @@
         <item name="shelfBackground">@color/scheme_grey_shelf_background_dark</item>
         <item name="cardDefaultBackground">@color/scheme_grey_card_background_dark</item>
         <item name="appLogo">@mipmap/app_logo_semi_red</item>
+    </style>
+    <style name="ProgressBarHorizontal.Dark" parent="@android:style/Widget.ProgressBar.Horizontal">
+        <item name="android:progressDrawable">@drawable/progress_bar_kms</item>
+    </style>
+    <style name="App.Theme.DarkGrey.Preferences" parent="App.Theme.Leanback.Preferences">
+        <item name="android:colorPrimary" tools:targetApi="21">@color/scheme_grey_background</item>
+        <item name="android:colorAccent" tools:targetApi="21">@color/kms_brand_accent</item>
     </style>
 </resources>

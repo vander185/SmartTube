@@ -22,6 +22,7 @@ import com.liskovsoft.mediaserviceinterfaces.oauth.Account;
 import com.liskovsoft.sharedutils.locale.LocaleUtility;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.PlaybackPresenter;
+import com.liskovsoft.smartyoutubetv2.common.app.presenters.SearchPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.AccountSelectionPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.settings.AccountSettingsPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.settings.LanguageSettingsPresenter;
@@ -61,6 +62,7 @@ public class NavigateTitleView extends TitleView implements OnDataChange, Accoun
     private DateTimeView mGlobalClock;
     private DateTimeView mGlobalDate;
     private SearchOrbView mSearchOrbView;
+    private View mKmsSearchBar; // KMS TV : barre de recherche à la place de la loupe ronde
     private boolean mInitDone;
     private int mFlags = FULL_VIEW_VISIBLE;
     private int mIconWidth;
@@ -123,6 +125,10 @@ public class NavigateTitleView extends TitleView implements OnDataChange, Accoun
 
     @Override
     protected boolean onRequestFocusInDescendants(int direction, Rect previouslyFocusedRect) {
+        // KMS TV : la barre de recherche reçoit la sélection en premier
+        if (isKmsSearchBarOn() && mKmsSearchBar.getVisibility() == View.VISIBLE && mKmsSearchBar.requestFocus()) {
+            return true;
+        }
         // Gives focus to the SearchOrb first....if not...default to normal descendant focus search
         return getSearchAffordanceView().requestFocus() || super.onRequestFocusInDescendants(direction, previouslyFocusedRect);
     }
@@ -150,6 +156,11 @@ public class NavigateTitleView extends TitleView implements OnDataChange, Accoun
 
         if (mIsSearchOrbEnabled) {
             mSearchOrbView.setVisibility(View.GONE);
+        }
+
+        if (isKmsSearchBarOn()) {
+            mSearchOrbView.setVisibility(View.GONE); // la barre remplace la loupe ronde
+            mKmsSearchBar.setVisibility(mSearchVisibility);
         }
 
         if (mIsAccountViewEnabled) {
@@ -194,6 +205,12 @@ public class NavigateTitleView extends TitleView implements OnDataChange, Accoun
 
         mSearchOrbView = findViewById(R.id.title_orb);
 
+        // KMS TV : barre de recherche (ouvre la même recherche que la loupe)
+        mKmsSearchBar = findViewById(R.id.kms_search_bar);
+        if (isKmsSearchBarOn()) {
+            mKmsSearchBar.setOnClickListener(v -> SearchPresenter.instance(getContext()).startSearch(null));
+        }
+
         mAccountView = findViewById(R.id.account_orb);
         mAccountView.setOnOrbClickedListener(v -> AccountSelectionPresenter.instance(getContext()).nextAccountOrDialog());
         mAccountView.setOnOrbLongClickedListener(v -> {
@@ -223,6 +240,11 @@ public class NavigateTitleView extends TitleView implements OnDataChange, Accoun
         updateButtonsVisibility();
     }
 
+    /** KMS TV : vrai si la barre de recherche remplace la loupe ronde (réglage ms_search_bar, seulement dans KMS TV) */
+    private boolean isKmsSearchBarOn() {
+        return mKmsSearchBar != null && getResources().getBoolean(R.bool.ms_search_bar);
+    }
+
     private void updateButtonsVisibility() {
         MainUIData mainUIData = MainUIData.instance(getContext());
 
@@ -231,7 +253,10 @@ public class NavigateTitleView extends TitleView implements OnDataChange, Accoun
         mIsLanguageViewEnabled = mainUIData.isTopButtonEnabled(MainUIData.TOP_BUTTON_CHANGE_LANGUAGE);
         mIsGlobalClockEnabled = GeneralData.instance(getContext()).isGlobalClockEnabled();
 
-        mSearchOrbView.setVisibility(mIsSearchOrbEnabled ? View.VISIBLE : View.GONE);
+        mSearchOrbView.setVisibility(mIsSearchOrbEnabled && !isKmsSearchBarOn() ? View.VISIBLE : View.GONE);
+        if (isKmsSearchBarOn()) {
+            mKmsSearchBar.setVisibility(View.VISIBLE);
+        }
         mAccountView.setVisibility(mIsAccountViewEnabled ? View.VISIBLE : View.GONE);
         mLanguageView.setVisibility(mIsLanguageViewEnabled ? View.VISIBLE : View.GONE);
         mGlobalClock.setVisibility(mIsGlobalClockEnabled ? View.VISIBLE : View.GONE);

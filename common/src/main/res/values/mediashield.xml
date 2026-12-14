@@ -2,6 +2,14 @@
 <!-- Media Shield TV / KMS TV : réglages et textes propres à l'appli (lecteur simple : valeur remplacée par true dans smarttubetv/src/stshield) -->
 <resources>
     <bool name="ms_minimal_player">false</bool>
+    <!-- KMS TV : barre de recherche (au lieu de la loupe ronde) en haut de l'accueil ; true dans smarttubetv/src/stshield -->
+    <bool name="ms_search_bar">false</bool>
+    <string name="ms_search_hint">Search</string>
+    <!-- couleurs par défaut de la barre de recherche (remplacées dans smarttubetv/src/stshield/res/values/colors.xml) -->
+    <dimen name="kms_search_bar_width">340dp</dimen>
+    <color name="kms_brand_accent">#5EE0D0</color>
+    <color name="kms_search_bar">#1C2338</color>
+    <color name="kms_search_bar_focused">#2A3553</color>
     <!-- Bouton « Favoris » du lecteur : la vidéo va dans la liste YouTube « À regarder plus tard » -->
     <item name="action_favorite" type="id"/>
     <string name="ms_favorite_add">Add to favorites</string>

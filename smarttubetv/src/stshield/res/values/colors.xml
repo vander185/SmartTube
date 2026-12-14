@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- KMS TV : thème bleu nuit (fond et cartes) avec accent turquoise, pour le thème par défaut (Dark Grey).
+<!-- KMS TV : thème bleu nuit (fond et cartes) avec le turquoise KMS pour tout ce qui est actif
+     (barre de lecture, vidéos déjà vues, boutons choisis). Le badge « EN DIRECT » reste rouge (@color/red).
      Ces couleurs remplacent celles de SmartTube seulement dans l'appli KMS TV. -->
 <resources>
     <color name="scheme_grey_background">#131A2D</color>
@@ -7,6 +8,9 @@
     <color name="scheme_grey_shelf_background_dark">#0D1222</color>
     <color name="scheme_grey_card_background_dark">#1C2338</color>
     <color name="kms_brand_accent">#5EE0D0</color>
-    <color name="semi_red">#FF0033</color>
-    <color name="light_red">#FF6680</color>
+    <color name="kms_accent_light">#9FEDE3</color>
+    <color name="kms_search_bar">#1C2338</color>
+    <color name="kms_search_bar_focused">#2A3553</color>
+    <color name="semi_red">#5EE0D0</color>
+    <color name="light_red">#9FEDE3</color>
 </resources>

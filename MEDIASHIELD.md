@@ -25,3 +25,7 @@ Appli YouTube pour Android TV / Google TV, basée sur [SmartTube](https://github
   Elle est publique : n'installer l'appli que depuis la version `latest` de ce dépôt.
 - **Appli téléphone KMS** : branche `mobile` (basée sur NewPipe). Son robot de mise à jour NewPipe est ici :
   `.github/workflows/mediashield-tube-sync.yml` + `.github/scripts/kms-mobile-sync.sh` (lundi et jeudi).
+- **Couleurs et recherche KMS TV** (14/12/2026) : turquoise KMS à la place du rouge (badge « EN DIRECT » laissé rouge) dans
+  `smarttubetv/src/stshield/res/values/` ; barre de recherche à la place de la loupe ronde (`lb_title_view.xml`,
+  `NavigateTitleView`, réglage `ms_search_bar`). Sauvegardes avant ce changement : branches `sauvegarde-tv-avant-design`
+  et `sauvegarde-mobile-avant-design`.

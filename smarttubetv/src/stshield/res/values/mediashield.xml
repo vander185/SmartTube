@@ -2,4 +2,5 @@
 <!-- Media Shield TV : lecteur simple et épuré, comme celui de YouTube -->
 <resources>
     <bool name="ms_minimal_player">true</bool>
+    <bool name="ms_search_bar">true</bool>
 </resources>
