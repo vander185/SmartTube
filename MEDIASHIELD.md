@@ -9,6 +9,10 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
 - **Fabrication** : `.github/workflows/mediashield-tube.yml` fabrique l'appli et la publie dans la version
   [`mobile-latest`](https://github.com/vander185/SmartTube/releases/tag/mobile-latest).
 - **Mises à jour** : l'appli lit `mediashield_tube.json` et prévient quand une nouvelle version est disponible.
+- **Robot de mise à jour NewPipe** : `.github/workflows/mediashield-tube-sync.yml` (dans la branche `master`, lundi et jeudi).
+  Il compare `outils/newpipe_base.txt` (version de NewPipe utilisée) à la dernière version publiée de NewPipe ; si elle est
+  plus récente (et sortie depuis au moins 4 jours), il refait les changements KMS par-dessus, pousse sur `mobile` et
+  relance la fabrication. En cas de conflit, il s'arrête sans rien changer.
 - **Changements par rapport à NewPipe** : nom et identifiant (`com.mediashield.tube`), icône Media Shield, thème noir #0F0F0F,
   barre du haut sombre, vue en cartes, onglets en bas, adresse des mises à jour, signature
   (`signing/mediashield.jks`, mot de passe `mediashield-public`).
