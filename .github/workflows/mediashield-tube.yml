@@ -41,8 +41,8 @@ jobs:
             | python3 -c 'import json,sys; print(json.load(sys.stdin)["flavors"]["newpipe"]["version_code"])' || echo 0)
           if [ "$CODE" -le "$PREV" ]; then CODE=$(( PREV + 1 )); fi
           echo "code=${CODE}" >> "$GITHUB_OUTPUT"
-          echo "name=${UP_NAME}-ms${H}" >> "$GITHUB_OUTPUT"
-          echo "suffix=-ms${H}" >> "$GITHUB_OUTPUT"
+          echo "name=${UP_NAME}-ms$(( CODE % 100000 ))" >> "$GITHUB_OUTPUT"   # même numéro que la version
+          echo "suffix=-ms$(( CODE % 100000 ))" >> "$GITHUB_OUTPUT"
 
       - name: Fabriquer l'appli
         run: |
