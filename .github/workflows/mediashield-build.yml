@@ -49,7 +49,7 @@ jobs:
             | python3 -c 'import json,sys; d=json.load(sys.stdin); print(max(v["versionCode"] for k,v in d.items() if k!="package"))' \
             || echo 0)
           if [ "$CODE" -le "$PREV" ]; then CODE=$(( PREV + 1 )); fi
-          NAME="${UP_NAME}-ms${H}"
+          NAME="${UP_NAME}-ms$(( CODE % 100000 ))"   # même numéro que la version (jamais deux fois le même nom)
           sed -i "0,/versionCode [0-9]*/s//versionCode ${CODE}/" smarttubetv/build.gradle
           sed -i "0,/versionName \"[^\"]*\"/s//versionName \"${NAME}\"/" smarttubetv/build.gradle
           echo "code=${CODE}" >> "$GITHUB_OUTPUT"
