@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="kms_search_hint">Search</string>
+    <string name="kms_update_up_to_date">Up to date: you have the latest version of KMS (%1$s).</string>
+    <string name="kms_update_downloading">New version %1$s found: downloading…</string>
+    <string name="kms_update_check_failed">Could not check for updates. Check your internet connection and try again.</string>
 </resources>

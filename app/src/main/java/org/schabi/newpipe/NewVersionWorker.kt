@@ -45,10 +45,13 @@ class NewVersionWorker(
             if (inputData.getBoolean(IS_MANUAL, false)) {
                 // Show toast stating that the app is up-to-date if the update check was manual.
                 ContextCompat.getMainExecutor(applicationContext).execute {
+                    // KMS : on dit quelle version est installée, pour qu'il n'y ait pas de doute
                     Toast.makeText(
                         applicationContext,
-                        R.string.app_update_unavailable_toast,
-                        Toast.LENGTH_SHORT
+                        applicationContext.getString(
+                            R.string.kms_update_up_to_date, BuildConfig.VERSION_NAME
+                        ),
+                        Toast.LENGTH_LONG
                     ).show()
                 }
             }
@@ -84,6 +87,36 @@ class NewVersionWorker(
         val notificationManager = NotificationManagerCompat.from(applicationContext)
         if (notificationManager.areNotificationsEnabled()) {
             notificationManager.notify(2000, notificationBuilder.build())
+        }
+
+        // KMS : quand on a appuyé sur « Vérifier les mises à jour », on ne compte pas sur la notification
+        // (elle peut être coupée) : message à l'écran et téléchargement de la nouvelle version tout de suite.
+        if (inputData.getBoolean(IS_MANUAL, false)) {
+            ContextCompat.getMainExecutor(applicationContext).execute {
+                Toast.makeText(
+                    applicationContext,
+                    applicationContext.getString(R.string.kms_update_downloading, versionName),
+                    Toast.LENGTH_LONG
+                ).show()
+                try {
+                    applicationContext.startActivity(intent)
+                } catch (e: Exception) {
+                    Log.w(TAG, "Could not open the new version download", e)
+                }
+            }
+        }
+    }
+
+    /** KMS : message à l'écran quand la vérification demandée n'a pas pu se faire. */
+    private fun kmsShowCheckFailed() {
+        if (inputData.getBoolean(IS_MANUAL, false)) {
+            ContextCompat.getMainExecutor(applicationContext).execute {
+                Toast.makeText(
+                    applicationContext,
+                    R.string.kms_update_check_failed,
+                    Toast.LENGTH_LONG
+                ).show()
+            }
         }
     }
 
@@ -140,6 +173,7 @@ class NewVersionWorker(
             if (DEBUG) {
                 Log.w(TAG, "Could not get NewPipe API: invalid json", e)
             }
+            kmsShowCheckFailed()
         }
     }
 
@@ -149,6 +183,7 @@ class NewVersionWorker(
             Result.success()
         } catch (e: IOException) {
             Log.w(TAG, "Could not fetch NewPipe API: probably network problem", e)
+            kmsShowCheckFailed()
             Result.failure()
         } catch (e: ReCaptchaException) {
             Log.e(TAG, "ReCaptchaException should never happen here.", e)

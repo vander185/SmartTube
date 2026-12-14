@@ -28,3 +28,6 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
 - **Ouverture sur « Nouveautés »** (14/12/2026) : l'appli démarre sur les vidéos des chaînes suivies au lieu de « En direct »
   (`TabsJsonHelper` : ordre par défaut ; `TabsManager` : une seule fois, « Nouveautés » passe en premier dans les onglets
   déjà enregistrés). « Nouveautés » se met à jour tout seul à l'ouverture s'il date de plus de 30 min (`FeedFragment`).
+- **Bouton « Vérifier les mises à jour »** (14/12/2026) : affiche toujours un message (à jour + version installée,
+  nouvelle version trouvée, ou vérification impossible) et, s'il y a une nouvelle version, lance son téléchargement
+  directement au lieu de compter seulement sur la notification (`NewVersionWorker.kt`).
