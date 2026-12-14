@@ -23,3 +23,5 @@ Appli YouTube pour Android TV / Google TV, basée sur [SmartTube](https://github
   les Abonnements, menu réduit (Accueil, Abonnements, Chaînes, Playlists, Historique, Réglages), image fluide (AFR).
 - **Signature** : clé `signing/mediashield.jks` rangée dans le dépôt, mot de passe `mediashield-public` (aucun secret GitHub à ajouter).
   Elle est publique : n'installer l'appli que depuis la version `latest` de ce dépôt.
+- **Appli téléphone KMS** : branche `mobile` (basée sur NewPipe). Son robot de mise à jour NewPipe est ici :
+  `.github/workflows/mediashield-tube-sync.yml` + `.github/scripts/kms-mobile-sync.sh` (lundi et jeudi).

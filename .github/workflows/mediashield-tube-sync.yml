@@ -1,0 +1,63 @@
+# KMS (téléphone) : le robot de mise à jour NewPipe.
+# Lundi et jeudi, il regarde si une nouvelle version de NewPipe est sortie depuis au moins 4 jours (délai de sécurité),
+# refait les changements KMS par-dessus (script .github/scripts/kms-mobile-sync.sh), pousse sur la branche « mobile »
+# et relance la fabrication de l'appli téléphone. Lancé à la main avec « sans attente », il prend la version tout de suite.
+# (Il est ici, dans « master », parce que GitHub ne lance les tâches programmées que depuis la branche principale.)
+name: KMS téléphone - Robot de mise à jour
+
+on:
+  schedule:
+    - cron: "52 3 * * 1,4"   # lundi et jeudi vers 4h52 (heure de Bruxelles en hiver) ; GitHub peut les lancer avec retard
+  workflow_dispatch:
+    inputs:
+      sans_attente:
+        description: "Prendre la toute dernière version de NewPipe (sans les 4 jours d'attente)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: mediashield-tube-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'vander185/SmartTube'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le robot
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          path: robot
+          sparse-checkout: .github/scripts
+
+      - name: Récupérer l'appli téléphone
+        uses: actions/checkout@v4
+        with:
+          ref: mobile
+          path: kms
+
+      - name: Refaire KMS sur la dernière version de NewPipe
+        id: sync
+        working-directory: kms
+        env:
+          SANS_ATTENTE: ${{ inputs.sans_attente }}
+        run: |
+          git config user.name "KMS robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash ../robot/.github/scripts/kms-mobile-sync.sh
+
+      - name: Publier sur la branche « mobile » et relancer la fabrication
+        if: steps.sync.outputs.changed == 'true'
+        working-directory: kms
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ steps.sync.outputs.commit }}
+        run: |
+          git push origin "$COMMIT:refs/heads/mobile"
+          # un envoi fait par le robot ne relance rien tout seul : on demande la fabrication explicitement
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/mediashield-tube.yml/dispatches" -f ref=mobile
