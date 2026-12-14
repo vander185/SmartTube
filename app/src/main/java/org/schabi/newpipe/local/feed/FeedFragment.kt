@@ -105,6 +105,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
     private var onSettingsChangeListener: SharedPreferences.OnSharedPreferenceChangeListener? = null
     private var updateListViewModeOnResume = false
     private var isRefreshing = false
+    private var kmsAutoRefreshDone = false // KMS : mise à jour automatique faite une fois par ouverture
 
     private var lastNewItemsCount = 0
 
@@ -455,6 +456,15 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             handleItemsErrors(loadedState.itemsErrors)
         }
         oldestSubscriptionUpdate = loadedState.oldestUpdate
+
+        // KMS : à l'ouverture, si les vidéos datent de plus de 30 minutes, on va chercher les nouvelles
+        if (!kmsAutoRefreshDone && !isRefreshing) {
+            kmsAutoRefreshDone = true
+            val lastUpdate = loadedState.oldestUpdate
+            if (lastUpdate == null || lastUpdate.isBefore(OffsetDateTime.now().minusMinutes(30))) {
+                reloadContent()
+            }
+        }
 
         if (loadedState.items.isEmpty()) {
             showEmptyState()

@@ -8,6 +8,7 @@ import androidx.preference.PreferenceManager;
 
 import org.schabi.newpipe.R;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public final class TabsManager {
@@ -30,11 +31,38 @@ public final class TabsManager {
     public List<Tab> getTabs() {
         final String savedJson = sharedPreferences.getString(savedTabsKey, null);
         try {
-            return TabsJsonHelper.getTabsFromJson(savedJson);
+            final List<Tab> tabs = TabsJsonHelper.getTabsFromJson(savedJson);
+            // KMS : une seule fois, « Nouveautés » passe en premier (l'appli s'ouvre dessus)
+            if (!sharedPreferences.getBoolean(KMS_FEED_FIRST_KEY, false)) {
+                sharedPreferences.edit().putBoolean(KMS_FEED_FIRST_KEY, true).apply();
+                if (savedJson != null) {
+                    final List<Tab> moved = kmsFeedFirst(tabs);
+                    saveTabs(moved);
+                    return moved;
+                }
+            }
+            return tabs;
         } catch (final TabsJsonHelper.InvalidJsonException e) {
             Toast.makeText(context, R.string.saved_tabs_invalid_json, Toast.LENGTH_SHORT).show();
             return getDefaultTabs();
         }
+    }
+
+    private static final String KMS_FEED_FIRST_KEY = "kms_feed_first_v1";
+
+    /** KMS : la même liste d'onglets, avec « Nouveautés » en premier (ajouté s'il manquait). */
+    private static List<Tab> kmsFeedFirst(final List<Tab> tabs) {
+        final List<Tab> result = new ArrayList<>();
+        Tab feed = null;
+        for (final Tab tab : tabs) {
+            if (feed == null && tab.getTabId() == Tab.Type.FEED.getTabId()) {
+                feed = tab;
+            } else {
+                result.add(tab);
+            }
+        }
+        result.add(0, feed != null ? feed : Tab.Type.FEED.getTab());
+        return result;
     }
 
     public void saveTabs(final List<Tab> tabList) {

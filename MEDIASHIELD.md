@@ -25,3 +25,6 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
 - **Barre de recherche** en haut (au lieu de la loupe) : `layout/kms_toolbar_search.xml`, branchée dans `MainFragment`.
 - **Toucher sur la vidéo** (14/12/2026, choix d'Ahmed) : un toucher n'importe où sur la vidéo = lecture / pause
   (`MainPlayerGestureListener.kt`, `onSingleTapPlayPause`). Le double toucher avance / recule toujours.
+- **Ouverture sur « Nouveautés »** (14/12/2026) : l'appli démarre sur les vidéos des chaînes suivies au lieu de « En direct »
+  (`TabsJsonHelper` : ordre par défaut ; `TabsManager` : une seule fois, « Nouveautés » passe en premier dans les onglets
+  déjà enregistrés). « Nouveautés » se met à jour tout seul à l'ouverture s'il date de plus de 30 min (`FeedFragment`).
