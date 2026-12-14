@@ -103,7 +103,7 @@ jobs:
                   pkg["downloadUrlList_" + abi] = [base + f"KMS_TV_{abi}.apk"]
           data = {"package": pkg, os.environ["NAME"]: {
               "versionCode": int(os.environ["CODE"]),
-              "changelog": [os.environ["MSG"], "Basé sur SmartTube " + os.environ["UP"]]}}
+              "changelog": [os.environ["MSG"]] + ([] if os.environ["MSG"].startswith("Corrections de SmartTube") else ["Basé sur SmartTube " + os.environ["UP"]])}}
           json.dump(data, open("dist/mediashield_tv.json", "w"), ensure_ascii=False, indent=2)
           PY
           cat dist/mediashield_tv.json
