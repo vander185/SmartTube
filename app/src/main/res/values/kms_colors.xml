@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KMS : couleurs de la marque, les mêmes que KMS TV (bleu nuit + turquoise du logo) -->
+<resources>
+    <color name="kms_navy">#131A2D</color>
+    <color name="kms_navy_light">#232B44</color>
+    <color name="kms_accent">#5EE0D0</color>
+    <color name="kms_search_pill">#232B44</color>
+    <color name="kms_hint">#B3FFFFFF</color>
+</resources>

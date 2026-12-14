@@ -20,3 +20,6 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
   publique YouTube + directs trouvés à la dernière mise à jour des abonnements) ;
   `fragments/list/kiosk/KioskFragment.java`, partie « KMS ». Les autres onglets de découverte ne sont pas filtrés.
 - Appli TV : voir la branche `master` (Media Shield TV).
+- **Couleurs KMS** (14/12/2026) : bleu nuit + turquoise, les mêmes que KMS TV (`app/src/main/res/values/kms_colors.xml`) ;
+  barre de lecture, barre « déjà vu » et onglet ouvert en turquoise.
+- **Barre de recherche** en haut (au lieu de la loupe) : `layout/kms_toolbar_search.xml`, branchée dans `MainFragment`.

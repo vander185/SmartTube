@@ -171,10 +171,32 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
                     + "menu = [" + menu + "], inflater = [" + inflater + "]");
         }
         inflater.inflate(R.menu.menu_main_fragment, menu);
+        kmsSetupSearchBar(menu.findItem(R.id.action_search));
 
         final ActionBar supportActionBar = activity.getSupportActionBar();
         if (supportActionBar != null) {
             supportActionBar.setDisplayHomeAsUpEnabled(false);
+        }
+    }
+
+    /** KMS : la loupe devient une barre de recherche qui prend la place libre à côté du logo */
+    private void kmsSetupSearchBar(@Nullable final MenuItem item) {
+        final View bar = item != null ? item.getActionView() : null;
+        if (bar == null) {
+            return;
+        }
+        bar.setOnClickListener(v -> onOptionsItemSelected(item));
+        final float density = getResources().getDisplayMetrics().density;
+        final int screenDp = getResources().getConfiguration().screenWidthDp;
+        // place prise à gauche : bouton menu (56) + logo et « KMS » (~120) + marges
+        final int widthDp = Math.max(140, Math.min(420, screenDp - 56 - 120 - 24));
+        final ViewGroup.LayoutParams lp = bar.getLayoutParams();
+        if (lp != null) {
+            lp.width = (int) (widthDp * density);
+            bar.setLayoutParams(lp);
+        } else {
+            bar.setLayoutParams(new ViewGroup.LayoutParams((int) (widthDp * density),
+                    (int) (38 * density)));
         }
     }
 
@@ -248,12 +270,31 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
         ab.setTitle(title);
     }
 
-    /** KMS : libellé court sous l'icône d'un onglet du bas (« Playlists enregistrées » → « Playlists ») */
+    /** KMS : libellé court sous l'icône d'un onglet du bas (noms choisis un par un, sinon le nom entier) */
     private static String kmsShortTabName(final String name) {
-        if (name == null || name.length() <= 12 || name.indexOf(' ') < 0) {
+        if (name == null) {
+            return null;
+        }
+        switch (name) {
+            case "Playlists enregistrées":
+            case "Bookmarked Playlists":
+                return "Playlists";
+            case "Vidéos les plus vues":
+            case "Most Played":
+                return "Top";
+            case "Dernière lecture":
+            case "Last Played":
+                return "Récents";
+            case "Téléchargements":
+            case "Downloads":
+                return "Téléchargés";
+            default:
+                break;
+        }
+        if (name.length() <= 12) {
             return name;
         }
-        return name.substring(0, name.indexOf(' '));
+        return name.substring(0, 11).trim() + "…";
     }
 
     public void commitPlaylistTabs() {
@@ -294,10 +335,11 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
         tabLayout.setSelectedTabIndicatorColor(iconColor);
 
         if (bottom) {
-            // KMS : barre du bas comme YouTube : onglet ouvert en blanc, les autres en gris, sans trait
+            // KMS : barre du bas comme YouTube : onglet ouvert en turquoise KMS, les autres en gris, sans trait
             final ColorStateList kmsTint = new ColorStateList(
                     new int[][]{{android.R.attr.state_selected}, {}},
-                    new int[]{Color.WHITE, 0xFFAAAAAA});
+                    new int[]{ContextCompat.getColor(requireContext(), R.color.kms_accent),
+                            0xFFAAAAAA});
             tabLayout.setTabIconTint(kmsTint);
             tabLayout.setTabTextColors(kmsTint);
             tabLayout.setTabRippleColor(ColorStateList.valueOf(Color.WHITE).withAlpha(32));
