@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Media Shield TV : couleurs façon « mode sombre » de YouTube pour le thème par défaut (Dark Grey) -->
+<!-- KMS TV : thème bleu nuit (fond et cartes) avec accent turquoise, pour le thème par défaut (Dark Grey).
+     Ces couleurs remplacent celles de SmartTube seulement dans l'appli KMS TV. -->
 <resources>
-    <color name="scheme_grey_background">#0F0F0F</color>
-    <color name="scheme_grey_background_dark">#0F0F0F</color>
-    <color name="scheme_grey_shelf_background_dark">#0F0F0F</color>
-    <color name="scheme_grey_card_background_dark">#212121</color>
+    <color name="scheme_grey_background">#131A2D</color>
+    <color name="scheme_grey_background_dark">#131A2D</color>
+    <color name="scheme_grey_shelf_background_dark">#0D1222</color>
+    <color name="scheme_grey_card_background_dark">#1C2338</color>
+    <color name="kms_brand_accent">#5EE0D0</color>
     <color name="semi_red">#FF0033</color>
     <color name="light_red">#FF6680</color>
 </resources>

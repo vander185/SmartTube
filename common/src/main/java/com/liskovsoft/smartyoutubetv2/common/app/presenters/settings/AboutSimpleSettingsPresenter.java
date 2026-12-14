@@ -28,7 +28,8 @@ public class AboutSimpleSettingsPresenter extends BasePresenter<Void> {
 
     public void show() {
         String mainTitle = String.format("%s %s",
-                getContext().getString(R.string.app_name) + " MOD",
+                getContext().getString(R.string.app_name) + (com.liskovsoft.smartyoutubetv2.common.prefs.MediaShieldPlayer.isOn(
+                        com.liskovsoft.smartyoutubetv2.common.prefs.AppPrefs.instance(getContext())) ? "" : " MOD"), // KMS TV : sans « MOD »
                 AppInfoHelpers.getAppVersionName(getContext()));
 
         AppDialogPresenter settingsPresenter = AppDialogPresenter.instance(getContext());

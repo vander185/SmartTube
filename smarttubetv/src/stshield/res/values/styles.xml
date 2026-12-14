@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KMS TV : thème Dark Grey de SmartTube, avec la loupe de recherche en turquoise KMS.
+     Copie du style de smarttubetv/src/main/res/values/styles.xml : seule la ligne brandAccentColor change. -->
+<resources>
+    <style name="App.Theme.DarkGrey.Browse" parent="App.Theme.Leanback.Browse">
+        <item name="android:windowBackground">@color/scheme_grey_shelf_background_dark</item>
+        <item name="brandColor">@color/scheme_grey_background_dark</item>
+        <item name="brandAccentColor">@color/kms_brand_accent</item>
+        <item name="cardProgressStyle">@style/ProgressBarHorizontal.Dark</item>
+        <item name="shelfBackground">@color/scheme_grey_shelf_background_dark</item>
+        <item name="cardDefaultBackground">@color/scheme_grey_card_background_dark</item>
+        <item name="appLogo">@mipmap/app_logo_semi_red</item>
+    </style>
+</resources>

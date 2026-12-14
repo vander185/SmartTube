@@ -1,4 +1,4 @@
-# Media Shield TV : fabrique l'appli, la signe, et la publie dans la version « latest »
+# KMS TV (ex-Media Shield TV) : fabrique l'appli, la signe, et la publie dans la version « latest »
 # (c'est là que l'appli installée sur la télé va chercher ses mises à jour).
 name: Media Shield TV - Fabrication
 
@@ -27,6 +27,7 @@ jobs:
         with:
           ref: master
           submodules: recursive
+          fetch-depth: 2
 
       - name: Java 17
         uses: actions/setup-java@v4
@@ -43,12 +44,24 @@ jobs:
           # heures écoulées depuis le 1er janvier 2026 : chaque nouvelle fabrication a un numéro plus grand
           H=$(( ( $(date +%s) - 1767225600 ) / 3600 ))
           CODE=$(( UP_CODE * 100000 + H ))
+          # toujours plus grand que la version déjà publiée (sinon la télé ne verrait pas la mise à jour)
+          PREV=$(curl -fsSL https://github.com/vander185/SmartTube/releases/download/latest/mediashield_tv.json \
+            | python3 -c 'import json,sys; d=json.load(sys.stdin); print(max(v["versionCode"] for k,v in d.items() if k!="package"))' \
+            || echo 0)
+          if [ "$CODE" -le "$PREV" ]; then CODE=$(( PREV + 1 )); fi
           NAME="${UP_NAME}-ms${H}"
           sed -i "0,/versionCode [0-9]*/s//versionCode ${CODE}/" smarttubetv/build.gradle
           sed -i "0,/versionName \"[^\"]*\"/s//versionName \"${NAME}\"/" smarttubetv/build.gradle
           echo "code=${CODE}" >> "$GITHUB_OUTPUT"
           echo "name=${NAME}" >> "$GITHUB_OUTPUT"
           echo "up=${UP_NAME}" >> "$GITHUB_OUTPUT"
+          # texte affiché sur la télé : corrections de SmartTube (fusion du robot) ou le titre de ta dernière modification
+          if [ "$(git log -1 --format=%P | wc -w)" -gt 1 ]; then
+            MSG="Corrections de SmartTube ${UP_NAME}"
+          else
+            MSG="$(git log -1 --format=%s)"
+          fi
+          echo "msg=${MSG}" >> "$GITHUB_OUTPUT"
           echo "Version : ${NAME} (${CODE})"
 
       - name: Préparer la signature
@@ -71,6 +84,7 @@ jobs:
           CODE: ${{ steps.ver.outputs.code }}
           NAME: ${{ steps.ver.outputs.name }}
           UP: ${{ steps.ver.outputs.up }}
+          MSG: ${{ steps.ver.outputs.msg }}
         run: |
           mkdir -p dist
           OUT=smarttubetv/build/outputs/apk/stshield/release
@@ -89,7 +103,7 @@ jobs:
                   pkg["downloadUrlList_" + abi] = [base + f"KMS_TV_{abi}.apk"]
           data = {"package": pkg, os.environ["NAME"]: {
               "versionCode": int(os.environ["CODE"]),
-              "changelog": ["Mise à jour automatique : corrections de SmartTube " + os.environ["UP"]]}}
+              "changelog": [os.environ["MSG"], "Basé sur SmartTube " + os.environ["UP"]]}}
           json.dump(data, open("dist/mediashield_tv.json", "w"), ensure_ascii=False, indent=2)
           PY
           cat dist/mediashield_tv.json
