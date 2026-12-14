@@ -23,3 +23,5 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
 - **Couleurs KMS** (14/12/2026) : bleu nuit + turquoise, les mêmes que KMS TV (`app/src/main/res/values/kms_colors.xml`) ;
   barre de lecture, barre « déjà vu » et onglet ouvert en turquoise.
 - **Barre de recherche** en haut (au lieu de la loupe) : `layout/kms_toolbar_search.xml`, branchée dans `MainFragment`.
+- **Toucher sur la vidéo** (14/12/2026) : retour au comportement de YouTube (un toucher affiche ou cache les commandes,
+  le bouton du milieu met en pause). L'ancien « un toucher = pause » est dans la branche `sauvegarde-mobile-avant-design`.
