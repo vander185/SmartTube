@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KMS : fond d'une vidéo téléchargée, coloré quand elle est sélectionnée -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape android:shape="rectangle"><solid android:color="?attr/kmsSurface" /></shape>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

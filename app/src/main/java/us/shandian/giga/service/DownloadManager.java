@@ -438,6 +438,20 @@ public class DownloadManager {
      *
      * @param mission the desired mission
      */
+    /** KMS : copie de la liste des téléchargements terminés */
+    public ArrayList<FinishedMission> getFinishedMissions() {
+        synchronized (this) {
+            return new ArrayList<>(mMissionsFinished);
+        }
+    }
+
+    /** KMS : téléchargements en cours, en attente ou arrêtés */
+    public int getPendingMissionsCount() {
+        synchronized (this) {
+            return mMissionsPending.size();
+        }
+    }
+
     void setFinished(DownloadMission mission) {
         synchronized (this) {
             mMissionsPending.remove(mission);

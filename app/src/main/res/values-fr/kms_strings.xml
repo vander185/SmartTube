@@ -66,4 +66,65 @@
     <string name="kms_customize_home">Accueil</string>
     <string name="kms_suggestions_title">Proposer des vidéos</string>
     <string name="kms_suggestions_summary">De temps en temps, une vidéo d’une chaîne que tu ne suis pas, sur les sujets que tu regardes</string>
+    <string name="kms_dl_app_label">Vidéos KMS</string>
+    <string name="kms_dl_title">Mes vidéos téléchargées</string>
+    <string name="kms_dl_empty">Pas encore de vidéo téléchargée : appuie sur « Télécharger » sur une vidéo</string>
+    <string name="kms_dl_empty_category">Pas encore de vidéo dans cette catégorie. Appuie longtemps sur une vidéo pour la ranger ici.</string>
+    <string name="kms_dl_category">Catégorie</string>
+    <string name="kms_dl_new_category">Nouvelle catégorie</string>
+    <string name="kms_dl_category_hint">Ex. : Football, Enfants, Coran</string>
+    <string name="kms_dl_category_exists">Cette catégorie existe déjà</string>
+    <string name="kms_dl_category_delete">Supprimer la catégorie</string>
+    <string name="kms_dl_category_delete_message">Supprimer « %1$s » ? Ses vidéos restent sur le téléphone.</string>
+    <string name="kms_dl_not_sorted">À ranger</string>
+    <string name="kms_dl_no_category">Sans catégorie</string>
+    <string name="kms_dl_move">Ranger dans une catégorie</string>
+    <string name="kms_dl_moved">Rangé dans « %1$s »</string>
+    <string name="kms_dl_sort">Trier par</string>
+    <string name="kms_dl_sort_newest">Plus récentes</string>
+    <string name="kms_dl_sort_oldest">Plus anciennes</string>
+    <string name="kms_dl_sort_name">Nom (A–Z)</string>
+    <string name="kms_dl_sort_channel">Chaîne</string>
+    <string name="kms_dl_sort_size">Taille</string>
+    <string name="kms_dl_play">Lire</string>
+    <string name="kms_dl_source">Ouvrir la vidéo en ligne</string>
+    <string name="kms_dl_no_player">Aucune appli ne peut lire ce fichier</string>
+    <string name="kms_dl_delete_message">Le fichier est supprimé du téléphone pour de bon.</string>
+    <string name="kms_dl_delete_error">Un fichier n’a pas pu être supprimé</string>
+    <string name="kms_dl_pin">Mettre sur l’écran d’accueil</string>
+    <string name="kms_dl_pin_impossible">Ce téléphone ne le permet pas : ajoute le widget « Vidéos KMS » depuis l’écran d’accueil</string>
+    <string name="kms_dl_manage">Téléchargements en cours</string>
+    <string name="kms_dl_more">Plus d’options</string>
+    <string name="kms_dl_offer">Tes vidéos téléchargées ont maintenant leur page, avec l’icône « Vidéos KMS » dans tes applis. Les mettre aussi sur l’écran d’accueil ?</string>
+    <string name="kms_dl_offer_yes">Ajouter le widget</string>
+    <string name="kms_dl_offer_no">Non merci</string>
+    <string name="kms_dl_widget_description">Les dernières vidéos téléchargées avec KMS</string>
+    <string name="kms_dl_cat_films">Films</string>
+    <string name="kms_dl_cat_education">Éducation</string>
+    <string name="kms_dl_cat_science">Sciences et tech</string>
+    <string name="kms_dl_cat_comedy">Humour</string>
+    <string name="kms_dl_cat_howto">Tutoriels</string>
+    <string name="kms_dl_cat_travel">Voyages</string>
+    <string name="kms_dl_cat_cars">Autos</string>
+    <string name="kms_dl_cat_animals">Animaux</string>
+    <plurals name="kms_dl_count">
+        <item quantity="one">%d fichier</item>
+        <item quantity="many">%d fichiers</item>
+        <item quantity="other">%d fichiers</item>
+    </plurals>
+    <plurals name="kms_dl_selected">
+        <item quantity="one">%d sélectionnée</item>
+        <item quantity="many">%d sélectionnées</item>
+        <item quantity="other">%d sélectionnées</item>
+    </plurals>
+    <plurals name="kms_dl_running">
+        <item quantity="one">%d téléchargement en cours ou en attente ›</item>
+        <item quantity="many">%d téléchargements en cours ou en attente ›</item>
+        <item quantity="other">%d téléchargements en cours ou en attente ›</item>
+    </plurals>
+    <plurals name="kms_dl_delete_title">
+        <item quantity="one">Supprimer %d fichier ?</item>
+        <item quantity="many">Supprimer %d fichiers ?</item>
+        <item quantity="other">Supprimer %d fichiers ?</item>
+    </plurals>
 </resources>

@@ -33,7 +33,7 @@ import org.schabi.newpipe.NewPipeDatabase;
 import org.schabi.newpipe.R;
 import org.schabi.newpipe.RouterActivity;
 import org.schabi.newpipe.database.feed.model.FeedGroupEntity;
-import org.schabi.newpipe.download.DownloadActivity;
+import org.schabi.newpipe.download.KmsDownloadsActivity;
 import org.schabi.newpipe.error.ErrorUtil;
 import org.schabi.newpipe.extractor.NewPipe;
 import org.schabi.newpipe.extractor.StreamingService;
@@ -696,8 +696,7 @@ public final class NavigationHelper {
     public static void openDownloads(final Activity activity) {
         if (PermissionHelper.checkStoragePermissions(
                 activity, PermissionHelper.DOWNLOADS_REQUEST_CODE)) {
-            final Intent intent = new Intent(activity, DownloadActivity.class);
-            activity.startActivity(intent);
+            KmsDownloadsActivity.open(activity); // KMS : page « Vidéos KMS »
         }
     }
 

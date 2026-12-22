@@ -67,4 +67,61 @@
     <string name="kms_suggestions_title">Suggest videos</string>
     <string name="kms_suggestions_summary">Now and then, a video from a channel you do not follow, about topics you watch</string>
     <string name="kms_suggestions_key" translatable="false">kms_suggestions</string>
+    <string name="kms_dl_app_label">KMS Videos</string>
+    <string name="kms_dl_title">My downloaded videos</string>
+    <string name="kms_dl_empty">No downloaded video yet: tap “Download” on a video</string>
+    <string name="kms_dl_empty_category">No video in this category yet. Long-press a video to put it here.</string>
+    <string name="kms_dl_category">Category</string>
+    <string name="kms_dl_new_category">New category</string>
+    <string name="kms_dl_category_hint">E.g. Football, Kids, Quran</string>
+    <string name="kms_dl_category_exists">This category already exists</string>
+    <string name="kms_dl_category_delete">Delete the category</string>
+    <string name="kms_dl_category_delete_message">Delete “%1$s”? Its videos stay on the phone.</string>
+    <string name="kms_dl_not_sorted">To sort</string>
+    <string name="kms_dl_no_category">No category</string>
+    <string name="kms_dl_move">Put in a category</string>
+    <string name="kms_dl_moved">Moved to “%1$s”</string>
+    <string name="kms_dl_sort">Sort by</string>
+    <string name="kms_dl_sort_newest">Newest first</string>
+    <string name="kms_dl_sort_oldest">Oldest first</string>
+    <string name="kms_dl_sort_name">Name (A–Z)</string>
+    <string name="kms_dl_sort_channel">Channel</string>
+    <string name="kms_dl_sort_size">Size</string>
+    <string name="kms_dl_play">Play</string>
+    <string name="kms_dl_source">Open the online video</string>
+    <string name="kms_dl_no_player">No app can play this file</string>
+    <string name="kms_dl_delete_message">The file is deleted from the phone for good.</string>
+    <string name="kms_dl_delete_error">Some files could not be deleted</string>
+    <string name="kms_dl_pin">Add to the home screen</string>
+    <string name="kms_dl_pin_impossible">This phone does not allow it: add the “KMS Videos” widget from the home screen</string>
+    <string name="kms_dl_manage">Current downloads</string>
+    <string name="kms_dl_more">More options</string>
+    <string name="kms_dl_offer">Your downloaded videos now have their own page and their own “KMS Videos” icon in your apps. Also put them on the home screen?</string>
+    <string name="kms_dl_offer_yes">Add the widget</string>
+    <string name="kms_dl_offer_no">No thanks</string>
+    <string name="kms_dl_widget_description">The latest videos downloaded with KMS</string>
+    <string name="kms_dl_cat_films">Films</string>
+    <string name="kms_dl_cat_education">Education</string>
+    <string name="kms_dl_cat_science">Science and tech</string>
+    <string name="kms_dl_cat_comedy">Comedy</string>
+    <string name="kms_dl_cat_howto">How-to</string>
+    <string name="kms_dl_cat_travel">Travel</string>
+    <string name="kms_dl_cat_cars">Cars</string>
+    <string name="kms_dl_cat_animals">Animals</string>
+    <plurals name="kms_dl_count">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <plurals name="kms_dl_selected">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+    <plurals name="kms_dl_running">
+        <item quantity="one">%d download in progress or waiting ›</item>
+        <item quantity="other">%d downloads in progress or waiting ›</item>
+    </plurals>
+    <plurals name="kms_dl_delete_title">
+        <item quantity="one">Delete %d file?</item>
+        <item quantity="other">Delete %d files?</item>
+    </plurals>
 </resources>

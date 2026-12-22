@@ -66,3 +66,8 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
   toutes les 6 vidéos environ, marquée « Suggestion » (`local/feed/KmsSuggestions.kt` : vidéos similaires de 5 vidéos de
   l'historique, renouvelées toutes les heures) ; se coupe dans Paramètres → Personnaliser → Accueil. Vignettes des Reels
   passées de 150 à 184 dp. Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-22-avant-suggestions`.
+- **Vidéos KMS** (22/12/2026, demande d'Ahmed) : les téléchargements ont leur page (`download/KmsDownloadsActivity.kt`), avec sa
+  propre icône dans les applis du téléphone et un widget (`KmsDownloadsWidget.kt`), proposé une fois à l'ouverture de KMS.
+  Catégories, tri et chaîne : `KmsDownloads.kt` (préférences `kms_downloads`) ; une vidéo est classée toute seule si YouTube
+  donne un sujet clair. L'ancienne page (`DownloadActivity`) sert pour les téléchargements en cours. Icône :
+  `outils/icone_videos_kms.py`. Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-22-avant-videos-telechargees`.

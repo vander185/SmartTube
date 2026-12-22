@@ -40,6 +40,9 @@ import androidx.preference.PreferenceManager;
 
 import org.schabi.newpipe.R;
 import org.schabi.newpipe.download.DownloadActivity;
+import org.schabi.newpipe.download.KmsDownloads;
+import org.schabi.newpipe.download.KmsDownloadsActivity;
+import org.schabi.newpipe.download.KmsDownloadsWidget;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
 import org.schabi.newpipe.player.helper.LockManager;
 import org.schabi.newpipe.streams.io.StoredDirectoryHelper;
@@ -207,7 +210,7 @@ public class DownloadManagerService extends Service {
                     downloadDoneList.setLength(0);
                 }
                 if (action.equals(ACTION_OPEN_DOWNLOADS_FINISHED)) {
-                    startActivity(new Intent(this, DownloadActivity.class)
+                    startActivity(new Intent(this, KmsDownloadsActivity.class)
                             .setAction(Intent.ACTION_MAIN)
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     );
@@ -263,6 +266,7 @@ public class DownloadManagerService extends Service {
                 notifyMediaScanner(mission.storage.getUri());
                 notifyFinishedDownload(mission.storage.getName());
                 mManager.setFinished(mission);
+                KmsDownloadsWidget.refresh(this); // KMS : widget « Vidéos KMS »
                 handleConnectivityState(false);
                 updateForegroundState(mManager.runMissions());
                 break;
@@ -411,6 +415,7 @@ public class DownloadManagerService extends Service {
         final DownloadMission mission = new DownloadMission(urls, storage, kind, ps);
         mission.threadCount = threads;
         mission.source = streamInfo.getUrl();
+        KmsDownloads.remember(this, storage.getUri(), streamInfo); // KMS : chaîne et catégorie
         mission.nearLength = nearLength;
         mission.recoveryInfo = recovery.toArray(new MissionRecoveryInfo[0]);
 

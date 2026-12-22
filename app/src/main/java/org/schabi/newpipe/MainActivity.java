@@ -65,6 +65,7 @@ import org.schabi.newpipe.databinding.DrawerHeaderBinding;
 import org.schabi.newpipe.databinding.DrawerLayoutBinding;
 import org.schabi.newpipe.databinding.InstanceSpinnerLayoutBinding;
 import org.schabi.newpipe.databinding.ToolbarLayoutBinding;
+import org.schabi.newpipe.download.KmsDownloadsWidget;
 import org.schabi.newpipe.error.ErrorUtil;
 import org.schabi.newpipe.extractor.NewPipe;
 import org.schabi.newpipe.extractor.StreamingService;
@@ -208,6 +209,12 @@ public class MainActivity extends AppCompatActivity {
         }
 
         MigrationManager.showUserInfoIfPresent(this);
+
+        // KMS : propose une seule fois le widget des vidéos téléchargées
+        if (savedInstanceState == null && Intent.ACTION_MAIN.equals(getIntent().getAction())
+                && !App.getInstance().isFirstRun() && !DeviceUtils.isTv(this)) {
+            KmsDownloadsWidget.offerOnce(this);
+        }
     }
 
     @Override

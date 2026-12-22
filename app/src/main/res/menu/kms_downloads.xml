@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <group android:id="@+id/kms_dl_group_selection">
+        <item
+            android:id="@+id/kms_dl_move"
+            android:icon="@drawable/ic_playlist_add"
+            android:title="@string/kms_dl_move"
+            app:showAsAction="always" />
+        <item
+            android:id="@+id/kms_dl_share"
+            android:icon="@drawable/ic_share"
+            android:title="@string/share"
+            app:showAsAction="always" />
+        <item
+            android:id="@+id/kms_dl_delete"
+            android:icon="@drawable/ic_delete"
+            android:title="@string/delete"
+            app:showAsAction="always" />
+    </group>
+
+    <group android:id="@+id/kms_dl_group_page">
+        <item
+            android:id="@+id/kms_dl_pin"
+            android:title="@string/kms_dl_pin"
+            app:showAsAction="never" />
+        <item
+            android:id="@+id/kms_dl_manage"
+            android:title="@string/kms_dl_manage"
+            app:showAsAction="never" />
+    </group>
+</menu>

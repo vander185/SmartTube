@@ -133,8 +133,42 @@
         <activity
             android:name=".download.DownloadActivity"
             android:exported="false"
+            android:taskAffinity="com.mediashield.tube.telechargements"
             android:label="@string/app_name"
             android:launchMode="singleTask" />
+
+        <!-- KMS : vidéos téléchargées, avec sa propre icône dans les applis du téléphone -->
+        <activity
+            android:name=".download.KmsDownloadsActivity"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_downloads"
+            android:label="@string/kms_dl_app_label"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.mediashield.tube.telechargements">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".download.KmsDownloadsWidget"
+            android:exported="false"
+            android:label="@string/kms_dl_app_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/kms_widget_downloads_info" />
+        </receiver>
+
+        <service
+            android:name=".download.KmsDownloadsWidgetService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
 
         <service android:name="us.shandian.giga.service.DownloadManagerService"
             android:foregroundServiceType="dataSync" />
