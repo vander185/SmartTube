@@ -321,7 +321,8 @@ public final class VideoDetailFragment
         showComments = prefs.getBoolean(getString(R.string.show_comments_key), true);
         showRelatedItems = prefs.getBoolean(getString(R.string.show_next_video_key), true);
         showDescription = prefs.getBoolean(getString(R.string.show_description_key), true);
-        selectedTabTag = prefs.getString(
+        // KMS : comme YouTube, la page d'une vidéo s'ouvre toujours sur les vidéos similaires
+        selectedTabTag = showRelatedItems ? RELATED_TAB_TAG : prefs.getString(
                 getString(R.string.stream_info_selected_tab_key), COMMENTS_TAB_TAG);
         prefs.registerOnSharedPreferenceChangeListener(preferenceChangeListener);
 
@@ -894,22 +895,26 @@ public final class VideoDetailFragment
         if (pageAdapter.getCount() != 0) {
             selectedTabTag = pageAdapter.getItemTitle(binding.viewPager.getCurrentItem());
         }
+        if (showRelatedItems) {
+            selectedTabTag = RELATED_TAB_TAG; // KMS : chaque nouvelle vidéo s'ouvre sur les vidéos similaires
+        }
         pageAdapter.clearAllItems();
         tabIcons.clear();
         tabContentDescriptions.clear();
+
+        // KMS : les vidéos similaires en premier (sous la vidéo, comme YouTube), puis les commentaires
+        if (showRelatedItems && binding.relatedItemsLayout == null) {
+            // temp empty fragment. will be updated in handleResult
+            pageAdapter.addFragment(EmptyFragment.newInstance(false), RELATED_TAB_TAG);
+            tabIcons.add(R.drawable.ic_art_track);
+            tabContentDescriptions.add(R.string.related_items_tab_description);
+        }
 
         if (shouldShowComments()) {
             pageAdapter.addFragment(
                     CommentsFragment.getInstance(serviceId, url, title), COMMENTS_TAB_TAG);
             tabIcons.add(R.drawable.ic_comment);
             tabContentDescriptions.add(R.string.comments_tab_description);
-        }
-
-        if (showRelatedItems && binding.relatedItemsLayout == null) {
-            // temp empty fragment. will be updated in handleResult
-            pageAdapter.addFragment(EmptyFragment.newInstance(false), RELATED_TAB_TAG);
-            tabIcons.add(R.drawable.ic_art_track);
-            tabContentDescriptions.add(R.string.related_items_tab_description);
         }
 
         if (showDescription) {

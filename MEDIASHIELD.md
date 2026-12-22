@@ -36,3 +36,5 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
   ouvrent une recherche) et une rangée « Reels » (Shorts des 14 chaînes suivies les plus récentes, lecture à la suite ;
   le filtre « Reels » les montre en grille). `local/feed/KmsReels.kt`, partie « KMS » de `FeedFragment.kt`,
   `layout/kms_reels_shelf.xml`, `layout/kms_reel_item.xml`. Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-22`.
+- **Vidéos similaires sous la vidéo** (22/12/2026) : la page d'une vidéo s'ouvre toujours sur l'onglet des vidéos
+  similaires (premier onglet, avant les commentaires), comme YouTube (`VideoDetailFragment.initTabs`, partie « KMS »).
