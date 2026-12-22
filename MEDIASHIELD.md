@@ -31,3 +31,8 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
 - **Bouton « Vérifier les mises à jour »** (14/12/2026) : affiche toujours un message (à jour + version installée,
   nouvelle version trouvée, ou vérification impossible) et, s'il y a une nouvelle version, lance son téléchargement
   directement au lieu de compter seulement sur la notification (`NewVersionWorker.kt`).
+- **Reels + menu horizontal** (22/12/2026, demande d'Ahmed) : en haut de « Nouveautés », un menu horizontal de filtres
+  comme YouTube (Tous, Reels, Vidéos, En direct, Non regardées ; Musique / Jeux vidéo / Actualités / Sport / Cuisine
+  ouvrent une recherche) et une rangée « Reels » (Shorts des 14 chaînes suivies les plus récentes, lecture à la suite ;
+  le filtre « Reels » les montre en grille). `local/feed/KmsReels.kt`, partie « KMS » de `FeedFragment.kt`,
+  `layout/kms_reels_shelf.xml`, `layout/kms_reel_item.xml`. Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-22`.
