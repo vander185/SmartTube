@@ -4,4 +4,21 @@
     <string name="kms_update_up_to_date">Up to date: you have the latest version of KMS (%1$s).</string>
     <string name="kms_update_downloading">New version %1$s found: downloading…</string>
     <string name="kms_update_check_failed">Could not check for updates. Check your internet connection and try again.</string>
+    <string name="kms_reels">Reels</string>
+    <string name="kms_chip_all">All</string>
+    <string name="kms_chip_reels">Reels</string>
+    <string name="kms_chip_videos">Videos</string>
+    <string name="kms_chip_live">Live</string>
+    <string name="kms_chip_unwatched">Unwatched</string>
+    <string name="kms_chip_music">Music</string>
+    <string name="kms_chip_gaming">Gaming</string>
+    <string name="kms_chip_news">News</string>
+    <string name="kms_chip_sport">Sports</string>
+    <string name="kms_chip_cooking">Cooking</string>
+    <string name="kms_query_music">music</string>
+    <string name="kms_query_gaming">gaming</string>
+    <string name="kms_query_news">news</string>
+    <string name="kms_query_sport">sports highlights</string>
+    <string name="kms_query_cooking">easy recipe</string>
+    <string name="kms_reels_empty">No Reels from your channels yet</string>
 </resources>

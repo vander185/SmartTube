@@ -36,12 +36,14 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.edit
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.preference.PreferenceManager
+import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.evernote.android.state.State
@@ -76,6 +78,7 @@ import org.schabi.newpipe.ktx.slideUp
 import org.schabi.newpipe.local.feed.item.StreamItem
 import org.schabi.newpipe.local.feed.service.FeedLoadService
 import org.schabi.newpipe.local.subscription.SubscriptionManager
+import org.schabi.newpipe.player.playqueue.SinglePlayQueue
 import org.schabi.newpipe.util.DeviceUtils
 import org.schabi.newpipe.util.Localization
 import org.schabi.newpipe.util.NavigationHelper
@@ -106,6 +109,13 @@ class FeedFragment : BaseStateFragment<FeedState>() {
     private var updateListViewModeOnResume = false
     private var isRefreshing = false
     private var kmsAutoRefreshDone = false // KMS : mise à jour automatique faite une fois par ouverture
+
+    // KMS : rangée de Reels en haut + menu horizontal de filtres (comme YouTube)
+    private lateinit var kmsReels: KmsReelsHeaderAdapter
+    private var kmsReelsTask: io.reactivex.rxjava3.disposables.Disposable? = null
+    private var kmsLastState: FeedState.LoadedState? = null
+    private var kmsChip = 0
+    private val kmsChipViews = ArrayList<TextView>()
 
     private var lastNewItemsCount = 0
 
@@ -160,8 +170,99 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             }
         })
 
-        feedBinding.itemsList.adapter = groupAdapter
+        kmsReels = KmsReelsHeaderAdapter { item, all ->
+            val index = all.indexOf(item).coerceAtLeast(0)
+            NavigationHelper.openVideoDetailFragment(
+                requireContext(), fm, item.serviceId, item.url, item.name,
+                SinglePlayQueue(all, index), false
+            )
+        }
+        feedBinding.itemsList.adapter = ConcatAdapter(kmsReels, groupAdapter)
         setupListViewMode()
+        kmsSetupChips()
+    }
+
+    // KMS : menu horizontal de filtres
+    private fun kmsSetupChips() {
+        val box = feedBinding.kmsChips
+        box.removeAllViews(); kmsChipViews.clear()
+        val labels = listOf(
+            R.string.kms_chip_all, R.string.kms_chip_reels, R.string.kms_chip_videos, R.string.kms_chip_live,
+            R.string.kms_chip_unwatched, R.string.kms_chip_music, R.string.kms_chip_gaming, R.string.kms_chip_news,
+            R.string.kms_chip_sport, R.string.kms_chip_cooking
+        )
+        val queries = mapOf(
+            5 to R.string.kms_query_music, 6 to R.string.kms_query_gaming, 7 to R.string.kms_query_news,
+            8 to R.string.kms_query_sport, 9 to R.string.kms_query_cooking
+        )
+        val d = resources.displayMetrics.density
+        labels.forEachIndexed { i, res ->
+            val chip = TextView(requireContext()).apply {
+                text = getString(res)
+                textSize = 14f
+                setTypeface(typeface, Typeface.BOLD)
+                setTextColor(androidx.core.content.ContextCompat.getColorStateList(context, R.color.kms_chip_text))
+                setBackgroundResource(R.drawable.kms_chip_bg)
+                setPadding((14 * d).toInt(), (7 * d).toInt(), (14 * d).toInt(), (7 * d).toInt())
+                isSelected = i == kmsChip
+                isClickable = true
+                isFocusable = true
+                setOnClickListener {
+                    val q = queries[i]
+                    if (q != null) {
+                        NavigationHelper.openSearchFragment(fm, org.schabi.newpipe.util.ServiceHelper.getSelectedServiceId(context), getString(q))
+                    } else {
+                        kmsChip = i
+                        kmsChipViews.forEachIndexed { j, v -> v.isSelected = j == i }
+                        kmsApplyFilter()
+                    }
+                }
+            }
+            val lp = android.widget.LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+            lp.marginEnd = (8 * d).toInt()
+            box.addView(chip, lp)
+            kmsChipViews.add(chip)
+        }
+    }
+
+    private fun kmsIsLive(item: StreamItem): Boolean {
+        val t = item.streamWithState.stream.streamType
+        return t == org.schabi.newpipe.extractor.stream.StreamType.LIVE_STREAM ||
+            t == org.schabi.newpipe.extractor.stream.StreamType.AUDIO_LIVE_STREAM
+    }
+
+    /** KMS : filtre les vidéos selon le choix du menu horizontal */
+    private fun kmsFilter(items: List<StreamItem>): List<StreamItem> = when (kmsChip) {
+        1 -> emptyList() // Reels : seulement la grille de Reels
+        2 -> items.filter { !kmsIsLive(it) }
+        3 -> items.filter { kmsIsLive(it) }
+        4 -> items.filter { (it.streamWithState.stateProgressMillis ?: 0L) <= 0L }
+        else -> items
+    }
+
+    private fun kmsApplyFilter() {
+        if (_feedBinding == null || !::kmsReels.isInitialized) return
+        kmsReels.visible = kmsChip == 0 || kmsChip == 1
+        kmsReels.gridMode = kmsChip == 1
+        kmsLastState?.let { st -> groupAdapter.updateAsync(kmsFilter(st.items), false, null) }
+        feedBinding.itemsList.scrollToPosition(0)
+    }
+
+    /** KMS : charge les Reels des chaînes suivies (une fois toutes les 30 min, ou en tirant pour actualiser) */
+    private fun kmsLoadReels(items: List<StreamItem>, force: Boolean) {
+        if (!::kmsReels.isInitialized) return
+        if (!force && kmsReels.hasReels() && KmsReelsLoader.cached() != null) return
+        KmsReelsHeaderAdapter.disposeQuietly(kmsReelsTask)
+        if (!kmsReels.hasReels()) kmsReels.setLoading()
+        val fromFeed = KmsReelsLoader.channelsFrom(items)
+        val channels = if (fromFeed.isNotEmpty()) Single.just(fromFeed) else KmsReelsLoader.channelsFromSubscriptions()
+        kmsReelsTask = channels
+            .flatMap { KmsReelsLoader.load(it, force) }
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe({ list -> if (_feedBinding != null) kmsReels.setReels(list) },
+                { if (_feedBinding != null) kmsReels.setReels(emptyList()) })
     }
 
     override fun onPause() {
@@ -200,8 +301,15 @@ class FeedFragment : BaseStateFragment<FeedState>() {
     private fun setupListViewMode() {
         // does everything needed to setup the layouts for grid or list modes
         groupAdapter.spanCount = if (shouldUseGridLayout(context)) getGridSpanCountStreams(context) else 1
-        feedBinding.itemsList.layoutManager = GridLayoutManager(requireContext(), groupAdapter.spanCount).apply {
-            spanSizeLookup = groupAdapter.spanSizeLookup
+        val spans = groupAdapter.spanCount
+        feedBinding.itemsList.layoutManager = GridLayoutManager(requireContext(), spans).apply {
+            // KMS : la rangée de Reels (en tête) prend toute la largeur
+            spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+                override fun getSpanSize(position: Int): Int {
+                    val head = if (::kmsReels.isInitialized) kmsReels.itemCount else 0
+                    return if (position < head) spans else groupAdapter.spanSizeLookup.getSpanSize(position - head)
+                }
+            }
         }
     }
 
@@ -309,6 +417,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         // Ensure that all animations are canceled
         tryGetNewItemsLoadedButton()?.clearAnimation()
 
+        KmsReelsHeaderAdapter.disposeQuietly(kmsReelsTask)
         feedBinding.itemsList.adapter = null
         _feedBinding = null
         super.onDestroyView()
@@ -429,7 +538,13 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         // This need to be saved in a variable as the update occurs async
         val oldOldestSubscriptionUpdate = oldestSubscriptionUpdate
 
-        groupAdapter.updateAsync(loadedState.items, false) {
+        kmsLastState = loadedState
+        if (::kmsReels.isInitialized) {
+            kmsReels.visible = kmsChip == 0 || kmsChip == 1
+            kmsReels.gridMode = kmsChip == 1
+            kmsLoadReels(loadedState.items, false)
+        }
+        groupAdapter.updateAsync(kmsFilter(loadedState.items), false) {
             oldOldestSubscriptionUpdate?.run {
                 highlightNewItemsAfter(oldOldestSubscriptionUpdate)
             }
@@ -691,6 +806,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
 
     override fun reloadContent() {
         hideNewItemsLoaded(false)
+        kmsLastState?.let { kmsLoadReels(it.items, true) }
 
         getActivity()?.startService(
             Intent(requireContext(), FeedLoadService::class.java).apply {
