@@ -7,5 +7,5 @@
     <color name="kms_search_pill">#232B44</color>
     <color name="kms_hint">#B3FFFFFF</color>
     <!-- fond de l'icône de l'appli : transparent (seulement le logo rond) -->
-    <color name="kms_icon_bg">#00000000</color>
+    <color name="kms_icon_bg">#0B1424</color>
 </resources>

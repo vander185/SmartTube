@@ -41,3 +41,6 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
 - **Nouveau logo** (22/12/2026) : le logo rond KMS TV (pastille play rouge) sur fond transparent
   (`outils/logo_kms_tv_rond.png`, icônes fabriquées par `outils/logo_kms_mobile_png.py`) ; fond de l'icône adaptative
   transparent (`kms_icon_bg`), la couleur des notifications reste bleu nuit.
+- **Icône sur fond bleu nuit** (22/12/2026, choix d'Ahmed) : Android peint du noir derrière une icône adaptative
+  transparente, donc le fond est maintenant une image pleine (`ic_launcher_background`), fabriquée par
+  `outils/icones_fond_bleu.py`. Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-22-avant-fond-bleu`.
