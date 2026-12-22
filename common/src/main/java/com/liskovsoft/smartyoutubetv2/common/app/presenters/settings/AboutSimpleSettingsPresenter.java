@@ -40,6 +40,8 @@ public class AboutSimpleSettingsPresenter extends BasePresenter<Void> {
 
         appendInstallBridge(settingsPresenter);
 
+        com.liskovsoft.smartyoutubetv2.common.misc.MediaShieldContact.append(settingsPresenter); // KMS TV : éditeur et contact
+
         settingsPresenter.showDialog(mainTitle);
     }
 

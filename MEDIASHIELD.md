@@ -29,3 +29,5 @@ Appli YouTube pour Android TV / Google TV, basée sur [SmartTube](https://github
   `smarttubetv/src/stshield/res/values/` ; barre de recherche à la place de la loupe ronde (`lb_title_view.xml`,
   `NavigateTitleView`, réglage `ms_search_bar`). Sauvegardes avant ce changement : branches `sauvegarde-tv-avant-design`
   et `sauvegarde-mobile-avant-design`.
+- **Contact dans « À propos »** (22/12/2026, demande d'Ahmed) : Ahmed El Farissi, www.kmsgen.com, contact@kmsgen.com (`common/.../misc/MediaShieldContact.java`).
+  Sauvegarde : branche `sauvegarde-tv-2026-12-22-avant-infos`.

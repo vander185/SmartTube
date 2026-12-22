@@ -60,6 +60,8 @@ public class AboutSettingsPresenter extends BasePresenter<Void> {
             appendLinks(settingsPresenter);
         }
 
+        com.liskovsoft.smartyoutubetv2.common.misc.MediaShieldContact.append(settingsPresenter); // KMS TV : éditeur et contact
+
         settingsPresenter.showDialog(mainTitle);
     }
 
