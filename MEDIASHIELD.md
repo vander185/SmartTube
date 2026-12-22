@@ -38,3 +38,6 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
   `layout/kms_reels_shelf.xml`, `layout/kms_reel_item.xml`. Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-22`.
 - **Vidéos similaires sous la vidéo** (22/12/2026) : la page d'une vidéo s'ouvre toujours sur l'onglet des vidéos
   similaires (premier onglet, avant les commentaires), comme YouTube (`VideoDetailFragment.initTabs`, partie « KMS »).
+- **Nouveau logo** (22/12/2026) : le logo rond KMS TV (pastille play rouge) sur fond transparent
+  (`outils/logo_kms_tv_rond.png`, icônes fabriquées par `outils/logo_kms_mobile_png.py`) ; fond de l'icône adaptative
+  transparent (`kms_icon_bg`), la couleur des notifications reste bleu nuit.
