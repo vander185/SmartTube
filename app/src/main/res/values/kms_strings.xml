@@ -22,4 +22,11 @@
     <string name="kms_query_cooking">easy recipe</string>
     <string name="kms_reels_empty">No Reels from your channels yet</string>
     <string name="kms_chip_downloaded">Downloaded</string>
+    <string name="kms_chip_saved">Saved</string>
+    <string name="kms_save">Save</string>
+    <string name="kms_saved">Saved</string>
+    <string name="kms_saved_toast">Video saved</string>
+    <string name="kms_unsaved_toast">Removed from saved videos</string>
+    <string name="kms_save_error">Could not save the video</string>
+    <string name="kms_saved_empty">No saved videos yet: tap the bookmark on a video</string>
 </resources>

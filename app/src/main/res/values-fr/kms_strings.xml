@@ -22,4 +22,11 @@
     <string name="kms_query_cooking">recette facile</string>
     <string name="kms_reels_empty">Pas encore de Reels de tes chaînes</string>
     <string name="kms_chip_downloaded">Téléchargées</string>
+    <string name="kms_chip_saved">Enregistrées</string>
+    <string name="kms_save">Enregistrer</string>
+    <string name="kms_saved">Enregistrée</string>
+    <string name="kms_saved_toast">Vidéo enregistrée</string>
+    <string name="kms_unsaved_toast">Retirée des vidéos enregistrées</string>
+    <string name="kms_save_error">La vidéo n’a pas pu être enregistrée</string>
+    <string name="kms_saved_empty">Pas encore de vidéo enregistrée : appuie sur le signet d’une vidéo</string>
 </resources>

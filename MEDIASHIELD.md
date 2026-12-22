@@ -52,3 +52,7 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
   dans les Reels (`kmsDownloadButton`, `MainPlayerUi.kmsOpenDownloadDialog`) ; bouton « Téléchargées » dans le menu
   horizontal, qui ouvre la liste des téléchargements (`FeedFragment.kmsSetupChips`). Sauvegarde d'avant : branche
   `sauvegarde-mobile-2026-12-22-avant-telechargement`.
+- **Enregistrer (signet)** (22/12/2026, demande d'Ahmed) : bouton signet dans le lecteur ; sur les Reels en plein écran,
+  « Télécharger » et « Enregistrer » sont à droite, toujours visibles (`kmsReelActions`). Les vidéos vont dans une liste
+  de lecture « Enregistrées » (`local/playlist/KmsSaved.kt`), ouverte par le bouton « Enregistrées » du menu horizontal.
+  Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-22-avant-enregistrer`.

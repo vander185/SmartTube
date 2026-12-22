@@ -33,6 +33,7 @@ import android.view.ViewParent;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -62,6 +63,7 @@ import org.schabi.newpipe.info_list.StreamSegmentItem;
 import org.schabi.newpipe.ktx.AnimationType;
 import org.schabi.newpipe.local.dialog.PlaylistDialog;
 import org.schabi.newpipe.local.feed.KmsReelsLoader;
+import org.schabi.newpipe.local.playlist.KmsSaved;
 import org.schabi.newpipe.player.Player;
 import org.schabi.newpipe.player.event.PlayerServiceEventListener;
 import org.schabi.newpipe.player.gesture.BasePlayerGestureListener;
@@ -177,6 +179,9 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
         binding.queueButton.setOnClickListener(v -> onQueueClicked());
         binding.segmentsButton.setOnClickListener(v -> onSegmentsClicked());
         binding.kmsDownloadButton.setOnClickListener(v -> kmsOpenDownloadDialog());
+        binding.kmsReelDownload.setOnClickListener(v -> kmsOpenDownloadDialog());
+        binding.kmsSaveButton.setOnClickListener(v -> kmsToggleSaved());
+        binding.kmsReelSave.setOnClickListener(v -> kmsToggleSaved());
 
         binding.addToPlaylistButton.setOnClickListener(v ->
                 getParentActivity().map(FragmentActivity::getSupportFragmentManager)
@@ -229,6 +234,9 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
         binding.queueButton.setOnClickListener(null);
         binding.segmentsButton.setOnClickListener(null);
         binding.kmsDownloadButton.setOnClickListener(null);
+        binding.kmsReelDownload.setOnClickListener(null);
+        binding.kmsSaveButton.setOnClickListener(null);
+        binding.kmsReelSave.setOnClickListener(null);
         binding.addToPlaylistButton.setOnClickListener(null);
 
         context.getContentResolver().unregisterContentObserver(settingsContentObserver);
@@ -482,11 +490,69 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
         binding.segmentsButton.setVisibility(showSegment ? View.VISIBLE : View.GONE);
         binding.segmentsButton.setAlpha(showSegment ? 1.0f : 0.0f);
 
-        // KMS : bouton « Télécharger » dans le lecteur (sauf pour les directs)
-        final boolean showDownload = player.getCurrentStreamInfo()
-                .map(info -> !StreamTypeUtil.isLiveStream(info.getStreamType()))
+        kmsUpdateButtons();
+    }
+
+    /**
+     * KMS : boutons « Enregistrer » et « Télécharger » (pas de téléchargement pour les directs).
+     * Reel en plein écran : à droite de la vidéo, toujours visibles ; sinon : en haut du lecteur.
+     */
+    private void kmsUpdateButtons() {
+        final Optional<StreamInfo> info = player.getCurrentStreamInfo();
+        final boolean canDownload = info
+                .map(i -> !StreamTypeUtil.isLiveStream(i.getStreamType())).orElse(false);
+        final boolean reel = isFullscreen && info
+                .map(i -> KmsReelsLoader.isReel(i.getUrl(), i.getDuration(), isVerticalVideo))
                 .orElse(false);
-        binding.kmsDownloadButton.setVisibility(showDownload ? View.VISIBLE : View.GONE);
+
+        binding.kmsReelActions.setVisibility(reel ? View.VISIBLE : View.GONE);
+        binding.kmsReelDownload.setVisibility(canDownload ? View.VISIBLE : View.GONE);
+        binding.kmsDownloadButton.setVisibility(canDownload && !reel ? View.VISIBLE : View.GONE);
+        binding.kmsSaveButton.setVisibility(info.isPresent() && !reel ? View.VISIBLE : View.GONE);
+    }
+
+    private void kmsShowSaved(final boolean saved) {
+        final int icon = saved ? R.drawable.ic_bookmark : R.drawable.ic_kms_bookmark_border;
+        final String label = context.getString(saved ? R.string.kms_saved : R.string.kms_save);
+        binding.kmsSaveButton.setImageResource(icon);
+        binding.kmsSaveButton.setContentDescription(label);
+        binding.kmsReelSaveIcon.setImageResource(icon);
+        binding.kmsReelSaveText.setText(label);
+    }
+
+    /**
+     * KMS : enregistre la vidéo en cours dans la liste « Enregistrées », ou l'en retire.
+     * L'écriture n'est jamais interrompue, même si on passe à la vidéo suivante entre-temps.
+     */
+    @SuppressWarnings({"CheckResult", "ResultOfMethodCallIgnored"})
+    private void kmsToggleSaved() {
+        player.getCurrentStreamInfo().ifPresent(info ->
+                KmsSaved.toggle(context, info).subscribe(saved -> {
+                    if (kmsIsCurrent(info)) {
+                        kmsShowSaved(saved);
+                    }
+                    Toast.makeText(context, saved ? R.string.kms_saved_toast
+                            : R.string.kms_unsaved_toast, Toast.LENGTH_SHORT).show();
+                }, error -> {
+                    Log.e(TAG, "KMS: could not save video", error);
+                    Toast.makeText(context, R.string.kms_save_error, Toast.LENGTH_SHORT).show();
+                }));
+    }
+
+    private boolean kmsIsCurrent(@NonNull final StreamInfo info) {
+        return player.getCurrentStreamInfo()
+                .map(current -> current.getUrl().equals(info.getUrl())).orElse(false);
+    }
+
+    /** KMS : affiche si la vidéo qui commence est déjà enregistrée. */
+    @SuppressWarnings({"CheckResult", "ResultOfMethodCallIgnored"})
+    private void kmsLoadSaved(@NonNull final StreamInfo info) {
+        kmsShowSaved(false);
+        KmsSaved.isSaved(context, info.getServiceId(), info.getUrl()).subscribe(saved -> {
+            if (kmsIsCurrent(info)) {
+                kmsShowSaved(saved);
+            }
+        }, error -> Log.e(TAG, "KMS: could not read saved videos", error));
     }
 
     /** KMS : ouvre la fenêtre de téléchargement de la vidéo en cours, même en plein écran. */
@@ -642,6 +708,8 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
     public void onMetadataChanged(@NonNull final StreamInfo info) {
         super.onMetadataChanged(info);
         showHideKodiButton();
+        kmsUpdateButtons();
+        kmsLoadSaved(info);
         if (areSegmentsVisible) {
             if (segmentAdapter.setItems(info)) {
                 final int adapterPosition = getNearestStreamSegmentPosition(
@@ -968,6 +1036,7 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
         }
 
         setupScreenRotationButton();
+        kmsUpdateButtons();
     }
 
     public void toggleFullscreen() {
@@ -996,6 +1065,7 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
         binding.metadataView.setVisibility(isFullscreen ? View.VISIBLE : View.GONE);
         binding.playerCloseButton.setVisibility(isFullscreen ? View.GONE : View.VISIBLE);
         setupScreenRotationButton();
+        kmsUpdateButtons();
     }
 
     public void checkLandscape() {

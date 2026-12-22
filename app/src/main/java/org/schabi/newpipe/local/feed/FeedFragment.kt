@@ -189,10 +189,11 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         val labels = listOf(
             R.string.kms_chip_all, R.string.kms_chip_reels, R.string.kms_chip_videos, R.string.kms_chip_live,
             R.string.kms_chip_unwatched, R.string.kms_chip_music, R.string.kms_chip_gaming, R.string.kms_chip_news,
-            R.string.kms_chip_sport, R.string.kms_chip_cooking, R.string.kms_chip_downloaded
+            R.string.kms_chip_sport, R.string.kms_chip_cooking, R.string.kms_chip_downloaded,
+            R.string.kms_chip_saved
         )
-        // ordre d'affichage : « Téléchargées » juste après « Reels »
-        val order = listOf(0, 1, KMS_CHIP_DOWNLOADED, 2, 3, 4, 5, 6, 7, 8, 9)
+        // ordre d'affichage : « Enregistrées » et « Téléchargées » juste après « Reels »
+        val order = listOf(0, 1, KMS_CHIP_SAVED, KMS_CHIP_DOWNLOADED, 2, 3, 4, 5, 6, 7, 8, 9)
         val queries = mapOf(
             5 to R.string.kms_query_music, 6 to R.string.kms_query_gaming, 7 to R.string.kms_query_news,
             8 to R.string.kms_query_sport, 9 to R.string.kms_query_cooking
@@ -215,6 +216,8 @@ class FeedFragment : BaseStateFragment<FeedState>() {
                     val q = queries[i]
                     if (i == KMS_CHIP_DOWNLOADED) {
                         NavigationHelper.openDownloads(requireActivity())
+                    } else if (i == KMS_CHIP_SAVED) {
+                        kmsOpenSaved()
                     } else if (q != null) {
                         NavigationHelper.openSearchFragment(fm, org.schabi.newpipe.util.ServiceHelper.getSelectedServiceId(context), getString(q))
                     } else {
@@ -231,6 +234,20 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             box.addView(chip, lp)
             kmsChipViews.add(chip)
         }
+    }
+
+    /** KMS : ouvre la liste des vidéos enregistrées avec le signet */
+    private fun kmsOpenSaved() {
+        disposables.add(
+            org.schabi.newpipe.local.playlist.KmsSaved.playlistId(requireContext()).subscribe({ id ->
+                if (!isAdded || fm.isStateSaved) return@subscribe
+                if (id < 0) {
+                    android.widget.Toast.makeText(requireContext(), R.string.kms_saved_empty, android.widget.Toast.LENGTH_LONG).show()
+                } else {
+                    NavigationHelper.openLocalPlaylistFragment(fm, id, getString(R.string.kms_chip_saved))
+                }
+            }, { android.util.Log.e("KmsSaved", "open", it) })
+        )
     }
 
     private fun kmsIsLive(item: StreamItem): Boolean {
@@ -823,6 +840,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
     }
 
     companion object {
+        private const val KMS_CHIP_SAVED = 11 // KMS : ouvre la liste des vidéos enregistrées (signet)
         private const val KMS_CHIP_DOWNLOADED = 10 // KMS : ouvre la liste des vidéos téléchargées
         const val KEY_GROUP_ID = "ARG_GROUP_ID"
         const val KEY_GROUP_NAME = "ARG_GROUP_NAME"
