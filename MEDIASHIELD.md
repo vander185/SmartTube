@@ -71,3 +71,6 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
   Catégories, tri et chaîne : `KmsDownloads.kt` (préférences `kms_downloads`) ; une vidéo est classée toute seule si YouTube
   donne un sujet clair. L'ancienne page (`DownloadActivity`) sert pour les téléchargements en cours. Icône :
   `outils/icone_videos_kms.py`. Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-22-avant-videos-telechargees`.
+- **Logo en haut** (22/12/2026, demande d'Ahmed) : sur l'accueil, le logo rond est entre le bouton menu et la barre de recherche,
+  qui prend toute la place restante (`layout/kms_toolbar_search.xml`, `MainFragment.kmsFillToolbar`). Sauvegarde d'avant :
+  branche `sauvegarde-mobile-2026-12-22-avant-logo-en-haut`.

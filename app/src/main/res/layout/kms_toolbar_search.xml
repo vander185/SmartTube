@@ -1,34 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- KMS : barre de recherche dans la barre du haut (remplace la loupe) ; un appui ouvre la recherche -->
+<!-- KMS : barre du haut de l'accueil : le logo, puis la barre de recherche (remplace la loupe).
+     La largeur est réglée dans MainFragment pour prendre toute la place entre le menu et les boutons de droite. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/kms_search_pill"
-    android:layout_width="220dp"
-    android:layout_height="38dp"
-    android:layout_marginEnd="8dp"
-    android:background="@drawable/kms_search_pill"
-    android:clickable="true"
-    android:contentDescription="@string/kms_search_hint"
-    android:focusable="true"
+    android:layout_width="260dp"
+    android:layout_height="match_parent"
     android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:paddingStart="12dp"
-    android:paddingEnd="12dp">
+    android:orientation="horizontal">
 
-    <ImageView
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:importantForAccessibility="no"
-        android:src="@drawable/ic_search"
-        android:tint="@color/kms_hint" />
+    <!-- en fond d'une vue simple : la barre du haut peint toutes les ImageView en blanc -->
+    <View
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:background="@drawable/kms_logo_rond"
+        android:contentDescription="@string/app_name" />
 
-    <TextView
+    <LinearLayout
+        android:id="@+id/kms_search_pill"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
+        android:layout_height="38dp"
+        android:layout_marginStart="8dp"
         android:layout_weight="1"
-        android:ellipsize="end"
-        android:singleLine="true"
-        android:text="@string/kms_search_hint"
-        android:textColor="@color/kms_hint"
-        android:textSize="15sp" />
+        android:background="@drawable/kms_search_pill"
+        android:clickable="true"
+        android:contentDescription="@string/kms_search_hint"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_search"
+            android:tint="@color/kms_hint" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:text="@string/kms_search_hint"
+            android:textColor="@color/kms_hint"
+            android:textSize="15sp" />
+    </LinearLayout>
 </LinearLayout>

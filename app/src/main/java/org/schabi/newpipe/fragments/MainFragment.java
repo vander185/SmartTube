@@ -11,13 +11,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
 import android.os.Bundle;
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.text.style.DynamicDrawableSpan;
-import android.text.style.ImageSpan;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -25,13 +19,14 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.RelativeLayout;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
-import androidx.core.content.ContextCompat;
+import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentStatePagerAdapterMenuWorkaround;
@@ -71,6 +66,7 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
     private String youtubeRestrictedModeEnabledKey;
     private boolean mainTabsPositionBottom;
     private String mainTabsPositionKey;
+    private int kmsNormalInset = -1; // KMS : marge de la barre du haut hors de l'accueil
 
     /*//////////////////////////////////////////////////////////////////////////
     // Fragment's LifeCycle
@@ -154,6 +150,7 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
 
     @Override
     public void onDestroyView() {
+        kmsSetToolbarInset(false);
         super.onDestroyView();
         binding = null;
     }
@@ -179,24 +176,79 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
         }
     }
 
-    /** KMS : la loupe devient une barre de recherche qui prend la place libre à côté du logo */
+    /** KMS : la loupe devient le logo suivi d'une barre de recherche, entre le menu et les boutons */
     private void kmsSetupSearchBar(@Nullable final MenuItem item) {
         final View bar = item != null ? item.getActionView() : null;
         if (bar == null) {
             return;
         }
-        bar.setOnClickListener(v -> onOptionsItemSelected(item));
-        final float density = getResources().getDisplayMetrics().density;
-        final int screenDp = getResources().getConfiguration().screenWidthDp;
-        // place prise à gauche : bouton menu (56) + logo et « KMS » (~120) + marges
-        final int widthDp = Math.max(140, Math.min(420, screenDp - 56 - 120 - 24));
-        final ViewGroup.LayoutParams lp = bar.getLayoutParams();
-        if (lp != null) {
-            lp.width = (int) (widthDp * density);
-            bar.setLayoutParams(lp);
-        } else {
-            bar.setLayoutParams(new ViewGroup.LayoutParams((int) (widthDp * density),
-                    (int) (38 * density)));
+        bar.findViewById(R.id.kms_search_pill)
+                .setOnClickListener(v -> onOptionsItemSelected(item));
+        // largeur approchée (menu, œil, 3 points), puis exacte dès que la barre est affichée
+        kmsSetWidth(bar, (int) ((getResources().getConfiguration().screenWidthDp - 56 - 48 - 40)
+                * getResources().getDisplayMetrics().density));
+        bar.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) ->
+                v.post(() -> kmsFillToolbar(v)));
+        kmsSetToolbarInset(true);
+    }
+
+    private static void kmsSetWidth(final View bar, final int width) {
+        ViewGroup.LayoutParams lp = bar.getLayoutParams();
+        if (lp == null) {
+            lp = new ViewGroup.LayoutParams(width, ViewGroup.LayoutParams.MATCH_PARENT);
+        }
+        lp.width = width;
+        bar.setLayoutParams(lp);
+    }
+
+    /** KMS : donne au logo et à la recherche toute la place libre, sans vide à gauche */
+    private static void kmsFillToolbar(final View bar) {
+        if (!(bar.getParent() instanceof ViewGroup)
+                || !(bar.getParent().getParent() instanceof Toolbar)) {
+            return;
+        }
+        final ViewGroup menuView = (ViewGroup) bar.getParent();
+        final Toolbar toolbar = (Toolbar) menuView.getParent();
+        int free = toolbar.getWidth() - toolbar.getPaddingLeft() - toolbar.getPaddingRight()
+                - menuView.getPaddingLeft() - menuView.getPaddingRight();
+        for (int i = 0; i < toolbar.getChildCount(); i++) {
+            final View child = toolbar.getChildAt(i);
+            if (child instanceof ImageButton && child.getVisibility() == View.VISIBLE) {
+                free -= child.getWidth(); // bouton menu
+            }
+        }
+        boolean alone = true;
+        for (int i = 0; i < menuView.getChildCount(); i++) {
+            final View child = menuView.getChildAt(i);
+            if (child != bar && child.getVisibility() == View.VISIBLE) {
+                free -= child.getWidth();
+                alone = false;
+            }
+        }
+        final float density = bar.getResources().getDisplayMetrics().density;
+        // aucun bouton à droite : petite marge pour ne pas toucher le bord de l'écran
+        final int end = alone ? (int) (12 * density) : 0;
+        if (bar.getPaddingEnd() != end) {
+            bar.setPaddingRelative(0, 0, end, 0);
+        }
+        final int min = (int) (140 * density);
+        if (toolbar.getWidth() > 0 && Math.max(min, free) != bar.getLayoutParams().width) {
+            kmsSetWidth(bar, Math.max(min, free));
+        }
+    }
+
+    /** KMS : sur l'accueil, pas de marge entre le bouton menu et le logo ; ailleurs, la marge normale */
+    private void kmsSetToolbarInset(final boolean home) {
+        final Toolbar toolbar = activity != null ? activity.findViewById(R.id.toolbar) : null;
+        if (toolbar == null) {
+            return;
+        }
+        if (home && kmsNormalInset < 0) {
+            kmsNormalInset = toolbar.getContentInsetStartWithNavigation();
+            toolbar.setContentInsetStartWithNavigation(0);
+        } else if (!home && kmsNormalInset >= 0) {
+            toolbar.setContentInsetStartWithNavigation(kmsNormalInset);
+            kmsNormalInset = -1;
         }
     }
 
@@ -250,24 +302,8 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
     }
 
     private void updateTitleForTab(final int tabPosition) {
-        // KMS : en haut, le logo rond et le nom de l'appli (comme YouTube) ; l'onglet ouvert se lit en bas
-        setTitle(getString(R.string.app_name));
-        final ActionBar ab = activity != null ? activity.getSupportActionBar() : null;
-        if (ab == null) {
-            return;
-        }
-        final Drawable logo = ContextCompat.getDrawable(requireContext(),
-                R.drawable.splash_foreground);
-        if (logo == null) {
-            return;
-        }
-        final int px = (int) (30 * getResources().getDisplayMetrics().density);
-        logo.setBounds(0, 0, px, px);
-        final SpannableString title = new SpannableString("L  " + getString(R.string.app_name));
-        title.setSpan(new ImageSpan(logo, Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
-                        ? DynamicDrawableSpan.ALIGN_CENTER : DynamicDrawableSpan.ALIGN_BOTTOM),
-                0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        ab.setTitle(title);
+        // KMS : pas de titre sur l'accueil : le logo est à sa place, l'onglet ouvert se lit en bas
+        setTitle("");
     }
 
     /** KMS : libellé court sous l'icône d'un onglet du bas (noms choisis un par un, sinon le nom entier) */
