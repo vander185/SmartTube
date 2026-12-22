@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="kms_search_hint">Search</string>
-    <string name="kms_update_up_to_date">Up to date: you have the latest version of KMS (%1$s).</string>
+    <string name="kms_update_up_to_date">Up to date: you have the latest version of KMS Tube (%1$s).</string>
     <string name="kms_update_downloading">New version %1$s found: downloading…</string>
     <string name="kms_update_check_failed">Could not check for updates. Check your internet connection and try again.</string>
     <string name="kms_reels">Reels</string>
@@ -99,7 +99,7 @@
     <string name="kms_dl_offer">Your downloaded videos now have their own page and their own “KMS Videos” icon in your apps. Also put them on the home screen?</string>
     <string name="kms_dl_offer_yes">Add the widget</string>
     <string name="kms_dl_offer_no">No thanks</string>
-    <string name="kms_dl_widget_description">The latest videos downloaded with KMS</string>
+    <string name="kms_dl_widget_description">The latest videos downloaded with KMS Tube</string>
     <string name="kms_dl_cat_films">Films</string>
     <string name="kms_dl_cat_education">Education</string>
     <string name="kms_dl_cat_science">Science and tech</string>
