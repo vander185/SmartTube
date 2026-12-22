@@ -68,6 +68,8 @@ object KmsSuggestions {
             .flatMap({ seed: StreamEntity ->
                 ExtractorHelper.getStreamInfo(seed.serviceId, seed.url, false)
                     .map { info -> info.relatedItems.filterIsInstance<StreamInfoItem>() }
+                    // YouTube refuse parfois d'ouvrir la vidéo : on cherche alors son titre
+                    .onErrorResumeNext { similarBySearch(seed) }
                     .timeout(25, TimeUnit.SECONDS)
                     .onErrorReturnItem(emptyList<StreamInfoItem>())
                     .subscribeOn(Schedulers.io())
@@ -75,6 +77,10 @@ object KmsSuggestions {
             }, 2)
             .toList()
             .map { lists: List<List<StreamInfoItem>> -> pick(lists, seen) }
+
+    private fun similarBySearch(seed: StreamEntity): Single<List<StreamInfoItem>> =
+        ExtractorHelper.searchFor(seed.serviceId, seed.title, emptyList(), "")
+            .map { result -> result.relatedItems.filterIsInstance<StreamInfoItem>() }
 
     private fun pick(lists: List<List<StreamInfoItem>>, seen: Seen): List<StreamInfoItem> {
         val good = lists.map { list ->
