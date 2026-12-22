@@ -44,15 +44,17 @@ object KmsReelsLoader {
         if (!force) cached()?.let { return Single.just(it) }
         val picked = channels.distinctBy { it.second }.take(MAX_CHANNELS)
         if (picked.isEmpty()) return Single.just(emptyList())
-        return Observable.fromIterable(picked.withIndex())
-            .flatMapSingle({ (index, ch) ->
+        return Observable.fromIterable(picked.indices.toList())
+            .flatMap({ index: Int ->
+                val ch: Pair<Int, String> = picked[index]
                 shortsOf(ch.first, ch.second)
-                    .map { list -> index to list }
+                    .map { list: List<StreamInfoItem> -> Pair(index, list) }
                     .timeout(20, TimeUnit.SECONDS)
-                    .onErrorReturnItem(index to emptyList())
-            }, false, 4)
+                    .onErrorReturnItem(Pair(index, emptyList<StreamInfoItem>()))
+                    .toObservable()
+            }, 4)
             .toList()
-            .map { results ->
+            .map { results: List<Pair<Int, List<StreamInfoItem>>> ->
                 // on mélange les chaînes (1er Reel de chaque chaîne, puis le 2e, etc.)
                 val lists = results.sortedBy { it.first }.map { it.second.take(6) }
                 val out = ArrayList<StreamInfoItem>()
