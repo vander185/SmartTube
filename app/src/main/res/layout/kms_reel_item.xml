@@ -6,7 +6,7 @@
     android:layout_height="266dp"
     android:layout_margin="4dp"
     android:foreground="?attr/selectableItemBackground"
-    app:cardBackgroundColor="@color/kms_navy_light"
+    app:cardBackgroundColor="?attr/kmsSurface"
     app:cardCornerRadius="12dp"
     app:cardElevation="0dp">
 

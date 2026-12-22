@@ -2,9 +2,9 @@
 <!-- KMS : fond des filtres du haut (comme YouTube) : gris foncé, turquoise quand choisi -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_selected="true">
-        <shape android:shape="rectangle"><solid android:color="@color/kms_accent" /><corners android:radius="8dp" /></shape>
+        <shape android:shape="rectangle"><solid android:color="?attr/kmsAccent" /><corners android:radius="8dp" /></shape>
     </item>
     <item>
-        <shape android:shape="rectangle"><solid android:color="#2A2F3E" /><corners android:radius="8dp" /></shape>
+        <shape android:shape="rectangle"><solid android:color="?attr/kmsChip" /><corners android:radius="8dp" /></shape>
     </item>
 </selector>

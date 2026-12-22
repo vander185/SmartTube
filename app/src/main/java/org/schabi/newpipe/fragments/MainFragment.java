@@ -338,7 +338,7 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
             // KMS : barre du bas comme YouTube : onglet ouvert en turquoise KMS, les autres en gris, sans trait
             final ColorStateList kmsTint = new ColorStateList(
                     new int[][]{{android.R.attr.state_selected}, {}},
-                    new int[]{ContextCompat.getColor(requireContext(), R.color.kms_accent),
+                    new int[]{ThemeHelper.resolveColorFromAttr(requireContext(), R.attr.kmsAccent),
                             0xFFAAAAAA});
             tabLayout.setTabIconTint(kmsTint);
             tabLayout.setTabTextColors(kmsTint);

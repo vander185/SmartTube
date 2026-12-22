@@ -37,6 +37,7 @@ import org.schabi.newpipe.settings.preferencesearch.PreferenceSearchResultListen
 import org.schabi.newpipe.settings.preferencesearch.PreferenceSearcher;
 import org.schabi.newpipe.util.DeviceUtils;
 import org.schabi.newpipe.util.ReleaseVersionUtil;
+import org.schabi.newpipe.util.KmsTheme;
 import org.schabi.newpipe.util.ThemeHelper;
 import org.schabi.newpipe.views.FocusOverlayView;
 
@@ -65,6 +66,7 @@ import java.util.concurrent.TimeUnit;
 public class SettingsActivity extends AppCompatActivity implements
         PreferenceFragmentCompat.OnPreferenceStartFragmentCallback,
         PreferenceSearchResultListener {
+    public static final String EXTRA_KMS_CUSTOMIZE = "kms_customize";
     private static final String TAG = "SettingsActivity";
     private static final boolean DEBUG = MainActivity.DEBUG;
 
@@ -88,6 +90,7 @@ public class SettingsActivity extends AppCompatActivity implements
     @Override
     protected void onCreate(final Bundle savedInstanceBundle) {
         setTheme(ThemeHelper.getSettingsThemeStyle(this));
+        KmsTheme.apply(this); // KMS : couleurs personnalisées
 
         super.onCreate(savedInstanceBundle);
         Bridge.restoreInstanceState(this, savedInstanceBundle);
@@ -109,8 +112,11 @@ public class SettingsActivity extends AppCompatActivity implements
                 }
             }
         } else {
+            // KMS : le bouton « Personnaliser » du menu horizontal ouvre directement sa page
+            final Fragment firstPage = getIntent().getBooleanExtra(EXTRA_KMS_CUSTOMIZE, false)
+                    ? new KmsCustomizeSettingsFragment() : new MainSettingsFragment();
             getSupportFragmentManager().beginTransaction()
-                    .replace(R.id.settings_fragment_holder, new MainSettingsFragment())
+                    .replace(R.id.settings_fragment_holder, firstPage)
                     .commit();
         }
 

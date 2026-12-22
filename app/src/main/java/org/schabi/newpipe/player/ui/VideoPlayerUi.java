@@ -177,7 +177,7 @@ public abstract class VideoPlayerUi extends PlayerUi implements SeekBar.OnSeekBa
 
     /** KMS : couleur de la barre de lecture (turquoise KMS au lieu du rouge YouTube) */
     private int kmsAccent() {
-        return androidx.core.content.ContextCompat.getColor(context, R.color.kms_accent);
+        return org.schabi.newpipe.util.KmsTheme.playerAccent(context);
     }
 
     private void initViews() {

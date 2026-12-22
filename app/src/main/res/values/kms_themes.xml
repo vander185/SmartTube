@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KMS : couleurs au choix (Paramètres > Personnaliser), voir util/KmsTheme.kt -->
+<resources>
+    <color name="kms_accent_turquoise">#5EE0D0</color>
+    <color name="kms_accent_turquoise_light">#00695C</color>
+    <color name="kms_accent_blue">#6CB6FF</color>
+    <color name="kms_accent_blue_light">#1565C0</color>
+    <color name="kms_accent_green">#6FDC8C</color>
+    <color name="kms_accent_green_light">#256B2A</color>
+    <color name="kms_accent_gold">#FFD166</color>
+    <color name="kms_accent_gold_light">#805A00</color>
+    <color name="kms_accent_orange">#FFA24C</color>
+    <color name="kms_accent_orange_light">#A84300</color>
+    <color name="kms_accent_red">#FF7B7B</color>
+    <color name="kms_accent_red_light">#C62828</color>
+    <color name="kms_accent_pink">#FF8AC4</color>
+    <color name="kms_accent_pink_light">#AD1457</color>
+    <color name="kms_accent_violet">#C3A0FF</color>
+    <color name="kms_accent_violet_light">#6A3FB5</color>
+    <color name="kms_bg_black">#000000</color>
+    <color name="kms_bg_black_surface">#1C1C1C</color>
+    <color name="kms_bg_black_chip">#262626</color>
+    <color name="kms_bg_gray">#1E1F22</color>
+    <color name="kms_bg_gray_surface">#303236</color>
+    <color name="kms_bg_gray_chip">#36383D</color>
+    <color name="kms_bg_green">#0E2018</color>
+    <color name="kms_bg_green_surface">#1D3629</color>
+    <color name="kms_bg_green_chip">#24402F</color>
+    <color name="kms_bg_violet">#1D142E</color>
+    <color name="kms_bg_violet_surface">#32244B</color>
+    <color name="kms_bg_violet_chip">#3A2B55</color>
+    <color name="kms_bg_burgundy">#2A1018</color>
+    <color name="kms_bg_burgundy_surface">#442029</color>
+    <color name="kms_bg_burgundy_chip">#4D2731</color>
+
+    <style name="KmsAccentDarkTurquoise" parent="">
+        <item name="kmsAccent">@color/kms_accent_turquoise</item>
+        <item name="kmsOnAccent">@color/kms_navy</item>
+        <item name="colorAccent">@color/kms_accent_turquoise</item>
+        <item name="colorControlActivated">@color/kms_accent_turquoise</item>
+    </style>
+    <style name="KmsAccentLightTurquoise" parent="">
+        <item name="kmsAccent">@color/kms_accent_turquoise_light</item>
+        <item name="kmsOnAccent">@color/white</item>
+        <item name="colorPrimary">@color/kms_accent_turquoise_light</item>
+        <item name="colorPrimaryDark">@color/kms_accent_turquoise_light</item>
+        <item name="colorAccent">@color/kms_accent_turquoise_light</item>
+        <item name="colorControlActivated">@color/kms_accent_turquoise_light</item>
+        <item name="progress_horizontal_drawable">@drawable/kms_progress_light</item>
+    </style>
+    <style name="KmsAccentDarkBlue" parent="">
+        <item name="kmsAccent">@color/kms_accent_blue</item>
+        <item name="kmsOnAccent">@color/kms_navy</item>
+        <item name="colorAccent">@color/kms_accent_blue</item>
+        <item name="colorControlActivated">@color/kms_accent_blue</item>
+    </style>
+    <style name="KmsAccentLightBlue" parent="">
+        <item name="kmsAccent">@color/kms_accent_blue_light</item>
+        <item name="kmsOnAccent">@color/white</item>
+        <item name="colorPrimary">@color/kms_accent_blue_light</item>
+        <item name="colorPrimaryDark">@color/kms_accent_blue_light</item>
+        <item name="colorAccent">@color/kms_accent_blue_light</item>
+        <item name="colorControlActivated">@color/kms_accent_blue_light</item>
+        <item name="progress_horizontal_drawable">@drawable/kms_progress_light</item>
+    </style>
+    <style name="KmsAccentDarkGreen" parent="">
+        <item name="kmsAccent">@color/kms_accent_green</item>
+        <item name="kmsOnAccent">@color/kms_navy</item>
+        <item name="colorAccent">@color/kms_accent_green</item>
+        <item name="colorControlActivated">@color/kms_accent_green</item>
+    </style>
+    <style name="KmsAccentLightGreen" parent="">
+        <item name="kmsAccent">@color/kms_accent_green_light</item>
+        <item name="kmsOnAccent">@color/white</item>
+        <item name="colorPrimary">@color/kms_accent_green_light</item>
+        <item name="colorPrimaryDark">@color/kms_accent_green_light</item>
+        <item name="colorAccent">@color/kms_accent_green_light</item>
+        <item name="colorControlActivated">@color/kms_accent_green_light</item>
+        <item name="progress_horizontal_drawable">@drawable/kms_progress_light</item>
+    </style>
+    <style name="KmsAccentDarkGold" parent="">
+        <item name="kmsAccent">@color/kms_accent_gold</item>
+        <item name="kmsOnAccent">@color/kms_navy</item>
+        <item name="colorAccent">@color/kms_accent_gold</item>
+        <item name="colorControlActivated">@color/kms_accent_gold</item>
+    </style>
+    <style name="KmsAccentLightGold" parent="">
+        <item name="kmsAccent">@color/kms_accent_gold_light</item>
+        <item name="kmsOnAccent">@color/white</item>
+        <item name="colorPrimary">@color/kms_accent_gold_light</item>
+        <item name="colorPrimaryDark">@color/kms_accent_gold_light</item>
+        <item name="colorAccent">@color/kms_accent_gold_light</item>
+        <item name="colorControlActivated">@color/kms_accent_gold_light</item>
+        <item name="progress_horizontal_drawable">@drawable/kms_progress_light</item>
+    </style>
+    <style name="KmsAccentDarkOrange" parent="">
+        <item name="kmsAccent">@color/kms_accent_orange</item>
+        <item name="kmsOnAccent">@color/kms_navy</item>
+        <item name="colorAccent">@color/kms_accent_orange</item>
+        <item name="colorControlActivated">@color/kms_accent_orange</item>
+    </style>
+    <style name="KmsAccentLightOrange" parent="">
+        <item name="kmsAccent">@color/kms_accent_orange_light</item>
+        <item name="kmsOnAccent">@color/white</item>
+        <item name="colorPrimary">@color/kms_accent_orange_light</item>
+        <item name="colorPrimaryDark">@color/kms_accent_orange_light</item>
+        <item name="colorAccent">@color/kms_accent_orange_light</item>
+        <item name="colorControlActivated">@color/kms_accent_orange_light</item>
+        <item name="progress_horizontal_drawable">@drawable/kms_progress_light</item>
+    </style>
+    <style name="KmsAccentDarkRed" parent="">
+        <item name="kmsAccent">@color/kms_accent_red</item>
+        <item name="kmsOnAccent">@color/kms_navy</item>
+        <item name="colorAccent">@color/kms_accent_red</item>
+        <item name="colorControlActivated">@color/kms_accent_red</item>
+    </style>
+    <style name="KmsAccentLightRed" parent="">
+        <item name="kmsAccent">@color/kms_accent_red_light</item>
+        <item name="kmsOnAccent">@color/white</item>
+        <item name="colorPrimary">@color/kms_accent_red_light</item>
+        <item name="colorPrimaryDark">@color/kms_accent_red_light</item>
+        <item name="colorAccent">@color/kms_accent_red_light</item>
+        <item name="colorControlActivated">@color/kms_accent_red_light</item>
+        <item name="progress_horizontal_drawable">@drawable/kms_progress_light</item>
+    </style>
+    <style name="KmsAccentDarkPink" parent="">
+        <item name="kmsAccent">@color/kms_accent_pink</item>
+        <item name="kmsOnAccent">@color/kms_navy</item>
+        <item name="colorAccent">@color/kms_accent_pink</item>
+        <item name="colorControlActivated">@color/kms_accent_pink</item>
+    </style>
+    <style name="KmsAccentLightPink" parent="">
+        <item name="kmsAccent">@color/kms_accent_pink_light</item>
+        <item name="kmsOnAccent">@color/white</item>
+        <item name="colorPrimary">@color/kms_accent_pink_light</item>
+        <item name="colorPrimaryDark">@color/kms_accent_pink_light</item>
+        <item name="colorAccent">@color/kms_accent_pink_light</item>
+        <item name="colorControlActivated">@color/kms_accent_pink_light</item>
+        <item name="progress_horizontal_drawable">@drawable/kms_progress_light</item>
+    </style>
+    <style name="KmsAccentDarkViolet" parent="">
+        <item name="kmsAccent">@color/kms_accent_violet</item>
+        <item name="kmsOnAccent">@color/kms_navy</item>
+        <item name="colorAccent">@color/kms_accent_violet</item>
+        <item name="colorControlActivated">@color/kms_accent_violet</item>
+    </style>
+    <style name="KmsAccentLightViolet" parent="">
+        <item name="kmsAccent">@color/kms_accent_violet_light</item>
+        <item name="kmsOnAccent">@color/white</item>
+        <item name="colorPrimary">@color/kms_accent_violet_light</item>
+        <item name="colorPrimaryDark">@color/kms_accent_violet_light</item>
+        <item name="colorAccent">@color/kms_accent_violet_light</item>
+        <item name="colorControlActivated">@color/kms_accent_violet_light</item>
+        <item name="progress_horizontal_drawable">@drawable/kms_progress_light</item>
+    </style>
+    <style name="KmsBackgroundBlack" parent="">
+        <item name="colorPrimary">@color/kms_bg_black</item>
+        <item name="colorPrimaryDark">@color/kms_bg_black</item>
+        <item name="android:windowBackground">@color/kms_bg_black</item>
+        <item name="windowBackground">@color/kms_bg_black</item>
+        <item name="card_item_background_color">@color/kms_bg_black</item>
+        <item name="card_item_contrast_color">@color/kms_bg_black_surface</item>
+        <item name="kmsSurface">@color/kms_bg_black_surface</item>
+        <item name="kmsChip">@color/kms_bg_black_chip</item>
+    </style>
+    <style name="KmsBackgroundGray" parent="">
+        <item name="colorPrimary">@color/kms_bg_gray</item>
+        <item name="colorPrimaryDark">@color/kms_bg_gray</item>
+        <item name="android:windowBackground">@color/kms_bg_gray</item>
+        <item name="windowBackground">@color/kms_bg_gray</item>
+        <item name="card_item_background_color">@color/kms_bg_gray</item>
+        <item name="card_item_contrast_color">@color/kms_bg_gray_surface</item>
+        <item name="kmsSurface">@color/kms_bg_gray_surface</item>
+        <item name="kmsChip">@color/kms_bg_gray_chip</item>
+    </style>
+    <style name="KmsBackgroundGreen" parent="">
+        <item name="colorPrimary">@color/kms_bg_green</item>
+        <item name="colorPrimaryDark">@color/kms_bg_green</item>
+        <item name="android:windowBackground">@color/kms_bg_green</item>
+        <item name="windowBackground">@color/kms_bg_green</item>
+        <item name="card_item_background_color">@color/kms_bg_green</item>
+        <item name="card_item_contrast_color">@color/kms_bg_green_surface</item>
+        <item name="kmsSurface">@color/kms_bg_green_surface</item>
+        <item name="kmsChip">@color/kms_bg_green_chip</item>
+    </style>
+    <style name="KmsBackgroundViolet" parent="">
+        <item name="colorPrimary">@color/kms_bg_violet</item>
+        <item name="colorPrimaryDark">@color/kms_bg_violet</item>
+        <item name="android:windowBackground">@color/kms_bg_violet</item>
+        <item name="windowBackground">@color/kms_bg_violet</item>
+        <item name="card_item_background_color">@color/kms_bg_violet</item>
+        <item name="card_item_contrast_color">@color/kms_bg_violet_surface</item>
+        <item name="kmsSurface">@color/kms_bg_violet_surface</item>
+        <item name="kmsChip">@color/kms_bg_violet_chip</item>
+    </style>
+    <style name="KmsBackgroundBurgundy" parent="">
+        <item name="colorPrimary">@color/kms_bg_burgundy</item>
+        <item name="colorPrimaryDark">@color/kms_bg_burgundy</item>
+        <item name="android:windowBackground">@color/kms_bg_burgundy</item>
+        <item name="windowBackground">@color/kms_bg_burgundy</item>
+        <item name="card_item_background_color">@color/kms_bg_burgundy</item>
+        <item name="card_item_contrast_color">@color/kms_bg_burgundy_surface</item>
+        <item name="kmsSurface">@color/kms_bg_burgundy_surface</item>
+        <item name="kmsChip">@color/kms_bg_burgundy_chip</item>
+    </style>
+</resources>

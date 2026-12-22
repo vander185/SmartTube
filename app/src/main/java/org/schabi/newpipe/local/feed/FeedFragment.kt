@@ -115,6 +115,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
     private var kmsReelsTask: io.reactivex.rxjava3.disposables.Disposable? = null
     private var kmsLastState: FeedState.LoadedState? = null
     private var kmsChip = 0
+    private var kmsMenuRaw = "" // menu horizontal affiché, pour le refaire s'il a été personnalisé
     private val kmsChipViews = ArrayList<TextView>()
 
     private var lastNewItemsCount = 0
@@ -182,50 +183,30 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         kmsSetupChips()
     }
 
-    // KMS : menu horizontal de filtres
+    // KMS : menu horizontal de filtres (ordre et choix : Paramètres > Personnaliser)
     private fun kmsSetupChips() {
         val box = feedBinding.kmsChips
-        box.removeAllViews(); kmsChipViews.clear()
-        val labels = listOf(
-            R.string.kms_chip_all, R.string.kms_chip_reels, R.string.kms_chip_videos, R.string.kms_chip_live,
-            R.string.kms_chip_unwatched, R.string.kms_chip_music, R.string.kms_chip_gaming, R.string.kms_chip_news,
-            R.string.kms_chip_sport, R.string.kms_chip_cooking, R.string.kms_chip_downloaded,
-            R.string.kms_chip_saved
-        )
-        // ordre d'affichage : « Enregistrées » et « Téléchargées » juste après « Reels »
-        val order = listOf(0, 1, KMS_CHIP_SAVED, KMS_CHIP_DOWNLOADED, 2, 3, 4, 5, 6, 7, 8, 9)
-        val queries = mapOf(
-            5 to R.string.kms_query_music, 6 to R.string.kms_query_gaming, 7 to R.string.kms_query_news,
-            8 to R.string.kms_query_sport, 9 to R.string.kms_query_cooking
-        )
+        box.removeAllViews()
+        kmsChipViews.clear()
+        kmsMenuRaw = KmsMenu.raw(requireContext())
+        val entries = KmsMenu.load(requireContext()).filter { it.visible }
+        // le filtre ouvert a été enlevé du menu : retour à « Tous »
+        if (entries.none { KMS_FILTERS[it.id] == kmsChip }) kmsChip = 0
         val d = resources.displayMetrics.density
-        order.forEach { i ->
-            val res = labels[i]
+        entries.forEach { entry ->
+            val filter = KMS_FILTERS[entry.id]
             val chip = TextView(requireContext()).apply {
-                text = getString(res)
+                text = KmsMenu.label(context, entry.id)
                 textSize = 14f
                 setTypeface(typeface, Typeface.BOLD)
-                setTextColor(androidx.core.content.ContextCompat.getColorStateList(context, R.color.kms_chip_text))
+                setTextColor(androidx.appcompat.content.res.AppCompatResources.getColorStateList(context, R.color.kms_chip_text))
                 setBackgroundResource(R.drawable.kms_chip_bg)
                 setPadding((14 * d).toInt(), (7 * d).toInt(), (14 * d).toInt(), (7 * d).toInt())
-                tag = i
-                isSelected = i == kmsChip
+                tag = filter
+                isSelected = filter == kmsChip
                 isClickable = true
                 isFocusable = true
-                setOnClickListener {
-                    val q = queries[i]
-                    if (i == KMS_CHIP_DOWNLOADED) {
-                        NavigationHelper.openDownloads(requireActivity())
-                    } else if (i == KMS_CHIP_SAVED) {
-                        kmsOpenSaved()
-                    } else if (q != null) {
-                        NavigationHelper.openSearchFragment(fm, org.schabi.newpipe.util.ServiceHelper.getSelectedServiceId(context), getString(q))
-                    } else {
-                        kmsChip = i
-                        kmsChipViews.forEach { v -> v.isSelected = v.tag == i }
-                        kmsApplyFilter()
-                    }
-                }
+                setOnClickListener { kmsChipClicked(entry.id) }
             }
             val lp = android.widget.LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
@@ -233,6 +214,29 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             lp.marginEnd = (8 * d).toInt()
             box.addView(chip, lp)
             kmsChipViews.add(chip)
+        }
+    }
+
+    private fun kmsChipClicked(id: String) {
+        val filter = KMS_FILTERS[id]
+        val query = KMS_QUERIES[id]
+        when {
+            filter != null -> {
+                kmsChip = filter
+                kmsChipViews.forEach { v -> v.isSelected = v.tag == filter }
+                kmsApplyFilter()
+            }
+            id == KmsMenu.DOWNLOADED -> NavigationHelper.openDownloads(requireActivity())
+            id == KmsMenu.SAVED -> kmsOpenSaved()
+            id == KmsMenu.CUSTOMIZE -> startActivity(
+                android.content.Intent(requireContext(), org.schabi.newpipe.settings.SettingsActivity::class.java)
+                    .putExtra(org.schabi.newpipe.settings.SettingsActivity.EXTRA_KMS_CUSTOMIZE, true)
+            )
+            else -> NavigationHelper.openSearchFragment(
+                fm,
+                org.schabi.newpipe.util.ServiceHelper.getSelectedServiceId(requireContext()),
+                if (query != null) getString(query) else KmsMenu.customText(id)
+            )
         }
     }
 
@@ -296,6 +300,12 @@ class FeedFragment : BaseStateFragment<FeedState>() {
     override fun onResume() {
         super.onResume()
         updateRelativeTimeViews()
+
+        // KMS : le menu horizontal vient d'être personnalisé
+        if (KmsMenu.raw(requireContext()) != kmsMenuRaw) {
+            kmsSetupChips()
+            kmsApplyFilter()
+        }
 
         if (groupName.isNotEmpty()) {
             activity?.supportActionBar?.subtitle = groupName
@@ -840,8 +850,21 @@ class FeedFragment : BaseStateFragment<FeedState>() {
     }
 
     companion object {
-        private const val KMS_CHIP_SAVED = 11 // KMS : ouvre la liste des vidéos enregistrées (signet)
-        private const val KMS_CHIP_DOWNLOADED = 10 // KMS : ouvre la liste des vidéos téléchargées
+        // KMS : boutons du menu horizontal qui filtrent le fil, et ceux qui lancent une recherche
+        private val KMS_FILTERS = mapOf(
+            KmsMenu.ALL to 0,
+            KmsMenu.REELS to 1,
+            KmsMenu.VIDEOS to 2,
+            KmsMenu.LIVE to 3,
+            KmsMenu.UNWATCHED to 4
+        )
+        private val KMS_QUERIES = mapOf(
+            KmsMenu.MUSIC to R.string.kms_query_music,
+            KmsMenu.GAMING to R.string.kms_query_gaming,
+            KmsMenu.NEWS to R.string.kms_query_news,
+            KmsMenu.SPORT to R.string.kms_query_sport,
+            KmsMenu.COOKING to R.string.kms_query_cooking
+        )
         const val KEY_GROUP_ID = "ARG_GROUP_ID"
         const val KEY_GROUP_NAME = "ARG_GROUP_NAME"
 

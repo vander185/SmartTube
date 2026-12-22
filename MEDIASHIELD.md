@@ -56,3 +56,8 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
   « Télécharger » et « Enregistrer » sont à droite, toujours visibles (`kmsReelActions`). Les vidéos vont dans une liste
   de lecture « Enregistrées » (`local/playlist/KmsSaved.kt`), ouverte par le bouton « Enregistrées » du menu horizontal.
   Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-22-avant-enregistrer`.
+- **Personnaliser** (22/12/2026, demande d'Ahmed) : Paramètres → « Personnaliser » (aussi au bout du menu horizontal).
+  Couleurs : `util/KmsTheme.kt` pose un style (`values/kms_themes.xml`) par-dessus le thème ; ne pas utiliser
+  `@color/kms_accent` directement dans l'interface mais `?attr/kmsAccent`, `?attr/kmsSurface`, `?attr/kmsChip`.
+  Menu horizontal : `local/feed/KmsMenu.kt`, éditeur `settings/KmsMenuFragment.kt`. Sauvegarde d'avant : branche
+  `sauvegarde-mobile-2026-12-22-avant-personnaliser`.

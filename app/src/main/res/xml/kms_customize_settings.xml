@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KMS : page « Personnaliser » (couleurs et menus) -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/kms_customize">
+
+    <PreferenceCategory
+        android:title="@string/kms_customize_colors"
+        app:iconSpaceReserved="false">
+
+        <Preference
+            android:key="kms_pick_accent"
+            android:persistent="false"
+            android:title="@string/kms_accent_title"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="kms_pick_background"
+            android:persistent="false"
+            android:title="@string/kms_bg_title"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="kms_reset_colors"
+            android:persistent="false"
+            android:summary="@string/kms_colors_reset_summary"
+            android:title="@string/kms_colors_reset"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/kms_customize_menus"
+        app:iconSpaceReserved="false">
+
+        <Preference
+            android:fragment="org.schabi.newpipe.settings.KmsMenuFragment"
+            android:summary="@string/kms_menu_summary"
+            android:title="@string/kms_menu_title"
+            app:iconSpaceReserved="false"
+            app:singleLineTitle="false" />
+
+        <Preference
+            android:fragment="org.schabi.newpipe.settings.tabs.ChooseTabsFragment"
+            android:summary="@string/kms_tabs_summary"
+            android:title="@string/kms_tabs_title"
+            app:iconSpaceReserved="false"
+            app:singleLineTitle="false" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="@string/main_tabs_position_key"
+            android:summary="@string/main_tabs_position_summary"
+            android:title="@string/main_tabs_position_title"
+            app:iconSpaceReserved="false"
+            app:singleLineTitle="false" />
+    </PreferenceCategory>
+</PreferenceScreen>
