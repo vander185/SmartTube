@@ -63,4 +63,9 @@
     <string name="card">Carte</string>
     <string name="cancel">Annuler</string>
     <string name="delete_view_history_alert">Supprimer tout l'historique de mes favoris ?</string>
+    <string name="kms_site_title">KMS Tube</string>
+    <string name="kms_contact">Éditeur : %1$s\n%2$s</string>
+    <string name="kms_mail_title">E-mail</string>
+    <string name="kms_mail_action">Écrire un e-mail</string>
+    <string name="kms_based_on">Basée sur NewPipe, logiciel libre (GPLv3).</string>
 </resources>

@@ -250,4 +250,9 @@
     <string name="recaptcha_cookies_cleared">reCAPTCHA cookies have been cleared</string>
 
 
+    <string name="kms_site_title">KMS Tube</string>
+    <string name="kms_contact">Publisher: %1$s\n%2$s</string>
+    <string name="kms_mail_title">E-mail</string>
+    <string name="kms_mail_action">Write an e-mail</string>
+    <string name="kms_based_on">Based on NewPipe, free software (GPLv3).</string>
 </resources>

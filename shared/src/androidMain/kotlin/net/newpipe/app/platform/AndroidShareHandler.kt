@@ -21,6 +21,13 @@ class AndroidShareHandler(private val context: Context) : ShareHandler {
 
     override fun openUrlInBrowser(url: String) {
         try {
+            if (url.startsWith("mailto:")) {
+                // KMS Tube : ouvre l'appli de messagerie
+                context.startActivity(
+                    Intent(Intent.ACTION_SENDTO, url.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
+                return
+            }
             CustomTabsIntent.Builder()
                 .build()
                 .also { customIntent ->
