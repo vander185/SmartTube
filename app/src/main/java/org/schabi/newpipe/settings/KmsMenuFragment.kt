@@ -1,6 +1,7 @@
 package org.schabi.newpipe.settings
 
 import android.annotation.SuppressLint
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.text.InputFilter
 import android.view.LayoutInflater
@@ -48,6 +49,9 @@ class KmsMenuFragment : Fragment() {
         val list = view.findViewById<RecyclerView>(R.id.selectedTabs)
         list.layoutManager = LinearLayoutManager(requireContext())
         list.adapter = adapter
+        // place pour que le bouton « + » ne cache pas la dernière ligne
+        list.clipToPadding = false
+        list.setPadding(0, 0, 0, (88 * resources.displayMetrics.density).toInt())
         touchHelper = ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(ItemTouchHelper.UP or ItemTouchHelper.DOWN, 0) {
             override fun onMove(
                 recyclerView: RecyclerView,
@@ -68,6 +72,8 @@ class KmsMenuFragment : Fragment() {
         touchHelper.attachToRecyclerView(list)
         view.findViewById<FloatingActionButton>(R.id.addTabsButton).apply {
             contentDescription = getString(R.string.kms_menu_add)
+            backgroundTintList = ColorStateList.valueOf(ThemeHelper.resolveColorFromAttr(context, R.attr.kmsAccent))
+            imageTintList = ColorStateList.valueOf(ThemeHelper.resolveColorFromAttr(context, R.attr.kmsOnAccent))
             setOnClickListener { askNewButton() }
         }
     }
