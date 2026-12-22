@@ -55,9 +55,11 @@
     <string name="kms_color_violet">Violet</string>
     <string name="kms_bg_name_navy">Navy blue (KMS)</string>
     <string name="kms_bg_name_black">Black</string>
-    <string name="kms_bg_name_gray">Dark gray</string>
-    <string name="kms_bg_name_green">Dark green</string>
-    <string name="kms_bg_name_violet">Dark violet</string>
+    <string name="kms_bg_name_gray">Gray</string>
+    <string name="kms_bg_name_green">Green</string>
+    <string name="kms_bg_name_violet">Violet</string>
     <string name="kms_bg_name_burgundy">Burgundy</string>
     <string name="kms_bg_name_light">Light</string>
+    <string name="kms_color_vivid">Bright turquoise</string>
+    <string name="kms_bg_name_royal">Royal blue</string>
 </resources>

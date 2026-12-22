@@ -61,3 +61,4 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
   `@color/kms_accent` directement dans l'interface mais `?attr/kmsAccent`, `?attr/kmsSurface`, `?attr/kmsChip`.
   Menu horizontal : `local/feed/KmsMenu.kt`, éditeur `settings/KmsMenuFragment.kt`. Sauvegarde d'avant : branche
   `sauvegarde-mobile-2026-12-22-avant-personnaliser`.
+  Couleurs rendues vives le 22/12/2026 (demande d’Ahmed) ; avant : `sauvegarde-mobile-2026-12-22-avant-couleurs-vives`.

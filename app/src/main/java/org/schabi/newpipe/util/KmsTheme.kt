@@ -35,6 +35,7 @@ object KmsTheme {
 
     val ACCENTS = listOf(
         Accent("turquoise", R.string.kms_color_turquoise, R.color.kms_accent_turquoise, R.color.kms_accent_turquoise_light, R.style.KmsAccentDarkTurquoise, R.style.KmsAccentLightTurquoise),
+        Accent("vivid", R.string.kms_color_vivid, R.color.kms_accent_vivid, R.color.kms_accent_vivid_light, R.style.KmsAccentDarkVivid, R.style.KmsAccentLightVivid),
         Accent("blue", R.string.kms_color_blue, R.color.kms_accent_blue, R.color.kms_accent_blue_light, R.style.KmsAccentDarkBlue, R.style.KmsAccentLightBlue),
         Accent("green", R.string.kms_color_green, R.color.kms_accent_green, R.color.kms_accent_green_light, R.style.KmsAccentDarkGreen, R.style.KmsAccentLightGreen),
         Accent("gold", R.string.kms_color_gold, R.color.kms_accent_gold, R.color.kms_accent_gold_light, R.style.KmsAccentDarkGold, R.style.KmsAccentLightGold),
@@ -48,6 +49,7 @@ object KmsTheme {
         Background("navy", R.string.kms_bg_name_navy, R.color.kms_navy, 0),
         Background("black", R.string.kms_bg_name_black, R.color.kms_bg_black, R.style.KmsBackgroundBlack),
         Background("gray", R.string.kms_bg_name_gray, R.color.kms_bg_gray, R.style.KmsBackgroundGray),
+        Background("royal", R.string.kms_bg_name_royal, R.color.kms_bg_royal, R.style.KmsBackgroundRoyal),
         Background("green", R.string.kms_bg_name_green, R.color.kms_bg_green, R.style.KmsBackgroundGreen),
         Background("violet", R.string.kms_bg_name_violet, R.color.kms_bg_violet, R.style.KmsBackgroundViolet),
         Background("burgundy", R.string.kms_bg_name_burgundy, R.color.kms_bg_burgundy, R.style.KmsBackgroundBurgundy),

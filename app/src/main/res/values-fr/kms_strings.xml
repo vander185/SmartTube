@@ -55,9 +55,11 @@
     <string name="kms_color_violet">Violet</string>
     <string name="kms_bg_name_navy">Bleu nuit (KMS)</string>
     <string name="kms_bg_name_black">Noir</string>
-    <string name="kms_bg_name_gray">Gris foncé</string>
-    <string name="kms_bg_name_green">Vert foncé</string>
-    <string name="kms_bg_name_violet">Violet foncé</string>
+    <string name="kms_bg_name_gray">Gris</string>
+    <string name="kms_bg_name_green">Vert</string>
+    <string name="kms_bg_name_violet">Violet</string>
     <string name="kms_bg_name_burgundy">Bordeaux</string>
     <string name="kms_bg_name_light">Clair</string>
+    <string name="kms_color_vivid">Turquoise vif</string>
+    <string name="kms_bg_name_royal">Bleu roi</string>
 </resources>
