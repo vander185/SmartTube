@@ -44,3 +44,7 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
 - **Icône sur fond bleu nuit** (22/12/2026, choix d'Ahmed) : Android peint du noir derrière une icône adaptative
   transparente, donc le fond est maintenant une image pleine (`ic_launcher_background`), fabriquée par
   `outils/icones_fond_bleu.py`. Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-22-avant-fond-bleu`.
+- **Reels en plein écran** (22/12/2026, demande d'Ahmed) : un Reel (rangée « Reels », ou vidéo verticale de 3 min maximum)
+  passe tout seul en plein écran dès qu'il est lu, et le suivant aussi ; Retour revient directement à la liste
+  (`VideoDetailFragment.kmsReelFullscreenIfNeeded`, `KmsReelsLoader.isReel`). Sauvegarde d'avant : branche
+  `sauvegarde-mobile-2026-12-22-avant-reels-plein-ecran`.

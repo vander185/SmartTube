@@ -29,6 +29,22 @@ import java.util.concurrent.TimeUnit
  * Les Reels viennent de l'onglet « Shorts » des chaînes suivies qui ont publié le plus récemment.
  */
 object KmsReelsLoader {
+    // identifiants des Reels déjà proposés dans la rangée : sert à les reconnaître dans le lecteur
+    private val knownReels = java.util.Collections.synchronizedSet(HashSet<String>())
+    private const val REEL_MAX_SECONDS = 180L
+
+    private fun videoId(url: String): String =
+        url.substringAfter("v=", url.substringAfterLast('/')).substringBefore('&').substringBefore('?')
+
+    /** Cette vidéo vient de la rangée « Reels » */
+    @JvmStatic
+    fun isKnownReel(url: String?): Boolean = url != null && knownReels.contains(videoId(url))
+
+    /** Reel : vient de la rangée « Reels », ou vidéo verticale de 3 minutes maximum (recherche, chaîne…) */
+    @JvmStatic
+    fun isReel(url: String?, durationSeconds: Long, vertical: Boolean): Boolean =
+        isKnownReel(url) || (vertical && durationSeconds in 1..REEL_MAX_SECONDS)
+
     private const val MAX_CHANNELS = 14
     private const val MAX_REELS = 40
     private const val CACHE_MS = 30 * 60 * 1000L
@@ -65,7 +81,13 @@ object KmsReelsLoader {
                 }
                 out.distinctBy { it.url }
             }
-            .doOnSuccess { if (it.isNotEmpty()) { cache = it; cacheTime = System.currentTimeMillis() } }
+            .doOnSuccess { list ->
+                if (list.isNotEmpty()) {
+                    list.forEach { knownReels.add(videoId(it.url)) }
+                    cache = list
+                    cacheTime = System.currentTimeMillis()
+                }
+            }
             .subscribeOn(Schedulers.io())
     }
 

@@ -90,6 +90,7 @@ import org.schabi.newpipe.fragments.list.comments.CommentsFragment;
 import org.schabi.newpipe.fragments.list.videos.RelatedItemsFragment;
 import org.schabi.newpipe.ktx.AnimationType;
 import org.schabi.newpipe.local.dialog.PlaylistDialog;
+import org.schabi.newpipe.local.feed.KmsReelsLoader;
 import org.schabi.newpipe.local.history.HistoryRecordManager;
 import org.schabi.newpipe.local.playlist.LocalPlaylistFragment;
 import org.schabi.newpipe.player.Player;
@@ -710,6 +711,14 @@ public final class VideoDetailFragment
 
         // If we are in fullscreen mode just exit from it via first back press
         if (isFullscreen()) {
+            // KMS : Retour pendant un Reel = on revient directement à la liste
+            if (kmsIsReelPlaying()) {
+                player.pause();
+                restoreDefaultOrientation();
+                setAutoPlay(false);
+                bottomSheetBehavior.setState(BottomSheetBehavior.STATE_HIDDEN);
+                return true;
+            }
             if (!DeviceUtils.isTablet(activity)) {
                 player.pause();
             }
@@ -1052,6 +1061,43 @@ public final class VideoDetailFragment
     /*//////////////////////////////////////////////////////////////////////////
     // Play Utils
     //////////////////////////////////////////////////////////////////////////*/
+
+    // KMS : Reel déjà passé automatiquement en plein écran (une seule fois par lecture, pour que
+    // le bouton « quitter le plein écran » reste respecté)
+    @Nullable
+    private String kmsFullscreenReelUrl = null;
+
+    private boolean kmsIsReelPlaying() {
+        if (!isPlayerAvailable() || !player.videoPlayerSelected()) {
+            return false;
+        }
+        final boolean vertical = player.UIs().get(MainPlayerUi.class)
+                .map(MainPlayerUi::isVerticalVideo).orElse(false);
+        return player.getCurrentStreamInfo()
+                .map(info -> KmsReelsLoader.isReel(info.getUrl(), info.getDuration(), vertical))
+                .orElse(false);
+    }
+
+    /** KMS : les Reels passent tout seuls en plein écran dès qu'ils sont lus. */
+    private void kmsReelFullscreenIfNeeded() {
+        if (!isResumed() || binding == null || !isPlayerAvailable() || !player.isPlaying()
+                || bottomSheetBehavior.getState() != BottomSheetBehavior.STATE_EXPANDED
+                || !kmsIsReelPlaying()) {
+            return;
+        }
+        final String reelUrl = player.getCurrentStreamInfo().map(StreamInfo::getUrl).orElse(null);
+        if (reelUrl == null || reelUrl.equals(kmsFullscreenReelUrl)) {
+            return;
+        }
+        player.UIs().get(MainPlayerUi.class).ifPresent(ui -> {
+            if (!ui.isFullscreen()) {
+                ui.toggleFullscreen();
+            }
+            if (ui.isFullscreen()) {
+                kmsFullscreenReelUrl = reelUrl;
+            }
+        });
+    }
 
     private void toggleFullscreenIfInFullscreenMode() {
         // If a user watched video inside fullscreen mode and than chose another player
@@ -1837,6 +1883,7 @@ public final class VideoDetailFragment
 
         switch (state) {
             case Player.STATE_PLAYING:
+                kmsReelFullscreenIfNeeded();
                 if (binding.positionView.getAlpha() != 1.0f
                         && player.getPlayQueue() != null
                         && player.getPlayQueue().getItem() != null
@@ -1856,6 +1903,7 @@ public final class VideoDetailFragment
         if (!player.isPlaying() || playQueue == null) {
             return;
         }
+        kmsReelFullscreenIfNeeded();
 
         if (player.getPlayQueue().getItem().getUrl().equals(url)) {
             updatePlaybackProgress(currentProgress, duration);
@@ -2375,6 +2423,7 @@ public final class VideoDetailFragment
 
                 switch (newState) {
                     case BottomSheetBehavior.STATE_HIDDEN:
+                        kmsFullscreenReelUrl = null; // KMS
                         moveFocusToMainFragment(true);
                         manageSpaceAtTheBottom(true);
 
@@ -2400,8 +2449,10 @@ public final class VideoDetailFragment
                                     .ifPresent(MainPlayerUi::toggleFullscreen);
                         }
                         setOverlayLook(binding.appBarLayout, behavior, 1);
+                        kmsReelFullscreenIfNeeded();
                         break;
                     case BottomSheetBehavior.STATE_COLLAPSED:
+                        kmsFullscreenReelUrl = null; // KMS : rouvert = de nouveau en plein écran
                         moveFocusToMainFragment(true);
                         manageSpaceAtTheBottom(false);
 

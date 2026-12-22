@@ -57,6 +57,7 @@ import org.schabi.newpipe.info_list.StreamSegmentAdapter;
 import org.schabi.newpipe.info_list.StreamSegmentItem;
 import org.schabi.newpipe.ktx.AnimationType;
 import org.schabi.newpipe.local.dialog.PlaylistDialog;
+import org.schabi.newpipe.local.feed.KmsReelsLoader;
 import org.schabi.newpipe.player.Player;
 import org.schabi.newpipe.player.event.PlayerServiceEventListener;
 import org.schabi.newpipe.player.gesture.BasePlayerGestureListener;
@@ -916,7 +917,11 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
     @Override
     public void onVideoSizeChanged(@NonNull final VideoSize videoSize) {
         super.onVideoSizeChanged(videoSize);
-        isVerticalVideo = videoSize.width < videoSize.height;
+        // KMS : un Reel carré (ou dont la taille n'est pas encore connue) reste en mode vertical,
+        // sinon le téléphone basculerait en paysage entre deux Reels
+        isVerticalVideo = videoSize.width < videoSize.height
+                || (videoSize.width == videoSize.height && player.getCurrentStreamInfo()
+                        .map(info -> KmsReelsLoader.isKnownReel(info.getUrl())).orElse(false));
 
         if (globalScreenOrientationLocked(context)
                 && isFullscreen
