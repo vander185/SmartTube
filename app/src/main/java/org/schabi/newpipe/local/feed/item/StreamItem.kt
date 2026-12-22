@@ -41,6 +41,10 @@ data class StreamItem(
      */
     var execBindEnd: Consumer<ListStreamItemBinding>? = null
 
+    /** KMS : vidéo proposée (chaîne non suivie), voir KmsSuggestions */
+    var suggested = false
+    var suggestedAvatars: List<org.schabi.newpipe.extractor.Image>? = null
+
     override fun getId(): Long = stream.uid
 
     enum class ItemVersion { NORMAL, MINI, GRID, CARD }
@@ -111,7 +115,7 @@ data class StreamItem(
 
         if (itemVersion == ItemVersion.CARD) {
             // KMS : avatar de la chaîne, séparateur, bouton ⋮ (style YouTube)
-            KmsCard.bind(viewBinding.root, stream.uploader, stream.uploaderUrl)
+            KmsCard.bind(viewBinding.root, stream.uploader, stream.uploaderUrl, suggestedAvatars)
         }
 
         execBindEnd?.accept(viewBinding)
@@ -123,6 +127,13 @@ data class StreamItem(
     }
 
     private fun getStreamInfoDetailLine(context: Context): String {
+        val line = getStreamDetails(context)
+        if (!suggested) return line
+        val label = context.getString(R.string.kms_suggestion)
+        return if (line.isEmpty()) label else Localization.concatenateStrings(label, line)
+    }
+
+    private fun getStreamDetails(context: Context): String {
         var viewsAndDate = ""
         val viewCount = stream.viewCount
         if (viewCount != null && viewCount >= 0) {

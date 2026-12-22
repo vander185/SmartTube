@@ -29,6 +29,19 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:title="@string/kms_customize_home"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="@string/kms_suggestions_key"
+            android:summary="@string/kms_suggestions_summary"
+            android:title="@string/kms_suggestions_title"
+            app:iconSpaceReserved="false"
+            app:singleLineTitle="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:title="@string/kms_customize_menus"
         app:iconSpaceReserved="false">
 

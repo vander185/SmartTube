@@ -170,6 +170,10 @@ class KmsReelsHeaderAdapter(
             if (grid) {
                 val lp = v.layoutParams
                 lp.width = ViewGroup.LayoutParams.MATCH_PARENT
+                // hauteur 9:16 selon la largeur d'une colonne de la grille
+                val spans = ((parent as RecyclerView).layoutManager as? GridLayoutManager)?.spanCount ?: 2
+                val width = (parent.width - parent.paddingLeft - parent.paddingRight) / spans
+                if (width > 0) lp.height = width * 16 / 9
                 v.layoutParams = lp
             }
             return H(v)

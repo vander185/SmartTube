@@ -114,6 +114,8 @@ class FeedFragment : BaseStateFragment<FeedState>() {
     private lateinit var kmsReels: KmsReelsHeaderAdapter
     private var kmsReelsTask: io.reactivex.rxjava3.disposables.Disposable? = null
     private var kmsLastState: FeedState.LoadedState? = null
+    private var kmsSuggestionsTask: io.reactivex.rxjava3.disposables.Disposable? = null
+    private var kmsSuggestionsOn = true
     private var kmsChip = 0
     private var kmsMenuRaw = "" // menu horizontal affiché, pour le refaire s'il a été personnalisé
     private val kmsChipViews = ArrayList<TextView>()
@@ -266,7 +268,35 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         2 -> items.filter { !kmsIsLive(it) }
         3 -> items.filter { kmsIsLive(it) }
         4 -> items.filter { (it.streamWithState.stateProgressMillis ?: 0L) <= 0L }
-        else -> items
+        else -> kmsWithSuggestions(items)
+    }
+
+    /** KMS : « Tous » : de temps en temps, une vidéo proposée sur les sujets regardés */
+    private fun kmsWithSuggestions(items: List<StreamItem>): List<StreamItem> =
+        if (groupId == FeedGroupEntity.GROUP_ALL_ID && KmsSuggestions.enabled(requireContext())) {
+            KmsSuggestions.mix(items, KmsSuggestions.current())
+        } else {
+            items
+        }
+
+    /** KMS : cherche de nouvelles suggestions (une fois par heure, ou en tirant pour actualiser) */
+    private fun kmsLoadSuggestions(force: Boolean) {
+        kmsSuggestionsOn = KmsSuggestions.enabled(requireContext())
+        if (groupId != FeedGroupEntity.GROUP_ALL_ID || !kmsSuggestionsOn) return
+        if (!force && KmsSuggestions.isFresh()) return
+        if (kmsSuggestionsTask?.isDisposed == false) return // déjà en cours
+        kmsSuggestionsTask = KmsSuggestions.load(requireContext())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(
+                { list -> if (list.isNotEmpty()) kmsShowSuggestions() },
+                { Log.e(TAG, "KMS: could not load suggestions", it) }
+            )
+    }
+
+    /** KMS : ajoute (ou enlève) les suggestions sans bouger la liste */
+    private fun kmsShowSuggestions() {
+        if (_feedBinding == null || isRefreshing || kmsChip != 0) return
+        kmsLastState?.let { st -> groupAdapter.updateAsync(kmsFilter(st.items), false, null) }
     }
 
     private fun kmsApplyFilter() {
@@ -305,6 +335,12 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         if (KmsMenu.raw(requireContext()) != kmsMenuRaw) {
             kmsSetupChips()
             kmsApplyFilter()
+        }
+
+        // KMS : suggestions activées ou coupées dans Paramètres > Personnaliser
+        if (KmsSuggestions.enabled(requireContext()) != kmsSuggestionsOn) {
+            kmsLoadSuggestions(false)
+            kmsShowSuggestions()
         }
 
         if (groupName.isNotEmpty()) {
@@ -451,6 +487,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         tryGetNewItemsLoadedButton()?.clearAnimation()
 
         KmsReelsHeaderAdapter.disposeQuietly(kmsReelsTask)
+        KmsReelsHeaderAdapter.disposeQuietly(kmsSuggestionsTask)
         feedBinding.itemsList.adapter = null
         _feedBinding = null
         super.onDestroyView()
@@ -576,6 +613,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             kmsReels.visible = kmsChip == 0 || kmsChip == 1
             kmsReels.gridMode = kmsChip == 1
             kmsLoadReels(loadedState.items, false)
+            kmsLoadSuggestions(false)
         }
         groupAdapter.updateAsync(kmsFilter(loadedState.items), false) {
             oldOldestSubscriptionUpdate?.run {
@@ -736,7 +774,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             var backgroundSupplier = { ctx: Context ->
                 resolveDrawable(ctx, android.R.attr.selectableItemBackground)
             }
-            if (doCheck) {
+            if (doCheck && !item.suggested) { // KMS : une suggestion n'est pas une nouveauté
                 // If the uploadDate is null or true we should highlight the item
                 if (item.streamWithState.stream.uploadDate?.isAfter(updateTime) != false) {
                     highlightCount++
@@ -839,7 +877,10 @@ class FeedFragment : BaseStateFragment<FeedState>() {
 
     override fun reloadContent() {
         hideNewItemsLoaded(false)
-        kmsLastState?.let { kmsLoadReels(it.items, true) }
+        kmsLastState?.let {
+            kmsLoadReels(it.items, true)
+            kmsLoadSuggestions(true)
+        }
 
         getActivity()?.startService(
             Intent(requireContext(), FeedLoadService::class.java).apply {

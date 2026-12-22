@@ -2,8 +2,8 @@
 <!-- KMS : une vignette verticale de Reel -->
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="150dp"
-    android:layout_height="266dp"
+    android:layout_width="184dp"
+    android:layout_height="327dp"
     android:layout_margin="4dp"
     android:foreground="?attr/selectableItemBackground"
     app:cardBackgroundColor="?attr/kmsSurface"
@@ -19,7 +19,7 @@
 
     <View
         android:layout_width="match_parent"
-        android:layout_height="120dp"
+        android:layout_height="140dp"
         android:layout_gravity="bottom"
         android:background="@drawable/kms_reel_gradient" />
 
@@ -28,7 +28,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         android:orientation="vertical"
-        android:padding="9dp">
+        android:padding="11dp">
 
         <TextView
             android:id="@+id/kms_reel_title"
@@ -39,7 +39,7 @@
             android:shadowColor="#AA000000"
             android:shadowRadius="3"
             android:textColor="#FFFFFF"
-            android:textSize="13sp"
+            android:textSize="15sp"
             android:textStyle="bold" />
 
         <TextView
@@ -50,6 +50,6 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:textColor="#DDFFFFFF"
-            android:textSize="11sp" />
+            android:textSize="12sp" />
     </LinearLayout>
 </androidx.cardview.widget.CardView>

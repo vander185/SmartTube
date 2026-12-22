@@ -62,4 +62,9 @@
     <string name="kms_bg_name_light">Light</string>
     <string name="kms_color_vivid">Bright turquoise</string>
     <string name="kms_bg_name_royal">Royal blue</string>
+    <string name="kms_suggestion">Suggestion</string>
+    <string name="kms_customize_home">Home</string>
+    <string name="kms_suggestions_title">Suggest videos</string>
+    <string name="kms_suggestions_summary">Now and then, a video from a channel you do not follow, about topics you watch</string>
+    <string name="kms_suggestions_key" translatable="false">kms_suggestions</string>
 </resources>

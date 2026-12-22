@@ -62,3 +62,7 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
   Menu horizontal : `local/feed/KmsMenu.kt`, éditeur `settings/KmsMenuFragment.kt`. Sauvegarde d'avant : branche
   `sauvegarde-mobile-2026-12-22-avant-personnaliser`.
   Couleurs rendues vives le 22/12/2026 (demande d’Ahmed) ; avant : `sauvegarde-mobile-2026-12-22-avant-couleurs-vives`.
+- **Suggestions + Reels plus grands** (22/12/2026, demande d'Ahmed) : dans « Tous », une vidéo d'une chaîne non suivie
+  toutes les 6 vidéos environ, marquée « Suggestion » (`local/feed/KmsSuggestions.kt` : vidéos similaires de 5 vidéos de
+  l'historique, renouvelées toutes les heures) ; se coupe dans Paramètres → Personnaliser → Accueil. Vignettes des Reels
+  passées de 150 à 184 dp. Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-22-avant-suggestions`.
