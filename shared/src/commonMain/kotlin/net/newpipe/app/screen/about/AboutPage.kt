@@ -52,6 +52,11 @@ import newpipe.shared.generated.resources.faq_description
 import newpipe.shared.generated.resources.faq_title
 import newpipe.shared.generated.resources.give_back
 import newpipe.shared.generated.resources.ic_foreground
+import newpipe.shared.generated.resources.kms_based_on
+import newpipe.shared.generated.resources.kms_contact
+import newpipe.shared.generated.resources.kms_mail_action
+import newpipe.shared.generated.resources.kms_mail_title
+import newpipe.shared.generated.resources.kms_site_title
 import newpipe.shared.generated.resources.open_in_browser
 import newpipe.shared.generated.resources.privacy_policy_encouragement
 import newpipe.shared.generated.resources.privacy_policy_title
@@ -112,6 +117,11 @@ fun AboutPageContent(
                     text = stringResource(Res.string.app_description),
                     textAlign = TextAlign.Center
                 )
+                Text(
+                    modifier = Modifier.fillMaxWidth(),
+                    text = stringResource(Res.string.kms_based_on),
+                    textAlign = TextAlign.Center
+                )
             }
         }
 
@@ -127,6 +137,18 @@ fun AboutPageContent(
 
 @Composable
 private fun defaultLinks() = listOf(
+    Link(
+        title = stringResource(Res.string.kms_site_title),
+        description = stringResource(Res.string.kms_contact, Constants.KMS_EDITOR, Constants.KMS_SITE),
+        action = stringResource(Res.string.open_in_browser),
+        url = "https://${Constants.KMS_SITE}/"
+    ),
+    Link(
+        title = stringResource(Res.string.kms_mail_title),
+        description = Constants.KMS_MAIL,
+        action = stringResource(Res.string.kms_mail_action),
+        url = "mailto:${Constants.KMS_MAIL}"
+    ),
     Link(
         title = stringResource(Res.string.faq_title),
         description = stringResource(Res.string.faq_description),

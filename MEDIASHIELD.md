@@ -78,3 +78,8 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
   des Shorts, l'extracteur signalait une erreur par Short et toutes les chaînes étaient comptées « pas chargées ». Une chaîne
   dont les vidéos sont arrivées n'est plus en échec (`FeedLoadManager`). L'icône Reels suit la couleur choisie.
   Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-22-avant-erreur-flux`.
+- **Nouveau nom : KMS Tube** (22/12/2026, demande d'Ahmed) : l'appli téléphone s'appelle « KMS Tube » (avant « KMS »). L'identifiant
+  `com.mediashield.tube`, la signature et le nom du fichier `KMS.apk` ne changent pas : la mise à jour s'installe par-dessus et les
+  anciens liens marchent. Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-22-avant-kms-tube`.
+- **Infos dans « À propos »** (22/12/2026, demande d'Ahmed) : Ahmed El Farissi, www.kmsgen.com, contact@kmsgen.com (`shared/.../Constants.kt`, `AboutPage.kt`),
+  nom et logo KMS Tube en haut ; les liens et la licence NewPipe restent. Sauvegarde : `sauvegarde-mobile-2026-12-22-avant-infos`.

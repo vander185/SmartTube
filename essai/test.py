@@ -36,15 +36,12 @@ time.sleep(10); sh('input keyevent 82'); sh(f'pm grant {P} android.permission.PO
 main(); time.sleep(20); tap('OK'); sh(f'am force-stop {P}'); time.sleep(2)
 
 
-D=f'/data/data/{P}/databases/newpipe.db'; sql=''
-main(); time.sleep(12); tap('OK'); sh(f'am force-stop {P}'); time.sleep(2)
-for c,nm in [('UCLA_DiR1FfKNvjuUpBHmylQ','NASA'),('UCHnyfMqiRRG1u-2MsSQLbXA','Veritasium'),('UCfiwzLy-8yKzIbsmZTzxDgw','AlJazeera'),('UCahpxixMCwoANAftn6IxkTg','AlArabiya')]:
-    sql+=f"INSERT INTO subscriptions(service_id,url,name,avatar_url,subscriber_count,description,notification_mode) VALUES(0,'https://www.youtube.com/channel/{c}','{nm}',NULL,1,'',0);\n"
-open('/tmp/i.sql','w').write(sql); subprocess.run(['adb','push','/tmp/i.sql','/data/local/tmp/i.sql'],capture_output=True)
-print(sh(f'sqlite3 {D} < /data/local/tmp/i.sql; restorecon -R /data/data/{P}/databases'))
-X=f'/data/data/{P}/shared_prefs/{P}_preferences.xml'
-print(sh(f"sed -i 's#</map>#<string name=\"kms_accent_color\">gold</string></map>#' {X}; grep -c kms_accent {X}"))
-sh(f'am start -n {P}/org.schabi.newpipe.MainActivity'); time.sleep(6); tap('NON'); shot('a10',3); shot('a14',2); shot('a20',5); shot('a45',22)
-print(sh(f'sqlite3 {D} "select * from feed_last_updated; select count(*) from feed"'))
-sh(f'am force-stop {P}'); main(); shot('b5',5); shot('b10',4)
-open('essai/out/crash.txt','w').write(sh('logcat -d -b crash')[-9000:]); open('essai/out/kms.txt','w').write(sh('logcat -d -s FeedLoadManager:*')[:6000])
+
+main(); time.sleep(12); tap('NON'); 
+def tous(): return [(e.get('text') or e.get('content-desc')) for e in nodes() if e.get('text') or e.get('content-desc')]
+if not (tap('Ouvrir le tiroir') or tap('Ouvrir le menu')): print(tous()); sh('input tap 70 200'); time.sleep(3)
+shot('menu',1); print(tous())
+if not (tap('À propos') or tap('À propos et FAQ') or tap('A propos')): sh('input swipe 300 1800 300 700 300'); time.sleep(2); tap('À propos') or tap('À propos et FAQ')
+shot('apropos',2); print(tous())
+tap('Écrire un e-mail',4); shot('mail',1); print(sh('dumpsys activity activities | grep -m3 -i resumed'), tous()[:12]); print(sh('logcat -d | grep -iE "Failed to share|mailto" | tail -5'))
+open('essai/out/crash.txt','w').write(sh('logcat -d -b crash')[-9000:])

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="kms_search_hint">Rechercher</string>
-    <string name="kms_update_up_to_date">À jour : tu as déjà la dernière version de KMS (%1$s).</string>
+    <string name="kms_update_up_to_date">À jour : tu as déjà la dernière version de KMS Tube (%1$s).</string>
     <string name="kms_update_downloading">Nouvelle version %1$s trouvée : téléchargement…</string>
     <string name="kms_update_check_failed">Impossible de vérifier les mises à jour. Vérifie ta connexion Internet et réessaie.</string>
     <string name="kms_reels">Reels</string>
@@ -98,7 +98,7 @@
     <string name="kms_dl_offer">Tes vidéos téléchargées ont maintenant leur page, avec l’icône « Vidéos KMS » dans tes applis. Les mettre aussi sur l’écran d’accueil ?</string>
     <string name="kms_dl_offer_yes">Ajouter le widget</string>
     <string name="kms_dl_offer_no">Non merci</string>
-    <string name="kms_dl_widget_description">Les dernières vidéos téléchargées avec KMS</string>
+    <string name="kms_dl_widget_description">Les dernières vidéos téléchargées avec KMS Tube</string>
     <string name="kms_dl_cat_films">Films</string>
     <string name="kms_dl_cat_education">Éducation</string>
     <string name="kms_dl_cat_science">Sciences et tech</string>

@@ -15,7 +15,7 @@ jobs:
         with: { distribution: temurin, java-version: '21', cache: gradle }
       - uses: actions/cache@v4
         id: apk
-        with: { path: app/build/outputs/apk/release, key: "apk-${{ hashFiles('app/src/**') }}" }
+        with: { path: app/build/outputs/apk/release, key: "apk-${{ hashFiles('app/src/**', 'shared/src/**', '**/*.gradle.kts') }}" }
       - name: Fabriquer
         if: steps.apk.outputs.cache-hit != 'true'
         run: |
