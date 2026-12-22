@@ -2,6 +2,7 @@ package org.schabi.newpipe.local.feed.service
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.util.Log
 import androidx.preference.PreferenceManager
 import androidx.room3.withWriteTransaction
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
@@ -301,7 +302,11 @@ class FeedLoadManager(private val context: Context) {
                                 feedDatabaseManager.upsertAll(info.uid, info.streams)
                                 subscriptionManager.updateFromInfo(info)
 
-                                if (info.errors.isNotEmpty()) {
+                                // KMS : si les vidéos sont bien arrivées, un détail illisible (par exemple le nombre
+                                // de vues d'un Short) ne compte pas comme un échec de toute la chaîne
+                                if (info.errors.isNotEmpty() && info.streams.isNotEmpty()) {
+                                    Log.w("FeedLoadManager", "${info.errors.size} détails illisibles : ${info.url}", info.errors[0])
+                                } else if (info.errors.isNotEmpty()) {
                                     feedResultsHolder.addErrors(
                                         info.errors.map {
                                             FeedLoadService.RequestException(

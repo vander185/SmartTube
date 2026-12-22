@@ -74,3 +74,7 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
 - **Logo en haut** (22/12/2026, demande d'Ahmed) : sur l'accueil, le logo rond est entre le bouton menu et la barre de recherche,
   qui prend toute la place restante (`layout/kms_toolbar_search.xml`, `MainFragment.kmsFillToolbar`). Sauvegarde d'avant :
   branche `sauvegarde-mobile-2026-12-22-avant-logo-en-haut`.
+- **Message « Désolé, quelque chose s'est mal passé » sur l'accueil** (22/12/2026) : YouTube a changé l'affichage du nombre de vues
+  des Shorts, l'extracteur signalait une erreur par Short et toutes les chaînes étaient comptées « pas chargées ». Une chaîne
+  dont les vidéos sont arrivées n'est plus en échec (`FeedLoadManager`). L'icône Reels suit la couleur choisie.
+  Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-22-avant-erreur-flux`.
