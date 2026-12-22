@@ -21,4 +21,5 @@
     <string name="kms_query_sport">résumé match</string>
     <string name="kms_query_cooking">recette facile</string>
     <string name="kms_reels_empty">Pas encore de Reels de tes chaînes</string>
+    <string name="kms_chip_downloaded">Téléchargées</string>
 </resources>

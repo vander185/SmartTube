@@ -189,14 +189,17 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         val labels = listOf(
             R.string.kms_chip_all, R.string.kms_chip_reels, R.string.kms_chip_videos, R.string.kms_chip_live,
             R.string.kms_chip_unwatched, R.string.kms_chip_music, R.string.kms_chip_gaming, R.string.kms_chip_news,
-            R.string.kms_chip_sport, R.string.kms_chip_cooking
+            R.string.kms_chip_sport, R.string.kms_chip_cooking, R.string.kms_chip_downloaded
         )
+        // ordre d'affichage : « Téléchargées » juste après « Reels »
+        val order = listOf(0, 1, KMS_CHIP_DOWNLOADED, 2, 3, 4, 5, 6, 7, 8, 9)
         val queries = mapOf(
             5 to R.string.kms_query_music, 6 to R.string.kms_query_gaming, 7 to R.string.kms_query_news,
             8 to R.string.kms_query_sport, 9 to R.string.kms_query_cooking
         )
         val d = resources.displayMetrics.density
-        labels.forEachIndexed { i, res ->
+        order.forEach { i ->
+            val res = labels[i]
             val chip = TextView(requireContext()).apply {
                 text = getString(res)
                 textSize = 14f
@@ -204,16 +207,19 @@ class FeedFragment : BaseStateFragment<FeedState>() {
                 setTextColor(androidx.core.content.ContextCompat.getColorStateList(context, R.color.kms_chip_text))
                 setBackgroundResource(R.drawable.kms_chip_bg)
                 setPadding((14 * d).toInt(), (7 * d).toInt(), (14 * d).toInt(), (7 * d).toInt())
+                tag = i
                 isSelected = i == kmsChip
                 isClickable = true
                 isFocusable = true
                 setOnClickListener {
                     val q = queries[i]
-                    if (q != null) {
+                    if (i == KMS_CHIP_DOWNLOADED) {
+                        NavigationHelper.openDownloads(requireActivity())
+                    } else if (q != null) {
                         NavigationHelper.openSearchFragment(fm, org.schabi.newpipe.util.ServiceHelper.getSelectedServiceId(context), getString(q))
                     } else {
                         kmsChip = i
-                        kmsChipViews.forEachIndexed { j, v -> v.isSelected = j == i }
+                        kmsChipViews.forEach { v -> v.isSelected = v.tag == i }
                         kmsApplyFilter()
                     }
                 }
@@ -817,6 +823,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
     }
 
     companion object {
+        private const val KMS_CHIP_DOWNLOADED = 10 // KMS : ouvre la liste des vidéos téléchargées
         const val KEY_GROUP_ID = "ARG_GROUP_ID"
         const val KEY_GROUP_NAME = "ARG_GROUP_NAME"
 

@@ -48,3 +48,7 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
   passe tout seul en plein écran dès qu'il est lu, et le suivant aussi ; Retour revient directement à la liste
   (`VideoDetailFragment.kmsReelFullscreenIfNeeded`, `KmsReelsLoader.isReel`). Sauvegarde d'avant : branche
   `sauvegarde-mobile-2026-12-22-avant-reels-plein-ecran`.
+- **Téléchargement** (22/12/2026, demande d'Ahmed) : bouton « Télécharger » dans le lecteur, donc aussi en plein écran et
+  dans les Reels (`kmsDownloadButton`, `MainPlayerUi.kmsOpenDownloadDialog`) ; bouton « Téléchargées » dans le menu
+  horizontal, qui ouvre la liste des téléchargements (`FeedFragment.kmsSetupChips`). Sauvegarde d'avant : branche
+  `sauvegarde-mobile-2026-12-22-avant-telechargement`.

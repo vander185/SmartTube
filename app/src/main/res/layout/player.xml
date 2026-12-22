@@ -258,6 +258,22 @@
                         app:tint="@color/white"
                         tools:ignore="RtlHardcoded" />
 
+                    <!-- KMS : télécharger la vidéo sans quitter le plein écran -->
+                    <androidx.appcompat.widget.AppCompatImageButton
+                        android:id="@+id/kmsDownloadButton"
+                        android:layout_width="35dp"
+                        android:layout_height="35dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="@string/controls_download_desc"
+                        android:focusable="true"
+                        android:padding="5dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_file_download"
+                        android:visibility="gone"
+                        app:tint="@color/white" />
+
                     <androidx.appcompat.widget.AppCompatImageButton
                         android:id="@+id/moreOptionsButton"
                         android:layout_width="wrap_content"

@@ -49,6 +49,10 @@ import com.google.android.exoplayer2.video.VideoSize;
 
 import org.schabi.newpipe.R;
 import org.schabi.newpipe.databinding.PlayerBinding;
+import org.schabi.newpipe.download.DownloadDialog;
+import org.schabi.newpipe.error.ErrorInfo;
+import org.schabi.newpipe.error.ErrorUtil;
+import org.schabi.newpipe.error.UserAction;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
 import org.schabi.newpipe.extractor.stream.StreamSegment;
 import org.schabi.newpipe.fragments.OnScrollBelowItemsListener;
@@ -73,6 +77,8 @@ import org.schabi.newpipe.player.playqueue.PlayQueueItemHolder;
 import org.schabi.newpipe.player.playqueue.PlayQueueItemTouchCallback;
 import org.schabi.newpipe.util.DeviceUtils;
 import org.schabi.newpipe.util.NavigationHelper;
+import org.schabi.newpipe.util.PermissionHelper;
+import org.schabi.newpipe.util.StreamTypeUtil;
 import org.schabi.newpipe.util.external_communication.KoreUtils;
 import org.schabi.newpipe.util.external_communication.ShareUtils;
 
@@ -170,6 +176,7 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
         }));
         binding.queueButton.setOnClickListener(v -> onQueueClicked());
         binding.segmentsButton.setOnClickListener(v -> onSegmentsClicked());
+        binding.kmsDownloadButton.setOnClickListener(v -> kmsOpenDownloadDialog());
 
         binding.addToPlaylistButton.setOnClickListener(v ->
                 getParentActivity().map(FragmentActivity::getSupportFragmentManager)
@@ -221,6 +228,7 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
 
         binding.queueButton.setOnClickListener(null);
         binding.segmentsButton.setOnClickListener(null);
+        binding.kmsDownloadButton.setOnClickListener(null);
         binding.addToPlaylistButton.setOnClickListener(null);
 
         context.getContentResolver().unregisterContentObserver(settingsContentObserver);
@@ -473,6 +481,32 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
         binding.queueButton.setAlpha(showQueue ? 1.0f : 0.0f);
         binding.segmentsButton.setVisibility(showSegment ? View.VISIBLE : View.GONE);
         binding.segmentsButton.setAlpha(showSegment ? 1.0f : 0.0f);
+
+        // KMS : bouton « Télécharger » dans le lecteur (sauf pour les directs)
+        final boolean showDownload = player.getCurrentStreamInfo()
+                .map(info -> !StreamTypeUtil.isLiveStream(info.getStreamType()))
+                .orElse(false);
+        binding.kmsDownloadButton.setVisibility(showDownload ? View.VISIBLE : View.GONE);
+    }
+
+    /** KMS : ouvre la fenêtre de téléchargement de la vidéo en cours, même en plein écran. */
+    private void kmsOpenDownloadDialog() {
+        getParentActivity().ifPresent(activity ->
+                player.getCurrentStreamInfo().ifPresent(info -> {
+                    if (!PermissionHelper.checkStoragePermissions(activity,
+                            PermissionHelper.DOWNLOAD_DIALOG_REQUEST_CODE)) {
+                        return;
+                    }
+                    player.pause();
+                    try {
+                        new DownloadDialog(activity, info)
+                                .show(activity.getSupportFragmentManager(), "downloadDialog");
+                    } catch (final Exception e) {
+                        ErrorUtil.showSnackbar(activity, new ErrorInfo(e,
+                                UserAction.DOWNLOAD_OPEN_DIALOG,
+                                "Showing download dialog", info));
+                    }
+                }));
     }
 
     @Override
