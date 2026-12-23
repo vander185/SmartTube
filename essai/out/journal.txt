@@ -1,0 +1,96 @@
+tap OK
+ABSENT NON
+tap Afficher les infos
+tap TOUJOURS
+tap S'abonner
+ABSENT Afficher les infos
+tap S'abonner
+ABSENT Afficher les infos
+tap S'abonner
+1 chaine
+tap NON
+2 accueil
+3 accueil2
+-- serveur : HLS ok, coupure 1 Mo 1
+== 1. REEL, YouTube coupe a 1 Mo
+reels visibles 3
+  +2s (('BUFFERING', '0'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  +4s (('PLAYING', '0'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  +6s (('PLAYING', '0'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+4 reel
+5 touche_ailleurs
+touche ailleurs (doit continuer) -> (('PLAYING', '0'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+touche bouton (doit etre en pause) -> (('PLAYING', '0'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+6 pause
+bouton []
+7 glisse
+  apres glisse haut (titre suivant) -> (('PLAYING', '107'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  apres glisse haut (titre suivant) -> (('PLAYING', '107'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  apres glisse haut (titre suivant) -> (('PLAYING', '107'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+8 suivant
+petit glisse (meme) -> (('PLAYING', '107'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+glisse bas (precedent) -> (('PLAYING', '107'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+9 precedent
+  enchainement +3s (('PLAYING', '107'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +6s (('PLAYING', '107'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +9s (('PLAYING', '97'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +12s (('PLAYING', '97'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +15s (('PLAYING', '97'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +18s (('PLAYING', '97'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +21s (('PLAYING', '97'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +24s (('PLAYING', '97'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +27s (('PLAYING', '97'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +30s (('PLAYING', '97'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +33s (('PLAYING', '51'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +36s (('PLAYING', '51'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +39s (('PLAYING', '51'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +42s (('PLAYING', '51'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +45s (('PLAYING', '51'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +48s (('PLAYING', '51'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +51s (('PLAYING', '51'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +54s (('PLAYING', '51'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +57s (('PLAYING', '148'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  enchainement +60s (('PLAYING', '148'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+10 enchaine
+retour -> (('PLAYING', '148'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+11 retour
+== 2. rouvert : repart de zero ?
+reels visibles 0
+['Affichage en plein écran', "Pour quitter, balayez l'écran du haut vers le bas.", 'OK']
+== 3. 4G
+ABSENT NON
+reels visibles 3
+  +2s (('BUFFERING', '0'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  +4s (('PLAYING', '0'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  +6s (('PLAYING', '0'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  +8s (('PLAYING', '0'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+12 4g
+== 4. VIDEO + arriere-plan
+ABSENT Afficher les infos
+(('PLAYING', '267'), 'Essai V1, Essai, null', 'mCurrentRotation=ROTATION_0')
+13 video
+arriere-plan (('PLAYING', '267'), 'Essai V1, Essai, null', 'mCurrentRotation=ROTATION_0')
+arriere-plan +4 (('PLAYING', '267'), 'Essai V1, Essai, null', 'mCurrentRotation=ROTATION_0')
+retour (('PLAYING', '267'), 'Essai V1, Essai, null', 'mCurrentRotation=ROTATION_0')
+14 retour_video
+qualite 720p
+15 menu_qualite
+ABSENT 360p
+ABSENT MPEG-4 360p
+16 360p
+apres 360p (('STOPPED', '24017'), 'Essai V1, Essai, null', 'mCurrentRotation=ROTATION_0')
+-- serveur : HLS non, coupure 1 Mo 0
+== 5. HLS en panne -> retour au fichier classique
+ABSENT NON
+reels visibles 3
+  +2s (('BUFFERING', '0'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  +4s (('PLAYING', '0'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  +6s (('PLAYING', '0'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  +8s (('PLAYING', '0'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  +10s (('PLAYING', '0'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+  +12s (('PLAYING', '0'), 'Essai V2, Essai, null', 'mCurrentRotation=ROTATION_0')
+17 classique
+-- serveur : HLS non, coupure 1 Mo 1
+== 6. ancien fonctionnement : HLS absent + coupure
+reels visibles 0
+['Affichage en plein écran', "Pour quitter, balayez l'écran du haut vers le bas.", 'OK']
