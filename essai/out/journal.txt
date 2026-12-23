@@ -1,0 +1,109 @@
+tap OK
+ABSENT NON
+tap Afficher les infos
+tap TOUJOURS
+tap S'abonner
+ABSENT Afficher les infos
+tap S'abonner
+ABSENT Afficher les infos
+tap S'abonner
+1 chaine
+tap NON
+2 accueil
+3 accueil2
+-- serveur : HLS ok, coupure 1 Mo 1
+== 1. REEL, YouTube coupe a 1 Mo
+reels visibles 3
+  +2s ('PLAYING', '0.5s', '_ZUqEla8nko V2, Essa')
+  +4s ('PLAYING', '2.5s', '_ZUqEla8nko V2, Essa')
+  +6s ('PLAYING', '4.5s', '_ZUqEla8nko V2, Essa')
+4 reel
+5 touche_ailleurs
+touche ailleurs (doit continuer) -> ('PLAYING', '6.6s', '_ZUqEla8nko V2, Essa')
+touche bouton (doit etre en pause) -> ('PAUSED', '12.1s', '_ZUqEla8nko V2, Essa')
+6 pause
+bouton [446, 1143, 633, 1301]
+touche juste sous le bouton (doit relire) -> ('PLAYING', '13.3s', '_ZUqEla8nko V2, Essa')
+7 glisse
+  apres glisse haut (titre suivant) -> ('PLAYING', '2.4s', '685V77JiHCg V2, Essa')
+  apres glisse haut (titre suivant) -> ('PLAYING', '4.4s', '685V77JiHCg V2, Essa')
+  apres glisse haut (titre suivant) -> ('PLAYING', '6.4s', '685V77JiHCg V2, Essa')
+8 suivant
+petit glisse (meme) -> ('PLAYING', '8.6s', '685V77JiHCg V2, Essa')
+glisse bas (precedent) -> ('PLAYING', '15.9s', '_ZUqEla8nko V2, Essa')
+9 precedent
+  enchainement +3s ('PLAYING', '19.3s', '_ZUqEla8nko V2, Essa')
+  enchainement +6s ('PLAYING', '22.3s', '_ZUqEla8nko V2, Essa')
+  enchainement +9s ('PLAYING', '1.0s', '685V77JiHCg V2, Essa')
+  enchainement +12s ('PLAYING', '4.0s', '685V77JiHCg V2, Essa')
+  enchainement +15s ('PLAYING', '7.1s', '685V77JiHCg V2, Essa')
+  enchainement +18s ('PLAYING', '10.1s', '685V77JiHCg V2, Essa')
+  enchainement +21s ('PLAYING', '13.1s', '685V77JiHCg V2, Essa')
+  enchainement +24s ('PLAYING', '16.1s', '685V77JiHCg V2, Essa')
+  enchainement +27s ('PLAYING', '19.1s', '685V77JiHCg V2, Essa')
+  enchainement +30s ('PLAYING', '22.2s', '685V77JiHCg V2, Essa')
+  enchainement +33s ('PLAYING', '1.2s', 'FcVn_x53ujo V2, Essa')
+  enchainement +36s ('PLAYING', '4.2s', 'FcVn_x53ujo V2, Essa')
+  enchainement +39s ('PLAYING', '7.2s', 'FcVn_x53ujo V2, Essa')
+  enchainement +42s ('PLAYING', '10.2s', 'FcVn_x53ujo V2, Essa')
+  enchainement +45s ('PLAYING', '13.3s', 'FcVn_x53ujo V2, Essa')
+  enchainement +48s ('PLAYING', '16.3s', 'FcVn_x53ujo V2, Essa')
+  enchainement +51s ('PLAYING', '19.3s', 'FcVn_x53ujo V2, Essa')
+  enchainement +54s ('PLAYING', '22.3s', 'FcVn_x53ujo V2, Essa')
+  enchainement +57s ('PLAYING', '1.3s', 'eWpr7qU8hJs V2, Essa')
+  enchainement +60s ('PLAYING', '4.4s', 'eWpr7qU8hJs V2, Essa')
+10 enchaine
+retour -> ('ERROR', '0.0s', 'null, null, null')
+11 retour
+== 2. rouvert : repart de zero ?
+reels visibles 3
+  +2s ('ERROR', '0.0s', 'null, null, null')
+  +4s ('ERROR', '0.0s', 'null, null, null')
+== 3. 4G
+ABSENT NON
+reels visibles 3
+  +2s ('PLAYING', '0.4s', '685V77JiHCg V2, Essa')
+  +4s ('PLAYING', '2.5s', '685V77JiHCg V2, Essa')
+  +6s ('PLAYING', '4.5s', '685V77JiHCg V2, Essa')
+  +8s ('PLAYING', '6.5s', '685V77JiHCg V2, Essa')
+12 4g
+== 4. VIDEO + arriere-plan
+ABSENT Afficher les infos
+('PLAYING', '10.5s', 'aqz-KE-bpKQ V1, Essa')
+13 video
+arriere-plan ('PLAYING', '14.9s', 'aqz-KE-bpKQ V1, Essa')
+arriere-plan +4 ('PLAYING', '18.9s', 'aqz-KE-bpKQ V1, Essa')
+retour ('PLAYING', '22.9s', 'aqz-KE-bpKQ V1, Essa')
+14 retour_video
+qualite 720p
+15 menu_qualite
+['Lecture vidéo, durée :', 'Lire', '00:24', '00:24', 'aqz-KE-bpKQ V1', "Miniature de l'avatar de la chaine", 'Essai', 'J’aime', 'Je n’aime pas', 'Désactivés', 'Ajouter à', 'Arrière-plan']
+ABSENT 360p
+ABSENT MPEG-4 360p
+16 360p
+apres 360p ('STOPPED', '24.0s', 'aqz-KE-bpKQ V1, Essa')
+-- serveur : HLS non, coupure 1 Mo 0
+== 5. HLS en panne -> retour au fichier classique
+ABSENT NON
+reels visibles 3
+  +2s ('BUFFERING', '0.0s', '_ZUqEla8nko V2, Essa')
+  +4s ('BUFFERING', '0.0s', '_ZUqEla8nko V2, Essa')
+  +6s ('PLAYING', '2.1s', '_ZUqEla8nko V2, Essa')
+  +8s ('PLAYING', '4.1s', '_ZUqEla8nko V2, Essa')
+  +10s ('PLAYING', '6.1s', '_ZUqEla8nko V2, Essa')
+  +12s ('PLAYING', '8.1s', '_ZUqEla8nko V2, Essa')
+17 classique
+-- serveur : HLS non, coupure 1 Mo 1
+== 6. ancien fonctionnement : HLS absent + coupure
+reels visibles 3
+  +2s ('ERROR', '0.0s', '685V77JiHCg V2, Essa')
+  +4s ('BUFFERING', '0.0s', '685V77JiHCg V2, Essa')
+  +6s ('PLAYING', '2.0s', '685V77JiHCg V2, Essa')
+  +8s ('PLAYING', '4.1s', '685V77JiHCg V2, Essa')
+  +10s ('PLAYING', '6.1s', '685V77JiHCg V2, Essa')
+  +12s ('PLAYING', '8.2s', '685V77JiHCg V2, Essa')
+  +14s ('BUFFERING', '8.0s', '685V77JiHCg V2, Essa')
+  +16s ('BUFFERING', '8.0s', '685V77JiHCg V2, Essa')
+  +18s ('PLAYING', '1.6s', '685V77JiHCg V2, Essa')
+  +20s ('PLAYING', '3.7s', '685V77JiHCg V2, Essa')
+18 coupe
