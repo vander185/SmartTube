@@ -10,13 +10,13 @@ def ouvre(k=0,sec=8):
     for i in range(sec//2): time.sleep(2); print('  +%ds'%((i+1)*2),st())
     return True
 def quitte(): sh('input keyevent 4'); time.sleep(3)
-mode('ok','1'); print('== A. ouvrir')
+print('taille choisie: 360p attendu en E'); mode('ok','1'); print('== A. ouvrir')
 ouvre(0,4); quitte(); print('retour',st()); shot('retour')
 print('== B. rouvrir le meme'); ouvre(0,12); shot('rouvert'); quitte()
 print('== C. ouvrir un autre'); ouvre(1,8); shot('autre'); quitte()
-print('== D. encore le premier'); ouvre(0,8); shot('encore')
-print('== E. qualite'); sh('input tap 300 500'); time.sleep(.8); q=ids('qualityTextView'); print('qualite',q and q[0].get('text'))
+print('== D. encore le premier'); ouvre(0,4); shot('encore')
+print('== E. qualite'); sh('input tap 300 500'); time.sleep(.9); sh('input tap 540 1240'); time.sleep(1.5); print('pause',st()); q=ids('qualityTextView'); print('qualite',q and q[0].get('text'))
 if q:
     x=box(q[0]); sh(f'input tap {(x[0]+x[2])//2} {(x[1]+x[3])//2}'); time.sleep(1); print(txt()[:12]); tap('MPEG-4 360p',4) or tap('360p',4); shot('360p'); print('apres 360p',st())
-sh('input tap 200 1700'); time.sleep(.2); sh('input tap 200 1700'); time.sleep(2); print('double toucher gauche',st())
+sh('input tap 200 1500 & input tap 200 1500'); time.sleep(2); print('double toucher gauche',st())
 quitte()
