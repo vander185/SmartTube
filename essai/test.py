@@ -1,5 +1,3 @@
-# relance
-# essai du 22/12 : suggestions, grands Reels
 import subprocess,time,re,os
 import xml.etree.ElementTree as ET
 P='com.mediashield.tube'; n=0; os.makedirs('essai/out',exist_ok=True)
@@ -7,41 +5,37 @@ def sh(c,t=90):
     try: r=subprocess.run(['adb','shell',c],capture_output=True,text=True,timeout=t); return r.stdout+r.stderr
     except Exception as e: return 'ERR '+str(e)
 def shot(name,w=0):
-    global n; n+=1; time.sleep(w); open(f'essai/out/{n:02d}_{name}.png','wb').write(subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout); print(n,name)
+    global n; n+=1; time.sleep(w); f=f'essai/out/{n:02d}_{name}.png'; open(f,'wb').write(subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout); subprocess.run(['ffmpeg','-loglevel','error','-y','-i',f,'-vf','scale=360:-2',f[:-3]+'jpg']); os.remove(f); print(n,name)
 def nodes():
     for _ in range(3):
         sh('uiautomator dump /sdcard/u.xml'); x=sh('cat /sdcard/u.xml')
         try: return list(ET.fromstring(x[x.index('<?xml'):]).iter('node'))
         except Exception: time.sleep(1)
     return []
+def box(e): return list(map(int,re.findall(r'\d+',e.get('bounds'))))
 def tap(t,wait=3):
     for e in nodes():
-        if t in (e.get('text'),e.get('content-desc')):
-            a,b,c,d=map(int,re.findall(r'\d+',e.get('bounds'))); sh(f'input tap {(a+c)//2} {(b+d)//2}'); time.sleep(wait); print('tap',t); return True
+        if t.lower() in ((e.get('text') or '').lower(),(e.get('content-desc') or '').lower()):
+            a,b,c,d=box(e); sh(f'input tap {(a+c)//2} {(b+d)//2}'); time.sleep(wait); print('tap',t); return True
     print('ABSENT',t); return False
-def long(t,wait=2):
-    for e in nodes():
-        if t in (e.get('text'),e.get('content-desc')):
-            a,b,c,d=map(int,re.findall(r'\d+',e.get('bounds'))); x,y=(a+c)//2,(b+d)//2; sh(f'input swipe {x} {y} {x} {y} 1200'); time.sleep(wait); print('long',t); return True
-    print('ABSENT long',t); return False
-def has(t):
-    r=any(t in (e.get('text') or '') for e in nodes()); print('voit',t,r); return r
-def typ(t): sh(f"input text '{t}'"); time.sleep(1); tap('OK',3)
+def ids(i): return [e for e in nodes() if (e.get('resource-id') or '').endswith('/'+i)]
+def txt(): return [(e.get('text') or e.get('content-desc')) for e in nodes() if e.get('text') or e.get('content-desc')]
+def st():
+    d=sh('dumpsys media_session'); i=d.find(P); d=d[i:] if i>=0 else ''
+    m=re.search(r'state=PlaybackState \{state=(\w+)(?:\(\d+\))?, position=(\d+)',d); t=re.search(r'description=([^\n]{0,60})',d); v=re.search(r'mCurrentRotation=(\w+)|rotation=(\d)',sh('dumpsys window displays')); 
+    return (m.groups() if m else None, t and t[1], v and v[0])
 def main(): sh(f'am start -n {P}/org.schabi.newpipe.MainActivity')
 sh('settings put global hide_error_dialogs 1'); subprocess.run(['adb','shell','setprop persist.sys.locale fr-FR; stop; sleep 3; start'],timeout=90); time.sleep(30)
 for _ in range(40):
     if sh('getprop sys.boot_completed').strip()=='1': break
     time.sleep(3)
-time.sleep(10); sh('input keyevent 82'); sh(f'pm grant {P} android.permission.POST_NOTIFICATIONS')
-main(); time.sleep(20); tap('OK'); sh(f'am force-stop {P}'); time.sleep(2)
-
-
-
-main(); time.sleep(12); tap('NON'); 
-def tous(): return [(e.get('text') or e.get('content-desc')) for e in nodes() if e.get('text') or e.get('content-desc')]
-if not (tap('Ouvrir le tiroir') or tap('Ouvrir le menu')): print(tous()); sh('input tap 70 200'); time.sleep(3)
-shot('menu',1); print(tous())
-if not (tap('À propos') or tap('À propos et FAQ') or tap('A propos')): sh('input swipe 300 1800 300 700 300'); time.sleep(2); tap('À propos') or tap('À propos et FAQ')
-shot('apropos',2); print(tous())
-tap('Écrire un e-mail',4); shot('mail',1); print(sh('dumpsys activity activities | grep -m3 -i resumed'), tous()[:12]); print(sh('logcat -d | grep -iE "Failed to share|mailto" | tail -5'))
+time.sleep(10); sh('input keyevent 82'); sh(f'pm grant {P} android.permission.POST_NOTIFICATIONS'); sh('settings put system accelerometer_rotation 0')
+main(); time.sleep(20); tap('OK'); tap('NON')
+for c in ('@zachking','@MrBeast'):
+    sh(f'am start -a android.intent.action.VIEW -d https://www.youtube.com/{c} {P}'); time.sleep(14)
+    if not tap("S'abonner"): print(txt()[:30])
+    shot('chaine')
+sh(f'am force-stop {P}'); main(); time.sleep(15); shot('accueil'); sh('input swipe 540 900 540 1900 300'); time.sleep(45); shot('accueil2')
+exec(open('essai/suite.py').read())
 open('essai/out/crash.txt','w').write(sh('logcat -d -b crash')[-9000:])
+open('essai/out/log.txt','w').write(sh('logcat -d | grep -iE "newpipe|mediashield|ExoPlayer|PlaybackException" | tail -150')[-30000:])

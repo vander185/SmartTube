@@ -115,7 +115,7 @@
     <string name="read_full_license">Lire la licence</string>
     <string name="contribution_title">Contribuer</string>
     <string name="charset_letters_and_digits">Lettres et chiffres</string>
-    <string name="title_activity_about">À propos de NewPipe</string>
+    <string name="title_activity_about">À propos de KMS Tube</string>
     <string name="copyright" formatted="true">© %1$s par %2$s sous %3$s</string>
     <string name="contribution_encouragement">Que vous ayez des idées concernant la traduction, des modifications de conception, le nettoyage du code ou des modifications techniques importantes, votre aide est toujours la bienvenue. Plus on y met du nôtre, meilleurs sont les résultats !</string>
     <string name="subscription_change_failed">Impossible de modifier l’abonnement</string>
