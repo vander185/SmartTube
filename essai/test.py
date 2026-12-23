@@ -5,7 +5,11 @@ def sh(c,t=90):
     try: r=subprocess.run(['adb','shell',c],capture_output=True,text=True,timeout=t); return r.stdout+r.stderr
     except Exception as e: return 'ERR '+str(e)
 def shot(name,w=0):
-    global n; n+=1; time.sleep(w); f=f'{O}{n:02d}_{name}.png'; open(f,'wb').write(subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout); subprocess.run(['ffmpeg','-loglevel','error','-y','-i',f,'-vf','scale=360:-2',f[:-3]+'jpg']); os.remove(f); print(n,name)
+    global n; n+=1; time.sleep(w); f=f'{O}{n:02d}_{name}.png'; open(f,'wb').write(subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout); mini(f); os.remove(f); print(n,name)
+def mini(f):
+    from PIL import Image
+    try: i=Image.open(f).convert('RGB'); i.thumbnail((400,900)); i.save(f[:-3]+'jpg',quality=70)
+    except Exception as e: print('image',e)
 def nodes():
     for _ in range(3):
         sh('uiautomator dump /sdcard/u.xml'); x=sh('cat /sdcard/u.xml')

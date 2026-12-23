@@ -75,6 +75,12 @@ public class AudioPlaybackResolver implements PlaybackResolver {
             }
         }
 
+        // KMS : HLS d'abord, car YouTube coupe les fichiers classiques au bout de quelques secondes
+        final MediaSource hlsSource = KmsHls.audioSource(dataSource, info, tag);
+        if (hlsSource != null) {
+            return hlsSource;
+        }
+
         try {
             return PlaybackResolver.buildMediaSource(
                     dataSource, stream, info, PlaybackResolver.cacheKeyOf(info, stream), tag);

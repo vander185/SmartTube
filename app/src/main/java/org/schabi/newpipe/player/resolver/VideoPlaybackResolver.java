@@ -101,7 +101,13 @@ public class VideoPlaybackResolver implements PlaybackResolver {
                 .map(MediaItemTag.AudioTrack::getSelectedAudioStream)
                 .orElse(null);
 
-        if (video != null) {
+        // KMS : HLS d'abord, car YouTube coupe les fichiers classiques au bout de quelques secondes
+        final MediaSource hlsSource = KmsHls.videoSource(dataSource, info, video, tag);
+        if (hlsSource != null) {
+            mediaSources.add(hlsSource);
+        }
+
+        if (hlsSource == null && video != null) {
             try {
                 final MediaSource streamSource = PlaybackResolver.buildMediaSource(
                         dataSource, video, info, PlaybackResolver.cacheKeyOf(info, video), tag);
@@ -114,7 +120,10 @@ public class VideoPlaybackResolver implements PlaybackResolver {
 
         // Use the audio stream if there is no video stream, or
         // merge with audio stream in case if video does not contain audio
-        if (audio != null && (video == null || video.isVideoOnly() || audioTrack != null)) {
+        if (hlsSource != null) {
+            // image et son sont dans la même source, et l'image peut être coupée en arrière-plan
+            streamSourceType = SourceType.VIDEO_WITH_SEPARATED_AUDIO;
+        } else if (audio != null && (video == null || video.isVideoOnly() || audioTrack != null)) {
             try {
                 final MediaSource audioSource = PlaybackResolver.buildMediaSource(
                         dataSource, audio, info, PlaybackResolver.cacheKeyOf(info, audio), tag);
