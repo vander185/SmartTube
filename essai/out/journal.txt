@@ -1,0 +1,90 @@
+tap OK
+ABSENT NON
+tap Afficher les infos
+tap TOUJOURS
+ABSENT S'abonner
+['Revenir en haut de la page', 'Partager', "Plus d'options", 'Contenu indisponible', 'SIGNALER', 'RÉESSAYER', 'OUVRIR DANS LE NAVIGATEUR']
+ABSENT Afficher les infos
+tap S'abonner
+ABSENT Afficher les infos
+tap S'abonner
+ABSENT Afficher les infos
+tap S'abonner
+1 chaine
+tap NON
+2 accueil
+3 accueil2
+== base : types [('LIVE_STREAM', 22), ('VIDEO_STREAM', 51)]
+== ancien ordre
+   ('LIVE_STREAM', 'Lofi Girl', 'christmas lofi radio 🎄 cozy ambience to relax to')
+   ('LIVE_STREAM', 'Lofi Girl', '24/7 halloween ambience 🎃 spooky lofi to get chills to')
+   ('LIVE_STREAM', 'Lofi Girl', 'lofi house radio 🌅  lounge music to vibe/chill to')
+   ('LIVE_STREAM', 'Lofi Girl', 'lofi hip hop radio 📚 beats to relax/study to')
+   ('LIVE_STREAM', 'Lofi Girl', 'summer lofi radio ☀️ music to put you in a better mood')
+   ('LIVE_STREAM', 'Lofi Girl', 'sleep lofi radio 🌌 relaxing music to sleep/dream to')
+   ('LIVE_STREAM', 'Lofi Girl', 'synth ambient radio 🌌 deep space music to sleep to')
+   ('LIVE_STREAM', 'Lofi Girl', 'Study With Me 📚 Pomodoro')
+historique [(3,)]
+4 tous0
+5 tous1
+6 tous2
+== tous
+   ('kms_reels_title', 'Reels')
+   ('Duration', '06:24')
+   ('VideoTitle', "Anthropic's best model now comes with a very long naughty list...")
+   ('Uploader', 'Fireship')
+   ('AdditionalDetails', '1,7\xa0M vues • il y a 1 jour')
+   ('Duration', '05:19')
+   ('VideoTitle', 'Did Anthropic just kill Rust?')
+   ('AdditionalDetails', '1,7\xa0M vues • il y a 2 jours')
+   ('Duration', '06:46')
+   ('VideoTitle', "Anthropic's Best Model Has a Naughty List  Trip It and You Get an Older Model")
+   ('Uploader', 'TheBitsLore')
+   ('AdditionalDetails', 'Suggestion • 1 vue • il y a 9 heures')
+   ('Duration', '06:06')
+   ('VideoTitle', 'Computers have 11 years left to learn how to count...')
+   ('AdditionalDetails', '2,2\xa0M vues • il y a 5 jours')
+   ('Duration', '05:36')
+   ('VideoTitle', "Jensen's worst month just got even worse...")
+   ('Uploader', 'Fireship')
+   ('AdditionalDetails', '1,8\xa0M vues • il y a 1 semaine')
+   ('Duration', '23:06')
+   ('VideoTitle', 'I Recreated Video Games in Real Life')
+   ('Uploader', 'MrBeast')
+   ('AdditionalDetails', '68\xa0M vues • il y a 1 semaine')
+   ('Duration', '25:38')
+   ('VideoTitle', 'FlighReacts To MrBeast I Recreated Video Games in Real Life!')
+   ('Uploader', 'NotYourAverageFlight')
+   ('AdditionalDetails', 'Suggestion • 269\xa0k vues • il y a 6 jours')
+   ('Duration', '05:41')
+   ('VideoTitle', "OpenAI just crashed Anthropic's trillion-dollar party...")
+   ('AdditionalDetails', '2,5\xa0M vues • il y a 1 semaine')
+  directs affiches : 0  durees : 8  suggestions : 2
+chip En direct
+7 direct0
+8 direct1
+== direct
+   ('Duration', 'En direct')
+   ('VideoTitle', 'lofi hip hop radio 📚 beats to relax/study to')
+   ('Uploader', 'Lofi Girl')
+   ('AdditionalDetails', '10\xa0k spectateurs')
+   ('VideoTitle', 'christmas lofi radio 🎄 cozy ambience to relax to')
+   ('AdditionalDetails', '8,3\xa0k spectateurs')
+   ('VideoTitle', '24/7 halloween ambience 🎃 spooky lofi to get chills to')
+   ('AdditionalDetails', '84 spectateurs')
+  directs affiches : 1  durees : 1  suggestions : 0
+chip Vidéos
+9 videos0
+10 videos1
+== videos
+   ('Duration', '06:24')
+   ('VideoTitle', "Anthropic's best model now comes with a very long naughty list...")
+   ('Uploader', 'Fireship')
+   ('AdditionalDetails', '1,7\xa0M vues • il y a 1 jour')
+   ('Duration', '05:19')
+   ('VideoTitle', 'Did Anthropic just kill Rust?')
+   ('AdditionalDetails', '1,7\xa0M vues • il y a 2 jours')
+   ('Duration', '06:06')
+   ('VideoTitle', 'Computers have 11 years left to learn how to count...')
+   ('AdditionalDetails', '2,2\xa0M vues • il y a 5 jours')
+  directs affiches : 0  durees : 3  suggestions : 0
