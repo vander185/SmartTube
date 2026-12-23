@@ -26,9 +26,12 @@ def tap(t,wait=3):
 def ids(i): return [e for e in nodes() if (e.get('resource-id') or '').endswith('/'+i)]
 def txt(): return [(e.get('text') or e.get('content-desc')) for e in nodes() if e.get('text') or e.get('content-desc')]
 def st():
-    d=sh('dumpsys media_session'); i=d.find(P); d=d[i:] if i>=0 else ''
-    m=re.search(r'state=PlaybackState \{state=(\w+)(?:\(\d+\))?, position=(\d+)',d); t=re.search(r'description=([^\n]{0,60})',d); v=re.search(r'mCurrentRotation=(\w+)|rotation=(\d)',sh('dumpsys window displays')); 
-    return (m.groups() if m else None, t and t[1], v and v[0])
+    d=sh('dumpsys media_session; cat /proc/uptime'); i=d.find(P); e=d[i:] if i>=0 else ''
+    m=re.search(r'state=PlaybackState \{state=(\w+)(?:\(\d+\))?, position=(\d+), buffered position=\d+, speed=([\d.]+), updated=(\d+)',e); t=re.search(r'description=([^\n]{0,60})',e)
+    up=float(d.strip().split('\n')[-1].split()[0])*1000
+    if not m: return ('rien',e[:0])
+    x=int(m[2])+(up-int(m[4]) if m[1]=='PLAYING' else 0)
+    return (m[1],'%.1fs'%(x/1000),t and t[1][:20])
 def main(): sh(f'am start -n {P}/org.schabi.newpipe.MainActivity')
 if V=='avant':
     sh('settings put global hide_error_dialogs 1'); subprocess.run(['adb','shell','setprop persist.sys.locale fr-FR; stop; sleep 3; start'],timeout=90); time.sleep(30)
@@ -36,7 +39,7 @@ if V=='avant':
         if sh('getprop sys.boot_completed').strip()=='1': break
         time.sleep(3)
     time.sleep(10); sh('input keyevent 82'); sh(f'pm grant {P} android.permission.POST_NOTIFICATIONS'); sh('settings put system accelerometer_rotation 0')
-sh('logcat -c'); sh(f'pm grant {P} android.permission.POST_NOTIFICATIONS'); sh('settings put system accelerometer_rotation 0'); sh('cmd netpolicy set metered-network AndroidWifi false')
+sh('settings put secure immersive_mode_confirmations confirmed'); sh('logcat -c'); sh(f'pm grant {P} android.permission.POST_NOTIFICATIONS'); sh('settings put system accelerometer_rotation 0'); sh('cmd netpolicy set metered-network AndroidWifi false')
 main(); time.sleep(20); tap('OK'); tap('NON')
 for c in ('UCuAXFkgsw1L7xaCfnd5JJOw','UCX6OQ3DkcsbYNE6H8uQQuVA','UCq8DICunczvLuJJq414110A'):
     sh(f'am start -a android.intent.action.VIEW -d https://www.youtube.com/channel/{c} {P}'); time.sleep(6)

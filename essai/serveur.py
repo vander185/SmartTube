@@ -9,7 +9,7 @@ class H(http.server.BaseHTTPRequestHandler):
     def do_POST(s):
         n=int(s.headers.get('Content-Length') or 0); s.rfile.read(n); s.do_GET()
     def do_GET(s):
-        p=s.path.split('?')[0]
+        p=re.sub(r'^/r\d+/','/',s.path.split('?')[0])
         if p.startswith('/mode/'): _,_,M['hls'],M['coupe']=p.split('/'); L.write(f'MODE {M}\n'); return s.rep(200)
         r=s.headers.get('Range') or ''; f='essai/media'+p; c=0
         if not p.endswith('.mp4') and M['hls']!='ok': L.write(f'404 {p}\n'); return s.rep(404)
