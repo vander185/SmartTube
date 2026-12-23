@@ -178,6 +178,11 @@ public class PlayerDataSource {
         return new HlsMediaSource.Factory(ytHlsCacheDataSourceFactory);
     }
 
+    /** KMS : pour {@link org.schabi.newpipe.player.resolver.KmsHls} */
+    public DataSource.Factory getYoutubeHlsDataSourceFactory() {
+        return ytHlsCacheDataSourceFactory;
+    }
+
     public DashMediaSource.Factory getYoutubeDashMediaSourceFactory() {
         return new DashMediaSource.Factory(
                 getDefaultDashChunkSourceFactory(ytDashCacheDataSourceFactory),

@@ -94,6 +94,7 @@ import org.schabi.newpipe.extractor.stream.StreamInfo;
 import org.schabi.newpipe.extractor.stream.StreamType;
 import org.schabi.newpipe.extractor.stream.VideoStream;
 import org.schabi.newpipe.fragments.detail.VideoDetailFragment;
+import org.schabi.newpipe.local.feed.KmsReelsLoader;
 import org.schabi.newpipe.local.history.HistoryRecordManager;
 import org.schabi.newpipe.player.event.PlayerEventListener;
 import org.schabi.newpipe.player.event.PlayerServiceEventListener;
@@ -111,6 +112,7 @@ import org.schabi.newpipe.player.playqueue.PlayQueue;
 import org.schabi.newpipe.player.playqueue.PlayQueueItem;
 import org.schabi.newpipe.player.playqueue.SinglePlayQueue;
 import org.schabi.newpipe.player.resolver.AudioPlaybackResolver;
+import org.schabi.newpipe.player.resolver.KmsHls;
 import org.schabi.newpipe.player.resolver.VideoPlaybackResolver;
 import org.schabi.newpipe.player.resolver.VideoPlaybackResolver.SourceType;
 import org.schabi.newpipe.player.ui.BackgroundPlayerUi;
@@ -507,6 +509,9 @@ public final class Player implements PlaybackListener, Listener {
 
         } else if (intent.getBooleanExtra(RESUME_PLAYBACK, false)
                 && DependentPreferenceHelper.getResumePlaybackEnabled(context)
+                // KMS : un Reel déjà vu repart du début, pas de l'endroit où on l'avait quitté
+                && !(newQueue.getItem() != null
+                        && KmsReelsLoader.isKnownReel(newQueue.getItem().getUrl()))
                 // !samePlayQueue
                 && (playQueue == null || !playQueue.equalStreamsAndIndex(newQueue))
                 && !newQueue.isEmpty()
@@ -1552,6 +1557,14 @@ public final class Player implements PlaybackListener, Listener {
         Log.e(TAG, "ExoPlayer - onPlayerError() called with:", error);
 
         saveStreamProgressState();
+        // KMS : si la version HLS échoue, on relance au même endroit avec le fichier classique
+        if (error.errorCode != ERROR_CODE_IO_NETWORK_CONNECTION_FAILED
+                && error.errorCode != ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT
+                && getCurrentStreamInfo().map(KmsHls::fallBack).orElse(false)) {
+            setRecovery();
+            reloadPlayQueueManager();
+            return;
+        }
         boolean isCatchableException = false;
 
         switch (error.errorCode) {

@@ -798,6 +798,7 @@ public final class VideoDetailFragment
             player.disablePreloadingOfCurrentTrack();
         }
 
+        kmsJustOpened = true;
         setInitialData(newServiceId, newUrl, newTitle, newQueue);
         startLoading(false, true);
     }
@@ -1067,6 +1068,10 @@ public final class VideoDetailFragment
     @Nullable
     private String kmsFullscreenReelUrl = null;
 
+    // KMS : une vidéo déjà en mémoire se charge avant que le lecteur ait fini de s'ouvrir ; sans
+    // ceci, l'appli le croit encore fermé et ne lance pas la vidéo
+    private boolean kmsJustOpened = false;
+
     private boolean kmsIsReelPlaying() {
         if (!isPlayerAvailable() || !player.videoPlayerSelected()) {
             return false;
@@ -1322,8 +1327,10 @@ public final class VideoDetailFragment
         return autoPlayEnabled
                 && !isExternalPlayerEnabled()
                 && (!isPlayerAvailable() || player.videoPlayerSelected())
-                && bottomSheetState != BottomSheetBehavior.STATE_HIDDEN
-                && PlayerHelper.isAutoplayAllowedByUser(requireContext());
+                && (kmsJustOpened || bottomSheetState != BottomSheetBehavior.STATE_HIDDEN)
+                // KMS : un Reel démarre toujours tout seul, aussi en 4G/5G
+                && (KmsReelsLoader.isKnownReel(url)
+                || PlayerHelper.isAutoplayAllowedByUser(requireContext()));
     }
 
     private void tryAddVideoPlayerView() {
@@ -2322,6 +2329,7 @@ public final class VideoDetailFragment
      * */
     private void cleanUp() {
         // New beginning
+        kmsJustOpened = false;
         stack.clear();
         if (currentWorker != null) {
             currentWorker.dispose();

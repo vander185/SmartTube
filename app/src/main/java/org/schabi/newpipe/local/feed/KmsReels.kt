@@ -19,6 +19,9 @@ import org.schabi.newpipe.R
 import org.schabi.newpipe.extractor.NewPipe
 import org.schabi.newpipe.extractor.channel.tabs.ChannelTabs
 import org.schabi.newpipe.extractor.stream.StreamInfoItem
+import org.schabi.newpipe.player.Player
+import org.schabi.newpipe.player.playqueue.PlayQueue
+import org.schabi.newpipe.player.playqueue.SinglePlayQueue
 import org.schabi.newpipe.util.ExtractorHelper
 import org.schabi.newpipe.util.Localization
 import org.schabi.newpipe.util.image.CoilHelper
@@ -44,6 +47,30 @@ object KmsReelsLoader {
     @JvmStatic
     fun isReel(url: String?, durationSeconds: Long, vertical: Boolean): Boolean =
         isKnownReel(url) || (vertical && durationSeconds in 1..REEL_MAX_SECONDS)
+
+    /** Reels à proposer après le dernier de la liste (Reel ouvert depuis la recherche, fin de la rangée…) */
+    private fun moreFor(queue: PlayQueue): List<StreamInfoItem> {
+        val seen = queue.streams.map { videoId(it.url) }.toSet()
+        return cache.filter { videoId(it.url) !in seen }
+    }
+
+    fun canGoNext(player: Player): Boolean {
+        val queue = player.playQueue ?: return false
+        return queue.index + 1 < queue.size() || moreFor(queue).isNotEmpty()
+    }
+
+    /** Passe au Reel suivant (1) ou précédent (-1) et le lit, même si le Reel quitté était en pause */
+    fun go(player: Player, step: Int) {
+        val queue = player.playQueue ?: return
+        if (step > 0 && queue.index + 1 >= queue.size()) {
+            val more = moreFor(queue)
+            if (more.isEmpty()) return
+            queue.append(SinglePlayQueue(more, 0).streams)
+        }
+        if (queue.index + step < 0) return
+        player.exoPlayer?.playWhenReady = true
+        queue.offsetIndex(step)
+    }
 
     private const val MAX_CHANNELS = 14
     private const val MAX_REELS = 40

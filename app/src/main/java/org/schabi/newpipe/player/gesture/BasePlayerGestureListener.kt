@@ -46,10 +46,14 @@ abstract class BasePlayerGestureListener(
         if (portion === DisplayPortion.LEFT || portion === DisplayPortion.RIGHT) {
             startMultiDoubleTap(event)
         } else if (portion === DisplayPortion.MIDDLE) {
-            player.playPause()
-            if (player.isPlaying) {
-                playerUi.hideControls(0, 0)
-            }
+            onDoubleTapMiddle(event)
+        }
+    }
+
+    protected open fun onDoubleTapMiddle(event: MotionEvent) {
+        player.playPause()
+        if (player.isPlaying) {
+            playerUi.hideControls(0, 0)
         }
     }
 

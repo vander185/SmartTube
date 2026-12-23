@@ -1,5 +1,6 @@
 package org.schabi.newpipe.player.gesture
 
+import android.graphics.Rect
 import android.util.Log
 import android.view.MotionEvent
 import android.view.View
@@ -13,6 +14,7 @@ import org.schabi.newpipe.MainActivity
 import org.schabi.newpipe.R
 import org.schabi.newpipe.ktx.AnimationType
 import org.schabi.newpipe.ktx.animate
+import org.schabi.newpipe.local.feed.KmsReelsLoader
 import org.schabi.newpipe.player.Player
 import org.schabi.newpipe.player.helper.AudioReactor
 import org.schabi.newpipe.player.helper.PlayerHelper
@@ -33,6 +35,11 @@ class MainPlayerGestureListener(
 
     override fun onTouch(v: View, event: MotionEvent): Boolean {
         super.onTouch(v, event)
+        if (reelSwipe &&
+            (event.action == MotionEvent.ACTION_UP || event.action == MotionEvent.ACTION_CANCEL)
+        ) {
+            onReelRelease()
+        }
         if (event.action == MotionEvent.ACTION_UP && isMoving) {
             isMoving = false
             onScrollEnd(event)
@@ -63,18 +70,17 @@ class MainPlayerGestureListener(
         super.onSingleTapConfirmed(e)
 
         if (player.currentState != Player.STATE_BLOCKED) {
-            onSingleTapPlayPause()
+            onSingleTapPlayPause(e)
         }
         return true
     }
 
     /**
-     * KMS : un seul toucher n'importe où sur la vidéo = lecture/pause (les boutons restent utilisables).
-     * En pause, les commandes restent affichées ; en lecture, elles s'affichent puis se cachent.
-     * Le double toucher à gauche/à droite garde son rôle (reculer/avancer de quelques secondes).
+     * KMS : lecture/pause seulement en touchant le bouton (ou juste autour) ; ailleurs, un toucher
+     * affiche ou cache les commandes. Le double toucher à gauche/à droite recule/avance toujours.
      */
-    private fun onSingleTapPlayPause() {
-        if (playerUi.isSomePopupMenuVisible) {
+    private fun onSingleTapPlayPause(e: MotionEvent) {
+        if (playerUi.isSomePopupMenuVisible || !isOnPlayButton(e)) {
             onSingleTap()
             return
         }
@@ -85,6 +91,101 @@ class MainPlayerGestureListener(
         } else {
             playerUi.showControlsThenHide()
         }
+    }
+
+    /** KMS : le bouton lecture/pause est affiché et le doigt est dessus ou tout près */
+    private fun isOnPlayButton(e: MotionEvent): Boolean {
+        val button = binding.playPauseButton
+        if (!playerUi.isControlsVisible || !button.isVisible) {
+            return false
+        }
+        val area = Rect()
+        if (!button.getGlobalVisibleRect(area)) {
+            return false
+        }
+        val origin = Rect()
+        binding.root.getGlobalVisibleRect(origin)
+        val margin = dp(PLAY_BUTTON_MARGIN_DP).toInt()
+        area.offset(-origin.left, -origin.top)
+        area.inset(-margin, -margin)
+        return area.contains(e.x.toInt(), e.y.toInt())
+    }
+
+    override fun onDoubleTapMiddle(event: MotionEvent) {
+        if (isOnPlayButton(event)) {
+            super.onDoubleTapMiddle(event)
+        } else {
+            onSingleTap()
+        }
+    }
+
+    private fun dp(value: Int): Float = value * binding.root.resources.displayMetrics.density
+
+    // -- KMS : glisser vers le haut / le bas = Reel suivant / précédent (comme YouTube) --
+    private var reelSwipe = false
+    private var reelDistance = 0f
+    private var reelLeaving = false
+
+    private fun isReelFullscreen(): Boolean {
+        if (!playerUi.isFullscreen) {
+            return false
+        }
+        if (KmsReelsLoader.isKnownReel(player.playQueue?.item?.url)) {
+            return true
+        }
+        return player.currentStreamInfo
+            .map { KmsReelsLoader.isReel(it.url, it.duration, playerUi.isVerticalVideo) }
+            .orElse(false)
+    }
+
+    private fun onReelScroll(initialEvent: MotionEvent, movingEvent: MotionEvent): Boolean {
+        if (reelLeaving) {
+            return true
+        }
+        val dx = movingEvent.x - initialEvent.x
+        val dy = movingEvent.y - initialEvent.y
+        if (!reelSwipe) {
+            if (abs(dy) <= MOVEMENT_THRESHOLD || abs(dx) > abs(dy)) {
+                return false
+            }
+            reelSwipe = true
+            playerUi.hideControls(0, 0)
+        }
+        reelDistance = dy
+        // l'image suit le doigt ; elle résiste s'il n'y a rien de ce côté
+        val possible = if (dy < 0) KmsReelsLoader.canGoNext(player) else hasPreviousReel()
+        binding.surfaceView.translationY = if (possible) dy else dy / 5
+        return true
+    }
+
+    private fun hasPreviousReel(): Boolean = (player.playQueue?.index ?: 0) > 0
+
+    private fun onReelRelease() {
+        val height = binding.root.height.toFloat()
+        val dy = reelDistance
+        reelSwipe = false
+        reelDistance = 0f
+        val far = abs(dy) > dp(REEL_SWIPE_DP)
+        val next = far && dy < 0 && KmsReelsLoader.canGoNext(player)
+        val previous = far && dy > 0 && hasPreviousReel()
+        if (!next && !previous) {
+            binding.surfaceView.animate().translationY(0f).setDuration(160).start()
+            return
+        }
+        reelLeaving = true
+        binding.surfaceView.animate()
+            .translationY(if (next) -height else height)
+            .setDuration(180)
+            .withEndAction {
+                // l'écran reste noir jusqu'à la première image du nouveau Reel
+                binding.surfaceForeground.animate().cancel()
+                binding.surfaceForeground.alpha = 1f
+                binding.surfaceForeground.isVisible = true
+                binding.surfaceView.translationY = 0f
+                reelLeaving = false
+                KmsReelsLoader.go(player, if (next) 1 else -1)
+            }
+            .start()
     }
 
     private fun onScrollVolume(distanceY: Float) {
@@ -204,6 +305,10 @@ class MainPlayerGestureListener(
             return false
         }
 
+        if (reelSwipe || reelLeaving || isReelFullscreen()) {
+            return onReelScroll(initialEvent, movingEvent)
+        }
+
         val insideThreshold = abs(movingEvent.y - initialEvent.y) <= MOVEMENT_THRESHOLD
         if (
             !isMoving && (insideThreshold || abs(distanceX) > abs(distanceY)) ||
@@ -255,5 +360,7 @@ class MainPlayerGestureListener(
         private val TAG = MainPlayerGestureListener::class.java.simpleName
         private val DEBUG = MainActivity.DEBUG
         private const val MOVEMENT_THRESHOLD = 40
+        private const val PLAY_BUTTON_MARGIN_DP = 24 // KMS
+        private const val REEL_SWIPE_DP = 90 // KMS
     }
 }
