@@ -1,0 +1,110 @@
+tap OK
+ABSENT NON
+tap Afficher les infos
+tap TOUJOURS
+tap S'abonner
+ABSENT Afficher les infos
+tap S'abonner
+ABSENT Afficher les infos
+tap S'abonner
+1 chaine
+tap NON
+2 accueil
+3 accueil2
+== WIFI
+reels visibles 3
+  ouvert +2s (None, None, 'mCurrentRotation=ROTATION_0')
+  ouvert +4s (None, None, 'mCurrentRotation=ROTATION_0')
+  ouvert +6s (None, None, 'mCurrentRotation=ROTATION_0')
+  ouvert +8s (None, None, 'mCurrentRotation=ROTATION_0')
+  ouvert +10s (None, None, 'mCurrentRotation=ROTATION_0')
+4 reel1
+touche hors du bouton -> (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+5 touche_hors
+bouton []
+touche bouton -> (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+6 touche_bouton
+touche juste sous le bouton -> (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+7 glisse_haut
+  apres glisse haut (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  apres glisse haut (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  apres glisse haut (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  apres glisse haut (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+8 reel_suivant
+petit glisse -> (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+glisse bas -> (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+9 reel_precedent
+  suite 0 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+10 suite0
+  suite 3 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 6 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 9 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 12 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 15 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 18 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 21 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 24 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+11 suite8
+  suite 27 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 30 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 33 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 36 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 39 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 42 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 45 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 48 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+12 suite16
+  suite 51 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 54 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 57 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 60 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 63 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 66 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  suite 69 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+13 retour
+retour (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+== REOUVERT
+reels visibles 3
+  ouvert +2s (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  ouvert +4s (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  ouvert +6s (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+  ouvert +8s (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+== RESEAU MOBILE
+AndroidWifi;true
+AndroidWifi;true
+
+ABSENT NON
+reels visibles 3
+  ouvert +2s (None, None, 'mCurrentRotation=ROTATION_0')
+  ouvert +4s (None, None, 'mCurrentRotation=ROTATION_0')
+  ouvert +6s (None, None, 'mCurrentRotation=ROTATION_0')
+  ouvert +8s (None, None, 'mCurrentRotation=ROTATION_0')
+  ouvert +10s (None, None, 'mCurrentRotation=ROTATION_0')
+  ouvert +12s (None, None, 'mCurrentRotation=ROTATION_0')
+  ouvert +14s (None, None, 'mCurrentRotation=ROTATION_0')
+14 mobile
+== VIDEO LONGUE
+ABSENT Afficher les infos
+  video +5s (None, None, 'mCurrentRotation=ROTATION_0')
+  video +10s (None, None, 'mCurrentRotation=ROTATION_0')
+  video +15s (None, None, 'mCurrentRotation=ROTATION_0')
+  video +20s (None, None, 'mCurrentRotation=ROTATION_0')
+15 video
+  video +25s (None, None, 'mCurrentRotation=ROTATION_0')
+  video +30s (None, None, 'mCurrentRotation=ROTATION_0')
+  video +35s (None, None, 'mCurrentRotation=ROTATION_0')
+  video +40s (None, None, 'mCurrentRotation=ROTATION_0')
+  video +45s (None, None, 'mCurrentRotation=ROTATION_0')
+  video +50s (None, None, 'mCurrentRotation=ROTATION_0')
+  video +55s (None, None, 'mCurrentRotation=ROTATION_0')
+  video +60s (None, None, 'mCurrentRotation=ROTATION_0')
+  video +65s (None, None, 'mCurrentRotation=ROTATION_0')
+  video +70s (None, None, 'mCurrentRotation=ROTATION_0')
+16 video
+  video +75s (None, None, 'mCurrentRotation=ROTATION_0')
+  video +80s (None, None, 'mCurrentRotation=ROTATION_0')
+17 commandes
+arriere-plan (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+arriere-plan +6 (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+retour (('NONE', '0'), None, 'mCurrentRotation=ROTATION_0')
+18 retour_video
