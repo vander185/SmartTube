@@ -35,11 +35,15 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
             adb root; sleep 5; adb wait-for-device
+            curl -fsSL -o avant.apk https://github.com/vander185/SmartTube/releases/download/mobile-latest/KMS.apk
+            adb install -r avant.apk
+            python3 essai/test.py avant > essai/journal.txt 2>&1 || true
+            adb uninstall com.mediashield.tube
             adb install -r $(ls app/build/outputs/apk/release/*.apk | head -n 1)
-            python3 essai/test.py > essai/journal.txt 2>&1 || true
+            python3 essai/test.py apres > essai/journal2.txt 2>&1 || true
       - name: Résultats
         if: always()
         run: |
-          mkdir -p essai/out; mv essai/journal.txt essai/out/ 2>/dev/null || true; grep -E "e: |error:|FAILED" -A3 build.log 2>/dev/null | head -60 > essai/out/erreurs.txt || true
+          mkdir -p essai/out; mv essai/journal*.txt essai/out/ 2>/dev/null || true; grep -E "e: |error:|FAILED" -A3 build.log 2>/dev/null | head -60 > essai/out/erreurs.txt || true
           git config user.name kms-build; git config user.email kms-build@users.noreply.github.com
           git add -f essai/out; git commit -qm "Résultats de l'essai" && git push -q

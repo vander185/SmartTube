@@ -1,11 +1,11 @@
 import subprocess,time,re,os
 import xml.etree.ElementTree as ET
-P='com.mediashield.tube'; n=0; os.makedirs('essai/out',exist_ok=True)
+P='com.mediashield.tube'; n=0; import sys; V=sys.argv[1]; O='essai/out/'+V+'_'; os.makedirs('essai/out',exist_ok=True)
 def sh(c,t=90):
     try: r=subprocess.run(['adb','shell',c],capture_output=True,text=True,timeout=t); return r.stdout+r.stderr
     except Exception as e: return 'ERR '+str(e)
 def shot(name,w=0):
-    global n; n+=1; time.sleep(w); f=f'essai/out/{n:02d}_{name}.png'; open(f,'wb').write(subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout); subprocess.run(['ffmpeg','-loglevel','error','-y','-i',f,'-vf','scale=360:-2',f[:-3]+'jpg']); os.remove(f); print(n,name)
+    global n; n+=1; time.sleep(w); f=f'{O}{n:02d}_{name}.png'; open(f,'wb').write(subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout); subprocess.run(['ffmpeg','-loglevel','error','-y','-i',f,'-vf','scale=360:-2',f[:-3]+'jpg']); os.remove(f); print(n,name)
 def nodes():
     for _ in range(3):
         sh('uiautomator dump /sdcard/u.xml'); x=sh('cat /sdcard/u.xml')
@@ -25,17 +25,20 @@ def st():
     m=re.search(r'state=PlaybackState \{state=(\w+)(?:\(\d+\))?, position=(\d+)',d); t=re.search(r'description=([^\n]{0,60})',d); v=re.search(r'mCurrentRotation=(\w+)|rotation=(\d)',sh('dumpsys window displays')); 
     return (m.groups() if m else None, t and t[1], v and v[0])
 def main(): sh(f'am start -n {P}/org.schabi.newpipe.MainActivity')
-sh('settings put global hide_error_dialogs 1'); subprocess.run(['adb','shell','setprop persist.sys.locale fr-FR; stop; sleep 3; start'],timeout=90); time.sleep(30)
-for _ in range(40):
-    if sh('getprop sys.boot_completed').strip()=='1': break
-    time.sleep(3)
-time.sleep(10); sh('input keyevent 82'); sh(f'pm grant {P} android.permission.POST_NOTIFICATIONS'); sh('settings put system accelerometer_rotation 0')
+if V=='avant':
+    sh('settings put global hide_error_dialogs 1'); subprocess.run(['adb','shell','setprop persist.sys.locale fr-FR; stop; sleep 3; start'],timeout=90); time.sleep(30)
+    for _ in range(40):
+        if sh('getprop sys.boot_completed').strip()=='1': break
+        time.sleep(3)
+    time.sleep(10); sh('input keyevent 82'); sh(f'pm grant {P} android.permission.POST_NOTIFICATIONS'); sh('settings put system accelerometer_rotation 0')
+sh('logcat -c'); sh(f'pm grant {P} android.permission.POST_NOTIFICATIONS'); sh('settings put system accelerometer_rotation 0'); sh('cmd netpolicy set metered-network AndroidWifi false')
 main(); time.sleep(20); tap('OK'); tap('NON')
-for c in ('@zachking','@MrBeast'):
-    sh(f'am start -a android.intent.action.VIEW -d https://www.youtube.com/{c} {P}'); time.sleep(14)
+for c in ('UCuAXFkgsw1L7xaCfnd5JJOw','UCX6OQ3DkcsbYNE6H8uQQuVA','UCq8DICunczvLuJJq414110A'):
+    sh(f'am start -a android.intent.action.VIEW -d https://www.youtube.com/channel/{c} {P}'); time.sleep(6)
+    tap('Afficher les infos',1) and tap('TOUJOURS',12); time.sleep(6)
     if not tap("S'abonner"): print(txt()[:30])
-    shot('chaine')
+shot('chaine')
 sh(f'am force-stop {P}'); main(); time.sleep(15); shot('accueil'); sh('input swipe 540 900 540 1900 300'); time.sleep(45); shot('accueil2')
 exec(open('essai/suite.py').read())
-open('essai/out/crash.txt','w').write(sh('logcat -d -b crash')[-9000:])
-open('essai/out/log.txt','w').write(sh('logcat -d | grep -iE "newpipe|mediashield|ExoPlayer|PlaybackException" | tail -150')[-30000:])
+open(O+'crash.txt','w').write(sh('logcat -d -b crash')[-9000:])
+open(O+'log.txt','w').write(sh('logcat -d | grep -iE "newpipe|mediashield|ExoPlayer|PlaybackException" | tail -150')[-30000:])
