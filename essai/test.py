@@ -17,9 +17,10 @@ def nodes():
         except Exception: time.sleep(1)
     return []
 def box(e): return list(map(int,re.findall(r'\d+',e.get('bounds'))))
+def nz(x): return (x or '').lower().replace('\u2019',"'")
 def tap(t,wait=3):
     for e in nodes():
-        if t.lower() in ((e.get('text') or '').lower(),(e.get('content-desc') or '').lower()):
+        if nz(t) in (nz(e.get('text')),nz(e.get('content-desc'))):
             a,b,c,d=box(e); sh(f'input tap {(a+c)//2} {(b+d)//2}'); time.sleep(wait); print('tap',t); return True
     print('ABSENT',t); return False
 def ids(i): return [e for e in nodes() if (e.get('resource-id') or '').endswith('/'+i)]
@@ -42,7 +43,7 @@ for c in ('UCuAXFkgsw1L7xaCfnd5JJOw','UCX6OQ3DkcsbYNE6H8uQQuVA','UCq8DICunczvLuJ
     tap('Afficher les infos',1) and tap('TOUJOURS',12); time.sleep(6)
     if not tap("S'abonner"): print(txt()[:30])
 shot('chaine')
-sh(f'am force-stop {P}'); main(); time.sleep(15); shot('accueil'); sh('input swipe 540 900 540 1900 300'); time.sleep(45); shot('accueil2')
+sh(f'am force-stop {P}'); main(); time.sleep(12); tap('NON'); shot('accueil'); sh('input swipe 540 900 540 1900 300'); time.sleep(45); shot('accueil2')
 exec(open('essai/suite.py').read())
 open(O+'crash.txt','w').write(sh('logcat -d -b crash')[-9000:])
 open(O+'log.txt','w').write(sh('logcat -d | grep -iE "newpipe|mediashield|ExoPlayer|PlaybackException" | tail -150')[-30000:])

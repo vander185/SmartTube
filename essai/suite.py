@@ -23,5 +23,12 @@ if ouvre():
     sh('input keyevent 4'); time.sleep(3); shot('retour'); print('retour',st())
     print('== REOUVERT'); ouvre(0,8); sh('input keyevent 4'); time.sleep(3)
 print('== RESEAU MOBILE'); sh('cmd netpolicy set metered-network AndroidWifi true'); print(sh('cmd netpolicy list wifi-networks')[:300]); time.sleep(3)
-sh(f'am force-stop {P}'); main(); time.sleep(40)
+sh(f'am force-stop {P}'); main(); time.sleep(12); tap('NON'); time.sleep(28)
 if ouvre(1,14): shot('mobile')
+
+sh('cmd netpolicy set metered-network AndroidWifi false'); sh('input keyevent 4'); time.sleep(3)
+print('== VIDEO LONGUE'); sh(f'am start -a android.intent.action.VIEW -d https://www.youtube.com/watch?v=aqz-KE-bpKQ {P}'); time.sleep(6); tap('Afficher les infos',1) and tap('TOUJOURS',4)
+for i in range(16):
+    time.sleep(5); print('  video +%ds'%(i*5+5),st())
+    if i in (3,13): shot('video')
+sh('input tap 300 400'); time.sleep(1); shot('commandes'); sh('input keyevent 3'); time.sleep(8); print('arriere-plan',st()); time.sleep(6); print('arriere-plan +6',st()); main(); time.sleep(6); print('retour',st()); shot('retour_video')
