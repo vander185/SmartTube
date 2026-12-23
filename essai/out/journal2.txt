@@ -1,0 +1,24 @@
+tap OK
+ABSENT NON
+tap Afficher les infos
+tap TOUJOURS
+ABSENT S'abonner
+['Revenir en haut de la page', 'Rick Astley', 'RSS', 'Partager', "Plus d'options", 'Rick Astley', '4,6\xa0M abonnés', 'S’ABONNER', 'Vidéos', 'VIDÉOS', 'Shorts', 'SHORTS', 'Direct', 'DIRECT', 'Albums', 'ALBUMS', 'Playlists', 'PLAYLISTS', 'À propos', 'À PROPOS', 'Arrière-plan', 'Tout lire', 'Flottant', '04:37', 'R', 'Rick Astley - Hold Me In Your Arms (Lyric Video)', 'Rick Astley', '  •  ', '29\xa0k vues • il y a 3 semaines', '03:51']
+ABSENT Afficher les infos
+ABSENT S'abonner
+['Revenir en haut de la page', 'MrBeast', 'RSS', 'Partager', "Plus d'options", 'MrBeast', '532\xa0M abonnés', 'S’ABONNER', 'Vidéos', 'VIDÉOS', 'Shorts', 'SHORTS', 'À propos', 'À PROPOS', 'Arrière-plan', 'Tout lire', 'Flottant', '23:06', 'M', 'I Recreated Video Games in Real Life', 'MrBeast', '  •  ', '67\xa0M vues • il y a 6 jours', '49:40', 'M', 'Drive Around Earth In Lamborghini, Keep It!', 'MrBeast', '  •  ', '150\xa0M vues • il y a 3 semaines']
+ABSENT Afficher les infos
+ABSENT S'abonner
+['Revenir en haut de la page', 'Zach King', 'RSS', 'Partager', "Plus d'options", 'Zach King', '44\xa0M abonnés', 'S’ABONNER', 'Vidéos', 'VIDÉOS', 'Shorts', 'SHORTS', 'Direct', 'DIRECT', 'Playlists', 'PLAYLISTS', 'À propos', 'À PROPOS', 'Arrière-plan', 'Tout lire', 'Flottant', '11:49', 'Z', 'I Recreated 100 Year Old Movie Stunts (it was hard)', 'Zach King', '  •  ', '735\xa0k vues • il y a 1 mois', '10:12', 'Z', "Zach King's Best MAGIC VIDEOS of 2026"]
+1 chaine
+2 accueil
+3 accueil2
+== WIFI
+reels visibles 0
+['Ouvrir le menu', 'KMS Tube', 'Rechercher', 'Rechercher', 'Afficher/Cacher les flux', "Plus d'options", 'Tous', 'Reels', 'Enregistrées', 'Téléchargées', 'Vidéos', 'Dernière mise à jour du flux : —', '¯\\_(ツ)_/¯', 'Aucun contenu', 'Nouveautés', 'Nouveautés', 'Abonnements', 'Abonnements', 'En direct', 'En direct', 'Playlists enregistrées', 'Playlists']
+== RESEAU MOBILE
+AndroidWifi;true
+AndroidWifi;true
+
+reels visibles 0
+['Vérifier les mises à jour', "NewPipe peut automatiquement vérifier la disponibilité de nouvelles versions de temps en temps et vous notifier lorsqu'elles sont disponibles. \nVoulez-vous activer cette vérification ?", 'NON', 'OUI']
