@@ -91,4 +91,8 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
   toucher affiche/cache les commandes (remplace le choix du 14/12) ; glisser haut/bas = Reel suivant/précédent ; un Reel démarre
   toujours seul (aussi en 4G), depuis le début, et aussi quand on le rouvre (`kmsJustOpened`). `MainPlayerGestureListener.kt`,
   `KmsReels.kt`. Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-23-avant-hls`.
+- **Accueil sans directs** (23/12/2026, demande d'Ahmed) : « Tous » montre les Reels, puis les vidéos des abonnements avec une vidéo
+  similaire toutes les 3 vidéos (30 au maximum) ; les directs et les vidéos annoncées n'y sont plus (les directs restent dans
+  « En direct »), et « Non regardées » cache aussi les directs. `FeedFragment.kmsFilter`, `KmsSuggestions.mix`.
+  Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-23-avant-accueil-sans-direct`.
 - **Essais** : branche `essai-kms`, avec un faux serveur vidéo (`essai/serveur.py`) car YouTube bloque les téléphones virtuels.

@@ -262,22 +262,36 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             t == org.schabi.newpipe.extractor.stream.StreamType.AUDIO_LIVE_STREAM
     }
 
-    /** KMS : filtre les vidéos selon le choix du menu horizontal */
+    /** KMS : vidéo ou direct annoncé, pas encore sorti */
+    private fun kmsIsUpcoming(item: StreamItem): Boolean =
+        item.streamWithState.stream.uploadDate?.isAfter(OffsetDateTime.now()) == true
+
+    /**
+     * KMS : filtre les vidéos selon le choix du menu horizontal.
+     * L'accueil (« Tous ») ne montre pas les directs : sans date de publication, ils passaient avant
+     * toutes les vidéos. Ils restent dans « En direct ».
+     */
     private fun kmsFilter(items: List<StreamItem>): List<StreamItem> = when (kmsChip) {
         1 -> emptyList() // Reels : seulement la grille de Reels
         2 -> items.filter { !kmsIsLive(it) }
         3 -> items.filter { kmsIsLive(it) }
-        4 -> items.filter { (it.streamWithState.stateProgressMillis ?: 0L) <= 0L }
-        else -> kmsWithSuggestions(items)
+        4 -> items.filter { !kmsIsLive(it) && (it.streamWithState.stateProgressMillis ?: 0L) <= 0L }
+        else -> kmsWithSuggestions(items.filter { !kmsIsLive(it) && !kmsIsUpcoming(it) })
     }
 
-    /** KMS : « Tous » : de temps en temps, une vidéo proposée sur les sujets regardés */
+    /** KMS : « Tous » : entre les vidéos des abonnements, des vidéos similaires à celles regardées */
     private fun kmsWithSuggestions(items: List<StreamItem>): List<StreamItem> =
         if (groupId == FeedGroupEntity.GROUP_ALL_ID && KmsSuggestions.enabled(requireContext())) {
-            KmsSuggestions.mix(items, KmsSuggestions.current())
+            KmsSuggestions.mix(items, KmsSuggestions.current(), kmsItemVersion())
         } else {
             items
         }
+
+    private fun kmsItemVersion(): StreamItem.ItemVersion = when (getItemViewMode(requireContext())) {
+        ItemViewMode.GRID -> StreamItem.ItemVersion.GRID
+        ItemViewMode.CARD -> StreamItem.ItemVersion.CARD
+        else -> StreamItem.ItemVersion.NORMAL
+    }
 
     /** KMS : cherche de nouvelles suggestions (une fois par heure, ou en tirant pour actualiser) */
     private fun kmsLoadSuggestions(force: Boolean) {
@@ -313,7 +327,8 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         if (!force && kmsReels.hasReels() && KmsReelsLoader.cached() != null) return
         KmsReelsHeaderAdapter.disposeQuietly(kmsReelsTask)
         if (!kmsReels.hasReels()) kmsReels.setLoading()
-        val fromFeed = KmsReelsLoader.channelsFrom(items)
+        // les chaînes qui viennent de publier une vidéo d'abord, celles qui sont en direct après
+        val fromFeed = KmsReelsLoader.channelsFrom(items.sortedBy { kmsIsLive(it) })
         val channels = if (fromFeed.isNotEmpty()) Single.just(fromFeed) else KmsReelsLoader.channelsFromSubscriptions()
         kmsReelsTask = channels
             .flatMap { KmsReelsLoader.load(it, force) }
@@ -599,11 +614,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
 
     @SuppressLint("StringFormatMatches")
     private fun handleLoadedState(loadedState: FeedState.LoadedState) {
-        val itemVersion = when (getItemViewMode(requireContext())) {
-            ItemViewMode.GRID -> StreamItem.ItemVersion.GRID
-            ItemViewMode.CARD -> StreamItem.ItemVersion.CARD
-            else -> StreamItem.ItemVersion.NORMAL
-        }
+        val itemVersion = kmsItemVersion()
         loadedState.items.forEach { it.itemVersion = itemVersion }
 
         // This need to be saved in a variable as the update occurs async
