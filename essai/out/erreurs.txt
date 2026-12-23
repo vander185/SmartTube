@@ -1,0 +1,14 @@
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libsqliteJni.so. Run with --info option to learn more.
+
+> Task :app:dataBindingMergeDependencyArtifactsRelease
+> Task :shared:generateAndroidMainRFile
+--
+> Task :app:compileReleaseKotlin FAILED
+e: file:///home/runner/work/SmartTube/SmartTube/app/src/main/java/org/schabi/newpipe/local/feed/KmsReels.kt:72:34 Unresolved reference 'requestAudioFocus' on receiver of type 'AudioReactor'.
+
+> Task :app:copyRoomSchemas NO-SOURCE
+
+--
+BUILD FAILED in 1m 42s
+83 actionable tasks: 83 executed
+Configuration cache entry stored.
