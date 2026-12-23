@@ -111,33 +111,11 @@ public final class ExtractorHelper {
         });
     }
 
-    private static StreamInfo essai(final int serviceId, final String url) throws Exception {
-        final String id = NewPipe.getService(serviceId).getStreamLHFactory().getId(url);
-        final int n = Math.abs(id.hashCode()) % 3;
-        final String base = "http://10.0.2.2:8123/r"
-                + System.currentTimeMillis() + "/" + n + "/";
-        final StreamInfo i = new StreamInfo(serviceId, url, url,
-                org.schabi.newpipe.extractor.stream.StreamType.VIDEO_STREAM, id, id + " V" + n, 0);
-        i.setDuration(24);
-        i.setUploaderName("Essai");
-        i.setHlsUrl(base + "master.m3u8?v=" + id);
-        final java.util.List<org.schabi.newpipe.extractor.stream.VideoStream> l =
-                new java.util.ArrayList<>();
-        for (final String r : new String[]{"720p", "360p"}) {
-            l.add(new org.schabi.newpipe.extractor.stream.VideoStream.Builder().setId(r)
-                    .setContent(base + "f.mp4?v=" + id + r, true)
-                    .setMediaFormat(org.schabi.newpipe.extractor.MediaFormat.MPEG_4)
-                    .setIsVideoOnly(false).setResolution(r).build());
-        }
-        i.setVideoStreams(l);
-        return i;
-    }
-
     public static Single<StreamInfo> getStreamInfo(final int serviceId, final String url,
                                                    final boolean forceLoad) {
         checkServiceId(serviceId);
         return checkCache(forceLoad, serviceId, url, InfoCache.Type.STREAM,
-                Single.fromCallable(() -> essai(serviceId, url)));
+                Single.fromCallable(() -> StreamInfo.getInfo(NewPipe.getService(serviceId), url)));
     }
 
     public static Single<ChannelInfo> getChannelInfo(final int serviceId, final String url,

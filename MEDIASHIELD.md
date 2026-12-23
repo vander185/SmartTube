@@ -83,3 +83,16 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
   anciens liens marchent. Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-22-avant-kms-tube`.
 - **Infos dans « À propos »** (22/12/2026, demande d'Ahmed) : Ahmed El Farissi, www.kmsgen.com, contact@kmsgen.com (`shared/.../Constants.kt`, `AboutPage.kt`),
   nom et logo KMS Tube en haut ; les liens et la licence NewPipe restent. Sauvegarde : `sauvegarde-mobile-2026-12-22-avant-infos`.
+- **Lecture en HLS** (23/12/2026) : YouTube coupe les fichiers classiques (403) après 1 Mo sur une partie des appareils, donc
+  les vidéos s'arrêtaient au bout de quelques secondes. `player/resolver/KmsHls.java` lit la version HLS (qualité choisie dans
+  le lecteur respectée) et revient au fichier classique si elle échoue (`Player.onPlayerError`). Les téléchargements
+  utilisent toujours les fichiers classiques. Extracteur 0.27.2.
+- **Reels, gestes** (23/12/2026, demande d'Ahmed) : lecture/pause seulement sur le bouton ou juste autour (24 dp), ailleurs un
+  toucher affiche/cache les commandes (remplace le choix du 14/12) ; glisser haut/bas = Reel suivant/précédent ; un Reel démarre
+  toujours seul (aussi en 4G), depuis le début, et aussi quand on le rouvre (`kmsJustOpened`). `MainPlayerGestureListener.kt`,
+  `KmsReels.kt`. Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-23-avant-hls`.
+- **Accueil sans directs** (23/12/2026, demande d'Ahmed) : « Tous » montre les Reels, puis les vidéos des abonnements avec une vidéo
+  similaire toutes les 3 vidéos (30 au maximum) ; les directs et les vidéos annoncées n'y sont plus (les directs restent dans
+  « En direct »), et « Non regardées » cache aussi les directs. `FeedFragment.kmsFilter`, `KmsSuggestions.mix`.
+  Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-23-avant-accueil-sans-direct`.
+- **Essais** : branche `essai-kms`, avec un faux serveur vidéo (`essai/serveur.py`) car YouTube bloque les téléphones virtuels.

@@ -65,7 +65,7 @@
     <string name="kms_suggestion">Suggestion</string>
     <string name="kms_customize_home">Accueil</string>
     <string name="kms_suggestions_title">Proposer des vidéos</string>
-    <string name="kms_suggestions_summary">De temps en temps, une vidéo d’une chaîne que tu ne suis pas, sur les sujets que tu regardes</string>
+    <string name="kms_suggestions_summary">Entre tes abonnements, des vidéos de chaînes que tu ne suis pas, sur les sujets que tu regardes</string>
     <string name="kms_dl_app_label">Vidéos KMS</string>
     <string name="kms_dl_title">Mes vidéos téléchargées</string>
     <string name="kms_dl_empty">Pas encore de vidéo téléchargée : appuie sur « Télécharger » sur une vidéo</string>

@@ -41,7 +41,7 @@ if V=='avant':
     time.sleep(10); sh('input keyevent 82'); sh(f'pm grant {P} android.permission.POST_NOTIFICATIONS'); sh('settings put system accelerometer_rotation 0')
 sh('settings put secure immersive_mode_confirmations confirmed'); sh('logcat -c'); sh(f'pm grant {P} android.permission.POST_NOTIFICATIONS'); sh('settings put system accelerometer_rotation 0'); sh('cmd netpolicy set metered-network AndroidWifi false')
 main(); time.sleep(20); tap('OK'); tap('NON')
-for c in ('UCuAXFkgsw1L7xaCfnd5JJOw','UCX6OQ3DkcsbYNE6H8uQQuVA','UCq8DICunczvLuJJq414110A'):
+for c in ('UCCCPCZNChQdGa9EkATeye5g','UCSJ4gkVC6NrvII8umztf0Ow','UCX6OQ3DkcsbYNE6H8uQQuVA','UCsBjURrPoezykLs9EqgamOA'):
     sh(f'am start -a android.intent.action.VIEW -d https://www.youtube.com/channel/{c} {P}'); time.sleep(6)
     tap('Afficher les infos',1) and tap('TOUJOURS',12); time.sleep(6)
     if not tap("S'abonner"): print(txt()[:30])

@@ -20,9 +20,9 @@ import org.schabi.newpipe.util.ExtractorHelper
  */
 object KmsSuggestions {
     private const val CACHE_MS = 60 * 60 * 1000L
-    private const val MAX = 15
-    private const val FIRST_POSITION = 3 // première suggestion après 3 vidéos des abonnements…
-    private const val EVERY = 6 // … puis une toutes les 6 vidéos
+    private const val MAX = 30
+    private const val FIRST_POSITION = 2 // première suggestion après 2 vidéos des abonnements…
+    private const val EVERY = 3 // … puis une toutes les 3 vidéos
     private const val MIN_SECONDS = 120L // plus court : ce sont des Reels, déjà dans leur rangée
 
     private class Seen(val seeds: List<StreamEntity>, val watched: Set<String>, val channels: Set<String>)
@@ -107,18 +107,23 @@ object KmsSuggestions {
         return out
     }
 
-    /** Glisse les suggestions de temps en temps entre les vidéos des abonnements */
-    fun mix(items: List<StreamItem>, suggestions: List<StreamInfoItem>): List<StreamItem> {
-        if (items.size < FIRST_POSITION || suggestions.isEmpty()) return items
+    /** Glisse les suggestions entre les vidéos des abonnements ; celles qui restent vont à la fin */
+    fun mix(
+        items: List<StreamItem>,
+        suggestions: List<StreamInfoItem>,
+        version: StreamItem.ItemVersion
+    ): List<StreamItem> {
+        if (suggestions.isEmpty()) return items
         val known = items.mapTo(HashSet()) { it.streamWithState.stream.url }
         val queue = ArrayDeque(suggestions.filter { it.url !in known })
         val out = ArrayList<StreamItem>(items.size + queue.size)
         items.forEachIndexed { index, item ->
             if (index >= FIRST_POSITION && (index - FIRST_POSITION) % EVERY == 0 && queue.isNotEmpty()) {
-                out.add(toItem(queue.removeFirst(), item.itemVersion))
+                out.add(toItem(queue.removeFirst(), version))
             }
             out.add(item)
         }
+        queue.forEach { out.add(toItem(it, version)) }
         return out
     }
 
