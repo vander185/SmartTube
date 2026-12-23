@@ -1,0 +1,12 @@
+tap OK
+ABSENT NON
+ABSENT S'abonner
+['KMS Tube', 'Afficher les infos', 'Lecteur vidéo', 'Lecteur contextuel', 'Lecteur en arrière-plan', 'UNE SEULE FOIS', 'TOUJOURS']
+1 chaine
+ABSENT S'abonner
+['KMS Tube', 'Afficher les infos', 'Lecteur vidéo', 'Lecteur contextuel', 'Lecteur en arrière-plan', 'UNE SEULE FOIS', 'TOUJOURS']
+2 chaine
+3 accueil
+4 accueil2
+reels 0
+['Ouvrir le menu', 'KMS Tube', 'Rechercher', 'Rechercher', 'Afficher/Cacher les flux', "Plus d'options", 'Tous', 'Reels', 'Enregistrées', 'Téléchargées', 'Vidéos', 'Dernière mise à jour du flux : —', '¯\\_(ツ)_/¯', 'Aucun contenu', 'Nouveautés', 'Nouveautés', 'Abonnements', 'Abonnements', 'En direct', 'En direct', 'Playlists enregistrées', 'Playlists']
