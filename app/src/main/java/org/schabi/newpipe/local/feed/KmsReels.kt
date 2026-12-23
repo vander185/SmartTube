@@ -68,10 +68,7 @@ object KmsReelsLoader {
             queue.append(SinglePlayQueue(more, 0).streams)
         }
         if (queue.index + step < 0) return
-        if (!player.exoPlayerIsNull()) {
-            player.audioReactor?.requestAudioFocus()
-            player.exoPlayer?.playWhenReady = true
-        }
+        player.exoPlayer?.playWhenReady = true
         queue.offsetIndex(step)
     }
 
