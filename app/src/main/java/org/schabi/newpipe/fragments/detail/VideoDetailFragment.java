@@ -1323,7 +1323,9 @@ public final class VideoDetailFragment
                 && !isExternalPlayerEnabled()
                 && (!isPlayerAvailable() || player.videoPlayerSelected())
                 && bottomSheetState != BottomSheetBehavior.STATE_HIDDEN
-                && PlayerHelper.isAutoplayAllowedByUser(requireContext());
+                // KMS : un Reel démarre toujours tout seul, aussi en 4G/5G
+                && (KmsReelsLoader.isKnownReel(url)
+                || PlayerHelper.isAutoplayAllowedByUser(requireContext()));
     }
 
     private void tryAddVideoPlayerView() {

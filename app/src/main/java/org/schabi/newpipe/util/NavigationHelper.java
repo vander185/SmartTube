@@ -54,6 +54,7 @@ import org.schabi.newpipe.fragments.list.playlist.PlaylistFragment;
 import org.schabi.newpipe.fragments.list.search.SearchFragment;
 import org.schabi.newpipe.local.bookmark.BookmarkFragment;
 import org.schabi.newpipe.local.feed.FeedFragment;
+import org.schabi.newpipe.local.feed.KmsReelsLoader;
 import org.schabi.newpipe.local.history.StatisticsPlaylistFragment;
 import org.schabi.newpipe.local.playlist.LocalPlaylistFragment;
 import org.schabi.newpipe.local.subscription.SubscriptionFragment;
@@ -416,7 +417,10 @@ public final class NavigationHelper {
 
         final boolean autoPlay;
         @Nullable final PlayerType playerType = PlayerHolder.getInstance().getType();
-        if (playerType == null) {
+        if (!switchingPlayers && KmsReelsLoader.isKnownReel(url)) {
+            // KMS : un Reel démarre toujours tout seul, aussi en 4G/5G
+            autoPlay = true;
+        } else if (playerType == null) {
             // no player open
             autoPlay = PlayerHelper.isAutoplayAllowedByUser(context);
         } else if (switchingPlayers) {
