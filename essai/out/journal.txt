@@ -1,0 +1,46 @@
+tap OK
+ABSENT NON
+tap Afficher les infos
+tap TOUJOURS
+tap S'abonner
+ABSENT Afficher les infos
+tap S'abonner
+ABSENT Afficher les infos
+tap S'abonner
+1 chaine
+tap NON
+2 accueil
+3 accueil2
+-- serveur : HLS ok, coupure 1 Mo 1
+== A. ouvrir
+reels visibles 3
+  +2s ('BUFFERING', '0.0s', '_ZUqEla8nko V2, Essa')
+  +4s ('PLAYING', '1.6s', '_ZUqEla8nko V2, Essa')
+retour ('ERROR', '0.0s', 'null, null, null')
+4 retour
+== B. rouvrir le meme
+reels visibles 3
+  +2s ('ERROR', '0.0s', 'null, null, null')
+  +4s ('ERROR', '0.0s', 'null, null, null')
+  +6s ('ERROR', '0.0s', 'null, null, null')
+  +8s ('ERROR', '0.0s', 'null, null, null')
+  +10s ('ERROR', '0.0s', 'null, null, null')
+  +12s ('ERROR', '0.0s', 'null, null, null')
+5 rouvert
+== C. ouvrir un autre
+reels visibles 3
+  +2s ('PLAYING', '1.2s', '685V77JiHCg V2, Essa')
+  +4s ('PLAYING', '3.2s', '685V77JiHCg V2, Essa')
+  +6s ('PLAYING', '5.2s', '685V77JiHCg V2, Essa')
+  +8s ('PLAYING', '7.3s', '685V77JiHCg V2, Essa')
+6 autre
+== D. encore le premier
+reels visibles 3
+  +2s ('ERROR', '0.0s', 'null, null, null')
+  +4s ('ERROR', '0.0s', 'null, null, null')
+  +6s ('ERROR', '0.0s', 'null, null, null')
+  +8s ('ERROR', '0.0s', 'null, null, null')
+7 encore
+== E. qualite
+qualite []
+double toucher gauche ('PLAYING', '1.7s', '_ZUqEla8nko V2, Essa')
