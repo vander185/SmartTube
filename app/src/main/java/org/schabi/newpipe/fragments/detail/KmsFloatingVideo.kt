@@ -445,15 +445,16 @@ class KmsFloatingVideo(
     // ---------------------------------------------------------------------------------------------
 
     private fun settle(velocityX: Float, velocityY: Float) {
-        val x = card.centerX()
-        val y = card.centerY()
-        if (x < 0 || x > parent.width || y > parent.height) {
-            close() // poussée hors de l'écran
+        if (isThrownOut(-card.left / card.width(), -velocityX) ||
+            isThrownOut((card.right - parent.width) / card.width(), velocityX) ||
+            isThrownOut((card.bottom - parent.height) / card.height(), velocityY)
+        ) {
+            close()
             return
         }
         // la fenêtre va dans le coin vers lequel on l'a lancée
-        val endX = x + velocityX * THROW_SECONDS
-        val endY = y + velocityY * THROW_SECONDS
+        val endX = card.centerX() + velocityX * THROW_SECONDS
+        val endY = card.centerY() + velocityY * THROW_SECONDS
         val left = card.left
         val top = card.top
         onRight = endX > parent.width / 2f
@@ -478,6 +479,14 @@ class KmsFloatingVideo(
             }
         )
     }
+
+    /**
+     * Poussée hors de l'écran : on la ferme.
+     * @param out   part de la fenêtre déjà sortie par ce bord de l'écran
+     * @param speed vitesse vers ce bord
+     */
+    private fun isThrownOut(out: Float, speed: Float) =
+        out > 0.4f || (out > 0.1f && speed > THROW_SPEED_DP * density)
 
     private fun close() {
         host.kmsPlayer()?.pause()
@@ -757,6 +766,7 @@ class KmsFloatingVideo(
         private const val SETTLE_MS = 260L
         private const val CLOSE_MS = 140L
         private const val THROW_SECONDS = 0.15f
+        private const val THROW_SPEED_DP = 700f
         private const val RECHECK_MS = 900L
         private const val PIP_LEAVE_MS = 700L
         private const val LIMITS_MS = 250L
