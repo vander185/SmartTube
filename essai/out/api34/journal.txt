@@ -1,0 +1,170 @@
+21:37:14 == preparer - langue, abonnements pour avoir une liste derrière
+21:38:26 touche OK
+21:38:27 absent : NON
+21:38:29 absent : Non merci
+21:38:38 touche Afficher les infos
+21:38:48 touche TOUJOURS
+21:38:56 touche S'abonner
+21:39:04 absent : Afficher les infos
+21:39:11 touche S'abonner
+21:39:19 absent : Afficher les infos
+21:39:26 touche S'abonner
+21:39:40 absent : NON
+21:40:16 photo 1 accueil
+21:40:16 == page - la page d'une vidéo, avant de la réduire
+21:40:16 ouvre la vidéo 0
+21:40:22 absent : Afficher les infos
+21:40:30 photo 2 page
+21:40:30   OK  la vidéo joue dans la page : ('PLAYING', 10.9)
+21:40:33   ✗✗  l'image bouge dans la page
+21:40:33 == reduite - glisser la vidéo vers le bas : petite fenêtre, la vidéo continue
+21:40:45 photo 3 petite_fenetre
+21:40:45   ✗✗  petite fenêtre affichée : None
+21:40:45   OK  la lecture continue : ('PLAYING', 26.3)
+21:40:45 == liste - la liste derrière défile et reçoit les touchers
+21:41:04 photo 4 liste_defilee
+21:41:04   OK  la liste a défilé
+21:41:09   OK  la petite fenêtre n’a pas bougé
+21:41:09 == deplacer - on la déplace au doigt vers les quatre coins
+21:41:13   ✗✗  plus de petite fenêtre
+21:41:13 == boutons - pause, lecture, toucher pour agrandir, retour pour réduire
+21:41:17   ✗✗  bouton pause : None
+21:41:27   ✗✗  bouton lecture : None
+21:41:30 photo 5 agrandie
+21:41:33   OK  la page est rouverte
+21:41:33   OK  la lecture continue : ('PLAYING', 73.9)
+21:41:36   ✗✗  l'image bouge dans la page : 0.0
+21:41:39 photo 6 retour_reduit
+21:41:43   OK  le bouton retour réduit la vidéo en petite fenêtre
+21:41:43 == quitter - bouton accueil : fenêtre d'Android, depuis la petite fenêtre puis depuis la page
+21:41:49 photo 7 hors_appli_depuis_petite_fenetre
+21:41:49   OK  depuis la petite_fenetre : fenêtre au-dessus du téléphone [440, 1495, 1038, 1830]
+21:41:49   OK  la lecture continue : ('PLAYING', 89.9)
+21:41:49   OK  image entière : GHDB
+21:41:53   OK  l'image bouge : 5.7
+21:41:58 photo 8 revenu_depuis_petite_fenetre
+21:41:58   OK  revenu en grand
+21:41:58   OK  la lecture continue : ('PLAYING', 99.5)
+21:42:01   OK  l'image bouge dans la page : 12.2
+21:42:09 photo 9 hors_appli_depuis_page
+21:42:09   OK  depuis la page : fenêtre au-dessus du téléphone [440, 1495, 1038, 1831]
+21:42:09   OK  la lecture continue : ('PLAYING', 110.7)
+21:42:09   OK  image entière : GHDB
+21:42:14   OK  l'image bouge : 6.4
+21:42:19 photo 10 revenu_depuis_page
+21:42:19   OK  revenu en grand
+21:42:19   OK  la lecture continue : ('PLAYING', 120.3)
+21:42:22   OK  l'image bouge dans la page : 13.9
+21:42:22 == ecran_eteint - écran éteint puis rallumé pendant la petite fenêtre
+21:42:26   OK  petite fenêtre ouverte
+21:42:32   OK  écran éteint, le son continue : ('PLAYING', 133.4)
+21:42:40 photo 11 ecran_rallume
+21:42:40   OK  petite fenêtre toujours là
+21:42:44   ✗✗  l'image est revenue : 0.0
+21:42:45 == fermer - croix de la fenêtre d'Android : la vidéo s'arrête
+21:42:47 photo 12 menu_android
+21:42:49 croix None [440, 1495, 1038, 1831]
+21:42:52   OK  la fenêtre est fermée
+21:42:52   ✗✗  la vidéo s'est arrêtée : ('PLAYING', 152.1)
+21:42:53 photo 13 fermee
+21:42:57 photo 14 rouvert_apres_fermeture
+21:42:57 == plein_ecran - plein écran couché, puis accueil, puis retour
+21:42:57 ouvre la vidéo 2
+21:43:04 absent : Afficher les infos
+21:43:14 bouton plein écran None
+21:43:15 photo 15 plein_ecran
+21:43:15   ✗✗  écran couché
+21:43:18   OK  l'image bouge : 30.3
+21:43:24 photo 16 plein_ecran_quitte
+21:43:24   OK  petite fenêtre : [440, 1495, 1038, 1831]
+21:43:24   OK  image entière : GHDB
+21:43:28   OK  l'image bouge : 4.2
+21:43:34 photo 17 plein_ecran_revenu
+21:43:34   ✗✗  toujours en plein écran
+21:43:37   ✗✗  l'image bouge : 2.0
+21:43:42 photo 18 plein_ecran_fini
+21:43:44 == reel - un Reel (vertical), puis accueil, puis retour
+21:43:44 ouvre la vidéo 1
+21:43:50 absent : Afficher les infos
+21:43:58 photo 19 reel
+21:44:03 photo 20 reel_quitte
+21:44:03   OK  petite fenêtre verticale : [702, 1234, 1038, 1831]
+21:44:03   OK  image entière : GHDB
+21:44:08   OK  l'image bouge : 5.9
+21:44:13 photo 21 reel_revenu
+21:44:13   OK  ('PLAYING', 27.9)
+21:44:17 photo 22 reel_ferme
+21:44:19   OK  retour ferme le Reel
+21:44:19 == verticale - une vidéo verticale longue : petite fenêtre verticale
+21:44:19 ouvre la vidéo 3
+21:44:25 absent : Afficher les infos
+21:44:33 photo 23 verticale_page
+21:44:41 photo 24 verticale_reduite
+21:44:41   OK  petite fenêtre verticale : [714, 1517, 1054, 2122]
+21:44:41   OK  image entière : GHDB
+21:44:45   OK  l'image bouge : 4.3
+21:44:45 == tourner - téléphone tourné avec la petite fenêtre
+21:44:56 photo 25 tourne
+21:44:56   OK  petite fenêtre en paysage : [714, 1517, 1054, 2122]
+21:44:56   OK  image entière : GHDB
+21:45:00   ✗✗  l'image bouge : 2.5
+21:45:11 photo 26 redresse
+21:45:11   OK  petite fenêtre en portrait : [714, 1517, 1054, 2122]
+21:45:11   OK  image entière : GHDB
+21:45:15   OK  l'image bouge : 4.4
+21:45:15 == quitter_retour - bouton retour sur l'accueil de l'appli : la vidéo continue dehors
+21:45:18 photo 27 retour_quitte
+21:45:18   OK  petite fenêtre après le dernier retour : [701, 1232, 1038, 1829]
+21:45:23 == croix - croix de la petite fenêtre de l'appli
+21:45:23 ouvre la vidéo 0
+21:45:29 absent : Afficher les infos
+21:45:44   ✗✗  croix : None
+21:45:44 photo 28 croix
+21:45:48   OK  la petite fenêtre a disparu
+21:45:48   ✗✗  la vidéo est arrêtée : ('PLAYING', 179.9)
+21:45:48 == page - la page d'une vidéo, avant de la réduire
+21:45:48 ouvre la vidéo 0
+21:45:55 absent : Afficher les infos
+21:46:03 photo 29 page
+21:46:03   OK  la vidéo joue dans la page : ('PLAYING', 193.3)
+21:46:07   OK  l'image bouge dans la page
+21:46:07 == reduite - glisser la vidéo vers le bas : petite fenêtre, la vidéo continue
+21:46:17 photo 30 petite_fenetre
+21:46:17   ✗✗  petite fenêtre affichée : None
+21:46:17   OK  la lecture continue : ('PLAYING', 207.7)
+21:46:17 == reglages - ouvrir les réglages n'ouvre pas la fenêtre d'Android ; la page Personnaliser
+21:46:38 absent : Paramètres
+21:46:39 photo 31 reglages
+21:46:39   OK  pas de fenêtre d’Android en ouvrant les réglages
+21:46:39   ✗✗  le son continue : ('PAUSED', 211.5)
+21:46:41 absent : Personnaliser
+21:47:07 photo 32 retour_des_reglages
+21:47:07 == ancienne_barre - option coupée : l'ancienne barre du bas
+21:47:07 ouvre la vidéo 0
+21:47:16 absent : Afficher les infos
+21:47:27 photo 33 barre
+21:47:31   ✗✗  pas de petite fenêtre
+21:47:36   ✗✗  la barre du bas est là
+21:47:40   OK  accueil avec la barre : [440, 1494, 1038, 1830]
+21:47:41 photo 34 accueil_avec_barre
+21:47:47   OK  l'appli n'a pas planté
+
+68 contrôles, 18 à revoir
+ ✗ l'image bouge dans la page
+ ✗ petite fenêtre affichée : None
+ ✗ plus de petite fenêtre
+ ✗ bouton pause : None
+ ✗ bouton lecture : None
+ ✗ l'image bouge dans la page : 0.0
+ ✗ l'image est revenue : 0.0
+ ✗ la vidéo s'est arrêtée : ('PLAYING', 152.1)
+ ✗ écran couché
+ ✗ toujours en plein écran
+ ✗ l'image bouge : 2.0
+ ✗ l'image bouge : 2.5
+ ✗ croix : None
+ ✗ la vidéo est arrêtée : ('PLAYING', 179.9)
+ ✗ petite fenêtre affichée : None
+ ✗ le son continue : ('PAUSED', 211.5)
+ ✗ pas de petite fenêtre
+ ✗ la barre du bas est là
