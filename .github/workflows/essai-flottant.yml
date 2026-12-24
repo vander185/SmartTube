@@ -59,17 +59,20 @@ jobs:
           arch: x86_64
           profile: ${{ matrix.profil }}
           ram-size: 4096M
+          cores: 4
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
             adb root; sleep 5; adb wait-for-device
+            if [ ${{ matrix.api }} = 35 ]; then adb shell wm size 1600x1000; adb shell wm density 240; sleep 20; fi
             (python3 essai/serveur.py > /dev/null 2>&1 &) ; sleep 2
-            adb install -r $(ls apk/*.apk | head -n 1)
-            mkdir -p essai/out/api${{ matrix.api }}; python3 essai/flottant.py essai/out/api${{ matrix.api }} $([ ${{ matrix.api }} = 35 ] && echo preparer,page,reduite,liste,deplacer,lancer,boutons,recherche,quitter,plein_ecran,tourner,croix,jeter,demonstration) > essai/out/api${{ matrix.api }}/journal.txt 2>&1 || true
+            if [ ${{ matrix.api }} = 34 ]; then curl -sL -o ancienne.apk https://github.com/vander185/SmartTube/releases/download/mobile-latest/KMS.apk; adb install ancienne.apk; adb shell am start -n com.mediashield.tube/org.schabi.newpipe.MainActivity; sleep 40; adb shell "dumpsys package com.mediashield.tube | grep versionName; grep -h minimize_on_exit /data/data/com.mediashield.tube/shared_prefs/*.xml" > avant.txt; cat avant.txt; adb shell am force-stop com.mediashield.tube; fi
+            adb install -r -d $(ls apk/*.apk | head -n 1)
+            mkdir -p essai/out/api${{ matrix.api }}; python3 essai/flottant.py essai/out/api${{ matrix.api }} $([ ${{ matrix.api }} = 35 ] && echo preparer,page,reduite,liste,deplacer,lancer,boutons,recherche,autre_video,quitter,quitter_retour,tourner,croix,jeter,demonstration) > essai/out/api${{ matrix.api }}/journal.txt 2>&1 || true
       - name: Résultats
         if: always()
         run: |
-          mkdir -p essai/out/api${{ matrix.api }}; cp essai/serveur.log essai/out/api${{ matrix.api }}/ || true
+          mkdir -p essai/out/api${{ matrix.api }}; cp essai/serveur.log essai/out/api${{ matrix.api }}/ || true; cp avant.txt essai/out/api${{ matrix.api }}/ || true
           git config user.name kms-build; git config user.email kms-build@users.noreply.github.com
           git add -f essai/out; git commit -qm "Résultats de l'essai (Android API ${{ matrix.api }})" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((i*4)); done
