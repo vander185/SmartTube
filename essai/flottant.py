@@ -57,7 +57,7 @@ def bords0(i, b):
     """le cadre vert de la vidéo d'essai est-il visible des quatre côtés ? (sinon l'image est coupée)"""
     if not i or not b: return 'rien'
     l, t, r, d = b; w = r - l; h = d - t; k = max(3, int(min(w, h) * .018)); vus = ''
-    for c, (x, y) in dict(G=(l + k, (t + d) // 2), H=((l + r) // 2, t + k), D=(r - k - 1, (t + d) // 2), B=((l + r) // 2, d - k - 1)).items():
+    for c, (x, y) in dict(G=(l + k, (t + d) // 2), H=((l + r) // 2, t + k), D=(r - k - 1, (t + d) // 2), B=((l + r) // 2, d - min(k, 5) - 1)).items():
         if 0 <= x < i.width and 0 <= y < i.height:
             p = i.getpixel((x, y)); vus += c if p[1] > 130 and p[0] < 120 and p[2] < 120 else '-'
         else: vus += '?'
@@ -293,7 +293,7 @@ def autre_video():
 
 def reglages():
     """ouvrir les réglages n'ouvre pas la fenêtre d'Android ; la page Personnaliser"""
-    if not carte(): ouvre(0, 11); reduire(); time.sleep(3)
+    propre(); ouvre(0, 11); reduire(); time.sleep(3)
     if not tap('Ouvrir le menu', 2): dire(txt()[:40])
     for _ in range(3):
         if cherche('Paramètres'): break
@@ -304,6 +304,20 @@ def reglages():
         if tap("Quand je quitte l'appli pendant une vidéo", 2): photo('choix_quitter'); retour(1)
         if tap('Petite vidéo flottante', 1): photo('option_coupee')
     retour(2); retour(4); photo('retour_des_reglages'); ok(not carte(), 'option coupée : la petite fenêtre redevient la barre'); ok(lecteur()[0] == 'PLAYING', f'la lecture continue : {lecteur()}')
+
+def file_attente():
+    """file d'attente ouverte par-dessus l'image, puis accueil : on voit la vidéo, pas la file"""
+    propre(); ouvre(0, 11); z = zone(); x, y = W // 2, (z[1] + z[3]) // 2; b = None
+    sh(f'input tap {x} {y - 120}; sleep 0.8; input tap {x} {y}'); time.sleep(2)
+    for e in nodes():
+        if (e.get('resource-id') or '').endswith('/queueButton'): b = box(e)
+    ok(b, f'bouton de la file d’attente : {b}'); dire(lecteur())
+    if not b: photo('file_absente'); return
+    tape(b, 2.5); photo('file_ouverte')
+    if lecteur()[0] != 'PLAYING': sh('input keyevent 126'); time.sleep(2)
+    accueil(5); b = epingle(); i = photo('file_quittee'); ok(b, f'petite fenêtre : {b}')
+    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 1.5, f"l'image bouge : {m}")
+    appli(5); photo('file_revenue')
 
 def ancienne_barre():
     """option coupée : l'ancienne barre du bas"""
@@ -343,7 +357,7 @@ def croix():
     if b: tape(b, 3)
     photo('croix'); ok(not carte(), 'la petite fenêtre a disparu'); e = lecteur(); ok(e[0] != 'PLAYING', f'la vidéo est arrêtée : {e}')
 
-SUITE = [preparer, page, reduite, liste, deplacer, lancer, boutons, recherche, autre_video, page_defilee, quitter, ecran_eteint, fermer, plein_ecran, reel, verticale, tourner, tourner_page, quitter_retour, croix, jeter, demonstration, reglages, ancienne_barre, pincer]
+SUITE = [preparer, page, reduite, liste, deplacer, lancer, boutons, recherche, autre_video, page_defilee, quitter, ecran_eteint, fermer, plein_ecran, reel, verticale, tourner, tourner_page, quitter_retour, croix, jeter, demonstration, file_attente, reglages, ancienne_barre, pincer]
 if len(sys.argv) > 2: SUITE = [f for f in SUITE if f.__name__ in sys.argv[2].split(',')]
 for f in SUITE: etape(f)
 open(O + 'crash.txt', 'w').write(sh('logcat -d -b crash')[-9000:])

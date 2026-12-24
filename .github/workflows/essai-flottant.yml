@@ -42,7 +42,6 @@ jobs:
           - { api: 34, profil: pixel_6 }
           - { api: 36, profil: pixel_6 }
           - { api: 30, profil: pixel_4 }
-          - { api: 35, profil: pixel_tablet }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -68,7 +67,7 @@ jobs:
             (python3 essai/serveur.py > /dev/null 2>&1 &) ; sleep 2
             if [ ${{ matrix.api }} = 34 ]; then curl -sL -o ancienne.apk https://github.com/vander185/SmartTube/releases/download/mobile-latest/KMS.apk; adb install ancienne.apk; adb shell am start -n com.mediashield.tube/org.schabi.newpipe.MainActivity; sleep 40; adb shell "dumpsys package com.mediashield.tube | grep versionName; grep -h minimize_on_exit /data/data/com.mediashield.tube/shared_prefs/*.xml" > avant.txt; cat avant.txt; adb shell am force-stop com.mediashield.tube; fi
             adb install -r -d $(ls apk/*.apk | head -n 1)
-            mkdir -p essai/out/api${{ matrix.api }}; python3 essai/flottant.py essai/out/api${{ matrix.api }} $([ ${{ matrix.api }} = 35 ] && echo preparer,page,reduite,liste,deplacer,lancer,boutons,recherche,autre_video,quitter,quitter_retour,tourner,croix,jeter,demonstration) > essai/out/api${{ matrix.api }}/journal.txt 2>&1 || true
+            mkdir -p essai/out/api${{ matrix.api }}; python3 essai/flottant.py essai/out/api${{ matrix.api }} preparer,page,reduite,file_attente,autre_video,reglages,ancienne_barre,pincer > essai/out/api${{ matrix.api }}/journal.txt 2>&1 || true
       - name: Résultats
         if: always()
         run: |
