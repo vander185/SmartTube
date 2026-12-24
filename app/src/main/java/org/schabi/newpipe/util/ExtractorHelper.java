@@ -113,13 +113,14 @@ public final class ExtractorHelper {
 
     private static StreamInfo essai(final int serviceId, final String url) throws Exception {
         final String id = NewPipe.getService(serviceId).getStreamLHFactory().getId(url);
-        final int n = Math.abs(id.hashCode()) % 4;
+        final int n = id.endsWith("zz") ? 5 : Math.abs(id.hashCode()) % 4;
         final String base = "http://10.0.2.2:8123/r"
                 + System.currentTimeMillis() + "/" + n + "/";
         final StreamInfo i = new StreamInfo(serviceId, url, url,
-                org.schabi.newpipe.extractor.stream.StreamType.VIDEO_STREAM, id, id + " V" + n, 0);
-        i.setDuration(n == 1 ? 60 : 240);
-        i.setUploaderName("Essai");
+                org.schabi.newpipe.extractor.stream.StreamType.VIDEO_STREAM, id,
+                n == 5 ? "KMS Digitals : bornes, sites web et publicité" : id + " V" + n, 0);
+        i.setDuration(n == 1 ? 60 : n == 5 ? 100 : 240);
+        i.setUploaderName(n == 5 ? "KMS Digitals" : "Essai");
         i.setHlsUrl(base + "master.m3u8?v=" + id);
         final java.util.List<org.schabi.newpipe.extractor.stream.VideoStream> l =
                 new java.util.ArrayList<>();
