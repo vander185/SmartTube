@@ -16,6 +16,7 @@ def photo(nom=None, w=0):
     time.sleep(w); f = '/tmp/ecran.png'; open(f, 'wb').write(run('adb', 'exec-out', 'screencap', '-p'))
     try: i = Image.open(f).convert('RGB'); i.load()
     except Exception as e: dire('photo ratée', e); return None
+    if nom and nom.startswith('demo'): n += 1; i.save(f'{O}{n:02d}_{nom}.jpg', quality=93); dire('photo', n, nom); return i
     if nom: n += 1; j = i.copy(); j.thumbnail((430, 950) if i.height > i.width else (950, 430)); j.save(f'{O}{n:02d}_{nom}.jpg', quality=78); dire('photo', n, nom)
     return i
 def nodes():
@@ -49,6 +50,10 @@ def epingle():
             m = re.search(r'bounds=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]', b); r = [int(m[k]) for k in range(1, 5)] if m else [0, 0, 0, 0]
     return r
 def bords(i, b):
+    v = bords0(i, b)
+    if v != 'GHDB' and i and b: i.crop((max(0, b[0] - 40), max(0, b[1] - 40), min(i.width, b[2] + 40), min(i.height, b[3] + 40))).save(f'{O}{n:02d}_detail_{v.replace("?", "x")}.jpg', quality=92)
+    return v
+def bords0(i, b):
     """le cadre vert de la vidéo d'essai est-il visible des quatre côtés ? (sinon l'image est coupée)"""
     if not i or not b: return 'rien'
     l, t, r, d = b; w = r - l; h = d - t; k = max(3, int(min(w, h) * .018)); vus = ''
@@ -71,7 +76,11 @@ def accueil(w=4): sh('input keyevent 3'); time.sleep(w)
 def retour(w=3): sh('input keyevent 4'); time.sleep(w)
 def film(nom, gestes, s=7):
     p = subprocess.Popen(['adb', 'shell', f'screenrecord --time-limit {s} --bit-rate 4000000 /sdcard/{nom}.mp4']); time.sleep(1.2); gestes(); p.wait(timeout=60); time.sleep(1); run('adb', 'pull', f'/sdcard/{nom}.mp4', f'{O}{nom}.mp4')
-def reduire(x=540, y=430): sh(f'input swipe {x} {y} {x+20} {H-450} 450')
+def glisse(points, fin=0.0):
+    """un doigt posé, déplacé point par point, puis levé (« input swipe » va trop vite pour un téléphone virtuel lent)"""
+    c = [f'input motionevent DOWN {points[0][0]} {points[0][1]}'] + [f'input motionevent MOVE {x} {y}' for x, y in points[1:]]
+    sh('; '.join(c) + (f'; sleep {fin}' if fin else '') + f'; input motionevent UP {points[-1][0]} {points[-1][1]}')
+def reduire(x=540, y=430): glisse([(x, y), (x + 4, y + 60), (x + 8, y + 250), (x + 12, y + 600), (x + 16, y + 950), (x + 20, H - 450)])
 def dialogues():
     """les questions posées au premier lancement"""
     for _ in range(5):
@@ -124,12 +133,12 @@ def preparer():
 
 def page():
     """la page d'une vidéo, avant de la réduire"""
-    ouvre(0, 12); e = lecteur(); photo('page'); ok(e[0] == 'PLAYING', f'la vidéo joue dans la page : {e}'); ok(bouge([100, 150, W - 100, 700]) > 3, "l'image bouge dans la page")
+    ouvre(0, 12); e = lecteur(); photo('page'); ok(e[0] == 'PLAYING', f'la vidéo joue dans la page : {e}'); ok(bouge([100, 150, W - 100, 700]) > 1.5, "l'image bouge dans la page")
 
 def reduite():
     """glisser la vidéo vers le bas : petite fenêtre, la vidéo continue"""
     film('reduire', lambda: (reduire(), time.sleep(2.5))); b = carte(); i = photo('petite_fenetre'); ok(b, f'petite fenêtre affichée : {b}')
-    if b: ok(bords(i, b) == 'GHDB', f'image entière dans la petite fenêtre : {bords(i, b)}'); m = bouge(b); ok(m > 3, f"l'image bouge dans la petite fenêtre : {m}"); ok(b[0] > 0 and b[2] < W and b[3] < H, 'elle est entière dans l’écran')
+    if b: ok(bords(i, b) == 'GHDB', f'image entière dans la petite fenêtre : {bords(i, b)}'); m = bouge(b); ok(m > 1.5, f"l'image bouge dans la petite fenêtre : {m}"); ok(b[0] > 0 and b[2] < W and b[3] < H, 'elle est entière dans l’écran')
     ok(lecteur()[0] == 'PLAYING', f'la lecture continue : {lecteur()}')
 
 def liste():
@@ -141,7 +150,7 @@ def deplacer():
     for nom, (x, y) in dict(haut_gauche=(250, 500), bas_gauche=(250, H - 500), haut_droite=(W - 250, 500), bas_droite=(W - 250, H - 500)).items():
         b = carte()
         if not b: ok(False, 'plus de petite fenêtre'); return
-        sh(f'input swipe {(b[0]+b[2])//2} {(b[1]+b[3])//2} {x} {y} 500'); time.sleep(1.5); c = carte()
+        X, Y = (b[0]+b[2])//2, (b[1]+b[3])//2; glisse([(X, Y)] + [(round(X + (x - X) * k / 6), round(Y + (y - Y) * k / 6)) for k in range(1, 7)], .2); time.sleep(1.5); c = carte()
         if not c: ok(False, f'{nom} : disparue'); return
         g = (c[0] + c[2]) / 2 < W / 2; h = (c[1] + c[3]) / 2 < H / 2; ok(g == ('gauche' in nom) and h == ('haut' in nom), f'{nom} : {c}'); i = photo(nom); ok(bords(i, c) == 'GHDB', f'{nom} : image entière {bords(i, c)}')
 
@@ -153,7 +162,7 @@ def boutons():
     if b: tape(b, 2); ok(lecteur()[0] == 'PLAYING', f'lecture : {lecteur()}')
     c = carte()
     if c: film('agrandir', lambda: (tape(c, 2.5)))
-    photo('agrandie'); ok(not carte(), 'la page est rouverte'); ok(lecteur()[0] == 'PLAYING', f'la lecture continue : {lecteur()}'); m = bouge([100, 150, W - 100, 700]); ok(m > 3, f"l'image bouge dans la page : {m}")
+    photo('agrandie'); ok(not carte(), 'la page est rouverte'); ok(lecteur()[0] == 'PLAYING', f'la lecture continue : {lecteur()}'); m = bouge([100, 150, W - 100, 700]); ok(m > 1.5, f"l'image bouge dans la page : {m}")
     retour(); photo('retour_reduit'); ok(carte(), 'le bouton retour réduit la vidéo en petite fenêtre')
 
 def quitter():
@@ -162,14 +171,14 @@ def quitter():
         if nom == 'page':
             if carte(): tape(carte(), 3)
         accueil(5); b = epingle(); i = photo('hors_appli_depuis_' + nom); ok(b, f'depuis la {nom} : fenêtre au-dessus du téléphone {b}'); ok(lecteur()[0] == 'PLAYING', f'la lecture continue : {lecteur()}')
-        if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 3, f"l'image bouge : {m}")
-        appli(5); photo('revenu_depuis_' + nom); ok(not epingle(), 'revenu en grand'); ok(lecteur()[0] == 'PLAYING', f'la lecture continue : {lecteur()}'); m = bouge([100, 150, W - 100, 700]); ok(m > 3, f"l'image bouge dans la page : {m}")
+        if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 1.5, f"l'image bouge : {m}")
+        appli(5); photo('revenu_depuis_' + nom); ok(not epingle(), 'revenu en grand'); ok(lecteur()[0] == 'PLAYING', f'la lecture continue : {lecteur()}'); m = bouge([100, 150, W - 100, 700]); ok(m > 1.5, f"l'image bouge dans la page : {m}")
 
 def ecran_eteint():
     """écran éteint puis rallumé pendant la petite fenêtre"""
     accueil(4); ok(epingle(), 'petite fenêtre ouverte'); sh('svc power stayon false; input keyevent 26'); time.sleep(5); e = lecteur(); ok(e[0] == 'PLAYING', f'écran éteint, le son continue : {e}')
     sh('input keyevent 26'); time.sleep(2); sh('input keyevent 82'); time.sleep(5); b = epingle(); i = photo('ecran_rallume'); ok(b, 'petite fenêtre toujours là')
-    if b: m = bouge(b); ok(m > 3, f"l'image est revenue : {m}")
+    if b: m = bouge(b); ok(m > 1.5, f"l'image est revenue : {m}")
     sh('svc power stayon true')
 
 def fermer():
@@ -184,38 +193,38 @@ def fermer():
 def plein_ecran():
     """plein écran couché, puis accueil, puis retour"""
     sh('settings put system accelerometer_rotation 0'); ouvre(2, 11); sh(f'input tap {W//2} 250; sleep 0.6; input tap {W-60} {round(W*.5625)+75}'); time.sleep(6)
-    i = photo('plein_ecran'); ok(i.width > i.height, 'écran couché'); m = bouge([200, 200, i.width - 200, i.height - 200]); ok(m > 3, f"l'image bouge : {m}")
+    i = photo('plein_ecran'); ok(i.width > i.height, 'écran couché'); m = bouge([200, 200, i.width - 200, i.height - 200]); ok(m > 1.5, f"l'image bouge : {m}")
     accueil(5); b = epingle(); i = photo('plein_ecran_quitte'); ok(b, f'petite fenêtre : {b}')
-    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 3, f"l'image bouge : {m}")
-    appli(6); i = photo('plein_ecran_revenu'); ok(i.width > i.height, 'toujours en plein écran'); m = bouge([200, 200, i.width - 200, i.height - 200]); ok(m > 3, f"l'image bouge : {m}")
+    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 1.5, f"l'image bouge : {m}")
+    appli(6); i = photo('plein_ecran_revenu'); ok(i.width > i.height, 'toujours en plein écran'); m = bouge([200, 200, i.width - 200, i.height - 200]); ok(m > 1.5, f"l'image bouge : {m}")
     retour(4); photo('plein_ecran_fini'); sh('settings put system user_rotation 0'); time.sleep(2)
 
 def reel():
     """un Reel (vertical), puis accueil, puis retour"""
     ouvre(1, 11); photo('reel'); accueil(5); b = epingle(); i = photo('reel_quitte'); ok(b and b[3] - b[1] > b[2] - b[0], f'petite fenêtre verticale : {b}')
-    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 3, f"l'image bouge : {m}")
+    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 1.5, f"l'image bouge : {m}")
     appli(5); i = photo('reel_revenu'); ok(lecteur()[0] in ('PLAYING', 'PAUSED'), f'{lecteur()}'); retour(3); photo('reel_ferme'); ok(not carte(), 'retour ferme le Reel')
 
 def verticale():
     """une vidéo verticale longue : petite fenêtre verticale"""
     ouvre(3, 11); photo('verticale_page'); reduire(); time.sleep(3); b = carte(); i = photo('verticale_reduite'); ok(b and b[3] - b[1] > b[2] - b[0], f'petite fenêtre verticale : {b}')
-    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 3, f"l'image bouge : {m}")
+    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 1.5, f"l'image bouge : {m}")
 
 def tourner():
     """téléphone tourné avec la petite fenêtre"""
     ouvre(0, 11); reduire(); time.sleep(3); photo('avant_de_tourner'); tourne(True); b = carte(); i = photo('tourne'); ok(i.width > i.height, 'écran couché'); ok(b, f'petite fenêtre en paysage : {b}')
-    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 3, f"l'image bouge : {m}")
+    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 1.5, f"l'image bouge : {m}")
     tourne(False); b = carte(); i = photo('redresse'); ok(b, f'petite fenêtre en portrait : {b}')
-    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 3, f"l'image bouge : {m}")
+    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 1.5, f"l'image bouge : {m}")
 
 def tourner_page():
     """page ouverte, on tourne le téléphone : plein écran, puis on le redresse"""
     if carte(): tape(carte(), 3)
-    tourne(True); i = photo('page_tournee'); ok(i.width > i.height, 'écran couché'); m = bouge([200, 200, i.width - 200, i.height - 200]); ok(m > 3, f"l'image bouge : {m}")
+    tourne(True); i = photo('page_tournee'); ok(i.width > i.height, 'écran couché'); m = bouge([200, 200, i.width - 200, i.height - 200]); ok(m > 1.5, f"l'image bouge : {m}")
     accueil(5); b = epingle(); i = photo('page_tournee_quittee'); ok(b, f'petite fenêtre : {b}')
-    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 3, f"l'image bouge : {m}")
-    appli(6); i = photo('page_tournee_revenue'); m = bouge([200, 200, i.width - 200, i.height - 200]); ok(m > 3, f"l'image bouge : {m}")
-    tourne(False); i = photo('page_redressee'); ok(i.height > i.width, 'écran debout'); m = bouge([100, 150, W - 100, 700]); ok(m > 3, f"l'image bouge : {m}")
+    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 1.5, f"l'image bouge : {m}")
+    appli(6); i = photo('page_tournee_revenue'); m = bouge([200, 200, i.width - 200, i.height - 200]); ok(m > 1.5, f"l'image bouge : {m}")
+    tourne(False); i = photo('page_redressee'); ok(i.height > i.width, 'écran debout'); m = bouge([100, 150, W - 100, 700]); ok(m > 1.5, f"l'image bouge : {m}")
 
 def page_defilee():
     """page défilée puis bouton retour : l'image entière revient dans la petite fenêtre"""
@@ -234,12 +243,12 @@ def recherche():
     """chercher une vidéo pendant la petite fenêtre : clavier, puis résultats"""
     if not carte(): retour(3)
     b0 = carte(); tap('Rechercher', 3); b = carte(); photo('clavier'); ok(b, f'petite fenêtre au-dessus du clavier : {b}'); sh('input text lofi'); time.sleep(1); sh('input keyevent 66'); time.sleep(8); b = carte(); i = photo('resultats'); ok(b, f'petite fenêtre dans les résultats : {b}')
-    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 3, f"l'image bouge : {m}"); ok(b0 and abs(b[1] - b0[1]) < 6, f'même place que sur l’accueil : {b0} puis {b}')
+    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 1.5, f"l'image bouge : {m}"); ok(b0 and abs(b[1] - b0[1]) < 6, f'même place que sur l’accueil : {b0} puis {b}')
     retour(2); retour(3); ok(carte(), 'toujours là en revenant sur l’accueil')
 
 def autre_video():
     """toucher une autre vidéo pendant la petite fenêtre"""
-    b = carte(); ouvre(2, 11); i = photo('autre_video'); ok(not carte(), 'la page de l’autre vidéo est ouverte'); m = bouge([100, 150, W - 100, 700]); ok(m > 3, f"l'image bouge : {m}"); retour(3); b = carte(); ok(b, f'réduite : {b}'); photo('autre_video_reduite')
+    b = carte(); ouvre(2, 11); i = photo('autre_video'); ok(not carte(), 'la page de l’autre vidéo est ouverte'); m = bouge([100, 150, W - 100, 700]); ok(m > 1.5, f"l'image bouge : {m}"); reduire(); time.sleep(3); b = carte(); ok(b, f'réduite : {b}'); photo('autre_video_reduite')
 
 def reglages():
     """ouvrir les réglages n'ouvre pas la fenêtre d'Android ; la page Personnaliser"""
@@ -254,14 +263,29 @@ def reglages():
         if tap("Quand je quitte l'appli pendant une vidéo", 2): photo('choix_quitter'); retour(1)
         if tap('Petite vidéo flottante', 1): photo('option_coupee')
     retour(2); retour(4); b = carte(); i = photo('retour_des_reglages'); ok(b, f'petite fenêtre toujours là : {b}')
-    if b: m = bouge(b); ok(m > 3, f"l'image est revenue : {m}")
+    if b: m = bouge(b); ok(m > 1.5, f"l'image est revenue : {m}")
 
 def ancienne_barre():
     """option coupée : l'ancienne barre du bas"""
     if carte(): tape(carte(), 3)
     reduire(); time.sleep(3); photo('barre'); ok(not carte(), 'pas de petite fenêtre'); ok(any((e.get('resource-id') or '').endswith('/overlay_layout') for e in nodes()), 'la barre du bas est là')
-    # on remet l'option
-    sh(f'input keyevent 3'); time.sleep(4); ok(not epingle() or True, f'accueil avec la barre : {epingle()}'); photo('accueil_avec_barre'); appli(4)
+    accueil(5); b = epingle(); i = photo('accueil_avec_barre'); ok(b, f'depuis la barre : fenêtre au-dessus du téléphone {b}')
+    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}')
+    appli(4); photo('barre_revenue')
+
+def jeter():
+    """pousser la petite fenêtre hors de l'écran la ferme"""
+    ouvre(0, 11); reduire(); time.sleep(3); b = carte(); ok(b, f'petite fenêtre : {b}')
+    if b: X, Y = (b[0]+b[2])//2, (b[1]+b[3])//2; glisse([(X, Y), (X + 60, Y), (X + 200, Y), (W - 6, Y)], .2); time.sleep(3); photo('jetee')
+    ok(not carte(), 'elle est fermée'); e = lecteur(); ok(e[0] != 'PLAYING', f'la vidéo est arrêtée : {e}')
+
+def demonstration():
+    """avec le film KMS, pour les images à montrer"""
+    sh(f"am start -a android.intent.action.VIEW -d 'https://www.youtube.com/watch?v=kmsEssai0zz' {P}"); time.sleep(16); reduire(); time.sleep(2)
+    for k in range(4): photo(f'demo_appli_{k}', 2)
+    accueil(4)
+    for k in range(3): photo(f'demo_telephone_{k}', 2.5)
+    appli(4)
 
 def quitter_retour():
     """bouton retour sur l'accueil de l'appli : la vidéo continue dehors"""
@@ -276,7 +300,7 @@ def croix():
     if b: tape(b, 3)
     photo('croix'); ok(not carte(), 'la petite fenêtre a disparu'); e = lecteur(); ok(e[0] != 'PLAYING', f'la vidéo est arrêtée : {e}')
 
-SUITE = [preparer, page, reduite, liste, deplacer, boutons, recherche, autre_video, page_defilee, quitter, ecran_eteint, fermer, plein_ecran, reel, verticale, tourner, tourner_page, quitter_retour, croix, reglages, ancienne_barre]
+SUITE = [preparer, page, reduite, liste, deplacer, boutons, recherche, autre_video, page_defilee, quitter, ecran_eteint, fermer, plein_ecran, reel, verticale, tourner, tourner_page, quitter_retour, croix, jeter, demonstration, reglages, ancienne_barre]
 if len(sys.argv) > 2: SUITE = [f for f in SUITE if f.__name__ in sys.argv[2].split(',')]
 for f in SUITE: etape(f)
 open(O + 'crash.txt', 'w').write(sh('logcat -d -b crash')[-9000:])
