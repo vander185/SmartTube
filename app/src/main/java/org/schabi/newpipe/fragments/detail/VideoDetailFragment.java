@@ -100,6 +100,7 @@ import org.schabi.newpipe.player.PlayerService;
 import org.schabi.newpipe.player.PlayerType;
 import org.schabi.newpipe.player.event.OnKeyDownListener;
 import org.schabi.newpipe.player.event.PlayerServiceExtendedEventListener;
+import org.schabi.newpipe.player.gesture.CustomBottomSheetBehavior;
 import org.schabi.newpipe.player.helper.PlayerHelper;
 import org.schabi.newpipe.player.helper.PlayerHolder;
 import org.schabi.newpipe.player.playqueue.PlayQueue;
@@ -375,6 +376,11 @@ public final class VideoDetailFragment
     public void onStart() {
         super.onStart();
         if (kmsIsInPip()) {
+            if (!kmsInPip) {
+                // KMS : l'appli a été reconstruite pendant qu'elle était dans la petite fenêtre
+                // (mode sombre automatique, langue…) : Android ne le redit pas
+                onPictureInPictureModeChanged(true);
+            }
             // KMS : écran rallumé pendant que la vidéo est dans la petite fenêtre d'Android. L'appli
             // n'est alors pas « reprise », et sans ceci la vidéo resterait sans image
             activity.sendBroadcast(new Intent(ACTION_VIDEO_FRAGMENT_RESUMED));
@@ -2531,6 +2537,7 @@ public final class VideoDetailFragment
         bottomSheetBehavior = BottomSheetBehavior.from(bottomSheetLayout);
         bottomSheetBehavior.setState(lastStableBottomSheetState);
         updateBottomSheetState(lastStableBottomSheetState);
+        ((CustomBottomSheetBehavior) bottomSheetBehavior).setKmsFullscreen(this::isFullscreen);
         kmsFloating = kmsNewFloating();
 
         final int peekHeight = getResources().getDimensionPixelSize(R.dimen.mini_player_height);

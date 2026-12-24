@@ -136,6 +136,8 @@ class KmsFloatingVideo(
 
     private val sendPip = Runnable { updatePip() }
 
+    private val checkLimits = Runnable { holder.invalidate() }
+
     private val recheck = Runnable {
         if (state == BottomSheetBehavior.STATE_COLLAPSED && isFloating && !canFloat()) {
             setFloating(false)
@@ -185,6 +187,7 @@ class KmsFloatingVideo(
         animator?.cancel()
         panel.removeCallbacks(recheck)
         panel.removeCallbacks(sendPip)
+        panel.removeCallbacks(checkLimits)
         panel.removeCallbacks(pipLeft)
         holder.viewTreeObserver.removeOnPreDrawListener(drawListener)
         if (panel.listener === panelListener) { // sinon une nouvelle page a déjà pris la place
@@ -700,7 +703,9 @@ class KmsFloatingVideo(
     private fun findLimits() {
         val now = SystemClock.uptimeMillis()
         if (limitsAt != 0L && now - limitsAt < LIMITS_MS) {
-            panel.postInvalidateDelayed(LIMITS_MS) // on vérifiera un peu plus tard
+            // déjà vérifié il y a un instant : on revérifiera une fois quand tout sera calme
+            panel.removeCallbacks(checkLimits)
+            panel.postDelayed(checkLimits, LIMITS_MS)
             return
         }
         limitsAt = now
