@@ -395,6 +395,7 @@ public final class VideoDetailFragment
         }
         kmsPipJustLeft = false;
         kmsSetOwnPageOpening(false);
+        kmsRefreshFloating();
 
         activity.sendBroadcast(new Intent(ACTION_VIDEO_FRAGMENT_RESUMED));
 
@@ -1179,6 +1180,18 @@ public final class VideoDetailFragment
      */
     public boolean kmsEnterPip() {
         return kmsFloating != null && kmsFloating.enterPip();
+    }
+
+    /**
+     * Une vidéo choisie dans une liste pendant qu'une autre joue dans la petite fenêtre prend sa place :
+     * « retour » la réduit à son tour, au lieu de revenir à la page de l'ancienne, à l'arrêt. (Depuis la
+     * page d'une vidéo, « retour » revient toujours à la vidéo d'avant.)
+     */
+    public void kmsForgetPreviousVideos() {
+        if (kmsFloating != null && kmsFloating.isFloating()
+                && bottomSheetState == BottomSheetBehavior.STATE_COLLAPSED) {
+            stack.clear();
+        }
     }
 
     /** @param opening vrai juste avant d'ouvrir une autre page de l'appli (réglages…) */

@@ -435,6 +435,7 @@ public final class NavigationHelper {
         }
 
         final RunnableWithVideoDetailFragment onVideoDetailFragmentReady = detailFragment -> {
+            detailFragment.kmsForgetPreviousVideos();
             expandMainPlayer(detailFragment.requireActivity());
             detailFragment.setAutoPlay(autoPlay);
             if (switchingPlayers && TextUtils.equals(detailFragment.getUrl(), url)) {
