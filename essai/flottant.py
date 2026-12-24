@@ -71,12 +71,38 @@ def accueil(w=4): sh('input keyevent 3'); time.sleep(w)
 def retour(w=3): sh('input keyevent 4'); time.sleep(w)
 def film(nom, gestes, s=7):
     p = subprocess.Popen(['adb', 'shell', f'screenrecord --time-limit {s} --bit-rate 4000000 /sdcard/{nom}.mp4']); time.sleep(1.2); gestes(); p.wait(timeout=60); time.sleep(1); run('adb', 'pull', f'/sdcard/{nom}.mp4', f'{O}{nom}.mp4')
-def reduire(): sh('input swipe 540 330 560 1850 450')
+def reduire(x=540, y=430): sh(f'input swipe {x} {y} {x+20} {H-450} 450')
+def dialogues():
+    """les questions posées au premier lancement"""
+    for _ in range(5):
+        N = nodes(); T = ' '.join(nz(e.get('text')) for e in N); b = None
+        if 'keep android open' in T or 'android 6' in T: b = cherche('OK', N)
+        elif 'vérifier les mises à jour' in T: b = cherche('Oui', N)
+        else: b = cherche('Non merci', N) or cherche('OK', N)
+        if not b: return
+        tape(b, 1.5); dire('question fermée')
+CREE = 0
+def creations():
+    """combien de fois l'écran de l'appli a été reconstruit depuis le dernier appel, et pourquoi"""
+    d = sh("logcat -d -b events | grep -E 'wm_relaunch|wm_on_create_called|wm_create_activity|configuration_changed' | grep -E 'MainActivity|configuration_changed'"); sh('logcat -c -b events')
+    L = [x[33:190] for x in d.strip().split('\n') if x.strip()]
+    for x in L: dire('     évènement', x)
+    return sum('wm_on_create' in x for x in L)
+def tourne(couche):
+    """tourne vraiment le téléphone (capteurs), rotation automatique allumée"""
+    global COUCHE
+    sh('settings put system accelerometer_rotation 1')
+    if couche != COUCHE:
+        for _ in range(1 if couche else 3): dire('rotation', run('adb', 'emu', 'rotate').decode().strip()); time.sleep(1.5)
+        COUCHE = couche
+    time.sleep(6)
+COUCHE = False
 
 def etape(f):
     dire('==', f.__name__, '-', f.__doc__)
     try: f()
     except Exception: ok(False, f'{f.__name__} : {traceback.format_exc()[-400:]}')
+    creations()
 
 W = H = 0
 def preparer():
@@ -88,13 +114,13 @@ def preparer():
         time.sleep(3)
     time.sleep(12); sh('input keyevent 82'); sh(f'pm grant {P} android.permission.POST_NOTIFICATIONS'); sh('settings put system accelerometer_rotation 0; settings put system user_rotation 0')
     sh('settings put secure immersive_mode_confirmations confirmed; svc power stayon true'); sh('cmd netpolicy set metered-network AndroidWifi false'); sh('logcat -c')
-    appli(20); tap('OK'); tap('NON'); tap('Non merci')
+    appli(20); dialogues()
     for c in ('UCSJ4gkVC6NrvII8umztf0Ow', 'UCX6OQ3DkcsbYNE6H8uQQuVA', 'UCsBjURrPoezykLs9EqgamOA'):
         sh(f'am start -a android.intent.action.VIEW -d https://www.youtube.com/channel/{c} {P}'); time.sleep(6)
         if tap('Afficher les infos', 1): tap('TOUJOURS', 8)
         time.sleep(4); tap("S'abonner", 1)
-    sh(f'am force-stop {P}'); appli(12); tap('NON'); sh('input swipe 540 900 540 1900 300'); time.sleep(35)
-    i = photo('accueil'); W, H = i.size
+    sh(f'am force-stop {P}'); appli(15); dialogues(); sh('input swipe 540 900 540 1700 300'); time.sleep(35); dialogues()
+    i = photo('accueil'); W, H = i.size; sh(f'am force-stop {P}'); appli(15); dialogues()
 
 def page():
     """la page d'une vidéo, avant de la réduire"""
@@ -121,7 +147,7 @@ def deplacer():
 
 def boutons():
     """pause, lecture, toucher pour agrandir, retour pour réduire"""
-    N = nodes(); b = cherche('Pause', N); ok(b, f'bouton pause : {b}')
+    N = nodes(); b = cherche('Mettre en pause', N) or cherche('Pause', N); ok(b, f'bouton pause : {b}')
     if b: tape(b, 2); ok(lecteur()[0] == 'PAUSED', f'pause : {lecteur()}'); photo('en_pause')
     b = cherche('Lire') or cherche('Lecture'); ok(b, f'bouton lecture : {b}')
     if b: tape(b, 2); ok(lecteur()[0] == 'PLAYING', f'lecture : {lecteur()}')
@@ -151,20 +177,13 @@ def fermer():
     b = epingle()
     if not b: accueil(4); b = epingle()
     if not b: ok(False, 'pas de petite fenêtre à fermer'); return
-    sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(1.2); c = epingle() or b; photo('menu_android'); x = None
-    for e in nodes():
-        if nz(e.get('content-desc')) in ('fermer', 'close') or (e.get('resource-id') or '').endswith('/dismiss'): x = box(e)
-    dire('croix', x, c); sh(f'input tap {(x[0]+x[2])//2} {(x[1]+x[3])//2}' if x else f'input tap {c[2]-50} {c[1]+50}'); time.sleep(3)
+    sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(.8); c = epingle() or b; sh(f'input tap {c[2]-62} {c[1]+62}'); time.sleep(3); photo('apres_croix'); dire('fermée par la croix :', not epingle())
     if epingle(): c = epingle(); sh(f'input swipe {(c[0]+c[2])//2} {(c[1]+c[3])//2} {W//2} {H-150} 900'); time.sleep(3)
     ok(not epingle(), 'la fenêtre est fermée'); e = lecteur(); ok(e[0] != 'PLAYING', f"la vidéo s'est arrêtée : {e}"); photo('fermee'); appli(4); photo('rouvert_apres_fermeture')
 
 def plein_ecran():
     """plein écran couché, puis accueil, puis retour"""
-    ouvre(2, 11); sh(f'input tap {W//2} 350'); time.sleep(.8); b = None
-    for e in nodes():
-        if (e.get('resource-id') or '').endswith('/screenRotationButton'): b = box(e)
-    dire('bouton plein écran', b); sh(f'input tap {W//2} 250'); time.sleep(.4)
-    if b: tape(b, 5)
+    sh('settings put system accelerometer_rotation 0'); ouvre(2, 11); sh(f'input tap {W//2} 250; sleep 0.6; input tap {W-60} {round(W*.5625)+75}'); time.sleep(6)
     i = photo('plein_ecran'); ok(i.width > i.height, 'écran couché'); m = bouge([200, 200, i.width - 200, i.height - 200]); ok(m > 3, f"l'image bouge : {m}")
     accueil(5); b = epingle(); i = photo('plein_ecran_quitte'); ok(b, f'petite fenêtre : {b}')
     if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 3, f"l'image bouge : {m}")
@@ -184,30 +203,63 @@ def verticale():
 
 def tourner():
     """téléphone tourné avec la petite fenêtre"""
-    sh('settings put system user_rotation 1'); time.sleep(6); b = carte(); i = photo('tourne'); ok(b, f'petite fenêtre en paysage : {b}')
+    ouvre(0, 11); reduire(); time.sleep(3); photo('avant_de_tourner'); tourne(True); b = carte(); i = photo('tourne'); ok(i.width > i.height, 'écran couché'); ok(b, f'petite fenêtre en paysage : {b}')
     if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 3, f"l'image bouge : {m}")
-    sh('settings put system user_rotation 0'); time.sleep(6); b = carte(); i = photo('redresse'); ok(b, f'petite fenêtre en portrait : {b}')
+    tourne(False); b = carte(); i = photo('redresse'); ok(b, f'petite fenêtre en portrait : {b}')
     if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 3, f"l'image bouge : {m}")
+
+def tourner_page():
+    """page ouverte, on tourne le téléphone : plein écran, puis on le redresse"""
+    if carte(): tape(carte(), 3)
+    tourne(True); i = photo('page_tournee'); ok(i.width > i.height, 'écran couché'); m = bouge([200, 200, i.width - 200, i.height - 200]); ok(m > 3, f"l'image bouge : {m}")
+    accueil(5); b = epingle(); i = photo('page_tournee_quittee'); ok(b, f'petite fenêtre : {b}')
+    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 3, f"l'image bouge : {m}")
+    appli(6); i = photo('page_tournee_revenue'); m = bouge([200, 200, i.width - 200, i.height - 200]); ok(m > 3, f"l'image bouge : {m}")
+    tourne(False); i = photo('page_redressee'); ok(i.height > i.width, 'écran debout'); m = bouge([100, 150, W - 100, 700]); ok(m > 3, f"l'image bouge : {m}")
+
+def page_defilee():
+    """page défilée puis bouton retour : l'image entière revient dans la petite fenêtre"""
+    ouvre(0, 11); sh(f'input swipe 300 {H-700} 300 {H-1100} 300'); time.sleep(1.5); photo('page_defilee'); retour(3); b = carte(); i = photo('page_defilee_reduite'); ok(b, f'petite fenêtre : {b}')
+    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}')
+    if b: tape(b, 3); i = photo('page_defilee_rouverte'); ok(bords(i, [0, epaisseur(i), W, epaisseur(i) + round(W * .5625)]) == 'GHDB', 'image entière dans la page rouverte')
+
+def epaisseur(i):
+    """hauteur de la barre d'état : première ligne verte au milieu de l'écran"""
+    for y in range(20, 400):
+        p = i.getpixel((i.width // 2, y))
+        if p[1] > 130 and p[0] < 120 and p[2] < 120: return y
+    return 0
+
+def recherche():
+    """chercher une vidéo pendant la petite fenêtre : clavier, puis résultats"""
+    if not carte(): retour(3)
+    b0 = carte(); tap('Rechercher', 3); b = carte(); photo('clavier'); ok(b, f'petite fenêtre au-dessus du clavier : {b}'); sh('input text lofi'); time.sleep(1); sh('input keyevent 66'); time.sleep(8); b = carte(); i = photo('resultats'); ok(b, f'petite fenêtre dans les résultats : {b}')
+    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 3, f"l'image bouge : {m}"); ok(b0 and abs(b[1] - b0[1]) < 6, f'même place que sur l’accueil : {b0} puis {b}')
+    retour(2); retour(3); ok(carte(), 'toujours là en revenant sur l’accueil')
+
+def autre_video():
+    """toucher une autre vidéo pendant la petite fenêtre"""
+    b = carte(); ouvre(2, 11); i = photo('autre_video'); ok(not carte(), 'la page de l’autre vidéo est ouverte'); m = bouge([100, 150, W - 100, 700]); ok(m > 3, f"l'image bouge : {m}"); retour(3); b = carte(); ok(b, f'réduite : {b}'); photo('autre_video_reduite')
 
 def reglages():
     """ouvrir les réglages n'ouvre pas la fenêtre d'Android ; la page Personnaliser"""
-    sh(f'am start -n {P}/org.schabi.newpipe.settings.SettingsActivity'); time.sleep(3); retour(3)
-    for m in ('Ouvrir le menu', 'Ouvrir le panneau de navigation', "Ouvrir le tiroir", 'Ouvrir'):
-        if cherche(m): tap(m, 2); break
-    if not cherche('Paramètres'): sh('input swipe 2 1200 800 1200 300'); time.sleep(2)
-    tap('Paramètres', 3); photo('reglages'); ok(not epingle(), 'pas de fenêtre d’Android en ouvrant les réglages'); ok(lecteur()[0] == 'PLAYING', f'le son continue : {lecteur()}')
+    if not carte(): ouvre(0, 11); reduire(); time.sleep(3)
+    if not tap('Ouvrir le menu', 2): dire(txt()[:40])
+    for _ in range(3):
+        if cherche('Paramètres'): break
+        sh(f'input swipe 300 {H-600} 300 900 300'); time.sleep(1)
+    photo('menu'); tap('Paramètres', 4); photo('reglages'); ok(not epingle(), 'pas de fenêtre d’Android en ouvrant les réglages'); ok(lecteur()[0] == 'PLAYING', f'le son continue : {lecteur()}')
     if tap('Personnaliser', 3):
-        photo('personnaliser'); sh('input swipe 540 1700 540 900 300'); time.sleep(1); photo('personnaliser2')
-        if tap('Petite vidéo flottante', 1): photo('option_coupee')
+        photo('personnaliser'); sh(f'input swipe 540 {H-700} 540 700 300'); time.sleep(1); photo('personnaliser2')
         if tap("Quand je quitte l'appli pendant une vidéo", 2): photo('choix_quitter'); retour(1)
-    for _ in range(4):
-        if any((e.get('resource-id') or '').endswith('/fragment_player_holder') for e in nodes()) or carte(): break
-        retour(2)
-    time.sleep(2); photo('retour_des_reglages')
+        if tap('Petite vidéo flottante', 1): photo('option_coupee')
+    retour(2); retour(4); b = carte(); i = photo('retour_des_reglages'); ok(b, f'petite fenêtre toujours là : {b}')
+    if b: m = bouge(b); ok(m > 3, f"l'image est revenue : {m}")
 
 def ancienne_barre():
     """option coupée : l'ancienne barre du bas"""
-    ouvre(0, 11); reduire(); time.sleep(3); photo('barre'); ok(not carte(), 'pas de petite fenêtre'); ok(any((e.get('resource-id') or '').endswith('/overlay_layout') for e in nodes()), 'la barre du bas est là')
+    if carte(): tape(carte(), 3)
+    reduire(); time.sleep(3); photo('barre'); ok(not carte(), 'pas de petite fenêtre'); ok(any((e.get('resource-id') or '').endswith('/overlay_layout') for e in nodes()), 'la barre du bas est là')
     # on remet l'option
     sh(f'input keyevent 3'); time.sleep(4); ok(not epingle() or True, f'accueil avec la barre : {epingle()}'); photo('accueil_avec_barre'); appli(4)
 
@@ -224,10 +276,10 @@ def croix():
     if b: tape(b, 3)
     photo('croix'); ok(not carte(), 'la petite fenêtre a disparu'); e = lecteur(); ok(e[0] != 'PLAYING', f'la vidéo est arrêtée : {e}')
 
-SUITE = [preparer, page, reduite, liste, deplacer, boutons, quitter, ecran_eteint, fermer, plein_ecran, reel, verticale, tourner, quitter_retour, croix, page, reduite, reglages, ancienne_barre]
+SUITE = [preparer, page, reduite, liste, deplacer, boutons, recherche, autre_video, page_defilee, quitter, ecran_eteint, fermer, plein_ecran, reel, verticale, tourner, tourner_page, quitter_retour, croix, reglages, ancienne_barre]
 if len(sys.argv) > 2: SUITE = [f for f in SUITE if f.__name__ in sys.argv[2].split(',')]
 for f in SUITE: etape(f)
 open(O + 'crash.txt', 'w').write(sh('logcat -d -b crash')[-9000:])
-open(O + 'log.txt', 'w').write(sh('logcat -d | grep -iE "newpipe|mediashield|KmsFloating|ExoPlayer|PictureInPicture|AndroidRuntime" | tail -200')[-30000:])
+open(O + 'log.txt', 'w').write(sh('logcat -d | grep -v AccessibilityNodeInfoDumper | grep -iE "KmsFloating|ExoPlayer|PictureInPicture|AndroidRuntime|Config changes|newpipe" | tail -400')[-30000:])
 ok('FATAL' not in open(O + 'crash.txt').read() or P not in open(O + 'crash.txt').read(), "l'appli n'a pas planté")
 r = [m for c, m in bilan if not c]; print(f'\n{len(bilan)} contrôles, {len(r)} à revoir'); [print(' ✗', m) for m in r]
