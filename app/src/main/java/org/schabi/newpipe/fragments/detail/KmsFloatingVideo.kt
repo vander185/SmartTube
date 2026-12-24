@@ -486,7 +486,7 @@ class KmsFloatingVideo(
      * @param speed vitesse vers ce bord
      */
     private fun isThrownOut(out: Float, speed: Float) =
-        out > 0.4f || (out > 0.1f && speed > THROW_SPEED_DP * density)
+        out > 0.33f || (out > 0.08f && speed > THROW_SPEED_DP * density)
 
     private fun close() {
         host.kmsPlayer()?.pause()
@@ -766,7 +766,7 @@ class KmsFloatingVideo(
         private const val SETTLE_MS = 260L
         private const val CLOSE_MS = 140L
         private const val THROW_SECONDS = 0.15f
-        private const val THROW_SPEED_DP = 700f
+        private const val THROW_SPEED_DP = 500f
         private const val RECHECK_MS = 900L
         private const val PIP_LEAVE_MS = 700L
         private const val LIMITS_MS = 250L
