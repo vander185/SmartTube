@@ -1,0 +1,74 @@
+name: Essai de la petite fenêtre (téléphone virtuel)
+on:
+  push:
+    branches: [ "essai-flottant" ]
+    paths-ignore: [ "essai/out/**" ]
+permissions:
+  contents: write
+concurrency:
+  group: essai-flottant
+  cancel-in-progress: true
+jobs:
+  fabriquer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21', cache: gradle }
+      - uses: actions/cache@v4
+        id: apk
+        with: { path: app/build/outputs/apk/release, key: "apk-${{ hashFiles('app/src/**', 'shared/src/**', '**/*.gradle.kts') }}" }
+      - name: Fabriquer
+        if: steps.apk.outputs.cache-hit != 'true'
+        run: |
+          set +e; chmod +x gradlew; ./gradlew --no-daemon assembleRelease -DversionCodeOverride=1 > build.log 2>&1; r=$?; tail -40 build.log; exit $r
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: "app/build/outputs/apk/release/*.apk", retention-days: 3 }
+      - name: Erreurs
+        if: failure()
+        run: |
+          mkdir -p essai/out; (grep -E "^e: |error:|FAILED|warning: .*Kms" -A3 build.log | head -80; echo ----; tail -30 build.log) > essai/out/erreurs.txt
+          git config user.name kms-build; git config user.email kms-build@users.noreply.github.com
+          git add -f essai/out; git commit -qm "Erreurs de fabrication"; git pull -q --rebase; git push -q
+  essai:
+    needs: fabriquer
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 34, profil: pixel_6 }
+          - { api: 36, profil: pixel_6 }
+          - { api: 30, profil: pixel_4 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: apk }
+      - run: pip3 install --break-system-packages -q pillow || pip3 install -q pillow
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.profil }}
+          ram-size: 4096M
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            adb root; sleep 5; adb wait-for-device
+            (python3 essai/serveur.py > /dev/null 2>&1 &) ; sleep 2
+            adb install -r $(ls apk/*.apk | head -n 1)
+            mkdir -p essai/out/api${{ matrix.api }}; python3 essai/flottant.py essai/out/api${{ matrix.api }} $(cat essai/etapes.txt) > essai/out/api${{ matrix.api }}/journal.txt 2>&1 || true
+      - name: Résultats
+        if: always()
+        run: |
+          mkdir -p essai/out/api${{ matrix.api }}; cp essai/serveur.log essai/out/api${{ matrix.api }}/ || true
+          git config user.name kms-build; git config user.email kms-build@users.noreply.github.com
+          git add -f essai/out; git commit -qm "Résultats de l'essai (Android API ${{ matrix.api }})" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((i*4)); done
