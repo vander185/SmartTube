@@ -22,6 +22,7 @@ import androidx.core.view.isVisible
 import androidx.preference.PreferenceManager
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.bottomsheet.BottomSheetBehavior
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -252,6 +253,8 @@ class KmsFloatingVideo(
             if (canFloat()) {
                 panel.removeCallbacks(recheck)
                 setFloating(true)
+            } else if (!isEnabled()) {
+                setFloating(false) // l'option vient d'être coupée dans les réglages
             } else if (isFloating) {
                 // une autre vidéo se prépare peut-être : on ne revient à la barre que si ça dure
                 panel.removeCallbacks(recheck)
@@ -445,9 +448,10 @@ class KmsFloatingVideo(
     // ---------------------------------------------------------------------------------------------
 
     private fun settle(velocityX: Float, velocityY: Float) {
-        if (isThrownOut(-card.left / card.width(), -velocityX) ||
-            isThrownOut((card.right - parent.width) / card.width(), velocityX) ||
-            isThrownOut((card.bottom - parent.height) / card.height(), velocityY)
+        val sideways = abs(velocityX) > abs(velocityY)
+        if (isThrownOut(-card.left / card.width(), -velocityX, !onRight, sideways) ||
+            isThrownOut((card.right - parent.width) / card.width(), velocityX, onRight, sideways) ||
+            isThrownOut((card.bottom - parent.height) / card.height(), velocityY, onBottom, !sideways)
         ) {
             close()
             return
@@ -481,12 +485,18 @@ class KmsFloatingVideo(
     }
 
     /**
-     * Poussée hors de l'écran : on la ferme.
-     * @param out   part de la fenêtre déjà sortie par ce bord de l'écran
-     * @param speed vitesse vers ce bord
+     * Poussée hors de l'écran : on la ferme. Seulement par le bord où elle est rangée : lancée d'un
+     * côté à l'autre, elle va se ranger de l'autre côté, même si le geste est un peu trop long.
+     * @param out    part de la fenêtre déjà sortie par ce bord de l'écran
+     * @param speed  vitesse vers ce bord
+     * @param docked la fenêtre était rangée contre ce bord avant le geste
+     * @param along  le geste va surtout dans cette direction
      */
-    private fun isThrownOut(out: Float, speed: Float) =
-        out > 0.33f || (out > 0.08f && speed > THROW_SPEED_DP * density)
+    private fun isThrownOut(out: Float, speed: Float, docked: Boolean, along: Boolean) = if (docked) {
+        out > 0.33f || (out > 0.08f && along && speed > THROW_SPEED_DP * density)
+    } else {
+        out > 0.5f
+    }
 
     private fun close() {
         host.kmsPlayer()?.pause()

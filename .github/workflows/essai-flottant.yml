@@ -65,7 +65,7 @@ jobs:
             adb root; sleep 5; adb wait-for-device
             (python3 essai/serveur.py > /dev/null 2>&1 &) ; sleep 2
             adb install -r $(ls apk/*.apk | head -n 1)
-            mkdir -p essai/out/api${{ matrix.api }}; python3 essai/flottant.py essai/out/api${{ matrix.api }} $([ ${{ matrix.api }} = 35 ] && echo preparer,page,reduite,deplacer,quitter,croix,demonstration) > essai/out/api${{ matrix.api }}/journal.txt 2>&1 || true
+            mkdir -p essai/out/api${{ matrix.api }}; python3 essai/flottant.py essai/out/api${{ matrix.api }} $([ ${{ matrix.api }} = 35 ] && echo preparer,page,reduite,liste,deplacer,lancer,boutons,recherche,quitter,plein_ecran,tourner,croix,jeter,demonstration) > essai/out/api${{ matrix.api }}/journal.txt 2>&1 || true
       - name: Résultats
         if: always()
         run: |

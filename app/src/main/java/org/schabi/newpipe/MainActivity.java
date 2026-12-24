@@ -265,12 +265,12 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    /** Ouvrir les réglages, les téléchargements… n'est pas « quitter l'appli ». */
+    /** Ouvrir les réglages, les téléchargements, « Partager »… n'est pas « quitter l'appli ». */
     @Override
     public void startActivityForResult(@NonNull final Intent intent, final int requestCode,
                                        @Nullable final Bundle options) {
-        if (intent.getComponent() != null
-                && getPackageName().equals(intent.getComponent().getPackageName())) {
+        if (Intent.ACTION_CHOOSER.equals(intent.getAction()) || (intent.getComponent() != null
+                && getPackageName().equals(intent.getComponent().getPackageName()))) {
             kmsOwnPageOpening = true;
             final VideoDetailFragment page = kmsVideoPage();
             if (page != null) {

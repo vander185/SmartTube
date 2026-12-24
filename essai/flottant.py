@@ -80,7 +80,7 @@ def glisse(points, fin=0.0):
     """un doigt posé, déplacé point par point, puis levé (« input swipe » va trop vite pour un téléphone virtuel lent)"""
     c = [f'input motionevent DOWN {points[0][0]} {points[0][1]}'] + [f'input motionevent MOVE {x} {y}' for x, y in points[1:]]
     sh('; '.join(c) + (f'; sleep {fin}' if fin else '') + f'; input motionevent UP {points[-1][0]} {points[-1][1]}')
-def reduire(x=540, y=430): glisse([(x, y), (x + 4, y + 60), (x + 8, y + 250), (x + 12, y + 600), (x + 16, y + 950), (x + 20, H - 450)])
+def reduire(x=540, y=430): glisse([(x, y)] + [(x + 4 * k, round(y + (H - 450 - y) * z)) for k, z in enumerate((.04, .17, .4, .62, 1), 1)])
 def dialogues():
     """les questions posées au premier lancement"""
     for _ in range(5):
@@ -159,6 +159,14 @@ def deplacer():
         X, Y = (b[0]+b[2])//2, (b[1]+b[3])//2; glisse([(X, Y)] + [(round(X + (x - X) * k / 6), round(Y + (y - Y) * k / 6)) for k in range(1, 7)], .2); time.sleep(1.5); c = carte()
         if not c: ok(False, f'{nom} : disparue'); return
         g = (c[0] + c[2]) / 2 < W / 2; h = (c[1] + c[3]) / 2 < H / 2; ok(g == ('gauche' in nom) and h == ('haut' in nom), f'{nom} : {c}'); i = photo(nom); ok(bords(i, c) == 'GHDB', f'{nom} : image entière {bords(i, c)}')
+
+def lancer():
+    """lancée vite d'un côté à l'autre : elle se range en face, elle ne se ferme pas"""
+    for nom, sens in (('lancee_a_gauche', -1), ('lancee_a_droite', 1)):
+        b = carte()
+        if not b: ok(False, 'plus de petite fenêtre'); return
+        X, Y = (b[0]+b[2])//2, (b[1]+b[3])//2; x = round(W * (.82 if sens > 0 else .18)); sh(f'input swipe {X} {Y} {x} {Y} 160'); time.sleep(2.5); c = carte(); photo(nom)
+        ok(c and ((c[0] + c[2]) / 2 > W / 2) == (sens > 0), f'{nom} : {c}')
 
 def pincer():
     """agrandir et rapetisser à deux doigts"""
@@ -265,7 +273,9 @@ def recherche():
 def autre_video():
     """toucher une autre vidéo pendant la petite fenêtre"""
     if not carte(): ouvre(0, 11); reduire(); time.sleep(3)
-    ouvre(2, 11); i = photo('autre_video'); ok(not carte(), 'la page de l’autre vidéo est ouverte'); m = bouge([100, 150, W - 100, 700]); ok(m > 1.5, f"l'image bouge : {m}"); reduire(); time.sleep(3); b = carte(); ok(b, f'réduite : {b}'); photo('autre_video_reduite')
+    ouvre(2, 11); i = photo('autre_video'); ok(not carte(), 'la page de l’autre vidéo est ouverte'); m = bouge([100, 150, W - 100, 700]); ok(m > 1.5, f"l'image bouge : {m}"); retour(3.5); b = carte(); i = photo('autre_video_reduite'); ok(b, f'« retour » la réduit : {b}')
+    if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 1.5, f"l'image bouge : {m}")
+    ok(lecteur()[0] == 'PLAYING', f'la lecture continue : {lecteur()}')
 
 def reglages():
     """ouvrir les réglages n'ouvre pas la fenêtre d'Android ; la page Personnaliser"""
@@ -318,7 +328,7 @@ def croix():
     if b: tape(b, 3)
     photo('croix'); ok(not carte(), 'la petite fenêtre a disparu'); e = lecteur(); ok(e[0] != 'PLAYING', f'la vidéo est arrêtée : {e}')
 
-SUITE = [preparer, page, reduite, liste, deplacer, pincer, boutons, recherche, autre_video, page_defilee, quitter, ecran_eteint, fermer, plein_ecran, reel, verticale, tourner, tourner_page, quitter_retour, croix, jeter, demonstration, reglages, ancienne_barre]
+SUITE = [preparer, page, reduite, liste, deplacer, lancer, pincer, boutons, recherche, autre_video, page_defilee, quitter, ecran_eteint, fermer, plein_ecran, reel, verticale, tourner, tourner_page, quitter_retour, croix, jeter, demonstration, reglages, ancienne_barre]
 if len(sys.argv) > 2: SUITE = [f for f in SUITE if f.__name__ in sys.argv[2].split(',')]
 for f in SUITE: etape(f)
 open(O + 'crash.txt', 'w').write(sh('logcat -d -b crash')[-9000:])
