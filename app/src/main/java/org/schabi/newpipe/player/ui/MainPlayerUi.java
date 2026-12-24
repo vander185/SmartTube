@@ -1077,6 +1077,14 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
         kmsUpdateButtons();
     }
 
+    @Override
+    public void kmsSetSmallWindow(final boolean small) {
+        if (small) {
+            closeItemsList(); // KMS : la file d'attente ouverte cacherait l'image
+        }
+        super.kmsSetSmallWindow(small);
+    }
+
     public void checkLandscape() {
         if (isKmsSmallWindow()) {
             return; // KMS : une petite fenêtre plus large que haute n'est pas un téléphone tourné
