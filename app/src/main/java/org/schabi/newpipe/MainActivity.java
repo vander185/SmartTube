@@ -27,6 +27,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -135,6 +136,10 @@ public class MainActivity extends AppCompatActivity {
 
     private SharedPreferences sharedPreferences;
     private SharedPreferences.Editor sharedPrefEditor;
+
+    // KMS : taille d'écran pour laquelle l'écran a été construit
+    private Configuration kmsScreen;
+    private boolean kmsOwnPageOpening = false;
     /*//////////////////////////////////////////////////////////////////////////
     // Activity's LifeCycle
     //////////////////////////////////////////////////////////////////////////*/
@@ -164,6 +169,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         super.onCreate(savedInstanceState);
+        kmsScreen = new Configuration(getResources().getConfiguration());
         sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this);
         sharedPrefEditor = sharedPreferences.edit();
 
@@ -229,6 +235,70 @@ public class MainActivity extends AppCompatActivity {
             // and eventually searching for a new version.
             NewVersionWorker.enqueueNewVersionCheckingWork(app, false);
         }
+    }
+
+    /*//////////////////////////////////////////////////////////////////////////
+    // KMS : la vidéo continue dans une petite fenêtre quand on quitte l'appli
+    //////////////////////////////////////////////////////////////////////////*/
+
+    @Nullable
+    private VideoDetailFragment kmsVideoPage() {
+        final Fragment fragment = getSupportFragmentManager()
+                .findFragmentById(R.id.fragment_player_holder);
+        return fragment instanceof VideoDetailFragment ? (VideoDetailFragment) fragment : null;
+    }
+
+    /** @return vrai si une vidéo était regardée et continue dans la petite fenêtre */
+    private boolean kmsKeepWatching() {
+        final VideoDetailFragment page = kmsVideoPage();
+        return page != null && page.kmsEnterPip();
+    }
+
+    /** Bouton « accueil » du téléphone. Depuis Android 12, le téléphone ouvre la fenêtre seul. */
+    @Override
+    protected void onUserLeaveHint() {
+        super.onUserLeaveHint();
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && !kmsOwnPageOpening) {
+            kmsKeepWatching();
+        }
+    }
+
+    /** Ouvrir les réglages, les téléchargements… n'est pas « quitter l'appli ». */
+    @Override
+    public void startActivityForResult(@NonNull final Intent intent, final int requestCode,
+                                       @Nullable final Bundle options) {
+        if (intent.getComponent() != null
+                && getPackageName().equals(intent.getComponent().getPackageName())) {
+            kmsOwnPageOpening = true;
+            final VideoDetailFragment page = kmsVideoPage();
+            if (page != null) {
+                page.kmsSetOwnPageOpening(true);
+            }
+        }
+        super.startActivityForResult(intent, requestCode, options);
+    }
+
+    /**
+     * Pour que la vidéo ne s'arrête pas en passant dans la petite fenêtre, l'appli ne doit pas être
+     * reconstruite quand l'écran change de taille (voir « configChanges » dans le manifeste). Pour tous
+     * les autres changements (téléphone tourné, écran partagé…), on la reconstruit comme avant.
+     */
+    @Override
+    public void onConfigurationChanged(@NonNull final Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        final boolean small = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                && isInPictureInPictureMode();
+        final boolean sameScreen = newConfig.orientation == kmsScreen.orientation
+                && newConfig.screenWidthDp == kmsScreen.screenWidthDp
+                && newConfig.screenHeightDp == kmsScreen.screenHeightDp
+                && newConfig.smallestScreenWidthDp == kmsScreen.smallestScreenWidthDp
+                && newConfig.screenLayout == kmsScreen.screenLayout;
+        if (small || sameScreen || isFinishing()) {
+            return;
+        }
+        // ne pas dessiner l'ancien écran dans le nouveau format, sinon il clignote
+        getWindow().getDecorView().getViewTreeObserver().addOnPreDrawListener(() -> false);
+        ActivityCompat.recreate(this);
     }
 
     @Override
@@ -524,6 +594,7 @@ public class MainActivity extends AppCompatActivity {
         // Change the date format to match the selected language on resume
         Localization.initPrettyTime(Localization.resolvePrettyTime());
         super.onResume();
+        kmsOwnPageOpening = false;
 
         // Close drawer on return, and don't show animation,
         // so it looks like the drawer isn't open when the user returns to MainActivity
@@ -649,7 +720,10 @@ public class MainActivity extends AppCompatActivity {
         }
 
         if (getSupportFragmentManager().getBackStackEntryCount() == 1) {
-            finish();
+            // KMS : quitter l'appli avec « retour » pendant une vidéo : elle continue aussi
+            if (!kmsKeepWatching()) {
+                finish();
+            }
         } else {
             super.onBackPressed();
         }

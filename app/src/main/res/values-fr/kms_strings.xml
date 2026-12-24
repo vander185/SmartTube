@@ -66,6 +66,11 @@
     <string name="kms_customize_home">Accueil</string>
     <string name="kms_suggestions_title">Proposer des vidéos</string>
     <string name="kms_suggestions_summary">Entre tes abonnements, des vidéos de chaînes que tu ne suis pas, sur les sujets que tu regardes</string>
+    <string name="kms_customize_player">Lecteur vidéo</string>
+    <string name="kms_floating_video_title">Petite vidéo flottante</string>
+    <string name="kms_floating_video_summary">Quand tu réduis une vidéo, elle continue dans une petite fenêtre que tu déplaces avec le doigt</string>
+    <string name="kms_on_exit_title">Quand je quitte l’appli pendant une vidéo</string>
+    <string name="kms_float_open">Agrandir la vidéo</string>
     <string name="kms_dl_app_label">Vidéos KMS</string>
     <string name="kms_dl_title">Mes vidéos téléchargées</string>
     <string name="kms_dl_empty">Pas encore de vidéo téléchargée : appuie sur « Télécharger » sur une vidéo</string>

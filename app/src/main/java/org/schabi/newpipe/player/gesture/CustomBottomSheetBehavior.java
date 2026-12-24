@@ -24,6 +24,24 @@ public class CustomBottomSheetBehavior extends BottomSheetBehavior<FrameLayout> 
         super(context, attrs);
     }
 
+    // KMS : la page réduite est une petite fenêtre flottante, qui a ses propres gestes
+    private boolean kmsFloating = false;
+
+    public void setKmsFloating(final boolean floating) {
+        kmsFloating = floating;
+    }
+
+    private boolean isKmsFloatingWindow() {
+        return kmsFloating && getState() == BottomSheetBehavior.STATE_COLLAPSED;
+    }
+
+    @Override
+    public boolean onTouchEvent(@NonNull final CoordinatorLayout parent,
+                                @NonNull final FrameLayout child,
+                                @NonNull final MotionEvent event) {
+        return !isKmsFloatingWindow() && super.onTouchEvent(parent, child, event);
+    }
+
     Rect globalRect = new Rect();
     private boolean skippingInterception = false;
     private final List<Integer> skipInterceptionOfElements = List.of(
@@ -35,6 +53,11 @@ public class CustomBottomSheetBehavior extends BottomSheetBehavior<FrameLayout> 
     public boolean onInterceptTouchEvent(@NonNull final CoordinatorLayout parent,
                                          @NonNull final FrameLayout child,
                                          @NonNull final MotionEvent event) {
+        if (isKmsFloatingWindow()) {
+            skippingInterception = false;
+            return false;
+        }
+
         // Drop following when action ends
         if (event.getAction() == MotionEvent.ACTION_CANCEL
                 || event.getAction() == MotionEvent.ACTION_UP) {

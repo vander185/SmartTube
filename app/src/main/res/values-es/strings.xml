@@ -302,9 +302,9 @@
     <string name="limit_mobile_data_usage_title">Limitar la resolución al usar datos móviles</string>
     <string name="minimize_on_exit_title">Minimizar al cambiar de aplicación</string>
     <string name="minimize_on_exit_summary">Acción de cambiar a otra aplicación desde el reproductor principal — %s</string>
-    <string name="minimize_on_exit_none_description">Ninguna</string>
-    <string name="minimize_on_exit_background_description">Minimizar a reproductor en segundo plano</string>
-    <string name="minimize_on_exit_popup_description">Minimizar al reproductor emergente</string>
+    <string name="minimize_on_exit_none_description">Pausar el vídeo</string>
+    <string name="minimize_on_exit_background_description">Solo sigue el sonido</string>
+    <string name="minimize_on_exit_popup_description">Seguir viendo en una ventana pequeña</string>
     <string name="skip_silence_checkbox">Avance rápido durante el silencio</string>
     <string name="playback_step">Paso</string>
     <string name="playback_reset">Restablecer</string>

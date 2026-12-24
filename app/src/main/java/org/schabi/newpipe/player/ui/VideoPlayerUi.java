@@ -726,6 +726,31 @@ public abstract class VideoPlayerUi extends PlayerUi implements SeekBar.OnSeekBa
     //////////////////////////////////////////////////////////////////////////*/
     //region Controls showing / hiding
 
+    // KMS : l'image est dans une petite fenêtre (dans l'appli, ou par-dessus les autres applis) :
+    // les commandes du lecteur y seraient minuscules, la fenêtre a les siennes
+    private boolean kmsSmallWindow = false;
+
+    public boolean isKmsSmallWindow() {
+        return kmsSmallWindow;
+    }
+
+    public void kmsSetSmallWindow(final boolean small) {
+        if (kmsSmallWindow == small) {
+            return;
+        }
+        kmsSmallWindow = small;
+        if (small) {
+            controlsVisibilityHandler.removeCallbacksAndMessages(null);
+            showHideShadow(false, 0);
+            animate(binding.playbackControlRoot, false, 0);
+        }
+        showOrHideButtons();
+        if (!small && (player.getCurrentState() == STATE_PAUSED
+                || player.getCurrentState() == STATE_COMPLETED)) {
+            showControls(DEFAULT_CONTROLS_DURATION);
+        }
+    }
+
     public boolean isControlsVisible() {
         return binding != null && binding.playbackControlRoot.getVisibility() == View.VISIBLE;
     }
@@ -733,6 +758,9 @@ public abstract class VideoPlayerUi extends PlayerUi implements SeekBar.OnSeekBa
     public void showControlsThenHide() {
         if (DEBUG) {
             Log.d(TAG, "showControlsThenHide() called");
+        }
+        if (kmsSmallWindow) {
+            return;
         }
 
         showOrHideButtons();
@@ -750,6 +778,9 @@ public abstract class VideoPlayerUi extends PlayerUi implements SeekBar.OnSeekBa
     public void showControls(final long duration) {
         if (DEBUG) {
             Log.d(TAG, "showControls() called");
+        }
+        if (kmsSmallWindow) {
+            return;
         }
         showOrHideButtons();
         showSystemUIPartially();
