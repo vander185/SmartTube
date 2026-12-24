@@ -267,8 +267,14 @@ class KmsFloatingVideo(
     fun setProgress(position: Int, duration: Int) =
         panel.setProgress(if (duration > 0) position.toFloat() / duration else -1f)
 
-    /** La page réduite laisse toute la hauteur à la liste derrière elle. */
-    fun leavesFullHeight(): Boolean = isFloating || canFloat()
+    /**
+     * La page réduite laisse toute la hauteur à la liste derrière elle. On le décide dès que la page
+     * est ouverte : refaire la liste au moment où le doigt réduit la vidéo donnerait un à-coup.
+     */
+    fun leavesFullHeight(): Boolean = isFloating || (
+        state != BottomSheetBehavior.STATE_COLLAPSED && isEnabled() &&
+            host.kmsPlayer()?.videoPlayerSelected() != false
+        )
 
     // ---------------------------------------------------------------------------------------------
     // La fenêtre d'Android, quand on quitte l'appli
@@ -286,7 +292,7 @@ class KmsFloatingVideo(
                 KmsPip.params(
                     video.width().roundToInt().coerceAtLeast(1),
                     video.height().roundToInt().coerceAtLeast(1),
-                    onScreen(),
+                    if (isBar()) null else onScreen(),
                     true
                 )
             )
@@ -346,7 +352,6 @@ class KmsFloatingVideo(
             isVideoInPage(player) &&
             player.playWhenReady &&
             player.currentState != Player.STATE_COMPLETED &&
-            (stableState == BottomSheetBehavior.STATE_EXPANDED || isFloating) &&
             stableState != BottomSheetBehavior.STATE_HIDDEN
     }
 
@@ -359,7 +364,7 @@ class KmsFloatingVideo(
         ) {
             return
         }
-        val from = if (inPip || leavingPip) null else onScreen()
+        val from = if (inPip || leavingPip || isBar()) null else onScreen()
         val width = video.width().roundToInt().coerceAtLeast(1)
         val height = video.height().roundToInt().coerceAtLeast(1)
         val auto = wantsPip()
@@ -374,6 +379,9 @@ class KmsFloatingVideo(
             Log.w(TAG, "Petite fenêtre non réglée", e)
         }
     }
+
+    /** la page réduite est l'ancienne barre du bas, sans image */
+    private fun isBar(): Boolean = state == BottomSheetBehavior.STATE_COLLAPSED && !isFloating
 
     /** L'endroit de l'écran où se trouve l'image en ce moment. */
     private fun onScreen(): Rect {
@@ -411,7 +419,6 @@ class KmsFloatingVideo(
         }
         isFloating = floating
         (sheet as? CustomBottomSheetBehavior)?.setKmsFloating(floating)
-        binding.overlayLayout.isInvisible = floating
         if (floating && state == BottomSheetBehavior.STATE_COLLAPSED) {
             scrollPageTo(0) // la barre décale l'image vers le haut
         }
@@ -545,6 +552,7 @@ class KmsFloatingVideo(
         val settled = reduced && state == BottomSheetBehavior.STATE_COLLAPSED
 
         mainUi(host.kmsPlayer())?.kmsSetSmallWindow(pip || reduced)
+        binding.overlayLayout.isInvisible = isFloating || pip
         page.touchable = pip || !settled
         page.importantForAccessibility = if (settled) {
             View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
@@ -583,7 +591,7 @@ class KmsFloatingVideo(
             mix(video.bottom, holder.height.toFloat(), open).roundToInt()
         )
         val radius = RADIUS_DP * density
-        transform(scale, x, y, mix(radius / smallest, 0f, open))
+        transform(scale, x, y, mix(radius / smallest, 0f, open), if (settled) ELEVATION_DP else 0f)
 
         panel.isVisible = settled && shrink == 1f
         if (settled) {
@@ -601,21 +609,25 @@ class KmsFloatingVideo(
             scale,
             width / 2 - video.centerX() * scale,
             height / 2 - video.centerY() * scale,
-            0f
+            0f,
+            ELEVATION_DP
         )
     }
 
-    /** @param x et y : où se trouve le coin de la page réduite, par rapport à l'écran de l'appli */
-    private fun transform(scale: Float, x: Float, y: Float, radius: Float) {
+    /**
+     * @param x      où se trouve le coin de la page réduite, par rapport à l'écran de l'appli
+     * @param height ombre sous la fenêtre (en dp)
+     */
+    private fun transform(scale: Float, x: Float, y: Float, radius: Float, height: Float) {
         holder.pivotX = 0f
         holder.pivotY = 0f
         holder.scaleX = scale
         holder.scaleY = scale
         holder.translationX = x - holder.left
         holder.translationY = y - holder.top
+        holder.translationZ = height * density
         if (!styled) {
             styled = true
-            holder.translationZ = ELEVATION_DP * density
             holder.outlineProvider = outline
             holder.clipToOutline = true
         }

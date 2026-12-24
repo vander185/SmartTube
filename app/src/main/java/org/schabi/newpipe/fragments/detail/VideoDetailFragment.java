@@ -420,7 +420,7 @@ public final class VideoDetailFragment
     public void onStop() {
         super.onStop();
 
-        if (kmsPipJustLeft && isPlayerAvailable()) {
+        if (kmsPipJustLeft && isPlayerAvailable() && !activity.isChangingConfigurations()) {
             // KMS : la petite fenêtre a été fermée avec la croix : la vidéo s'arrête
             player.pause();
         }

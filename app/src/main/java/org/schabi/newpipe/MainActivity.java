@@ -32,6 +32,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
@@ -39,6 +40,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.webkit.WebView;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -296,9 +298,29 @@ public class MainActivity extends AppCompatActivity {
         if (small || sameScreen || isFinishing()) {
             return;
         }
-        // ne pas dessiner l'ancien écran dans le nouveau format, sinon il clignote
-        getWindow().getDecorView().getViewTreeObserver().addOnPreDrawListener(() -> false);
+        Log.i(TAG, "KMS : nouvel écran " + newConfig.screenWidthDp + "x" + newConfig.screenHeightDp
+                + " (avant : " + kmsScreen.screenWidthDp + "x" + kmsScreen.screenHeightDp + ")");
+        kmsHideUntilRecreated();
         ActivityCompat.recreate(this);
+    }
+
+    /**
+     * Ne dessine plus l'ancien écran, qui n'a pas le bon format, sinon on le voit clignoter. Android
+     * garde la même fenêtre pour le nouvel écran : il faut donc arrêter dès que l'ancien est détruit.
+     */
+    private void kmsHideUntilRecreated() {
+        final View decor = getWindow().getDecorView();
+        final long start = SystemClock.uptimeMillis();
+        decor.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                if (!isDestroyed() && SystemClock.uptimeMillis() - start < 1500) {
+                    return false;
+                }
+                decor.getViewTreeObserver().removeOnPreDrawListener(this);
+                return true;
+            }
+        });
     }
 
     @Override
