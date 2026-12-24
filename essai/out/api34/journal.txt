@@ -1,286 +1,382 @@
-22:26:57 == preparer - langue, abonnements pour avoir une liste derrière
-22:28:09 question fermée
-22:28:20 touche Afficher les infos
-22:28:30 touche TOUJOURS
-22:28:38 touche S'abonner
-22:28:46 absent : Afficher les infos
-22:28:53 touche S'abonner
-22:29:01 absent : Afficher les infos
-22:29:08 touche S'abonner
-22:29:27 question fermée
-22:29:30 question fermée
-22:30:11 photo 1 accueil
-22:30:28      évènement configuration_changed: 536894968
-22:30:28      évènement configuration_changed: 8
-22:30:28      évènement configuration_changed: 512
-22:30:28      évènement configuration_changed: 268435456
-22:30:28      évènement configuration_changed: 536871936
-22:30:28      évènement configuration_changed: 1024
-22:30:28      évènement configuration_changed: -2147483648
-22:30:28      évènement configuration_changed: 3
-22:30:28      évènement configuration_changed: 536871936
-22:30:28      évènement configuration_changed: -2147483648
-22:30:28      évènement configuration_changed: 536871936
-22:30:28      évènement configuration_changed: 536894968
-22:30:28      évènement configuration_changed: 8
-22:30:28      évènement configuration_changed: 512
-22:30:28      évènement configuration_changed: 268435456
-22:30:28      évènement configuration_changed: 3
-22:30:28      évènement configuration_changed: 536871936
-22:30:28      évènement configuration_changed: 536871936
-22:30:28      évènement configuration_changed: -2147483648
-22:30:28      évènement wm_create_activity: [0,96714007,7,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
-22:30:28      évènement wm_on_create_called: [96714007,org.schabi.newpipe.MainActivity,performCreate,1102]
-22:30:28      évènement wm_create_activity: [0,101134772,11,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
-22:30:28      évènement wm_on_create_called: [101134772,org.schabi.newpipe.MainActivity,performCreate,585]
-22:30:28      évènement wm_create_activity: [0,83875045,12,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
-22:30:28      évènement wm_on_create_called: [83875045,org.schabi.newpipe.MainActivity,performCreate,307]
-22:30:28 == page - la page d'une vidéo, avant de la réduire
-22:30:28 ouvre la vidéo 0
-22:30:37 absent : Afficher les infos
-22:30:45 photo 2 page
-22:30:45   OK  la vidéo joue dans la page : ('PLAYING', 12.7)
-22:30:48   OK  l'image bouge dans la page
-22:30:49 == reduite - glisser la vidéo vers le bas : petite fenêtre, la vidéo continue
-22:31:01 photo 3 petite_fenetre
-22:31:01   OK  petite fenêtre affichée : [449, 1782, 1054, 2122]
-22:31:01   OK  image entière dans la petite fenêtre : GHDB
-22:31:06   OK  l'image bouge dans la petite fenêtre : 7.8
-22:31:06   OK  elle est entière dans l’écran
-22:31:06   OK  la lecture continue : ('PLAYING', 34.0)
-22:31:06 == liste - la liste derrière défile et reçoit les touchers
-22:31:18 photo 4 liste_defilee
-22:31:18   OK  la liste a défilé
-22:31:20   OK  la petite fenêtre n’a pas bougé
-22:31:21 == deplacer - on la déplace au doigt vers les quatre coins
-22:31:29   OK  haut_gauche : [26, 301, 631, 641]
-22:31:30 photo 5 haut_gauche
-22:31:30   OK  haut_gauche : image entière GHDB
-22:31:37   OK  bas_gauche : [26, 1782, 631, 2122]
-22:31:38 photo 6 bas_gauche
-22:31:38   OK  bas_gauche : image entière GHDB
-22:31:46   OK  haut_droite : [449, 301, 1054, 641]
-22:31:46 photo 7 haut_droite
-22:31:46   OK  haut_droite : image entière GHDB
-22:31:54   OK  bas_droite : [449, 1782, 1054, 2122]
-22:31:54 photo 8 bas_droite
-22:31:54   OK  bas_droite : image entière GHDB
-22:31:54 == boutons - pause, lecture, toucher pour agrandir, retour pour réduire
-22:31:58   OK  bouton pause : [449, 1782, 554, 1887]
-22:32:00   OK  pause : ('PAUSED', 84.6)
-22:32:00 photo 9 en_pause
-22:32:02   OK  bouton lecture : [449, 1782, 554, 1887]
-22:32:05   OK  lecture : ('PLAYING', 86.7)
-22:32:16 photo 10 agrandie
-22:32:20   OK  la page est rouverte
-22:32:20   OK  la lecture continue : ('PLAYING', 101.8)
-22:32:23   OK  l'image bouge dans la page : 3.9
-22:32:27 photo 11 retour_reduit
-22:32:29   OK  le bouton retour réduit la vidéo en petite fenêtre
-22:32:30 == recherche - chercher une vidéo pendant la petite fenêtre : clavier, puis résultats
-22:32:43 touche Rechercher
-22:32:46 photo 12 clavier
-22:32:46   OK  petite fenêtre au-dessus du clavier : [449, 962, 1054, 1302]
-22:33:00 photo 13 resultats
-22:33:00   OK  petite fenêtre dans les résultats : [449, 1782, 1054, 2122]
-22:33:00   OK  image entière : GHDB
-22:33:05   OK  l'image bouge : 3.7
-22:33:05   OK  même place que sur l’accueil : [449, 1782, 1054, 2122] puis [449, 1782, 1054, 2122]
-22:33:13   OK  toujours là en revenant sur l’accueil
-22:33:14 == autre_video - toucher une autre vidéo pendant la petite fenêtre
-22:33:17 ouvre la vidéo 2
-22:33:26 absent : Afficher les infos
-22:33:33 photo 14 autre_video
-22:33:35   OK  la page de l’autre vidéo est ouverte
-22:33:39   OK  l'image bouge : 5.6
-22:33:45   OK  réduite : [449, 1782, 1054, 2122]
-22:33:46 photo 15 autre_video_reduite
-22:33:47 == page_defilee - page défilée puis bouton retour : l'image entière revient dans la petite fenêtre
-22:33:47 ouvre la vidéo 0
-22:33:53 absent : Afficher les infos
-22:34:03 photo 16 page_defilee
-22:34:08 photo 17 page_defilee_reduite
-22:34:08   ✗✗  petite fenêtre : None
-22:34:08 == quitter - bouton accueil : fenêtre d'Android, depuis la petite fenêtre puis depuis la page
-22:34:14 photo 18 hors_appli_depuis_petite_fenetre
-22:34:14   ✗✗  depuis la petite_fenetre : fenêtre au-dessus du téléphone None
-22:34:14   ✗✗  la lecture continue : ('ERROR', 0.0)
-22:34:20 photo 19 revenu_depuis_petite_fenetre
-22:34:20   OK  revenu en grand
-22:34:20   ✗✗  la lecture continue : ('ERROR', 0.0)
-22:34:23   ✗✗  l'image bouge dans la page : 0.0
-22:34:31 photo 20 hors_appli_depuis_page
-22:34:31   ✗✗  depuis la page : fenêtre au-dessus du téléphone None
-22:34:31   ✗✗  la lecture continue : ('ERROR', 0.0)
-22:34:36 photo 21 revenu_depuis_page
-22:34:36   OK  revenu en grand
-22:34:36   ✗✗  la lecture continue : ('ERROR', 0.0)
-22:34:39   ✗✗  l'image bouge dans la page : 0.0
-22:34:39 == ecran_eteint - écran éteint puis rallumé pendant la petite fenêtre
-22:34:43   ✗✗  petite fenêtre ouverte
-22:34:49   ✗✗  écran éteint, le son continue : ('ERROR', 0.0)
-22:34:57 photo 22 ecran_rallume
-22:34:57   ✗✗  petite fenêtre toujours là
-22:34:58 == fermer - croix de la fenêtre d'Android : la vidéo s'arrête
-22:35:02   ✗✗  pas de petite fenêtre à fermer
-22:35:02 == plein_ecran - plein écran couché, puis accueil, puis retour
-22:35:02 ouvre la vidéo 2
-22:35:08 absent : Afficher les infos
-22:35:23 photo 23 plein_ecran
-22:35:23   OK  écran couché
-22:35:26   OK  l'image bouge : 6.3
-22:35:32 photo 24 plein_ecran_quitte
-22:35:32   OK  petite fenêtre : [441, 1959, 1038, 2295]
-22:35:32   OK  image entière : GHDB
-22:35:37   OK  l'image bouge : 5.1
-22:35:44 photo 25 plein_ecran_revenu
-22:35:44   OK  toujours en plein écran
-22:35:47   OK  l'image bouge : 6.3
-22:35:52 photo 26 plein_ecran_fini
-22:35:54      évènement configuration_changed: 536872064
-22:35:54      évènement wm_on_create_called: [83875045,org.schabi.newpipe.MainActivity,performCreate,37]
-22:35:54      évènement configuration_changed: 536872064
-22:35:54      évènement configuration_changed: 536872064
-22:35:54      évènement configuration_changed: 536872064
-22:35:54      évènement wm_on_create_called: [83875045,org.schabi.newpipe.MainActivity,performCreate,23]
-22:35:54 == reel - un Reel (vertical), puis accueil, puis retour
-22:35:54 ouvre la vidéo 1
-22:36:00 absent : Afficher les infos
-22:36:08 photo 27 reel
-22:36:14 photo 28 reel_quitte
-22:36:14   OK  petite fenêtre verticale : [702, 1234, 1038, 1831]
-22:36:14   OK  image entière : GHDB
-22:36:19   OK  l'image bouge : 5.9
-22:36:25 photo 29 reel_revenu
-22:36:25   OK  ('PLAYING', 28.9)
-22:36:29 photo 30 reel_ferme
-22:36:31   OK  retour ferme le Reel
-22:36:31 == verticale - une vidéo verticale longue : petite fenêtre verticale
-22:36:31 ouvre la vidéo 3
-22:36:37 absent : Afficher les infos
-22:36:45 photo 31 verticale_page
-22:36:52 photo 32 verticale_reduite
-22:36:52   OK  petite fenêtre verticale : [714, 1517, 1054, 2122]
-22:36:52   OK  image entière : GHDB
-22:36:57   OK  l'image bouge : 5.6
-22:36:57 == tourner - téléphone tourné avec la petite fenêtre
-22:36:57 ouvre la vidéo 0
-22:37:03 absent : Afficher les infos
-22:37:15 photo 33 avant_de_tourner
-22:37:15 rotation OK
-22:37:27 photo 34 tourne
-22:37:27   OK  écran couché
-22:37:27   OK  petite fenêtre en paysage : [1711, 502, 2246, 802]
-22:37:27   OK  image entière : GHDB
-22:37:31   OK  l'image bouge : 3.6
-22:37:31 rotation OK
-22:37:33 rotation OK
-22:37:34 rotation OK
-22:37:48 photo 35 redresse
-22:37:48   OK  petite fenêtre en portrait : [448, 1782, 1053, 2122]
-22:37:48   OK  image entière : GHDB
-22:37:53   OK  l'image bouge : 3.0
-22:37:53      évènement configuration_changed: 536872064
-22:37:53      évènement wm_on_create_called: [83875045,org.schabi.newpipe.MainActivity,performCreate,56]
-22:37:53      évènement configuration_changed: 536870912
-22:37:53      évènement configuration_changed: 536872064
-22:37:53      évènement wm_on_create_called: [83875045,org.schabi.newpipe.MainActivity,performCreate,63]
-22:37:53 == tourner_page - page ouverte, on tourne le téléphone : plein écran, puis on le redresse
-22:38:02 rotation OK
-22:38:10 photo 36 page_tournee
-22:38:10   OK  écran couché
-22:38:13   ✗✗  l'image bouge : 0.0
-22:38:19 photo 37 page_tournee_quittee
-22:38:19   ✗✗  petite fenêtre : None
-22:38:25 photo 38 page_tournee_revenue
-22:38:28   ✗✗  l'image bouge : 0.0
-22:38:28 rotation OK
-22:38:30 rotation OK
-22:38:31 rotation OK
-22:38:39 photo 39 page_redressee
-22:38:39   OK  écran debout
-22:38:42   ✗✗  l'image bouge : 0.0
-22:38:42      évènement configuration_changed: 536872064
-22:38:42      évènement wm_on_create_called: [83875045,org.schabi.newpipe.MainActivity,performCreate,34]
-22:38:42      évènement configuration_changed: 536872064
-22:38:42      évènement configuration_changed: 536872064
-22:38:42      évènement configuration_changed: 536870912
-22:38:42      évènement configuration_changed: 536872064
-22:38:42      évènement wm_on_create_called: [83875045,org.schabi.newpipe.MainActivity,performCreate,30]
-22:38:42 == quitter_retour - bouton retour sur l'accueil de l'appli : la vidéo continue dehors
-22:38:55 photo 40 retour_quitte
-22:38:55   ✗✗  petite fenêtre après le dernier retour : None
-22:39:00      évènement wm_create_activity: [0,46070402,20,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
-22:39:00      évènement wm_on_create_called: [46070402,org.schabi.newpipe.MainActivity,performCreate,123]
-22:39:00 == croix - croix de la petite fenêtre de l'appli
-22:39:00 ouvre la vidéo 0
-22:39:08 absent : Afficher les infos
-22:39:21   OK  croix : [949, 1782, 1054, 1887]
-22:39:24 photo 41 croix
-22:39:26   OK  la petite fenêtre a disparu
-22:39:26   OK  la vidéo est arrêtée : ('ERROR', 0.0)
-22:39:26 == jeter - pousser la petite fenêtre hors de l'écran la ferme
-22:39:26 ouvre la vidéo 0
-22:39:33 absent : Afficher les infos
-22:39:47   OK  petite fenêtre : [449, 1782, 1054, 2122]
-22:39:52 photo 42 jetee
-22:39:55   ✗✗  elle est fermée
-22:39:55   ✗✗  la vidéo est arrêtée : ('PLAYING', 43.2)
-22:39:56 == demonstration - avec le film KMS, pour les images à montrer
-22:40:18 photo 43 demo_appli_0
-22:40:22 photo 44 demo_appli_1
-22:40:26 photo 45 demo_appli_2
-22:40:30 photo 46 demo_appli_3
-22:40:39 photo 47 demo_telephone_0
-22:40:45 photo 48 demo_telephone_1
-22:40:51 photo 49 demo_telephone_2
-22:40:55 == reglages - ouvrir les réglages n'ouvre pas la fenêtre d'Android ; la page Personnaliser
-22:40:59 ouvre la vidéo 0
-22:41:07 absent : Afficher les infos
-22:41:22 touche Ouvrir le menu
-22:41:26 photo 50 menu
-22:41:32 touche Paramètres
-22:41:33 photo 51 reglages
-22:41:33   OK  pas de fenêtre d’Android en ouvrant les réglages
-22:41:33   OK  le son continue : ('PLAYING', 73.4)
-22:41:38 touche Personnaliser
-22:41:38 photo 52 personnaliser
-22:41:40 photo 53 personnaliser2
-22:41:44 touche Quand je quitte l'appli pendant une vidéo
-22:41:45 photo 54 choix_quitter
-22:41:49 touche Petite vidéo flottante
-22:41:49 photo 55 option_coupee
-22:42:02 photo 56 retour_des_reglages
-22:42:02   OK  petite fenêtre toujours là : [449, 1782, 1054, 2122]
-22:42:06   OK  l'image est revenue : 3.0
-22:42:06 == ancienne_barre - option coupée : l'ancienne barre du bas
-22:42:22 photo 57 barre
-22:42:24   OK  pas de petite fenêtre
-22:42:27   OK  la barre du bas est là
-22:42:33 photo 58 accueil_avec_barre
-22:42:33   OK  depuis la barre : fenêtre au-dessus du téléphone [440, 1495, 1038, 1830]
-22:42:33   OK  image entière : GHDB
-22:42:38 photo 59 barre_revenue
-22:42:44   OK  l'appli n'a pas planté
+22:58:08 == preparer - langue, abonnements pour avoir une liste derrière
+22:59:19 question fermée
+22:59:31 touche Afficher les infos
+22:59:41 touche TOUJOURS
+22:59:48 touche S'abonner
+22:59:57 absent : Afficher les infos
+23:00:04 touche S'abonner
+23:00:12 absent : Afficher les infos
+23:00:19 touche S'abonner
+23:00:38 question fermée
+23:00:41 question fermée
+23:01:21 photo 1 accueil
+23:01:39      évènement configuration_changed: 536894968
+23:01:39      évènement configuration_changed: 8
+23:01:39      évènement configuration_changed: 512
+23:01:39      évènement configuration_changed: 268435456
+23:01:39      évènement configuration_changed: 536871936
+23:01:39      évènement configuration_changed: 1024
+23:01:39      évènement configuration_changed: -2147483648
+23:01:39      évènement configuration_changed: 3
+23:01:39      évènement configuration_changed: 536871936
+23:01:39      évènement configuration_changed: -2147483648
+23:01:39      évènement configuration_changed: 536871936
+23:01:39      évènement configuration_changed: 536894968
+23:01:39      évènement configuration_changed: 8
+23:01:39      évènement configuration_changed: 512
+23:01:39      évènement configuration_changed: 268435456
+23:01:39      évènement configuration_changed: 3
+23:01:39      évènement configuration_changed: 536871936
+23:01:39      évènement configuration_changed: 1024
+23:01:39      évènement configuration_changed: 536871936
+23:01:39      évènement configuration_changed: -2147483648
+23:01:39      évènement wm_create_activity: [0,87640545,8,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
+23:01:39      évènement wm_on_create_called: [87640545,org.schabi.newpipe.MainActivity,performCreate,807]
+23:01:39      évènement wm_create_activity: [0,61369447,12,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
+23:01:39      évènement wm_on_create_called: [61369447,org.schabi.newpipe.MainActivity,performCreate,463]
+23:01:39      évènement wm_create_activity: [0,11685949,13,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
+23:01:39      évènement wm_on_create_called: [11685949,org.schabi.newpipe.MainActivity,performCreate,282]
+23:01:40 == page - la page d'une vidéo, avant de la réduire
+23:01:40 ouvre la vidéo 0
+23:01:47 absent : Afficher les infos
+23:01:56 photo 2 page
+23:01:56   OK  la vidéo joue dans la page : ('PLAYING', 11.6)
+23:01:59   OK  l'image bouge dans la page
+23:01:59 == reduite - glisser la vidéo vers le bas : petite fenêtre, la vidéo continue
+23:02:12 photo 3 petite_fenetre
+23:02:12   OK  petite fenêtre affichée : [449, 1782, 1054, 2122]
+23:02:12   OK  image entière dans la petite fenêtre : GHDB
+23:02:16   OK  l'image bouge dans la petite fenêtre : 7.8
+23:02:16   OK  elle est entière dans l’écran
+23:02:16   OK  la lecture continue : ('PLAYING', 32.8)
+23:02:16 == liste - la liste derrière défile et reçoit les touchers
+23:02:30 photo 4 liste_defilee
+23:02:30   OK  la liste a défilé
+23:02:33   OK  la petite fenêtre n’a pas bougé
+23:02:33 == deplacer - on la déplace au doigt vers les quatre coins
+23:02:41   OK  haut_gauche : [26, 301, 631, 641]
+23:02:42 photo 5 haut_gauche
+23:02:42   OK  haut_gauche : image entière GHDB
+23:02:50   OK  bas_gauche : [26, 1782, 631, 2122]
+23:02:51 photo 6 bas_gauche
+23:02:51   OK  bas_gauche : image entière GHDB
+23:03:01   OK  haut_droite : [449, 301, 1054, 641]
+23:03:02 photo 7 haut_droite
+23:03:02   OK  haut_droite : image entière GHDB
+23:03:09   OK  bas_droite : [449, 1782, 1054, 2122]
+23:03:10 photo 8 bas_droite
+23:03:10   OK  bas_droite : image entière GHDB
+23:03:10 == lancer - lancée vite d'un côté à l'autre : elle se range en face, elle ne se ferme pas
+23:03:22 photo 9 lancee_a_gauche
+23:03:22   OK  lancee_a_gauche : [26, 1782, 631, 2122]
+23:03:30 photo 10 lancee_a_droite
+23:03:30   OK  lancee_a_droite : [449, 1782, 1054, 2122]
+23:03:30 == pincer - agrandir et rapetisser à deux doigts
+23:03:37 photo 11 agrandie_deux_doigts
+23:03:37   ✗✗  plus grande : [449, 1782, 1054, 2122] puis [449, 1782, 1054, 2122]
+23:03:37   ✗✗  image entière : --DB
+23:03:37   OK  elle reste dans l’écran
+23:03:42 photo 12 rapetissee
+23:03:42   ✗✗  plus petite : [449, 1782, 1054, 2122]
+23:03:42   ✗✗  image entière : --DB
+23:03:42      journal 23:03:31.528 10037 10037 E AndroidRuntime: FATAL EXCEPTION: main
+23:03:42      journal 23:03:35.924 10055 10055 E AndroidRuntime: FATAL EXCEPTION: main
+23:03:42      journal 23:03:41.173 10077 10077 E AndroidRuntime: FATAL EXCEPTION: main
+23:03:42 == boutons - pause, lecture, toucher pour agrandir, retour pour réduire
+23:03:42   OK  bouton pause : [449, 1782, 554, 1887]
+23:03:44   OK  pause : ('PAUSED', 118.2)
+23:03:45 photo 13 en_pause
+23:03:45   OK  bouton lecture : [705, 1904, 799, 1998]
+23:03:47   ✗✗  lecture : ('PAUSED', 118.2)
+23:03:56 photo 14 agrandie
+23:03:56   ✗✗  la page est rouverte
+23:03:56   ✗✗  la lecture continue : ('PAUSED', 118.2)
+23:03:59   ✗✗  l'image bouge dans la page : 0.0
+23:04:02 photo 15 retour_reduit
+23:04:03   OK  le bouton retour réduit la vidéo en petite fenêtre
+23:04:03      journal 23:03:42.304 10112 10112 E AndroidRuntime: FATAL EXCEPTION: main
+23:04:03      journal 23:03:45.123 10157 10157 E AndroidRuntime: FATAL EXCEPTION: main
+23:04:03      journal 23:03:47.383 10189 10189 E AndroidRuntime: FATAL EXCEPTION: main
+23:04:03      journal 23:03:56.125 10249 10249 E AndroidRuntime: FATAL EXCEPTION: main
+23:04:03      journal 23:04:03.022 10293 10293 E AndroidRuntime: FATAL EXCEPTION: main
+23:04:03 == recherche - chercher une vidéo pendant la petite fenêtre : clavier, puis résultats
+23:04:07 touche Rechercher
+23:04:08 photo 16 clavier
+23:04:08   OK  petite fenêtre au-dessus du clavier : [449, 1782, 1054, 2122]
+23:04:19 photo 17 resultats
+23:04:19   OK  petite fenêtre dans les résultats : [449, 1782, 1054, 2122]
+23:04:19   ✗✗  image entière : --DB
+23:04:23   ✗✗  l'image bouge : 0.0
+23:04:23   OK  même place que sur l’accueil : [449, 1782, 1054, 2122] puis [449, 1782, 1054, 2122]
+23:04:29   OK  toujours là en revenant sur l’accueil
+23:04:29      journal 23:04:03.424 10337 10337 E AndroidRuntime: FATAL EXCEPTION: main
+23:04:29      journal 23:04:03.725 10356 10356 E AndroidRuntime: FATAL EXCEPTION: main
+23:04:29      journal 23:04:03.988 10380 10380 E AndroidRuntime: FATAL EXCEPTION: main
+23:04:29      journal 23:04:07.738 10454 10454 E AndroidRuntime: FATAL EXCEPTION: main
+23:04:29      journal 23:04:17.902 10518 10518 E AndroidRuntime: FATAL EXCEPTION: main
+23:04:29      journal 23:04:28.890 10563 10563 E AndroidRuntime: FATAL EXCEPTION: main
+23:04:29 == autre_video - toucher une autre vidéo pendant la petite fenêtre
+23:04:29 ouvre la vidéo 2
+23:04:33 absent : Afficher les infos
+23:04:41 photo 18 autre_video
+23:04:41   ✗✗  la page de l’autre vidéo est ouverte
+23:04:44   OK  l'image bouge : 16.4
+23:04:49 photo 19 autre_video_reduite
+23:04:49   OK  « retour » la réduit : [449, 1782, 1054, 2122]
+23:04:49   ✗✗  image entière : --DB
+23:04:53   OK  l'image bouge : 2.7
+23:04:53   OK  la lecture continue : ('PLAYING', 20.6)
+23:04:53      journal 23:04:29.237 10594 10594 E AndroidRuntime: FATAL EXCEPTION: main
+23:04:53      journal 23:04:33.593 10647 10647 E AndroidRuntime: FATAL EXCEPTION: main
+23:04:53      journal 23:04:41.178 10668 10668 E AndroidRuntime: FATAL EXCEPTION: main
+23:04:53      journal 23:04:48.202 10698 10698 E AndroidRuntime: FATAL EXCEPTION: main
+23:04:53 == page_defilee - page défilée puis bouton retour : l'image entière revient dans la petite fenêtre
+23:05:07 ouvre la vidéo 0
+23:05:12 absent : Afficher les infos
+23:05:21 photo 20 page_defilee
+23:05:26 photo 21 page_defilee_reduite
+23:05:26   OK  petite fenêtre : [449, 1782, 1054, 2122]
+23:05:26   ✗✗  image entière : --DB
+23:05:29 photo 22 page_defilee_rouverte
+23:05:29   OK  image entière dans la page rouverte
+23:05:29      évènement wm_create_activity: [0,205372117,16,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
+23:05:29      évènement wm_on_create_called: [205372117,org.schabi.newpipe.MainActivity,performCreate,152]
+23:05:29      journal 23:05:12.147 10957 10957 E AndroidRuntime: FATAL EXCEPTION: main
+23:05:29      journal 23:05:24.766 10989 10989 E AndroidRuntime: FATAL EXCEPTION: main
+23:05:29 == quitter - bouton accueil : fenêtre d'Android, depuis la petite fenêtre puis depuis la page
+23:05:43 ouvre la vidéo 0
+23:05:48 absent : Afficher les infos
+23:05:59   OK  petite fenêtre dans l’appli
+23:06:06 photo 23 hors_appli_depuis_petite_fenetre
+23:06:06   OK  depuis la petite_fenetre : fenêtre au-dessus du téléphone [440, 1495, 1038, 1830]
+23:06:06   OK  la lecture continue : ('PLAYING', 136.9)
+23:06:06   OK  image entière : GHDB
+23:06:11   OK  l'image bouge : 5.2
+23:06:16 photo 24 revenu_depuis_petite_fenetre
+23:06:16   OK  revenu en grand
+23:06:16   OK  la lecture continue : ('PLAYING', 147.3)
+23:06:20   OK  l'image bouge dans la page : 4.0
+23:06:30 photo 25 hors_appli_depuis_page
+23:06:30   OK  depuis la page : fenêtre au-dessus du téléphone [440, 1493, 1038, 1829]
+23:06:30   OK  la lecture continue : ('PLAYING', 160.6)
+23:06:30   OK  image entière : GHDB
+23:06:34   OK  l'image bouge : 3.6
+23:06:40 photo 26 revenu_depuis_page
+23:06:40   OK  revenu en grand
+23:06:40   OK  la lecture continue : ('PLAYING', 171.1)
+23:06:43   OK  l'image bouge dans la page : 5.0
+23:06:43      évènement wm_create_activity: [0,172166008,18,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
+23:06:43      évènement wm_on_create_called: [172166008,org.schabi.newpipe.MainActivity,performCreate,393]
+23:06:44      journal 23:05:48.585 11237 11237 E AndroidRuntime: FATAL EXCEPTION: main
+23:06:44      journal 23:05:59.645 11285 11285 E AndroidRuntime: FATAL EXCEPTION: main
+23:06:44      journal 23:06:20.102 11373 11373 E AndroidRuntime: FATAL EXCEPTION: main
+23:06:44      journal 23:06:20.372 11390 11390 E AndroidRuntime: FATAL EXCEPTION: main
+23:06:44 == ecran_eteint - écran éteint puis rallumé pendant la petite fenêtre
+23:06:48   OK  petite fenêtre ouverte
+23:06:54   OK  écran éteint, le son continue : ('PLAYING', 184.9)
+23:07:02 photo 27 ecran_rallume
+23:07:02   OK  petite fenêtre toujours là
+23:07:07   OK  l'image est revenue : 3.5
+23:07:08      évènement wm_on_create_called: [172166008,org.schabi.newpipe.MainActivity,performCreate,251]
+23:07:09 == fermer - croix de la fenêtre d'Android : la vidéo s'arrête
+23:07:13 photo 28 apres_croix
+23:07:13 fermée par la croix : True
+23:07:13   OK  la fenêtre est fermée
+23:07:13   OK  la vidéo s'est arrêtée : ('PAUSED', 200.6)
+23:07:14 photo 29 fermee
+23:07:19 photo 30 rouvert_apres_fermeture
+23:07:19      évènement wm_on_create_called: [172166008,org.schabi.newpipe.MainActivity,performCreate,39]
+23:07:19      journal 23:07:11.023 11051 11051 I MainActivity: KMS : nouvel écran 411x842 (avant : 228x128)
+23:07:19 == plein_ecran - plein écran couché, puis accueil, puis retour
+23:07:19 ouvre la vidéo 2
+23:07:23 absent : Afficher les infos
+23:07:37 photo 31 plein_ecran
+23:07:37   OK  écran couché
+23:07:41   OK  l'image bouge : 6.3
+23:07:47 photo 32 plein_ecran_quitte
+23:07:47   OK  petite fenêtre : [440, 1959, 1038, 2295]
+23:07:47   OK  image entière : GHDB
+23:07:52   OK  l'image bouge : 3.6
+23:07:59 photo 33 plein_ecran_revenu
+23:07:59   OK  toujours en plein écran
+23:08:02   OK  l'image bouge : 6.8
+23:08:07 photo 34 plein_ecran_fini
+23:08:09      évènement configuration_changed: 536872064
+23:08:09      évènement wm_on_create_called: [172166008,org.schabi.newpipe.MainActivity,performCreate,136]
+23:08:09      évènement configuration_changed: 536872064
+23:08:09      évènement configuration_changed: 536872064
+23:08:09      évènement configuration_changed: 536872064
+23:08:09      évènement wm_on_create_called: [172166008,org.schabi.newpipe.MainActivity,performCreate,73]
+23:08:09      journal 23:07:23.505 11805 11805 E AndroidRuntime: FATAL EXCEPTION: main
+23:08:09      journal 23:07:31.731 11051 11051 I MainActivity: KMS : nouvel écran 866x363 (avant : 411x842)
+23:08:09      journal 23:08:02.825 11051 11051 I MainActivity: KMS : nouvel écran 411x842 (avant : 866x363)
+23:08:09 == reel - un Reel (vertical), puis accueil, puis retour
+23:08:09 ouvre la vidéo 1
+23:08:13 absent : Afficher les infos
+23:08:21 photo 35 reel
+23:08:27 photo 36 reel_quitte
+23:08:27   OK  petite fenêtre verticale : [702, 1234, 1038, 1831]
+23:08:27   OK  image entière : GHDB
+23:08:32   OK  l'image bouge : 1.9
+23:08:38 photo 37 reel_revenu
+23:08:38   OK  ('PLAYING', 26.7)
+23:08:41 photo 38 reel_ferme
+23:08:42   ✗✗  retour ferme le Reel
+23:08:42      journal 23:08:13.601 12015 12015 E AndroidRuntime: FATAL EXCEPTION: main
+23:08:42      journal 23:08:41.942 12101 12101 E AndroidRuntime: FATAL EXCEPTION: main
+23:08:42 == verticale - une vidéo verticale longue : petite fenêtre verticale
+23:08:42 ouvre la vidéo 3
+23:08:46 absent : Afficher les infos
+23:08:53 photo 39 verticale_page
+23:08:58 photo 40 verticale_reduite
+23:08:58   ✗✗  petite fenêtre verticale : [449, 1782, 1054, 2122]
+23:08:58   ✗✗  image entière : -HD-
+23:09:02   OK  l'image bouge : 2.1
+23:09:03      journal 23:08:46.308 12167 12167 E AndroidRuntime: FATAL EXCEPTION: main
+23:09:03      journal 23:08:57.305 12219 12219 E AndroidRuntime: FATAL EXCEPTION: main
+23:09:03 == tourner - téléphone tourné avec la petite fenêtre
+23:09:03 ouvre la vidéo 0
+23:09:07 absent : Afficher les infos
+23:09:18 photo 41 avant_de_tourner
+23:09:18 rotation OK
+23:09:27 photo 42 tourne
+23:09:27   OK  écran couché
+23:09:27   OK  petite fenêtre en paysage : [449, 1782, 1054, 2122]
+23:09:27   ✗✗  tourner : ] + 40), min(i.height, b[3] + 40))).save(f'{O}{n:02d}_detail_{v.replace("?", "x")}.jpg', quality=92)
+                                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/PIL/Image.py", line 1387, in crop
+    raise ValueError(msg)
+ValueError: Coordinate 'lower' is less than 'upper'
 
-93 contrôles, 20 à revoir
- ✗ petite fenêtre : None
- ✗ depuis la petite_fenetre : fenêtre au-dessus du téléphone None
- ✗ la lecture continue : ('ERROR', 0.0)
- ✗ la lecture continue : ('ERROR', 0.0)
+23:09:27      évènement configuration_changed: 536872064
+23:09:27      évènement wm_on_create_called: [172166008,org.schabi.newpipe.MainActivity,performCreate,106]
+23:09:27      journal 23:09:07.112 12294 12294 E AndroidRuntime: FATAL EXCEPTION: main
+23:09:27      journal 23:09:19.256 11051 11051 I MainActivity: KMS : nouvel écran 866x363 (avant : 411x842)
+23:09:27      journal 23:09:26.468 12390 12390 E AndroidRuntime: FATAL EXCEPTION: main
+23:09:27 == tourner_page - page ouverte, on tourne le téléphone : plein écran, puis on le redresse
+23:09:41 ouvre la vidéo 0
+23:09:47 absent : Afficher les infos
+23:10:00 photo 43 page_tournee
+23:10:00   OK  écran couché
+23:10:04   OK  l'image bouge : 6.0
+23:10:10 photo 44 page_tournee_quittee
+23:10:10   OK  petite fenêtre : [440, 1959, 1038, 2295]
+23:10:10   OK  image entière : GHDB
+23:10:15   OK  l'image bouge : 3.9
+23:10:22 photo 45 page_tournee_revenue
+23:10:25   OK  l'image bouge : 4.9
+23:10:25 rotation OK
+23:10:27 rotation OK
+23:10:28 rotation OK
+23:10:36 photo 46 page_redressee
+23:10:36   OK  écran debout
+23:10:39   OK  l'image bouge : 9.5
+23:10:39      évènement wm_create_activity: [0,25417387,24,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
+23:10:39      évènement wm_on_create_called: [25417387,org.schabi.newpipe.MainActivity,performCreate,661]
+23:10:39      évènement configuration_changed: 536872064
+23:10:39      évènement configuration_changed: 536872064
+23:10:39      évènement configuration_changed: 536870912
+23:10:39      évènement configuration_changed: 536872064
+23:10:39      évènement wm_on_create_called: [25417387,org.schabi.newpipe.MainActivity,performCreate,42]
+23:10:39      journal 23:09:46.714 12619 12619 E AndroidRuntime: FATAL EXCEPTION: main
+23:10:39      journal 23:10:29.173 12440 12440 I MainActivity: KMS : nouvel écran 411x842 (avant : 866x363)
+23:10:39 == quitter_retour - bouton retour sur l'accueil de l'appli : la vidéo continue dehors
+23:10:54 ouvre la vidéo 0
+23:10:58 absent : Afficher les infos
+23:11:09   OK  petite fenêtre dans l’appli
+23:11:14 photo 47 retour_quitte
+23:11:14   OK  petite fenêtre après le dernier retour : [440, 1495, 1038, 1830]
+23:11:19      évènement wm_create_activity: [0,193184966,26,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
+23:11:19      évènement wm_on_create_called: [193184966,org.schabi.newpipe.MainActivity,performCreate,353]
+23:11:19      journal 23:10:58.498 12965 12965 E AndroidRuntime: FATAL EXCEPTION: main
+23:11:19      journal 23:11:09.511 13013 13013 E AndroidRuntime: FATAL EXCEPTION: main
+23:11:19 == croix - croix de la petite fenêtre de l'appli
+23:11:19 ouvre la vidéo 0
+23:11:23 absent : Afficher les infos
+23:11:34   OK  croix : [949, 1782, 1054, 1887]
+23:11:37 photo 48 croix
+23:11:38   ✗✗  la petite fenêtre a disparu
+23:11:38   OK  la vidéo est arrêtée : ('ERROR', 0.0)
+23:11:38      journal 23:11:23.382 13106 13106 E AndroidRuntime: FATAL EXCEPTION: main
+23:11:38      journal 23:11:34.005 13153 13153 E AndroidRuntime: FATAL EXCEPTION: main
+23:11:38      journal 23:11:37.929 13186 13186 E AndroidRuntime: FATAL EXCEPTION: main
+23:11:38 == jeter - pousser la petite fenêtre hors de l'écran la ferme
+23:11:38 ouvre la vidéo 0
+23:11:42 absent : Afficher les infos
+23:11:53   OK  petite fenêtre : [449, 1782, 1054, 2122]
+23:11:57 photo 49 jetee
+23:11:57   ✗✗  elle est fermée
+23:11:57   OK  la vidéo est arrêtée : ('ERROR', 0.0)
+23:11:57      journal 23:11:42.309 13250 13250 E AndroidRuntime: FATAL EXCEPTION: main
+23:11:57      journal 23:11:53.090 13297 13297 E AndroidRuntime: FATAL EXCEPTION: main
+23:11:57      journal 23:11:57.601 13350 13350 E AndroidRuntime: FATAL EXCEPTION: main
+23:11:57 == demonstration - avec le film KMS, pour les images à montrer
+23:12:20 photo 50 demo_appli_0
+23:12:24 photo 51 demo_appli_1
+23:12:28 photo 52 demo_appli_2
+23:12:32 photo 53 demo_appli_3
+23:12:41 photo 54 demo_telephone_0
+23:12:46 photo 55 demo_telephone_1
+23:12:52 photo 56 demo_telephone_2
+23:12:56 == reglages - ouvrir les réglages n'ouvre pas la fenêtre d'Android ; la page Personnaliser
+23:12:59 touche Ouvrir le menu
+23:13:05 photo 57 menu
+23:13:06 absent : Paramètres
+23:13:06 photo 58 reglages
+23:13:06   OK  pas de fenêtre d’Android en ouvrant les réglages
+23:13:06   OK  le son continue : ('PLAYING', 66.6)
+23:13:07 absent : Personnaliser
+23:13:17 photo 59 retour_des_reglages
+23:13:18   ✗✗  option coupée : la petite fenêtre redevient la barre
+23:13:18   OK  la lecture continue : ('PLAYING', 78.4)
+23:13:19      journal 23:12:57.055 13505 13505 E AndroidRuntime: FATAL EXCEPTION: main
+23:13:19      journal 23:12:57.492 13522 13522 E AndroidRuntime: FATAL EXCEPTION: main
+23:13:19      journal 23:12:59.956 13544 13544 E AndroidRuntime: FATAL EXCEPTION: main
+23:13:19      journal 23:13:01.838 13567 13567 E AndroidRuntime: FATAL EXCEPTION: main
+23:13:19      journal 23:13:03.674 13589 13589 E AndroidRuntime: FATAL EXCEPTION: main
+23:13:19      journal 23:13:06.025 13616 13616 E AndroidRuntime: FATAL EXCEPTION: main
+23:13:19      journal 23:13:07.028 13652 13652 E AndroidRuntime: FATAL EXCEPTION: main
+23:13:19      journal 23:13:18.201 13690 13690 E AndroidRuntime: FATAL EXCEPTION: main
+23:13:19 == ancienne_barre - option coupée : l'ancienne barre du bas
+23:13:29 photo 60 barre
+23:13:30   ✗✗  pas de petite fenêtre
+23:13:30   ✗✗  la barre du bas est là
+23:13:38 photo 61 accueil_avec_barre
+23:13:38   OK  depuis la barre : fenêtre au-dessus du téléphone [440, 1496, 1038, 1831]
+23:13:38   ✗✗  image entière : ----
+23:13:43 photo 62 barre_revenue
+23:13:43      journal 23:13:19.603 13731 13731 E AndroidRuntime: FATAL EXCEPTION: main
+23:13:43      journal 23:13:20.125 13749 13749 E AndroidRuntime: FATAL EXCEPTION: main
+23:13:43      journal 23:13:29.877 13959 13959 E AndroidRuntime: FATAL EXCEPTION: main
+23:13:43      journal 23:13:30.174 13976 13976 E AndroidRuntime: FATAL EXCEPTION: main
+23:13:43   OK  l'appli n'a pas planté
+
+111 contrôles, 23 à revoir
+ ✗ plus grande : [449, 1782, 1054, 2122] puis [449, 1782, 1054, 2122]
+ ✗ image entière : --DB
+ ✗ plus petite : [449, 1782, 1054, 2122]
+ ✗ image entière : --DB
+ ✗ lecture : ('PAUSED', 118.2)
+ ✗ la page est rouverte
+ ✗ la lecture continue : ('PAUSED', 118.2)
  ✗ l'image bouge dans la page : 0.0
- ✗ depuis la page : fenêtre au-dessus du téléphone None
- ✗ la lecture continue : ('ERROR', 0.0)
- ✗ la lecture continue : ('ERROR', 0.0)
- ✗ l'image bouge dans la page : 0.0
- ✗ petite fenêtre ouverte
- ✗ écran éteint, le son continue : ('ERROR', 0.0)
- ✗ petite fenêtre toujours là
- ✗ pas de petite fenêtre à fermer
+ ✗ image entière : --DB
  ✗ l'image bouge : 0.0
- ✗ petite fenêtre : None
- ✗ l'image bouge : 0.0
- ✗ l'image bouge : 0.0
- ✗ petite fenêtre après le dernier retour : None
+ ✗ la page de l’autre vidéo est ouverte
+ ✗ image entière : --DB
+ ✗ image entière : --DB
+ ✗ retour ferme le Reel
+ ✗ petite fenêtre verticale : [449, 1782, 1054, 2122]
+ ✗ image entière : -HD-
+ ✗ tourner : ] + 40), min(i.height, b[3] + 40))).save(f'{O}{n:02d}_detail_{v.replace("?", "x")}.jpg', quality=92)
+                                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/PIL/Image.py", line 1387, in crop
+    raise ValueError(msg)
+ValueError: Coordinate 'lower' is less than 'upper'
+
+ ✗ la petite fenêtre a disparu
  ✗ elle est fermée
- ✗ la vidéo est arrêtée : ('PLAYING', 43.2)
+ ✗ option coupée : la petite fenêtre redevient la barre
+ ✗ pas de petite fenêtre
+ ✗ la barre du bas est là
+ ✗ image entière : ----
