@@ -1,0 +1,200 @@
+12-24 21:46:22.406 12034 12034 D AndroidRuntime: Shutting down VM
+12-24 21:46:23.773  5248  6722 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.mediashield.tube/org.schabi.newpipe.settings.SettingsActivity} from uid 0
+12-24 21:46:24.107  5248  5278 I ActivityTaskManager: Displayed com.mediashield.tube/org.schabi.newpipe.settings.SettingsActivity: +333ms
+12-24 21:46:26.901 12072 12072 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:46:26.902 12072 12072 I AndroidRuntime: Using default boot image
+12-24 21:46:26.902 12072 12072 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:46:26.953 12072 12072 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 21:46:26.989 12072 12072 D AndroidRuntime: Shutting down VM
+12-24 21:46:30.678 12091 12091 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:46:30.679 12091 12091 I AndroidRuntime: Using default boot image
+12-24 21:46:30.679 12091 12091 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:46:30.814 12091 12091 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:46:31.892 12091 12091 D AndroidRuntime: Shutting down VM
+12-24 21:46:32.697 12109 12109 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:46:32.698 12109 12109 I AndroidRuntime: Using default boot image
+12-24 21:46:32.698 12109 12109 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:46:32.813 12109 12109 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:46:33.873 12109 12109 D AndroidRuntime: Shutting down VM
+12-24 21:46:34.442 12126 12126 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:46:34.444 12126 12126 I AndroidRuntime: Using default boot image
+12-24 21:46:34.444 12126 12126 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:46:34.603 12126 12126 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:46:35.879 12126 12126 D AndroidRuntime: Shutting down VM
+12-24 21:46:36.860 12143 12143 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:46:36.862 12143 12143 I AndroidRuntime: Using default boot image
+12-24 21:46:36.862 12143 12143 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:46:36.987 12143 12143 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:46:38.068 12143 12143 D AndroidRuntime: Shutting down VM
+12-24 21:46:38.667 12160 12160 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:46:38.668 12160 12160 I AndroidRuntime: Using default boot image
+12-24 21:46:38.668 12160 12160 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:46:38.762 12160 12160 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:46:39.815 12160 12160 D AndroidRuntime: Shutting down VM
+12-24 21:46:40.370 12177 12177 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:46:40.371 12177 12177 I AndroidRuntime: Using default boot image
+12-24 21:46:40.371 12177 12177 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:46:40.471 12177 12177 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 21:46:40.789 12177 12177 D AndroidRuntime: Shutting down VM
+12-24 21:46:43.367 12190 12190 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:46:43.371 12190 12190 I AndroidRuntime: Using default boot image
+12-24 21:46:43.371 12190 12190 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:46:43.530 12190 12190 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:46:44.639 12190 12190 D AndroidRuntime: Shutting down VM
+12-24 21:46:46.957 12226 12226 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:46:46.958 12226 12226 I AndroidRuntime: Using default boot image
+12-24 21:46:46.958 12226 12226 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:46:47.131 12226 12226 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:46:48.245 12226 12226 D AndroidRuntime: Shutting down VM
+12-24 21:46:48.930 12243 12243 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:46:48.932 12243 12243 I AndroidRuntime: Using default boot image
+12-24 21:46:48.932 12243 12243 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:46:49.040 12243 12243 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:46:50.190 12243 12243 D AndroidRuntime: Shutting down VM
+12-24 21:46:50.838 12260 12260 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:46:50.841 12260 12260 I AndroidRuntime: Using default boot image
+12-24 21:46:50.841 12260 12260 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:46:51.014 12260 12260 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:46:52.292 12260 12260 D AndroidRuntime: Shutting down VM
+12-24 21:46:52.991 12277 12277 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:46:52.993 12277 12277 I AndroidRuntime: Using default boot image
+12-24 21:46:52.993 12277 12277 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:46:53.093 12277 12277 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 21:46:53.104 12277 12277 D AndroidRuntime: Shutting down VM
+12-24 21:46:55.754 12290 12290 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:46:55.755 12290 12290 I AndroidRuntime: Using default boot image
+12-24 21:46:55.755 12290 12290 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:46:55.895 12290 12290 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:46:56.994 12290 12290 D AndroidRuntime: Shutting down VM
+12-24 21:46:57.931 12307 12307 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:46:57.933 12307 12307 I AndroidRuntime: Using default boot image
+12-24 21:46:57.933 12307 12307 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:46:58.139 12307 12307 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:46:59.259 12307 12307 D AndroidRuntime: Shutting down VM
+12-24 21:46:59.904 12324 12324 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:46:59.906 12324 12324 I AndroidRuntime: Using default boot image
+12-24 21:46:59.906 12324 12324 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:46:59.997 12324 12324 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 21:47:00.003 12324 12324 D AndroidRuntime: Shutting down VM
+12-24 21:47:02.626 12336 12336 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:47:02.628 12336 12336 I AndroidRuntime: Using default boot image
+12-24 21:47:02.628 12336 12336 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:47:02.747 12336 12336 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:47:03.900 12336 12336 D AndroidRuntime: Shutting down VM
+12-24 21:47:04.535 12353 12353 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:47:04.541 12353 12353 I AndroidRuntime: Using default boot image
+12-24 21:47:04.542 12353 12353 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:47:04.765 12353 12353 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:47:06.136 12353 12353 D AndroidRuntime: Shutting down VM
+12-24 21:47:06.787 12370 12370 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:47:06.797 12370 12370 I AndroidRuntime: Using default boot image
+12-24 21:47:06.797 12370 12370 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:47:06.893 12370 12370 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 21:47:06.904  5248  5317 D InputDispatcher: Waiting to send key to Window{4fe600a u0 com.mediashield.tube/org.schabi.newpipe.MainActivity} because there are unprocessed events that may cause focus to change
+12-24 21:47:06.919 12370 12370 D AndroidRuntime: Shutting down VM
+12-24 21:47:09.519 12383 12383 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:47:09.524 12383 12383 I AndroidRuntime: Using default boot image
+12-24 21:47:09.524 12383 12383 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:47:09.630 12383 12383 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:47:10.703 12383 12383 D AndroidRuntime: Shutting down VM
+12-24 21:47:11.356 12400 12400 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:47:11.362 12400 12400 I AndroidRuntime: Using default boot image
+12-24 21:47:11.362 12400 12400 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:47:11.457 12400 12400 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:47:12.767 12400 12400 D AndroidRuntime: Shutting down VM
+12-24 21:47:13.559 12418 12418 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:47:13.561 12418 12418 I AndroidRuntime: Using default boot image
+12-24 21:47:13.561 12418 12418 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:47:13.662 12418 12418 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 21:47:13.694  5248  5317 D InputDispatcher: Waiting to send key to Window{4fe600a u0 com.mediashield.tube/org.schabi.newpipe.MainActivity} because there are unprocessed events that may cause focus to change
+12-24 21:47:13.695 12418 12418 D AndroidRuntime: Shutting down VM
+12-24 21:47:19.088  5248 11527 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://www.youtube.com/... flg=0x10000000 pkg=com.mediashield.tube cmp=com.mediashield.tube/org.schabi.newpipe.RouterActivity} from uid 0
+12-24 21:47:19.467  5248  6637 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{4fe600a u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0xb662abe
+12-24 21:47:19.467  5248  6637 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{e619b81 u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0x87a471f
+12-24 21:47:19.467  5248  6637 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{8247fdc u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0xeb5ea6c
+12-24 21:47:19.468  5401  5770 D PipTaskOrganizer: Ignored onTaskInfoChanged with PiP param: android.app.PictureInPictureParams@fb8fb27
+12-24 21:47:19.568  5248  6637 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{4fe600a u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0xb662abe
+12-24 21:47:19.568  5248  6637 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{e619b81 u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0x87a471f
+12-24 21:47:19.568  5248  6637 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{8247fdc u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0xeb5ea6c
+12-24 21:47:19.586  5401  5770 D PipTaskOrganizer: Ignored onTaskInfoChanged with PiP param: android.app.PictureInPictureParams@57301d4
+12-24 21:47:19.585  5248  6637 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{8247fdc u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0xeb5ea6c
+12-24 21:47:19.886  5248  6722 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{e619b81 u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0x87a471f
+12-24 21:47:19.915  5248  5268 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{4fe600a u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0xb662abe
+12-24 21:47:19.915  5248  5268 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{e619b81 u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0x87a471f
+12-24 21:47:19.915  5248  5268 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{8247fdc u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0xeb5ea6c
+12-24 21:47:19.953  5401  5567 D PipTaskOrganizer: Ignored onTaskInfoChanged with PiP param: android.app.PictureInPictureParams@4e9a679
+12-24 21:47:20.122  5248 11892 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{4fe600a u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0xb662abe
+12-24 21:47:20.277  5248  5268 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{f9df42f u0 com.mediashield.tube/org.schabi.newpipe.RouterActivity t17}
+12-24 21:47:20.751  5248  5278 I ActivityTaskManager: Displayed com.mediashield.tube/org.schabi.newpipe.RouterActivity: +1s664ms
+12-24 21:47:20.771  5248  5269 I WindowManager: Screen frozen for +1s660ms due to Window{8247fdc u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}
+12-24 21:47:21.595  5248  5849 I ActivityTaskManager: START u0 {cmp=com.mediashield.tube/org.schabi.newpipe.MainActivity (has extras)} from uid 10167
+12-24 21:47:21.945  5248 11892 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{4fe600a u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0xb662abe
+12-24 21:47:21.945  5248 11892 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{e619b81 u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0x87a471f
+12-24 21:47:21.945  5248 11892 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{8247fdc u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0xeb5ea6c
+12-24 21:47:22.198  5248  5268 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{f9df42f u0 com.mediashield.tube/org.schabi.newpipe.RouterActivity t17 f}}
+12-24 21:47:22.201  5248  5268 W ActivityTaskManager: Activity pause timeout for ActivityRecord{f9df42f u0 com.mediashield.tube/org.schabi.newpipe.RouterActivity t17 f}}
+12-24 21:47:22.382  5248  5268 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{8247fdc u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0xeb5ea6c
+12-24 21:47:22.481  5248  5263 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{8247fdc u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0xeb5ea6c
+12-24 21:47:22.627  5248  6185 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{e619b81 u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0x87a471f
+12-24 21:47:22.750  5248  6185 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{4fe600a u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}, surfaceController Surface(name=com.mediashield.tube/org.schabi.newpipe.MainActivity)/@0xb662abe
+12-24 21:47:23.089  5248  9612 I MediaFocusControl: abandonAudioFocus() from uid/pid 10167/9886 clientId=android.media.AudioManager@69cf9ebcom.google.android.exoplayer2.AudioFocusManager$AudioFocusListener@6f73eb4
+12-24 21:47:23.263  5377  5377 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mediashield.tube : PlaybackState {state=0, position=237702, buffered position=237702, speed=0.0, updated=642694, actions=2365311, custom actions=[], active item id=0, error=null}
+12-24 21:47:23.301 12450 12450 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:47:23.303 12450 12450 I AndroidRuntime: Using default boot image
+12-24 21:47:23.303 12450 12450 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:47:23.389  9886 11948 I chatty  : uid=10167(com.mediashield.tube) identical 2 lines
+12-24 21:47:23.467  5248  5269 I WindowManager: Screen frozen for +1s779ms due to Window{8247fdc u0 com.mediashield.tube/org.schabi.newpipe.MainActivity}
+12-24 21:47:23.585 12450 12450 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:47:23.697  5248  6185 I MediaFocusControl: requestAudioFocus() from uid/pid 10167/9886 clientId=android.media.AudioManager@69cf9ebcom.google.android.exoplayer2.AudioFocusManager$AudioFocusListener@6f73eb4 callingPack=com.mediashield.tube req=1 flags=0x0 sdk=35
+12-24 21:47:23.710  5377  5377 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mediashield.tube : PlaybackState {state=6, position=237702, buffered position=237702, speed=0.0, updated=643140, actions=2365311, custom actions=[], active item id=0, error=null}
+12-24 21:47:23.714  5401  5401 V MediaTimeout: schedule timeout for 0|com.mediashield.tube|123789|null|10167
+12-24 21:47:23.715  5377  5377 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mediashield.tube
+12-24 21:47:23.755  5401  5401 V MediaTimeout: media timeout cancelled for  0|com.mediashield.tube|123789|null|10167, reason: playback started - PlaybackState {state=6, position=237702, buffered position=237702, speed=0.0, updated=643140, actions=2365311, custom actions=[], active item id=0, error=null}, 0|com.mediashield.tube|123789|null|10167
+12-24 21:47:23.876  5377  5377 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.mediashield.tube
+12-24 21:47:23.876  5377  5377 W AvrcpMediaPlayerWrapper: onQueueChanged(): com.mediashield.tube tried to update with no new data
+12-24 21:47:23.877  5377  5377 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mediashield.tube : PlaybackState {state=6, position=237841, buffered position=237841, speed=0.0, updated=643289, actions=2365311, custom actions=[], active item id=0, error=null}
+12-24 21:47:23.877  5377  5377 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mediashield.tube tried to update with no new data
+12-24 21:47:23.877  5377  5377 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.mediashield.tube
+12-24 21:47:23.877  5377  5377 W AvrcpMediaPlayerWrapper: onQueueChanged(): com.mediashield.tube tried to update with no new data
+12-24 21:47:23.877  5377  5377 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mediashield.tube : PlaybackState {state=6, position=237841, buffered position=237841, speed=0.0, updated=643292, actions=2365311, custom actions=[], active item id=0, error=null}
+12-24 21:47:23.877  5377  5377 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mediashield.tube tried to update with no new data
+12-24 21:47:23.917  5401  5401 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mediashield.tube|123789|null|10167
+12-24 21:47:23.917  5401  5401 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mediashield.tube|123789|null|10167
+12-24 21:47:23.933  5377  5377 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.mediashield.tube
+12-24 21:47:23.933  5377  5377 W AvrcpMediaPlayerWrapper: onQueueChanged(): com.mediashield.tube tried to update with no new data
+12-24 21:47:23.949  5377  5377 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mediashield.tube : PlaybackState {state=6, position=237841, buffered position=237841, speed=0.0, updated=643349, actions=2365311, custom actions=[], active item id=0, error=null}
+12-24 21:47:23.949  5377  5377 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mediashield.tube tried to update with no new data
+12-24 21:47:24.086  9886 12477 W ediashield.tub: Long monitor contention with owner ExoPlayer:Loader:DefaultHlsPlaylistTracker:MediaPlaylist (12478) at com.google.android.exoplayer2.upstream.cache.CacheSpan com.google.android.exoplayer2.upstream.cache.SimpleCache.startReadWriteNonBlocking(java.lang.String, long, long)(r8-map-id-88a502177b7f7ef0d53d1e8defbd5023ee6f6603f793cb7dbe3c2f7398d0f99b:24) waiters=0 in com.google.android.exoplayer2.upstream.cache.ContentMetadata com.google.android.exoplayer2.upstream.cache.SimpleCache.getContentMetadata(java.lang.String) for 195ms
+12-24 21:47:24.943 12450 12450 D AndroidRuntime: Shutting down VM
+12-24 21:47:25.128  5377  5377 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mediashield.tube : PlaybackState {state=3, position=237887, buffered position=240000, speed=1.0, updated=644559, actions=2365311, custom actions=[], active item id=0, error=null}
+12-24 21:47:25.130  5377  5377 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mediashield.tube
+12-24 21:47:25.343  5401  5401 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mediashield.tube|123789|null|10167
+12-24 21:47:25.343  5401  5401 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mediashield.tube|123789|null|10167
+12-24 21:47:27.500  5377  5377 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mediashield.tube : PlaybackState {state=1, position=240032, buffered position=240000, speed=0.0, updated=646927, actions=2365311, custom actions=[], active item id=0, error=null}
+12-24 21:47:27.501  5401  5401 V MediaTimeout: schedule timeout for 0|com.mediashield.tube|123789|null|10167
+12-24 21:47:27.533  5377  5377 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mediashield.tube
+12-24 21:47:27.757  5401  5401 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mediashield.tube|123789|null|10167
+12-24 21:47:27.757  5401  5401 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mediashield.tube|123789|null|10167
+12-24 21:47:32.811 12492 12492 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:47:32.812 12492 12492 I AndroidRuntime: Using default boot image
+12-24 21:47:32.812 12492 12492 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:47:32.855 12492 12492 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 21:47:33.318 12492 12492 D AndroidRuntime: Shutting down VM
+12-24 21:47:37.018 12509 12509 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:47:37.019 12509 12509 I AndroidRuntime: Using default boot image
+12-24 21:47:37.020 12509 12509 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:47:37.069 12509 12509 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:47:38.117 12509 12509 D AndroidRuntime: Shutting down VM
+12-24 21:47:38.581 12526 12526 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:47:38.582 12526 12526 I AndroidRuntime: Using default boot image
+12-24 21:47:38.582 12526 12526 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:47:38.626 12526 12526 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:47:39.646 12526 12526 D AndroidRuntime: Shutting down VM
+12-24 21:47:40.101 12543 12543 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:47:40.102 12543 12543 I AndroidRuntime: Using default boot image
+12-24 21:47:40.102 12543 12543 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:47:40.146 12543 12543 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 21:47:40.147 12543 12543 D AndroidRuntime: Shutting down VM
+12-24 21:47:45.152  5248 11892 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.mediashield.tube/org.schabi.newpipe.MainActivity} from uid 0
+12-24 21:47:45.601  5183  5183 E Layer   : [Bounds for - com.mediashield.tube/org.schabi.newpipe.MainActivity#0] No local sync point found
+12-24 21:47:45.753  5248  5278 D ArtManagerInternalImpl: /data/misc/iorapd/com.mediashield.tube/1/org.schabi.newpipe.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
