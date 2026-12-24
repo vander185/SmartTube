@@ -10,7 +10,6 @@ import android.os.Build
 import android.util.AttributeSet
 import android.view.Gravity
 import android.view.MotionEvent
-import android.view.ScaleGestureDetector
 import android.view.VelocityTracker
 import android.view.View
 import android.view.ViewConfiguration
@@ -20,6 +19,8 @@ import android.widget.ImageView
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import kotlin.math.abs
+import kotlin.math.hypot
+import kotlin.math.min
 import kotlin.math.roundToInt
 import org.schabi.newpipe.R
 import org.schabi.newpipe.util.ThemeHelper
@@ -72,21 +73,13 @@ class KmsFloatPanel @JvmOverloads constructor(
     private var velocity: VelocityTracker? = null
     private var lastX = 0f
     private var lastY = 0f
+    private var lastSpan = 0f
     private var downX = 0f
     private var downY = 0f
     private var moving = false
-    private val scaleDetector = ScaleGestureDetector(
-        context,
-        object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
-            override fun onScale(detector: ScaleGestureDetector): Boolean {
-                listener?.onResize(detector.scaleFactor)
-                return true
-            }
-        }
-    )
+    private var twoFingers = false
 
     init {
-        scaleDetector.isQuickScaleEnabled = false
         openArea.contentDescription = context.getString(R.string.kms_float_open)
         openArea.setOnClickListener { listener?.onOpen() }
         playButton.setOnClickListener { listener?.onPlayPause() }
@@ -181,13 +174,13 @@ class KmsFloatPanel @JvmOverloads constructor(
             }
             parent.requestDisallowInterceptTouchEvent(true)
             moving = false
+            twoFingers = false
             downX = event.x
             downY = event.y
             velocity?.recycle()
             velocity = VelocityTracker.obtain()
         }
         velocity?.addMovement(event)
-        scaleDetector.onTouchEvent(event)
         return super.dispatchTouchEvent(event)
     }
 
@@ -197,6 +190,7 @@ class KmsFloatPanel @JvmOverloads constructor(
 
             MotionEvent.ACTION_POINTER_DOWN -> {
                 moving = true
+                twoFingers = true
                 remember(event)
             }
 
@@ -215,17 +209,30 @@ class KmsFloatPanel @JvmOverloads constructor(
             MotionEvent.ACTION_MOVE -> {
                 val dx = middleX(event) - lastX
                 val dy = middleY(event) - lastY
+                val span = lastSpan
                 remember(event)
                 listener?.onDrag(dx, dy)
+                if (min(span, lastSpan) > MIN_SPAN_DP * density) {
+                    listener?.onResize(lastSpan / span)
+                }
             }
 
-            MotionEvent.ACTION_POINTER_DOWN, MotionEvent.ACTION_POINTER_UP -> remember(event)
+            MotionEvent.ACTION_POINTER_DOWN -> {
+                twoFingers = true
+                remember(event)
+            }
+
+            MotionEvent.ACTION_POINTER_UP -> remember(event)
 
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                 val tracker = velocity
                 velocity = null
                 tracker?.computeCurrentVelocity(1000)
-                listener?.onRelease(tracker?.xVelocity ?: 0f, tracker?.yVelocity ?: 0f)
+                if (twoFingers || event.actionMasked == MotionEvent.ACTION_CANCEL) {
+                    listener?.onRelease(0f, 0f) // agrandie, pas lancée : elle reste dans son coin
+                } else {
+                    listener?.onRelease(tracker?.xVelocity ?: 0f, tracker?.yVelocity ?: 0f)
+                }
                 tracker?.recycle()
                 moving = false
             }
@@ -236,6 +243,19 @@ class KmsFloatPanel @JvmOverloads constructor(
     private fun remember(event: MotionEvent) {
         lastX = middleX(event)
         lastY = middleY(event)
+        lastSpan = span(event)
+    }
+
+    /** écart entre deux doigts encore posés, 0 s'il n'y en a qu'un */
+    private fun span(event: MotionEvent): Float {
+        val leaving =
+            if (event.actionMasked == MotionEvent.ACTION_POINTER_UP) event.actionIndex else -1
+        val staying = (0 until event.pointerCount).filter { it != leaving }
+        if (staying.size < 2) {
+            return 0f
+        }
+        val (a, b) = staying
+        return hypot(event.getX(a) - event.getX(b), event.getY(a) - event.getY(b))
     }
 
     /** milieu des doigts posés, sans celui qui est en train de se lever */
@@ -262,5 +282,6 @@ class KmsFloatPanel @JvmOverloads constructor(
         private const val BUTTON_PADDING_DP = 11f
         private const val LINE_DP = 2.5f
         private const val LINE_MARGIN_DP = 4f
+        private const val MIN_SPAN_DP = 24f
     }
 }
