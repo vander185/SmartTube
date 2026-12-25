@@ -1,19 +1,165 @@
-e: file:///home/runner/work/SmartTube/SmartTube/essai/extrait/src/Extrait.kt:58:44 Method 'contains' from ConcurrentHashMap might have unexpected semantics: it calls 'containsValue' instead of 'containsKey'. Use the explicit form of the call to 'containsKey'/'containsValue'/'contains' or cast the value to 'kotlin.collections.Map' instead. See https://youtrack.jetbrains.com/issue/KT-18053 for more details.
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':compileKotlin' (registered by plugin 'org.jetbrains.kotlin.jvm').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: CONCURRENT_HASH_MAP_CONTAINS_OPERATOR_ERROR
-       Kotlin compiler error
-         Method 'contains' from ConcurrentHashMap might have unexpected semantics: it calls 'containsValue' instead of 'containsKey'. Use the explicit form of the call to 'containsKey'/'containsValue'/'contains' or cast the value to 'kotlin.collections.Map' instead. See https://youtrack.jetbrains.com/issue/KT-18053 for more details.
-         Location: /home/runner/work/SmartTube/SmartTube/essai/extrait/src/Extrait.kt:58
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-
-BUILD FAILED in 37s
+chaînes : {Laurent Mariotte=https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw, 01net and Titouandroid=https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg, Marques Brownlee=https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ, Choumicha Chafay=https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA}
+échec lo ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec ca ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec gl ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec eu ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec sw ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec kk SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec zu ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec ky ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec af ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec mk ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec gl SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec si SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec da ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec is ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec ka ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec ka ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec mn ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec ka ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec ca SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec no SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec et ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec am ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec hy ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec et ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec zu ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec zu ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec sq ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec ky ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec gl ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec fi SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec kk ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec mn ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec am ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec lo ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec lv ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec ca ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec sw SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec sw ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec az ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec lo ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec no ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec mk ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec is ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec sq ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec af ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec az ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec kk ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec eu ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec si ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec da ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec fi ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec sq ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec fi ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec fi ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec et SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec ka ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec no ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec eu SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec gl ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec kk ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec hy ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec ca ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec is SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec lv ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec lo ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec eu ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec da ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec zu ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec hy SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec af ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec is ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec da ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec mn ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec ca ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec mk ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec lo SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec si ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec no ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec lv ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec si ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec am SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec no ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec fi ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec hy ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec et ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec am ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec az ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec mn SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec sw ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec is ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec sq SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec hy ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec kk ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec ky ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec si ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec gl ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec sq ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec lv ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec et ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec ky ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec lv SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec ky SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec da SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec ka SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec mk ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec am ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec mn ONGLET https://www.youtube.com/channel/UCxFddzDyfOslMAfG900Bvgw=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec zu SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec af SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec az ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec af ONGLET https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec sw ONGLET https://www.youtube.com/channel/UC6joDErOGcFJC1vHNSfsYQg=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec az SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec eu ONGLET https://www.youtube.com/channel/UC6gp7J28ytBm_u9rxXICDAA=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+échec mk SHORTS=org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error:"INVALID_ARGUMENT": Request contains an invalid argument.
+296 vidéos, 296 titres d'origine
+en-GB  titres d'origine 139/297 | dates lues 240/240, justes 240/240 | vues justes 240/240, Reels 57/57 | abonnés [789000, 64000000, 64400000] | listes 7 | erreurs 0 []
+         ex. dates [2 months ago, 3 weeks ago, 12 years ago, 5 months ago, 2 years ago, 4 days ago] ; changés [LAMB TAJINE WITH VEGETABLES 🥕🥔 Easy Re, Chicken, olive and preserved lemon tagin, EASY, QUICK AND DELICIOUS TAGINE RECIPE!]
+zu     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+sw     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+is     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+af     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+eu     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+gl     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+et     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+lv     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+mk     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+az     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+hy     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+mn     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+ky     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+am     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+lo     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+si     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+sq     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+kk     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+ka     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+no     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+da     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+fi     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
+ca     titres d'origine   0/  0 | dates lues   0/  0, justes   0/  0 | vues justes   0/  0, Reels 0/0 | abonnés [] | listes 0 | erreurs 0 []
+         ex. dates [] ; changés []
