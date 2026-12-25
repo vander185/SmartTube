@@ -1,0 +1,37 @@
+144 playlists
+   8 ('[Deleted video]', '[Ividiyo esusiwe]')
+   1 ('[Private video]', '[Ividiyo eyimfihlo]')
+   1 ('tous', ('"[Deleted video]"', '"[Private video]"'), ('"[Ividiyo esusiwe]"', '"[Ividiyo eyimfihlo]"'))
+
+===== diffusions à venir
+UCLA_DiR1FfKNvjuUpBHmylQ directs 4859 4857 3
+UCLA_DiR1FfKNvjuUpBHmylQ vidéos 4889 4881 0
+UCNye-wNBqNL5ZzHSJj3l8Bg directs 4862 4849 0
+UCNye-wNBqNL5ZzHSJj3l8Bg vidéos 4841 4831 0
+UCSJ4gkVC6NrvII8umztf0Ow directs 4131 4129 0
+UCSJ4gkVC6NrvII8umztf0Ow vidéos 5009 5008 0
+UC16niRr50-MSBwiO3YDb3RA directs 1394 1390 0
+UC16niRr50-MSBwiO3YDb3RA vidéos 4844 4843 0
+UCfiwzLy-8yKzIbsmZTzxDgw directs 1436 1435 0
+UCfiwzLy-8yKzIbsmZTzxDgw vidéos 4876 4868 0
+UCtI0Hodo5o5dUb67FeUjDeA directs 4798 4800 0
+UCtI0Hodo5o5dUb67FeUjDeA vidéos 4796 4794 0
+UCCCPCZNChQdGa9EkATeye4g directs 4814 4811 0
+UCCCPCZNChQdGa9EkATeye4g vidéos 4809 4811 1
+UCupvZG-5ko_eiXAupbDfxWw directs 4872 4873 0
+UCupvZG-5ko_eiXAupbDfxWw vidéos 4870 4869 0
+UCQfwfsi5VrQ8yKZ-UWmAEFg directs 4830 4826 0
+UCQfwfsi5VrQ8yKZ-UWmAEFg vidéos 4825 4816 0
+UChqUTb7kYRX8-EiaN3XFrSQ directs 4877 4866 0
+UChqUTb7kYRX8-EiaN3XFrSQ vidéos 4891 4882 0
+UCknLrEdhRCp1aegoMqRaCZg directs 4842 4835 0
+UCknLrEdhRCp1aegoMqRaCZg vidéos 4824 4821 0
+UC6uKrU_WqJ1R2HMTY3LIx5Q directs 4886 4885 0
+UC6uKrU_WqJ1R2HMTY3LIx5Q vidéos 4937 4934 0
+   1 Upcoming → [('Upcoming', 'Okuseza')] ottomOverlayViewModel.badges[0].thumbnailBadgeViewModel.text
+   1 # waiting → [('3 waiting', '3 abalindile')] adataViewModel.metadataRows[0].metadataParts[0].text.content
+   1 Scheduled for #/#/#, #:# → [('Scheduled for 28/12/2026, 11:00', 'Kuhlelelwe umhlaka-2026-12-28 11:00')] adataViewModel.metadataRows[0].metadataParts[1].text.content
+   1 No views → [('No views', 'Akukho kubukwa')] adataViewModel.metadataRows[0].metadataParts[0].text.content
+
+===== recherche : à venir
+[('BADGE_STYLE_TYPE_SIMPLE', 593), ('BADGE_STYLE_TYPE_VERIFIED', 531), ('DEFAULT', 425), ('BADGE_STYLE_TYPE_LIVE_NOW', 420), ('New', 306), ('Okuqinisekisiwe', 271), ('Okusha', 261), ('Verified', 260), ('#:#', 248), ('LIVE', 214), ('BUKHOMA', 206), (' watching', 191), (' obukele', 188), ('#:#:#', 187), ('#,# views', 176), ('#,# ukubukwa', 175), ('BADGE_OVERLAY_WHITE', 169), ('#', 97), ('#,#', 89), ('Kusakazwe ezinsukwini ezingu-# ezedlule.', 44), ('Streamed # days ago', 43), ('Kusakazwe # izinyanga ezedlule', 37), ('Imikhiqizo engu-#', 36), ('#,#,# ukubukwa', 33), ('Subtitles', 32), ('# days ago', 32), ('# izinyanga ezedlule', 32), ('#,#,# views', 30), ('# months ago', 28), ('# products', 25), ('Streamed # months ago', 25), ('ezinsukwini ezingu-# ezedlule.', 25), ('Ama-subtitles', 21), ('BADGE_OVERLAY', 20), ('Streamed # hours ago', 20), ('Kusakazwe emahoreni angu-# edlule', 18), ('BADGE_STYLE_TYPE_VERIFIED_ARTIST', 15), ('Kusakazwe amaviki angu-# edlule', 15), ('# inyanga edlule', 13), ('# month ago', 12), ('amaviki angu-# edlule', 12), ('Streamed # weeks ago', 12), ('THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT', 10), ('Eh#veW#dHViZS#hcHAvd#F#Y#gvcGxheWVyX#N#YXRlIMMCKAE%#D', 10), ('Now playing', 10), ('THUMBNAIL_BADGE_ANIMATION_ENTITY_SELECTOR_TYPE_PLAYER_STATE', 10), ('Isiteshi seciko esisemthethweni', 10), ('Streamed # month ago', 8), ('# hours ago', 7), ('Kusakazwe # inyanga edlule', 7), ('# weeks ago', 7), ('Earns commission', 7), ('Uzuza ikhomishini', 7), ('# views', 7), ('Streamed # day ago', 6), ('Umkhiqizo o-#', 6), ('# product', 5), ('# years ago', 5), ('# iminyaka edlule', 5), ('emahoreni angu-# edlule', 5), ('Official Artist Channel', 5), ('# ukubukwa', 5), ('# obukele', 4), ('BADGE_STYLE_TYPE_YPC', 4), ('# day ago', 3), ('# watching', 3), ('Streamed # minutes ago', 2), ('# year ago', 2), ('DATE_PLACEHOLDER', 2), ('UPCOMING', 2), ('Fundraiser', 2), ('Ukufaka izimali', 2), ('RgYkDUNpU#', 1), ('twapPFezhe#', 1), ('y_EQCXt#iE', 1), ('gkGh-ljz#E', 1), ('HAmST#frwbQ', 1), ('gPC#OFY#g_s', 1), ('dypMzlJo#k', 1), ('c#ZTkL#XTfw', 1), ('#sLxoapGr#', 1), ('T#DK#XWFrQI', 1), ('Kusakazwe # amaminithi edlule', 1), ('SHORTS', 1), ('Streamed # hour ago', 1), ('Akukho kubukwa', 1), ('Scheduled for ', 1), ('Upcoming', 1), ('Kuhlelelwe umhlaka-', 1), ('Okuseza', 1)]
