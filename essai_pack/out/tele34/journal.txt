@@ -1,34 +1,49 @@
-05:46:35 Android 14 AOSP TV on x86 | Physical size: 1920x1080 Physical density: 320
-05:46:35 fonctions : ['android.hardware.ethernet', 'android.hardware.touchscreen', 'android.hardware.touchscreen.multitouch', 'android.hardware.touchscreen.multitouch.distinct', 'android.hardware.touchscreen.multitouch.jazzhand', 'android.hardware.type.television', 'android.software.leanback', 'android.software.leanback_only']
-05:46:35 écrans tactiles : [('virtio_input_multi_touch_11', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('virtio_input_multi_touch_9', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('virtio_input_multi_touch_8', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('Power Button', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('virtio_input_multi_touch_5', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('virtio_input_multi_touch_4', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('virtual-search', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('virtio_input_multi_touch_1', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('AT Translated Set 2 keyboard', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('virtio_input_multi_touch_10', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('virtio_input_multi_touch_7', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS')]
-05:46:35 batterie : ['present: false']
-05:46:36 Performing Streamed Install
+06:00:21 système user | navigateur pilotable : False
+06:00:21 Android 14 AOSP TV on x86 | Physical size: 1920x1080 Physical density: 320
+06:00:21 fonctions : ['android.hardware.ethernet', 'android.hardware.touchscreen', 'android.hardware.touchscreen.multitouch', 'android.hardware.touchscreen.multitouch.distinct', 'android.hardware.touchscreen.multitouch.jazzhand', 'android.hardware.type.television', 'android.software.leanback', 'android.software.leanback_only']
+06:00:21 écrans tactiles : [('virtual-search', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('virtio_input_multi_touch_6', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('virtio_input_multi_touch_8', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('virtio_input_multi_touch_7', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('virtio_input_multi_touch_1', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('virtio_input_multi_touch_4', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('virtio_input_multi_touch_3', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('Power Button', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('virtio_input_multi_touch_5', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('AT Translated Set 2 keyboard', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS'), ('virtio_input_multi_touch_2', 'KEYBOARD | TOUCHSCREEN | STYLUS | BLUETOOTH_STYLUS')]
+06:00:22 batterie : ['present: false']
+06:00:23 Performing Streamed Install
 Success
-05:47:34   ✗✗  appli 1.1.1 : navigateur intégré introuvable
-05:47:34 Success
-05:47:35 Serving...
+06:00:36 photo 1 ancienne_appli
+06:01:21 page publiée, non remplaçable ici : {"adresse": "", "genre": null, "applis": [], "etats": [], "tout": "", "majPack": false, "sous": "", "mot": "", "large": 0}
+06:01:22 Success
+06:01:22 Serving...
 Performing Incremental Install
 Success
-Install command complete in 867 ms
-05:47:35   OK  nouvelle appli installée
-05:47:36 ['versionCode=4', 'minSdk=21', 'targetSdk=34', 'versionName=1.1.2']
-05:48:36   ✗✗  sans internet : navigateur intégré introuvable
-Traceback (most recent call last):
-  File "/home/runner/work/SmartTube/SmartTube/essai_pack/pack.py", line 127, in <module>
-    try: parcours()
-         ~~~~~~~~^^
-  File "/home/runner/work/SmartTube/SmartTube/essai_pack/pack.py", line 99, in parcours
-    lancer(12); p = Page(html); photo('nouvelle_appli'); controle(p.etat(), 'appli 1.1.2', pack=False)
-                    ~~~~^^^^^^
-  File "/home/runner/work/SmartTube/SmartTube/essai_pack/pack.py", line 48, in __init__
-    else: raise Exception('navigateur intégré introuvable')
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Exception: navigateur intégré introuvable
-05:49:46   ✗✗  essai interrompu
-05:49:46 photo 1 interrompu
-05:49:46   OK  KMS Pack n'a pas planté
+Install command complete in 319 ms
+06:01:22   OK  nouvelle appli installée
+06:01:22 ['versionCode=4', 'minSdk=21', 'targetSdk=34', 'versionName=1.1.2']
+06:01:41 photo 2 sans_internet
+06:01:49 sans internet {"adresse": "", "genre": null, "applis": ["KMS Player", "KMS TV", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": false, "sous": "Installe et met à jour les applis KMS sur cet appareil. Android demande de confirmer chaque installation.", "mot": "", "large": 0}
+06:01:49   ✗✗  sans internet : l'appareil est reconnu (None)
+06:01:49   OK  sans internet : applis montrées = ['KMS Player', 'KMS TV', 'KMS Athan']
+06:01:49   OK  sans internet : KMS Tube n’est pas montrée
+06:01:49   OK  sans internet : rien ne déborde
+06:01:49   OK  sans internet : bouton « Mettre à jour KMS Pack » absent
+06:02:01 photo 3 nouvelle_appli
+06:02:03 appli 1.1.2 {"adresse": "", "genre": null, "applis": ["KMS Player", "KMS TV", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": false, "sous": "Installe et met à jour les applis KMS sur cet appareil. Android demande de confirmer chaque installation.", "mot": "", "large": 0}
+06:02:03   ✗✗  appli 1.1.2 : l'appareil est reconnu (None)
+06:02:03   OK  appli 1.1.2 : applis montrées = ['KMS Player', 'KMS TV', 'KMS Athan']
+06:02:03   OK  appli 1.1.2 : KMS Tube n’est pas montrée
+06:02:03   OK  appli 1.1.2 : rien ne déborde
+06:02:03   OK  appli 1.1.2 : bouton « Mettre à jour KMS Pack » absent
+06:02:07 photo 4 installe_KMS_Player
+06:02:13 installée : KMS Player
+06:02:21 photo 5 installe_KMS_TV
+06:02:28 installée : KMS TV
+06:02:33 photo 6 installe_KMS_Athan
+06:02:39 installée : KMS Athan
+06:02:44 installateur ouvert pour : ['KMS Player', 'KMS TV', 'KMS Athan'] | installées : ['player', 'tv', 'adhan']
+06:02:44   OK  « Tout installer » a installé ['player', 'tv', 'adhan']
+06:02:44   OK  KMS Tube n'est pas installée
+06:02:44   OK  KMS Tube jamais proposée
+06:02:49 ['Installée · version 1.0.16', 'Installée · version 33.01-ms8587', 'Installée · version 1.9.15'] Tout mettre à jour
+06:02:50 photo 7 tout_installe
+06:02:50   OK  les trois applis sont affichées comme installées
+06:02:50 fichiers téléchargés : ['']
+06:02:50   OK  KMS Pack n'a pas planté
 
-5 contrôles, 3 à revoir
- ✗ appli 1.1.1 : navigateur intégré introuvable
- ✗ sans internet : navigateur intégré introuvable
- ✗ essai interrompu
+16 contrôles, 2 à revoir
+ ✗ sans internet : l'appareil est reconnu (None)
+ ✗ appli 1.1.2 : l'appareil est reconnu (None)
