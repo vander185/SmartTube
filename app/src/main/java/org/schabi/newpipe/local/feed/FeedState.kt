@@ -9,7 +9,8 @@ sealed class FeedState {
         val currentProgress: Int = -1,
         val maxProgress: Int = -1,
         @StringRes val progressMessage: Int = 0,
-        val loaded: LoadedState? = null // KMS : vidéos déjà connues, montrées en attendant les nouvelles
+        // KMS : vidéos déjà connues, montrées en attendant les nouvelles
+        val loaded: LoadedState? = null
     ) : FeedState()
 
     data class LoadedState(
