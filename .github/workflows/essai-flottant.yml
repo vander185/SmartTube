@@ -31,6 +31,18 @@ jobs:
           mkdir -p essai/out; (grep -E "^e: |error:|FAILED|warning: .*Kms" -A3 build.log | head -80; echo ----; tail -30 build.log) > essai/out/erreurs.txt
           git config user.name kms-build; git config user.email kms-build@users.noreply.github.com
           git add -f essai/out; git commit -qm "Erreurs de fabrication"; git pull -q --rebase; git push -q
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21', cache: gradle }
+      - run: |
+          chmod +x gradlew; ./gradlew --no-daemon :app:testDebugUnitTest --tests 'org.schabi.newpipe.local.feed.*' > tests.log 2>&1; r=$?
+          (grep -E "^e: |error:|FAILED|Test.*>|BUILD|expected|AssertionError|tests completed" -A2 tests.log | head -80; echo ----; tail -25 tests.log) > essai/tests.txt; cat essai/tests.txt
+          git config user.name kms-build; git config user.email kms-build@users.noreply.github.com
+          mkdir -p essai/out; cp essai/tests.txt essai/out/tests.txt; git add -f essai/out/tests.txt; git commit -qm "Résultat des tests"; for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 4; done; exit $r
   essai:
     needs: fabriquer
     runs-on: ubuntu-latest
@@ -39,18 +51,22 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 36, profil: pixel_6 }
-          - { api: 34, profil: pixel_6 }
+          - { api: 36, nom: api36a, profil: pixel_6, quoi: "barre bouton_coller reel_infos" }
+          - { api: 36, nom: api36b, profil: pixel_6, quoi: "menu onglets telecharger rangees" }
+          - { api: 36, nom: api36c, profil: pixel_6, quoi: "suggestions" }
+          - { api: 34, nom: api34a, profil: pixel_6, quoi: "barre bouton_coller reel_infos" }
+          - { api: 30, nom: api30a, profil: pixel_6, quoi: "bouton_coller reel_infos menu onglets" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: apk, path: apk }
-      - run: pip3 install --break-system-packages -q pillow uiautomator2 || pip3 install -q pillow uiautomator2 || pip3 install --break-system-packages -q pillow
+      - run: pip3 install --break-system-packages -q pillow || pip3 install -q pillow
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
+        env: { QUOI: "${{ matrix.quoi }}" }
         with:
           api-level: ${{ matrix.api }}
           target: google_apis
@@ -62,14 +78,13 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
             adb root; sleep 5; adb wait-for-device
-            if [ ${{ matrix.api }} = 35 ]; then adb shell wm size 1600x1000; adb shell wm density 240; sleep 20; fi
             (python3 essai/serveur.py > /dev/null 2>&1 &) ; sleep 2
             adb install -r apk/*.apk
-            mkdir -p essai/out/api${{ matrix.api }}; python3 essai/barre.py essai/out/api${{ matrix.api }} > essai/out/api${{ matrix.api }}/journal.txt 2>&1 || true
+            mkdir -p essai/out/${{ matrix.nom }}; python3 essai/nouveautes.py essai/out/${{ matrix.nom }} > essai/out/${{ matrix.nom }}/journal.txt 2>&1 || true
       - name: Résultats
         if: always()
         run: |
-          mkdir -p essai/out/api${{ matrix.api }}; cp essai/serveur.log essai/out/api${{ matrix.api }}/ || true; cp avant.txt essai/out/api${{ matrix.api }}/ || true
+          mkdir -p essai/out/${{ matrix.nom }}; cp essai/serveur.log essai/out/${{ matrix.nom }}/ || true
           git config user.name kms-build; git config user.email kms-build@users.noreply.github.com
-          git add -f essai/out; git commit -qm "Résultats de l'essai (Android API ${{ matrix.api }})" || exit 0
+          git add -f essai/out/${{ matrix.nom }}; git commit -qm "Résultats de l'essai (${{ matrix.nom }})" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((i*4)); done

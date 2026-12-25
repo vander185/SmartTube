@@ -38,11 +38,17 @@
     <string name="kms_colors_reset_summary">Turquoise sur bleu nuit</string>
     <string name="kms_menu_title">Menu horizontal</string>
     <string name="kms_menu_summary">Choisir, ranger ou ajouter des boutons (Reels, Enregistrées, Sport…)</string>
-    <string name="kms_menu_help">Coche les boutons à afficher et tire ≡ pour changer l’ordre. Le + ajoute ton propre bouton.</string>
+    <string name="kms_menu_help">Coche les boutons à afficher et tire ≡ pour changer l’ordre. Le + ajoute ton propre bouton. Sur l’accueil, tu peux aussi rester appuyé sur un bouton et le glisser.</string>
     <string name="kms_menu_add">Ajouter un bouton</string>
     <string name="kms_menu_add_hint">Sujet à rechercher, par exemple Football</string>
     <string name="kms_menu_add_exists">Ce bouton existe déjà</string>
     <string name="kms_menu_delete">Supprimer ce bouton</string>
+    <string name="kms_menu_remove">Enlever du menu</string>
+    <string name="kms_menu_removed">Pour le remettre : Personnaliser › Menu horizontal</string>
+    <string name="kms_move_before">Avancer d’une place</string>
+    <string name="kms_move_after">Reculer d’une place</string>
+    <string name="kms_tab_remove">Enlever cet onglet</string>
+    <string name="kms_tab_choose">Choisir les onglets…</string>
     <string name="kms_tabs_title">Onglets principaux</string>
     <string name="kms_tabs_summary">Choisir et ranger les onglets de l’écran d’accueil</string>
     <string name="kms_color_turquoise">Turquoise (KMS)</string>
@@ -65,7 +71,7 @@
     <string name="kms_suggestion">Suggestion</string>
     <string name="kms_customize_home">Accueil</string>
     <string name="kms_suggestions_title">Proposer des vidéos</string>
-    <string name="kms_suggestions_summary">Entre tes abonnements, des vidéos de chaînes que tu ne suis pas, sur les sujets que tu regardes</string>
+    <string name="kms_suggestions_summary">Des vidéos et des Reels sur les sujets que tu regardes, entre ceux de tes abonnements. Les chaînes que tu regardes le plus passent devant</string>
     <string name="kms_customize_player">Lecteur vidéo</string>
     <string name="kms_floating_video_title">Petite vidéo flottante</string>
     <string name="kms_floating_video_summary">Quand tu réduis une vidéo, elle continue dans une petite fenêtre que tu déplaces avec le doigt</string>

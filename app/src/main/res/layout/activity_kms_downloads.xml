@@ -11,6 +11,7 @@
         layout="@layout/toolbar_layout" />
 
     <HorizontalScrollView
+        android:id="@+id/kms_dl_chips_scroll"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:clipToPadding="false"

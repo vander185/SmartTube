@@ -38,11 +38,17 @@
     <string name="kms_colors_reset_summary">Turquoise on navy blue</string>
     <string name="kms_menu_title">Horizontal menu</string>
     <string name="kms_menu_summary">Choose, sort or add buttons (Reels, Saved, Sports…)</string>
-    <string name="kms_menu_help">Tick the buttons to show and drag ≡ to reorder them. Use + to add your own button.</string>
+    <string name="kms_menu_help">Tick the buttons to show and drag ≡ to reorder them. Use + to add your own button. On the home screen, you can also hold a button and drag it.</string>
     <string name="kms_menu_add">Add a button</string>
     <string name="kms_menu_add_hint">Topic to search for, e.g. Football</string>
     <string name="kms_menu_add_exists">This button already exists</string>
     <string name="kms_menu_delete">Delete this button</string>
+    <string name="kms_menu_remove">Remove from the menu</string>
+    <string name="kms_menu_removed">To bring it back: Customize › Horizontal menu</string>
+    <string name="kms_move_before">Move one place back</string>
+    <string name="kms_move_after">Move one place forward</string>
+    <string name="kms_tab_remove">Remove this tab</string>
+    <string name="kms_tab_choose">Choose the tabs…</string>
     <string name="kms_tabs_title">Main tabs</string>
     <string name="kms_tabs_summary">Choose and sort the tabs of the main screen</string>
     <string name="kms_color_turquoise">Turquoise (KMS)</string>
@@ -65,7 +71,7 @@
     <string name="kms_suggestion">Suggestion</string>
     <string name="kms_customize_home">Home</string>
     <string name="kms_suggestions_title">Suggest videos</string>
-    <string name="kms_suggestions_summary">Between your subscriptions, videos from channels you do not follow, about topics you watch</string>
+    <string name="kms_suggestions_summary">Videos and Reels about the topics you watch, between those of your subscriptions. The channels you watch most come first</string>
     <string name="kms_suggestions_key" translatable="false">kms_suggestions</string>
     <string name="kms_customize_player">Video player</string>
     <string name="kms_floating_video_key" translatable="false">kms_floating_video</string>

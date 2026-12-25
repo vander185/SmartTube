@@ -121,6 +121,17 @@ public final class ExtractorHelper {
                 n == 5 ? "KMS Digitals : bornes, sites web et publicité" : id + " V" + n, 0);
         i.setDuration(n == 1 ? 60 : n == 5 ? 100 : 240);
         i.setUploaderName(n == 5 ? "KMS Digitals" : "Essai");
+        if (n == 1) { // un Reel comme un vrai : titre long, chaîne, sujet et mots-clés
+            i.setName("Tajine de poulet aux olives et citron confit : la recette facile de ma "
+                    + "grand-mère, prête en 30 minutes \uD83D\uDE0B #recette #cuisine");
+            i.setUploaderName("Cuisine de Fatima");
+            i.setUploaderUrl("https://www.youtube.com/channel/UCsBjURrPoezykLs9EqgamOA");
+            i.setUploaderAvatars(java.util.List.of(new org.schabi.newpipe.extractor.Image(
+                    "http://10.0.2.2:8123/avatar.jpg", 160, 160,
+                    org.schabi.newpipe.extractor.Image.ResolutionLevel.LOW)));
+            i.setCategory("Howto & Style");
+            i.setTags(java.util.List.of("recette", "cuisine marocaine", "tajine"));
+        }
         i.setHlsUrl(base + "master.m3u8?v=" + id);
         final java.util.List<org.schabi.newpipe.extractor.stream.VideoStream> l =
                 new java.util.ArrayList<>();

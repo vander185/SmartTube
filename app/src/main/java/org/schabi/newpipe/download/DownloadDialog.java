@@ -125,6 +125,8 @@ public class DownloadDialog extends DialogFragment
     private final CompositeDisposable disposables = new CompositeDisposable();
 
     private DownloadDialogBinding dialogBinding;
+    @Nullable
+    private KmsCategoryPicker kmsCategory; // KMS : catégorie où ranger la vidéo
 
     private SharedPreferences prefs;
 
@@ -300,6 +302,8 @@ public class DownloadDialog extends DialogFragment
 
         dialogBinding.fileName.setText(FilenameUtils.createFilename(getContext(),
                 currentInfo.getName()));
+        kmsCategory = new KmsCategoryPicker(dialogBinding.kmsCategoryScroll,
+                dialogBinding.kmsCategoryRow, currentInfo, savedInstanceState);
         selectedAudioIndex = ListHelper.getDefaultAudioFormat(getContext(),
                 getWrappedAudioStreams().getStreamsList());
 
@@ -372,6 +376,9 @@ public class DownloadDialog extends DialogFragment
     public void onSaveInstanceState(@NonNull final Bundle outState) {
         super.onSaveInstanceState(outState);
         Bridge.saveInstanceState(this, outState);
+        if (kmsCategory != null) {
+            kmsCategory.save(outState);
+        }
     }
 
 
@@ -1116,6 +1123,9 @@ public class DownloadDialog extends DialogFragment
             );
         }
 
+        if (kmsCategory != null) {
+            KmsDownloads.choose(context, storage.getUri(), kmsCategory.getChosen());
+        }
         DownloadManagerService.startMission(context, urls, storage, kind, threads,
                 currentInfo, psName, psArgs, nearLength, new ArrayList<>(recoveryInfo));
 

@@ -26,6 +26,28 @@
         android:theme="@style/ToolbarSearchInputTheme"
         tools:ignore="RtlHardcoded" />
 
+    <!-- KMS : dans la recherche vide, quand un texte ou un lien a été copié -->
+    <TextView
+        android:id="@+id/kms_search_paste"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:layout_gravity="right|center_vertical"
+        android:layout_marginRight="50dp"
+        android:background="@drawable/kms_chip_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingLeft="14dp"
+        android:paddingRight="14dp"
+        android:text="@android:string/paste"
+        android:textColor="@color/kms_chip_text"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        tools:ignore="RtlHardcoded"
+        tools:visibility="visible" />
+
     <FrameLayout
         android:id="@+id/toolbar_search_clear"
         android:layout_width="48dp"

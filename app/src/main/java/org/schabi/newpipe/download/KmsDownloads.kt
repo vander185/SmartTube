@@ -110,6 +110,15 @@ object KmsDownloads {
         return name
     }
 
+    /** La catégorie numéro [from] passe à la place [to]. */
+    @Synchronized
+    fun moveCategory(context: Context, from: Int, to: Int) {
+        val all = readList(context, PREF_CATEGORIES)
+        if (from !in all.indices || to !in all.indices) return
+        all.add(to, all.removeAt(from))
+        write(context, PREF_CATEGORIES, JSONArray(all))
+    }
+
     /** Renvoie false si une autre catégorie porte déjà ce nom. */
     @Synchronized
     fun renameCategory(context: Context, old: String, new: String): Boolean {
@@ -150,15 +159,35 @@ object KmsDownloads {
         }
     }
 
-    /** Au début d'un téléchargement : retient la chaîne et classe la vidéo si YouTube donne un sujet clair. */
+    /**
+     * Catégorie proposée pour une vidéo si YouTube donne un sujet clair, sinon null. Elle n'existe
+     * peut-être pas encore ; une catégorie supprimée par l'utilisateur n'est plus proposée.
+     */
+    fun suggested(context: Context, info: StreamInfo): String? {
+        val category = AUTOMATIC[info.category]?.let { context.getString(it) } ?: return null
+        if (find(readList(context, PREF_REMOVED), category) != null) return null
+        return find(readList(context, PREF_CATEGORIES), category) ?: category
+    }
+
+    /**
+     * Range un téléchargement qui va commencer dans la catégorie choisie, créée si besoin. null = sans
+     * catégorie : c'est retenu aussi, pour que le classement automatique ne décide pas à la place.
+     */
+    @JvmStatic
+    @Synchronized
+    fun choose(context: Context, file: Uri, category: String?) {
+        val name = category?.let { addCategory(context, it) }.orEmpty()
+        write(context, PREF_OF, readMap(context, PREF_OF).put(file.toString(), name))
+    }
+
+    /** Au début d'un téléchargement : retient la chaîne, et la catégorie si rien n'a été choisi. */
     @JvmStatic
     @Synchronized
     fun remember(context: Context, file: Uri, info: StreamInfo) {
         val key = file.toString()
         write(context, PREF_CHANNELS, readMap(context, PREF_CHANNELS).put(key, info.uploaderName.orEmpty()))
-        val category = AUTOMATIC[info.category]?.let { context.getString(it) } ?: return
-        if (readMap(context, PREF_OF).has(key) || find(readList(context, PREF_REMOVED), category) != null) return
-        setCategory(context, listOf(key), addCategory(context, category))
+        if (readMap(context, PREF_OF).has(key)) return
+        suggested(context, info)?.let { setCategory(context, listOf(key), addCategory(context, it)) }
     }
 
     // --- Tri ---

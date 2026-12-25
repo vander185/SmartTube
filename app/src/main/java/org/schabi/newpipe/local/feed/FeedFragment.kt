@@ -86,6 +86,7 @@ import org.schabi.newpipe.util.ThemeHelper.getGridSpanCountStreams
 import org.schabi.newpipe.util.ThemeHelper.getItemViewMode
 import org.schabi.newpipe.util.ThemeHelper.resolveDrawable
 import org.schabi.newpipe.util.ThemeHelper.shouldUseGridLayout
+import org.schabi.newpipe.views.KmsDragSort
 
 class FeedFragment : BaseStateFragment<FeedState>() {
     private var _feedBinding: FragmentFeedBinding? = null
@@ -116,9 +117,19 @@ class FeedFragment : BaseStateFragment<FeedState>() {
     private var kmsLastState: FeedState.LoadedState? = null
     private var kmsSuggestionsTask: io.reactivex.rxjava3.disposables.Disposable? = null
     private var kmsSuggestionsOn = true
+    private var kmsSuggestionsShown = -1 // numéro du rangement affiché, voir KmsSuggestions.version
     private var kmsChip = 0
     private var kmsMenuRaw = "" // menu horizontal affiché, pour le refaire s'il a été personnalisé
     private val kmsChipViews = ArrayList<TextView>()
+    private val kmsMenuEditor by lazy {
+        KmsMenuEditor(requireContext()) {
+            if (_feedBinding != null) {
+                val before = kmsChip
+                kmsSetupChips()
+                if (kmsChip != before) kmsApplyFilter()
+            }
+        }
+    }
 
     private var lastNewItemsCount = 0
 
@@ -173,6 +184,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             }
         })
 
+        if (groupId == FeedGroupEntity.GROUP_ALL_ID) KmsSuggestions.prepare(requireContext())
         kmsReels = KmsReelsHeaderAdapter { item, all ->
             val index = all.indexOf(item).coerceAtLeast(0)
             NavigationHelper.openVideoDetailFragment(
@@ -198,7 +210,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         entries.forEach { entry ->
             val filter = KMS_FILTERS[entry.id]
             val chip = TextView(requireContext()).apply {
-                text = KmsMenu.label(context, entry.id)
+                text = KmsMenu.label(context, entry)
                 textSize = 14f
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(androidx.appcompat.content.res.AppCompatResources.getColorStateList(context, R.color.kms_chip_text))
@@ -217,6 +229,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             box.addView(chip, lp)
             kmsChipViews.add(chip)
         }
+        KmsDragSort(feedBinding.kmsChipsScroll, box, kmsMenuEditor).attach()
     }
 
     private fun kmsChipClicked(id: String) {
@@ -230,10 +243,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             }
             id == KmsMenu.DOWNLOADED -> NavigationHelper.openDownloads(requireActivity())
             id == KmsMenu.SAVED -> kmsOpenSaved()
-            id == KmsMenu.CUSTOMIZE -> startActivity(
-                android.content.Intent(requireContext(), org.schabi.newpipe.settings.SettingsActivity::class.java)
-                    .putExtra(org.schabi.newpipe.settings.SettingsActivity.EXTRA_KMS_CUSTOMIZE, true)
-            )
+            id == KmsMenu.CUSTOMIZE -> KmsMenuEditor.openCustomize(requireContext())
             else -> NavigationHelper.openSearchFragment(
                 fm,
                 org.schabi.newpipe.util.ServiceHelper.getSelectedServiceId(requireContext()),
@@ -279,10 +289,11 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         else -> kmsWithSuggestions(items.filter { !kmsIsLive(it) && !kmsIsUpcoming(it) })
     }
 
-    /** KMS : « Tous » : entre les vidéos des abonnements, des vidéos similaires à celles regardées */
+    /** KMS : « Tous » : ce que la personne regarde d'habitude d'abord, voir KmsSuggestions */
     private fun kmsWithSuggestions(items: List<StreamItem>): List<StreamItem> =
         if (groupId == FeedGroupEntity.GROUP_ALL_ID && KmsSuggestions.enabled(requireContext())) {
-            KmsSuggestions.mix(items, KmsSuggestions.current(), kmsItemVersion())
+            kmsSuggestionsShown = KmsSuggestions.version
+            KmsSuggestions.mix(items, kmsItemVersion())
         } else {
             items
         }
@@ -297,12 +308,11 @@ class FeedFragment : BaseStateFragment<FeedState>() {
     private fun kmsLoadSuggestions(force: Boolean) {
         kmsSuggestionsOn = KmsSuggestions.enabled(requireContext())
         if (groupId != FeedGroupEntity.GROUP_ALL_ID || !kmsSuggestionsOn) return
-        if (!force && KmsSuggestions.isFresh()) return
         if (kmsSuggestionsTask?.isDisposed == false) return // déjà en cours
-        kmsSuggestionsTask = KmsSuggestions.load(requireContext())
+        kmsSuggestionsTask = KmsSuggestions.load(requireContext(), force)
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
-                { list -> if (list.isNotEmpty()) kmsShowSuggestions() },
+                { kmsShowSuggestions() },
                 { Log.e(TAG, "KMS: could not load suggestions", it) }
             )
     }
@@ -310,6 +320,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
     /** KMS : ajoute (ou enlève) les suggestions sans bouger la liste */
     private fun kmsShowSuggestions() {
         if (_feedBinding == null || isRefreshing || kmsChip != 0) return
+        if (kmsSuggestionsOn && kmsSuggestionsShown == KmsSuggestions.version) return // déjà affichées
         kmsLastState?.let { st -> groupAdapter.updateAsync(kmsFilter(st.items), false, null) }
     }
 
@@ -321,7 +332,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         feedBinding.itemsList.scrollToPosition(0)
     }
 
-    /** KMS : charge les Reels des chaînes suivies (une fois toutes les 30 min, ou en tirant pour actualiser) */
+    /** KMS : charge les Reels (une fois par heure, ou en tirant pour actualiser), voir KmsReelsLoader */
     private fun kmsLoadReels(items: List<StreamItem>, force: Boolean) {
         if (!::kmsReels.isInitialized) return
         if (!force && kmsReels.hasReels() && KmsReelsLoader.cached() != null) return
@@ -330,11 +341,23 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         // les chaînes qui viennent de publier une vidéo d'abord, celles qui sont en direct après
         val fromFeed = KmsReelsLoader.channelsFrom(items.sortedBy { kmsIsLive(it) })
         val channels = if (fromFeed.isNotEmpty()) Single.just(fromFeed) else KmsReelsLoader.channelsFromSubscriptions()
+        val context = requireContext()
+        var found = false
         kmsReelsTask = channels
-            .flatMap { KmsReelsLoader.load(it, force) }
+            .flatMapObservable { KmsReelsLoader.load(context, it, force) }
             .observeOn(AndroidSchedulers.mainThread())
-            .subscribe({ list -> if (_feedBinding != null) kmsReels.setReels(list) },
-                { if (_feedBinding != null) kmsReels.setReels(emptyList()) })
+            .subscribe(
+                { list ->
+                    if (_feedBinding != null && (list.isNotEmpty() || !found)) {
+                        found = list.isNotEmpty()
+                        kmsReels.setReels(list)
+                    }
+                },
+                {
+                    Log.e(TAG, "KMS: could not load Reels", it)
+                    if (_feedBinding != null && !found) kmsReels.setReels(emptyList())
+                }
+            )
     }
 
     override fun onPause() {
@@ -801,7 +824,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
                             )
                         )
                     }
-                } else {
+                } else if (kmsChip != 0) { // KMS : « Tous » n'est pas rangé par date
                     // Decreases execution time due to the order of the items (newest always on top)
                     // Once a item is is before the updateTime we can skip all following items
                     doCheck = false

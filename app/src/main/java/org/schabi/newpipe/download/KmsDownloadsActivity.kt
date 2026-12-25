@@ -7,7 +7,6 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
-import android.graphics.Typeface
 import android.os.Bundle
 import android.os.Handler
 import android.os.IBinder
@@ -21,14 +20,11 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import android.widget.LinearLayout
 import android.widget.PopupMenu
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -43,9 +39,12 @@ import org.schabi.newpipe.R
 import org.schabi.newpipe.databinding.ActivityKmsDownloadsBinding
 import org.schabi.newpipe.databinding.DialogEditTextBinding
 import org.schabi.newpipe.databinding.KmsDownloadItemBinding
+import org.schabi.newpipe.local.feed.KmsMenuEditor
 import org.schabi.newpipe.util.Localization
 import org.schabi.newpipe.util.NavigationHelper
 import org.schabi.newpipe.util.ThemeHelper
+import org.schabi.newpipe.views.KmsDragSort
+import org.schabi.newpipe.views.addKmsChip
 import us.shandian.giga.service.DownloadManager
 import us.shandian.giga.service.DownloadManagerService
 import us.shandian.giga.service.DownloadManagerService.DownloadManagerBinder
@@ -63,6 +62,7 @@ class KmsDownloadsActivity : AppCompatActivity() {
     private var items: List<KmsDownloads.Item> = emptyList()
     private var shown: List<KmsDownloads.Item> = emptyList()
     private val selected = LinkedHashSet<String>()
+    private var shownCategories: List<String> = emptyList() // dans l'ordre de la rangée
     private var filter: String? = null // null = toutes, NOT_SORTED = sans catégorie
     private var playKey: String? = null // vidéo touchée dans le widget
 
@@ -189,38 +189,44 @@ class KmsDownloadsActivity : AppCompatActivity() {
     }
 
     private fun showChips(categories: List<String>, notSorted: Int) {
+        if (drag.isDragging) return // un téléchargement vient de finir : la rangée sera refaite ensuite
+        shownCategories = categories
         binding.kmsDlChips.removeAllViews()
         chip(getString(R.string.kms_chip_all), filter == null) { choose(null) }
         categories.forEach { name ->
             val count = items.count { it.category == name }
-            chip("$name ($count)", filter == name) { choose(name) }.setOnLongClickListener {
-                askCategory(name)
-                true
-            }
+            chip("$name ($count)", filter == name) { choose(name) }
         }
         if (categories.isNotEmpty() && notSorted > 0) {
             chip(getString(R.string.kms_dl_not_sorted) + " ($notSorted)", filter == NOT_SORTED) { choose(NOT_SORTED) }
         }
         chip("+ " + getString(R.string.kms_dl_category), false) { askCategoryName(null) { choose(it) } }
+        drag.attach()
     }
 
-    private fun chip(label: String, chosen: Boolean, action: () -> Unit): TextView {
-        val d = resources.displayMetrics.density
-        val view = TextView(this).apply {
-            text = label
-            textSize = 14f
-            maxLines = 1
-            setTypeface(typeface, Typeface.BOLD)
-            setTextColor(AppCompatResources.getColorStateList(context, R.color.kms_chip_text))
-            setBackgroundResource(R.drawable.kms_chip_bg)
-            setPadding((14 * d).toInt(), (7 * d).toInt(), (14 * d).toInt(), (7 * d).toInt())
-            isSelected = chosen
-            setOnClickListener { action() }
-        }
-        val params = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-        params.marginEnd = (8 * d).toInt()
-        binding.kmsDlChips.addView(view, params)
-        return view
+    /** Appui long sur une catégorie : on la glisse où on veut, ou on la relâche pour ses options. */
+    private val drag by lazy {
+        KmsDragSort(
+            binding.kmsDlChipsScroll,
+            binding.kmsDlChips,
+            object : KmsDragSort.Listener {
+                // « Tous » reste devant ; « À ranger » et « + Catégorie » restent à la fin
+                override fun canMove(index: Int) = index in 1..shownCategories.size
+
+                override fun onMoved(from: Int, to: Int) {
+                    KmsDownloads.moveCategory(this@KmsDownloadsActivity, from - 1, to - 1)
+                    showItems()
+                }
+
+                override fun onHold(index: Int, view: View) {
+                    shownCategories.getOrNull(index - 1)?.let { askCategory(it, index, view) }
+                }
+            }
+        )
+    }
+
+    private fun chip(label: String, chosen: Boolean, action: () -> Unit) {
+        binding.kmsDlChips.addKmsChip(label, chosen, action)
     }
 
     private fun choose(category: String?) {
@@ -326,27 +332,41 @@ class KmsDownloadsActivity : AppCompatActivity() {
             .show()
     }
 
-    /** Appui long sur une catégorie */
-    private fun askCategory(name: String) {
-        AlertDialog.Builder(this)
-            .setTitle(name)
-            .setItems(arrayOf(getString(R.string.rename), getString(R.string.kms_dl_category_delete))) { _, which ->
-                if (which == 0) {
-                    askCategoryName(name) {
-                        if (filter == name) filter = it
+    /** Options d'une catégorie, [index] étant sa place dans la rangée */
+    private fun askCategory(name: String, index: Int, anchor: View) {
+        PopupMenu(this, anchor).apply {
+            if (KmsMenuEditor.needsMoveButtons(anchor)) {
+                if (index > 1) menu.add(0, 1, 0, R.string.kms_move_before)
+                if (index < shownCategories.size) menu.add(0, 2, 1, R.string.kms_move_after)
+            }
+            menu.add(0, 3, 2, R.string.rename)
+            menu.add(0, 4, 3, R.string.kms_dl_category_delete)
+            setOnMenuItemClickListener {
+                when (it.itemId) {
+                    1, 2 -> {
+                        val to = if (it.itemId == 1) index - 1 else index + 1
+                        KmsDownloads.moveCategory(this@KmsDownloadsActivity, index - 1, to - 1)
+                        showItems()
+                    }
+                    3 -> askCategoryName(name) { new ->
+                        if (filter == name) filter = new
                         changed()
                     }
-                } else {
-                    AlertDialog.Builder(this)
-                        .setTitle(R.string.kms_dl_category_delete)
-                        .setMessage(getString(R.string.kms_dl_category_delete_message, name))
-                        .setNegativeButton(R.string.cancel, null)
-                        .setPositiveButton(R.string.delete) { _, _ ->
-                            KmsDownloads.removeCategory(this, name)
-                            changed()
-                        }
-                        .show()
+                    4 -> askCategoryDelete(name)
                 }
+                true
+            }
+        }.show()
+    }
+
+    private fun askCategoryDelete(name: String) {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.kms_dl_category_delete)
+            .setMessage(getString(R.string.kms_dl_category_delete_message, name))
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.delete) { _, _ ->
+                KmsDownloads.removeCategory(this, name)
+                changed()
             }
             .show()
     }

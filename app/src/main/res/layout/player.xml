@@ -625,6 +625,77 @@
 
     </RelativeLayout>
 
+    <!-- KMS : ombre sous le nom de la chaîne et le titre d'un Reel, pour les lire sur une image claire -->
+    <View
+        android:id="@+id/kmsReelShade"
+        android:layout_width="match_parent"
+        android:layout_height="250dp"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/kms_reel_shade"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+
+    <!-- KMS : chaîne et titre d'un Reel en plein écran, toujours visibles (comme YouTube). Pas
+         « clickable » : le doigt doit pouvoir glisser d'ici vers le Reel suivant. Les touchers sont
+         reconnus dans MainPlayerGestureListener. -->
+    <LinearLayout
+        android:id="@+id/kmsReelInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="100dp"
+        android:layout_toStartOf="@+id/kmsReelActions"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:visibility="gone"
+        tools:ignore="RtlSymmetry">
+
+        <LinearLayout
+            android:id="@+id/kmsReelChannel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/kmsReelAvatar"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/placeholder_person"
+                app:shapeAppearance="@style/CircularImageView" />
+
+            <org.schabi.newpipe.views.NewPipeTextView
+                android:id="@+id/kmsReelChannelName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:shadowColor="#CC000000"
+                android:shadowRadius="4"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Nom de la chaîne" />
+        </LinearLayout>
+
+        <org.schabi.newpipe.views.NewPipeTextView
+            android:id="@+id/kmsReelTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="4"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            tools:text="Titre du Reel" />
+    </LinearLayout>
+
     <!-- KMS : boutons à droite des Reels en plein écran, toujours visibles (comme YouTube) -->
     <LinearLayout
         android:id="@+id/kmsReelActions"
