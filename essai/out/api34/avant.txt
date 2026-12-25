@@ -1,2 +1,0 @@
-    versionName=0.29.3-ms8587
-    <string name="minimize_on_exit_key">minimize_on_exit_background_key</string>

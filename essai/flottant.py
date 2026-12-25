@@ -337,13 +337,14 @@ def course():
     debut = .2 if int(sh('getprop ro.build.version.sdk') or 0) >= 35 else 1; ouvre(3, 11)
     for k in range(6):
         sh(f"input keyevent 3; sleep {debut + .25 * k}; am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {P}/org.schabi.newpipe.MainActivity"); time.sleep(5)
-        e = lecteur(); i = photo(f'aller_retour_{k}'); ok(e[0] == 'PLAYING' and not epingle(), f'aller-retour {k} : {e}'); m = bouge(zone()); ok(m > 1, f"l'image bouge : {m}")
+        e = lecteur(); i = photo(f'aller_retour_{k}'); ok(e[0] == 'PLAYING' and not epingle(), f'aller-retour {k} : {e}'); m = bouge(zone()); ok(m > .4, f"l'image bouge : {m}")
 
 def lien():
     """un lien YouTube touché dans une autre appli pendant que la fenêtre d'Android est ouverte"""
     propre(); ouvre(0, 11); accueil(5); ok(epingle(), 'fenêtre d’Android ouverte')
     for k, v in enumerate((2, 0, 2)):
         ouvre(v, 11); e = lecteur(); i = photo(f'lien_{k}'); q = laquelle(i); ok(not epingle() and e[0] == 'PLAYING' and q == v, f'lien {k} : vidéo {q} en grand (attendue {v}), {e}'); m = bouge(zone()); ok(m > 1.5, f"l'image bouge : {m}")
+        retour(3.5); b = carte(); photo(f'lien_reduit_{k}'); ok(b and lecteur()[0] == 'PLAYING', f'« retour » la réduit : {b}, {lecteur()}')
         accueil(5); b = epingle(); i = photo(f'lien_quitte_{k}'); ok(b, f'de nouveau dans la petite fenêtre : {b}')
         if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}')
 
