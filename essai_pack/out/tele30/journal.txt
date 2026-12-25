@@ -1,34 +1,49 @@
-05:46:09 Android 11 AOSP TV on x86 | Physical size: 1920x1080 Physical density: 320
-05:46:09 fonctions : ['android.hardware.ethernet', 'android.hardware.touchscreen', 'android.hardware.touchscreen.multitouch', 'android.hardware.touchscreen.multitouch.distinct', 'android.hardware.touchscreen.multitouch.jazzhand', 'android.hardware.type.television', 'android.software.leanback', 'android.software.leanback_only']
-05:46:09 écrans tactiles : ['0x00000701', '0x00000101', '0x80005002', '0x80005002', '0x80005002', '0x80005002', '0x80005002', '0x80005002']
-05:46:09 batterie : ['present: false']
-05:46:10 Performing Streamed Install
+05:59:51 système user | navigateur pilotable : False
+05:59:51 Android 11 AOSP TV on x86 | Physical size: 1920x1080 Physical density: 320
+05:59:51 fonctions : ['android.hardware.ethernet', 'android.hardware.touchscreen', 'android.hardware.touchscreen.multitouch', 'android.hardware.touchscreen.multitouch.distinct', 'android.hardware.touchscreen.multitouch.jazzhand', 'android.hardware.type.television', 'android.software.leanback', 'android.software.leanback_only']
+05:59:52 écrans tactiles : ['0x00000701', '0x00000101', '0x80005002', '0x80005002', '0x80005002', '0x80005002', '0x80005002', '0x80005002']
+05:59:52 batterie : ['present: false']
+05:59:54 Performing Streamed Install
 Success
-05:47:08   ✗✗  appli 1.1.1 : navigateur intégré introuvable
-05:47:08 Success
-05:47:09 Serving...
+06:00:07 photo 1 ancienne_appli
+06:00:13 page publiée, non remplaçable ici : {"adresse": "", "genre": null, "applis": ["KMS Player", "KMS TV", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": false, "sous": "Installe et met à jour les applis KMS sur cet appareil. Android demande de confirmer chaque installation.", "mot": "", "large": 0}
+06:00:13 Success
+06:00:14 Serving...
 Performing Incremental Install
 Success
-Install command complete in 387 ms
-05:47:09   OK  nouvelle appli installée
-05:47:09 ['versionCode=4', 'minSdk=21', 'targetSdk=34', 'versionName=1.1.2']
-05:48:09   ✗✗  sans internet : navigateur intégré introuvable
-Traceback (most recent call last):
-  File "/home/runner/work/SmartTube/SmartTube/essai_pack/pack.py", line 127, in <module>
-    try: parcours()
-         ~~~~~~~~^^
-  File "/home/runner/work/SmartTube/SmartTube/essai_pack/pack.py", line 99, in parcours
-    lancer(12); p = Page(html); photo('nouvelle_appli'); controle(p.etat(), 'appli 1.1.2', pack=False)
-                    ~~~~^^^^^^
-  File "/home/runner/work/SmartTube/SmartTube/essai_pack/pack.py", line 48, in __init__
-    else: raise Exception('navigateur intégré introuvable')
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Exception: navigateur intégré introuvable
-05:49:19   ✗✗  essai interrompu
-05:49:19 photo 1 interrompu
-05:49:19   OK  KMS Pack n'a pas planté
+Install command complete in 324 ms
+06:00:14   OK  nouvelle appli installée
+06:00:14 ['versionCode=4', 'minSdk=21', 'targetSdk=34', 'versionName=1.1.2']
+06:00:33 photo 2 sans_internet
+06:00:39 sans internet {"adresse": "", "genre": "tv", "applis": ["KMS Player", "KMS TV", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": false, "sous": "Installe et met à jour les applis KMS pour la télé. Android demande de confirmer chaque installation.", "mot": "", "large": 0}
+06:00:39   OK  sans internet : l'appareil est reconnu (tv)
+06:00:39   OK  sans internet : applis montrées = ['KMS Player', 'KMS TV', 'KMS Athan']
+06:00:39   OK  sans internet : KMS Tube n’est pas montrée
+06:00:39   OK  sans internet : rien ne déborde
+06:00:39   OK  sans internet : bouton « Mettre à jour KMS Pack » absent
+06:00:52 photo 3 nouvelle_appli
+06:00:53 appli 1.1.2 {"adresse": "", "genre": "tv", "applis": ["KMS Player", "KMS TV", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": false, "sous": "Installe et met à jour les applis KMS pour la télé. Android demande de confirmer chaque installation.", "mot": "", "large": 0}
+06:00:53   OK  appli 1.1.2 : l'appareil est reconnu (tv)
+06:00:53   OK  appli 1.1.2 : applis montrées = ['KMS Player', 'KMS TV', 'KMS Athan']
+06:00:53   OK  appli 1.1.2 : KMS Tube n’est pas montrée
+06:00:53   OK  appli 1.1.2 : rien ne déborde
+06:00:53   OK  appli 1.1.2 : bouton « Mettre à jour KMS Pack » absent
+06:01:00 photo 4 installe_KMS_Player
+06:01:06 installée : KMS Player
+06:01:14 photo 5 installe_KMS_TV
+06:01:20 installée : KMS TV
+06:01:25 photo 6 installe_KMS_Athan
+06:01:31 installée : KMS Athan
+06:07:54 installateur ouvert pour : ['KMS Player', 'KMS TV', 'KMS Athan'] | installées : ['player', 'adhan']
+06:07:54   ✗✗  « Tout installer » a installé ['player', 'adhan']
+06:07:54   OK  KMS Tube n'est pas installée
+06:07:54   OK  KMS Tube jamais proposée
+06:07:59 ['Installée · version 1.0.16', 'Pas installée', 'Installée · version 1.9.15'] Tout installer (1)
+06:07:59 photo 7 tout_installe
+06:07:59   ✗✗  les trois applis sont affichées comme installées
+06:07:59 fichiers téléchargés : ['']
+06:07:59   OK  KMS Pack n'a pas planté
 
-5 contrôles, 3 à revoir
- ✗ appli 1.1.1 : navigateur intégré introuvable
- ✗ sans internet : navigateur intégré introuvable
- ✗ essai interrompu
+16 contrôles, 2 à revoir
+ ✗ « Tout installer » a installé ['player', 'adhan']
+ ✗ les trois applis sont affichées comme installées
