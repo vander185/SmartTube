@@ -1,0 +1,111 @@
+08:14:31 question fermée
+08:14:43 touche Afficher les infos
+08:14:53 touche TOUJOURS
+08:15:00 touche S'abonner
+08:15:09 absent : Afficher les infos
+08:15:16 touche S'abonner
+08:15:24 absent : Afficher les infos
+08:15:31 touche S'abonner
+08:15:50 question fermée
+08:15:54 question fermée
+08:16:34 photo 1 accueil
+08:16:35 <boolean name="enable_playback_resume" value="false" />
+08:16:53   OK  en quittant l’appli : <string name="minimize_on_exit_key">minimize_on_exit_popup_key</string>
+08:16:53 ========== barre - la barre du haut ne passe plus sous l'heure
+08:16:53 ===== reel_retour
+08:17:09 ouvre la vidéo 1
+08:17:16 absent : Afficher les infos
+08:17:26 lecteur ('PLAYING', 10.5) | page [0, 0, 1080, 2400]
+08:17:27 photo 2 reel
+08:17:33 page vidéo : fermée
+08:17:39 photo 3 barre_reel_retour
+08:17:39 barre d’état jusqu’à 128 | barre du haut [0, 128, 1080, 275] | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+08:17:39   OK  reel_retour : la barre de recherche est sous l’heure, pas dessous (haut = 128, barre d’état = 128)
+08:17:39 ===== reel_titre_glisse_ferme
+08:17:56 ouvre la vidéo 1
+08:18:03 absent : Afficher les infos
+08:18:12 lecteur ('PLAYING', 10.4) | page [0, 0, 1080, 2400]
+08:18:13 photo 4 reel
+08:18:16 photo 5 commandes
+08:18:22 photo 6 titre_glisse
+08:18:24 page [714, 1441, 1054, 2137] | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+08:18:27 petite fenêtre [714, 1517, 1054, 2122]
+08:18:32 touche Fermer
+08:18:33 photo 7 fermee
+08:18:35 page fermée | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+08:18:37 page vidéo : fermée
+08:18:43 photo 8 barre_reel_titre_glisse_ferme
+08:18:43 barre d’état jusqu’à 128 | barre du haut [0, 128, 1080, 275] | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+08:18:43   OK  reel_titre_glisse_ferme : la barre de recherche est sous l’heure, pas dessous (haut = 128, barre d’état = 128)
+08:18:57 photo 9 coller_reel_titre_glisse_ferme
+08:18:59 après un appui long : ['08:18', 'notification système android\xa0:', 'signal wi-fi excellent', 't-mobile, excellent signal.', 'batterie en charge\xa0: 100\xa0%.', 'coller', 'coller', "plus d'options", 'ouvrir le menu des fonctionnalités', "coller l'élément", 'https://youtu.be/lqfpu9l3ge8', 'utiliser la saisie vocale', 'a', '1', 'z', '2']
+08:18:59   OK  reel_titre_glisse_ferme : « Coller » apparaît dans le champ vide
+08:19:03   OK  reel_titre_glisse_ferme : le lien est collé (https://youtu.be/LQFPu9L3Ge8)
+08:19:04 photo 10 colle_reel_titre_glisse_ferme
+08:19:04 ===== reel_page_reduite_fermee
+08:19:21 ouvre la vidéo 1
+08:19:29 absent : Afficher les infos
+08:19:38 lecteur ('PLAYING', 10.8) | page [0, 0, 1080, 2400]
+08:19:39 photo 11 reel
+08:19:44 photo 12 page_reel
+08:19:46 page [0, 128, 1080, 2337] vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+08:19:53 photo 13 page_reduite
+08:19:55 page [346, 1517, 1080, 2337] vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+08:19:57 petite fenêtre [714, 1517, 1054, 2122]
+08:20:03 touche Fermer
+08:20:04 photo 14 fermee
+08:20:06 page fermée | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+08:20:08 page vidéo : fermée
+08:20:14 photo 15 barre_reel_page_reduite_fermee
+08:20:14 barre d’état jusqu’à 128 | barre du haut [0, 128, 1080, 275] | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+08:20:14   OK  reel_page_reduite_fermee : la barre de recherche est sous l’heure, pas dessous (haut = 128, barre d’état = 128)
+08:20:14 ===== lecteur_arrete
+08:20:30 ouvre la vidéo 1
+08:20:37 absent : Afficher les infos
+08:20:46 lecteur ('PLAYING', 9.9) | page [0, 0, 1080, 2400]
+08:20:47 photo 16 reel
+08:20:51 photo 17 arrete
+08:20:54 lecteur ('PLAYING', 17.1) page [0, 0, 1080, 2400] vsysui=HIDE_NAVIGATION FULLSCREEN LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN IMMERSIVE_STICKY
+08:21:01 page vidéo : fermée
+08:21:07 photo 18 barre_lecteur_arrete
+08:21:07 barre d’état jusqu’à 128 | barre du haut [0, 128, 1080, 275] | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+08:21:07   OK  lecteur_arrete : la barre de recherche est sous l’heure, pas dessous (haut = 128, barre d’état = 128)
+08:21:07 ========== bouton_coller - bouton « Coller » dans la recherche vide
+08:21:25 page vidéo : fermée
+08:21:35   OK  pas de bouton « Coller » quand un texte est écrit
+08:21:38 photo 19 bouton_coller
+08:21:40   OK  bouton « Coller » dans la recherche vide
+08:21:40 Coller [671, 154, 844, 249]
+08:21:55 photo 20 lien_colle
+08:21:55   OK  le lien collé s’ouvre tout de suite : ('PLAYING', 10.1)
+08:22:01 page vidéo : fermée
+08:22:10   OK  bouton toujours là à la recherche suivante
+08:22:10 photo 21 bouton_encore
+08:22:10 ========== reel_infos - nom de la chaîne et titre pendant un Reel
+08:22:26 ouvre la vidéo 1
+08:22:33 absent : Afficher les infos
+08:22:43 lecteur ('PLAYING', 10.3) | page [0, 0, 1080, 2400]
+08:22:44 photo 22 reel
+08:22:46 titre Tajine de poulet aux olives et citron confit : la recette facile de ma grand-mère, prête en 30 minutes 😋 #recette #cuisine [42, 2038, 838, 2137]
+08:22:46 chaîne Cuisine de Fatima [163, 1941, 500, 1998]
+08:22:46   OK  le titre du Reel est affiché
+08:22:46   OK  la chaîne est affichée
+08:22:46   OK  le titre ne passe pas sous les boutons ([42, 2038, 838, 2137] / [838, 1662, 1080, 2059])
+08:22:48 photo 23 commandes
+08:22:52 photo 24 reel_commandes
+08:22:52   OK  le titre n’est pas écrit deux fois quand les commandes sont là
+08:23:00 photo 25 titre_deplie
+08:23:00   OK  le titre se déplie quand on le touche ([42, 2038, 838, 2137] → [42, 1992, 838, 2137])
+08:23:04   OK  la lecture n’a pas été touchée : ('PLAYING', 31.5)
+08:23:13 photo 26 chaine_ouverte
+08:23:16 ['', '', '', '', '', '', '', '', 'agrandir la vidéo', 'mettre en pause', 'fermer', '', '', 'revenir en haut de la page', 'fireship', '', 'rss', 'partager', "plus d'options", '']
+08:23:16   OK  la page de la chaîne s’ouvre
+08:23:18   OK  le Reel continue dans la petite fenêtre
+08:23:18   OK  la barre du haut est à sa place ([0, 128, 1080, 275] / 128)
+08:23:27 photo 27 reel_rouvert
+08:23:29   OK  le Reel rouvert est de nouveau en grand
+08:23:37 photo 28 reel_suivant
+08:23:40 après avoir glissé depuis le titre : Tajine de poulet aux olives et citron confit : la recette fa ('PLAYING', 8.1)
+08:23:40   OK  l'appli n'a pas planté
+
+22 contrôles, 0 à revoir
