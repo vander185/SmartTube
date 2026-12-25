@@ -15,7 +15,7 @@ jobs:
         with: { distribution: temurin, java-version: '21', cache: gradle }
       - run: |
           set +e; git config core.fileMode false; chmod +x gradlew
-          ./gradlew --no-daemon :app:testDebugUnitTest --tests 'org.schabi.newpipe.local.feed.*' -x runCheckstyle -x runKtlint -x checkDependenciesOrder > tests.log 2>&1; r=$?
+          ./gradlew --no-daemon :app:testDebugUnitTest --tests 'org.schabi.newpipe.local.feed.*' --tests 'org.schabi.newpipe.util.KmsOriginalTitlesTest' -x runCheckstyle -x runKtlint -x checkDependenciesOrder > tests.log 2>&1; r=$?
           mkdir -p essai/out
           (grep -E "^e: |error:|FAILED|Test.*>|BUILD|expected|AssertionError|tests completed" -A2 tests.log | head -80; echo ----; tail -25 tests.log; echo ----; python3 - <<'P'
           import glob, xml.etree.ElementTree as E

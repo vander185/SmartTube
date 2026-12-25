@@ -136,4 +136,10 @@
         <item quantity="one">Delete %d file?</item>
         <item quantity="other">Delete %d files?</item>
     </plurals>
+    <string name="kms_feed_updating">Looking for new videos…</string>
+    <string name="kms_new_videos">New videos</string>
+    <string name="kms_languages_first">Languages shown first</string>
+    <string name="kms_languages_then">Languages shown next</string>
+    <string name="kms_languages_none">No other</string>
+    <string name="kms_languages_one">Choose at least one language</string>
 </resources>

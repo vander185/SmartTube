@@ -32,6 +32,7 @@ import androidx.annotation.Nullable;
 import androidx.core.text.HtmlCompat;
 import androidx.preference.PreferenceManager;
 
+import org.schabi.newpipe.App;
 import org.schabi.newpipe.MainActivity;
 import org.schabi.newpipe.R;
 import org.schabi.newpipe.extractor.Info;
@@ -51,6 +52,7 @@ import org.schabi.newpipe.extractor.search.SearchInfo;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
 import org.schabi.newpipe.extractor.stream.StreamInfoItem;
 import org.schabi.newpipe.extractor.suggestion.SuggestionExtractor;
+import org.schabi.newpipe.local.feed.KmsSuggestions;
 import org.schabi.newpipe.util.text.TextLinkifier;
 
 import java.util.Collections;
@@ -143,6 +145,13 @@ public final class ExtractorHelper {
                     .setIsVideoOnly(false).setResolution(r).build());
         }
         i.setVideoStreams(l);
+        try { // des vidéos similaires, de vrais résultats en plusieurs langues
+            final org.schabi.newpipe.extractor.StreamingService yt = NewPipe.getService(serviceId);
+            i.setRelatedItems(SearchInfo.getInfo(yt, yt.getSearchQHFactory()
+                    .fromQuery("samsung galaxy", List.of("videos"), "")).getRelatedItems());
+        } catch (final Exception e) {
+            Log.w(TAG, "essai", e);
+        }
         return i;
     }
 
@@ -150,7 +159,8 @@ public final class ExtractorHelper {
                                                    final boolean forceLoad) {
         checkServiceId(serviceId);
         return checkCache(forceLoad, serviceId, url, InfoCache.Type.STREAM,
-                Single.fromCallable(() -> essai(serviceId, url)));
+                Single.fromCallable(() -> KmsSuggestions.INSTANCE.sortRelated(App.getInstance(),
+                        essai(serviceId, url))));
     }
 
     public static Single<ChannelInfo> getChannelInfo(final int serviceId, final String url,

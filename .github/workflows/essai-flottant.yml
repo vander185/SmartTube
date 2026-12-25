@@ -39,12 +39,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 36, nom: api36b, profil: pixel_6, script: nouveautes, quoi: "menu onglets telecharger rangees" }
-          - { api: 34, nom: api34b, profil: pixel_6, script: nouveautes, quoi: "onglets telecharger rangees menu" }
-          - { api: 30, nom: api30b, profil: pixel_6, script: nouveautes, quoi: "onglets menu reel_infos" }
-          - { api: 36, nom: api36f, profil: pixel_6, script: flottant, quoi: "" }
-          - { api: 34, nom: api34f, profil: pixel_6, script: flottant, quoi: "" }
-          - { api: 30, nom: api30f, profil: pixel_4, script: flottant, quoi: "" }
+          - { api: 36, nom: acc36, profil: pixel_6, script: accueil, quoi: "" }
+          - { api: 34, nom: acc34, profil: pixel_6, script: accueil, quoi: "" }
+          - { api: 30, nom: acc30, profil: pixel_4, script: accueil, quoi: "" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

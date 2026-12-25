@@ -39,6 +39,20 @@
             android:title="@string/kms_suggestions_title"
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
+
+        <Preference
+            android:key="kms_pick_languages_first"
+            android:persistent="false"
+            android:title="@string/kms_languages_first"
+            app:iconSpaceReserved="false"
+            app:singleLineTitle="false" />
+
+        <Preference
+            android:key="kms_pick_languages_then"
+            android:persistent="false"
+            android:title="@string/kms_languages_then"
+            app:iconSpaceReserved="false"
+            app:singleLineTitle="false" />
     </PreferenceCategory>
 
     <PreferenceCategory
