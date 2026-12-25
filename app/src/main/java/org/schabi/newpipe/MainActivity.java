@@ -49,6 +49,7 @@ import android.widget.Spinner;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
@@ -140,7 +141,11 @@ public class MainActivity extends AppCompatActivity {
     private SharedPreferences.Editor sharedPrefEditor;
 
     // KMS : taille d'écran pour laquelle l'écran a été construit
+    private static final long KMS_PIP_SETTLE_MS = 700;
+    private final Handler kmsHandler = new Handler(Looper.getMainLooper());
     private Configuration kmsScreen;
+    private boolean kmsInPip = false;
+    private long kmsPipChangedAt = -KMS_PIP_SETTLE_MS;
     private boolean kmsOwnPageOpening = false;
     /*//////////////////////////////////////////////////////////////////////////
     // Activity's LifeCycle
@@ -288,25 +293,48 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public void onConfigurationChanged(@NonNull final Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
-        final boolean sameScreen = newConfig.orientation == kmsScreen.orientation
-                && newConfig.screenWidthDp == kmsScreen.screenWidthDp
-                && newConfig.screenHeightDp == kmsScreen.screenHeightDp
-                && newConfig.smallestScreenWidthDp == kmsScreen.smallestScreenWidthDp
-                && newConfig.screenLayout == kmsScreen.screenLayout;
-        if (sameScreen || kmsIsSmallWindow(newConfig) || isFinishing()) {
+        if (kmsInPip || SystemClock.uptimeMillis() - kmsPipChangedAt < KMS_PIP_SETTLE_MS
+                || kmsIsSmallWindow(newConfig)) {
+            // en entrant dans la petite fenêtre et en la quittant, Android annonce des tailles
+            // intermédiaires : seule compte la dernière, quand tout est calme
+            kmsCheckScreenLater();
+        } else {
+            kmsRecreateIfNewScreen();
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    @Override
+    public void onPictureInPictureModeChanged(final boolean inPip,
+                                              @NonNull final Configuration newConfig) {
+        super.onPictureInPictureModeChanged(inPip, newConfig);
+        kmsInPip = inPip;
+        kmsPipChangedAt = SystemClock.uptimeMillis();
+        kmsCheckScreenLater();
+    }
+
+    private void kmsCheckScreenLater() {
+        kmsHandler.removeCallbacksAndMessages(null);
+        kmsHandler.postDelayed(this::kmsRecreateIfNewScreen, KMS_PIP_SETTLE_MS);
+    }
+
+    private void kmsRecreateIfNewScreen() {
+        final Configuration now = getResources().getConfiguration();
+        final boolean sameScreen = now.orientation == kmsScreen.orientation
+                && now.screenWidthDp == kmsScreen.screenWidthDp
+                && now.screenHeightDp == kmsScreen.screenHeightDp
+                && now.smallestScreenWidthDp == kmsScreen.smallestScreenWidthDp
+                && now.screenLayout == kmsScreen.screenLayout;
+        if (sameScreen || kmsIsSmallWindow(now) || isFinishing() || isDestroyed()) {
             return;
         }
-        Log.i(TAG, "KMS : nouvel écran " + newConfig.screenWidthDp + "x" + newConfig.screenHeightDp
+        Log.i(TAG, "KMS : nouvel écran " + now.screenWidthDp + "x" + now.screenHeightDp
                 + " (avant : " + kmsScreen.screenWidthDp + "x" + kmsScreen.screenHeightDp + ")");
         kmsHideUntilRecreated();
         ActivityCompat.recreate(this);
     }
 
-    /**
-     * Cette taille d'écran est-elle celle de la petite fenêtre d'Android ? En revenant très vite dans
-     * l'appli, on reçoit encore cette taille alors qu'on n'est déjà plus dans la petite fenêtre : on lit
-     * donc aussi ce que dit l'annonce elle-même (Android 9 et plus).
-     */
+    /** Cette taille d'écran est-elle celle de la petite fenêtre d'Android ? */
     private boolean kmsIsSmallWindow(@NonNull final Configuration config) {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 && (isInPictureInPictureMode()
@@ -335,6 +363,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
+        kmsInPip = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && isInPictureInPictureMode();
         sharedPrefEditor.putBoolean(KEY_IS_IN_BACKGROUND, false).apply();
         Log.d(TAG, "App moved to foreground");
     }
@@ -612,6 +641,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        kmsHandler.removeCallbacksAndMessages(null);
         if (!isChangingConfigurations()) {
             StateSaver.clearStateFiles();
         }
