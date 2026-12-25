@@ -35,6 +35,7 @@ import androidx.media.MediaBrowserServiceCompat;
 
 import com.google.android.exoplayer2.ext.mediasession.MediaSessionConnector;
 
+import org.schabi.newpipe.RouterActivity;
 import org.schabi.newpipe.ktx.BundleKt;
 import org.schabi.newpipe.player.mediabrowser.MediaBrowserImpl;
 import org.schabi.newpipe.player.mediabrowser.MediaBrowserPlaybackPreparer;
@@ -196,6 +197,14 @@ public final class PlayerService extends MediaBrowserServiceCompat {
     public void onTaskRemoved(final Intent rootIntent) {
         super.onTaskRemoved(rootIntent);
         if (player != null && !player.videoPlayerSelected()) {
+            return;
+        }
+        if (rootIntent != null && rootIntent.getComponent() != null
+                && RouterActivity.class.getName().equals(
+                        rootIntent.getComponent().getClassName())) {
+            // KMS : c'est la page invisible qui reçoit les liens YouTube qui se referme, pas l'appli
+            // qu'on a balayée. Sans ceci, toucher un lien dans une autre appli pendant que la vidéo
+            // est dans la petite fenêtre fermait tout.
             return;
         }
         onDestroy();
