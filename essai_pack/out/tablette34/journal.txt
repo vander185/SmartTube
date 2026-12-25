@@ -1,81 +1,57 @@
-06:12:02 système userdebug | navigateur pilotable : True | page remplaçable : True
-06:12:02 Android 14 sdk_gphone64_x86_64 | Physical size: 2560x1600 Physical density: 320
-06:12:03 fonctions : ['android.hardware.telephony', 'android.hardware.telephony.calling', 'android.hardware.telephony.data', 'android.hardware.telephony.gsm', 'android.hardware.telephony.ims', 'android.hardware.telephony.radio.access', 'android.hardware.telephony.subscription', 'android.hardware.touchscreen', 'android.hardware.touchscreen.multitouch', 'android.hardware.touchscreen.multitouch.distinct', 'android.hardware.touchscreen.multitouch.jazzhand']
-06:12:03 écrans tactiles : [('virtio_input_multi_touch_9', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_8', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_10', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_5', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_7', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_6', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_4', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_11', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_1', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_3', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('Power Button', 'KEYBOARD | TOUCHSCREEN | STYLUS')]
-06:12:03 batterie : ['present: true']
-06:12:07 Performing Streamed Install
+06:22:58 système userdebug | navigateur pilotable : True | page remplaçable : True
+06:22:59 Android 14 sdk_gphone64_x86_64 | Physical size: 2560x1600 Physical density: 320
+06:22:59 fonctions : ['android.hardware.telephony', 'android.hardware.telephony.calling', 'android.hardware.telephony.data', 'android.hardware.telephony.gsm', 'android.hardware.telephony.ims', 'android.hardware.telephony.radio.access', 'android.hardware.telephony.subscription', 'android.hardware.touchscreen', 'android.hardware.touchscreen.multitouch', 'android.hardware.touchscreen.multitouch.distinct', 'android.hardware.touchscreen.multitouch.jazzhand']
+06:22:59 écrans tactiles : [('virtio_input_multi_touch_11', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_10', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_9', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_7', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_8', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_6', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_5', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_3', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_2', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('Power Button', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('AT Translated Set 2 keyboard', 'KEYBOARD | TOUCHSCREEN | STYLUS')]
+06:22:59 batterie : ['present: true']
+06:23:00 Performing Streamed Install
 Success
-06:12:25 photo 1 ancienne_appli
-06:12:25 appli 1.1.1 {"adresse": "https://vander185.github.io/kms/pack/", "genre": "mobile", "isTV": false, "type": null, "pack": "1.1.2", "applis": ["KMS Tube", "KMS Player", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": true, "sous": "Installe et met à jour les applis KMS pour téléphone et tablette. Android demande de confirmer chaque installation.", "mot": "", "large": 0, "taille": "1280x716", "ecran": 2, "pointeurs": ["fine"], "points": 5, "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Safari/537.36"}
-06:12:25   OK  appli 1.1.1 : l'appareil est reconnu (mobile)
-06:12:25   OK  appli 1.1.1 : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan']
-06:12:25   OK  appli 1.1.1 : KMS TV n’est pas montrée
-06:12:25   OK  appli 1.1.1 : rien ne déborde
-06:12:25   OK  appli 1.1.1 : bouton « Mettre à jour KMS Pack » présent
-06:12:26 Success
-06:12:27 Serving...
+06:23:18 photo 1 ancienne_appli
+06:23:18 appli 1.1.1 {"adresse": "https://vander185.github.io/kms/pack/", "genre": "mobile", "isTV": false, "type": null, "pack": "1.1.2", "applis": ["KMS Tube", "KMS Player", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": true, "sous": "Installe et met à jour les applis KMS pour téléphone et tablette. Android demande de confirmer chaque installation.", "mot": "", "large": 0, "taille": "1280x716", "ecran": 2, "pointeurs": ["fine"], "points": 5, "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Safari/537.36"}
+06:23:18   OK  appli 1.1.1 : l'appareil est reconnu (mobile)
+06:23:18   OK  appli 1.1.1 : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan']
+06:23:18   OK  appli 1.1.1 : KMS TV n’est pas montrée
+06:23:18   OK  appli 1.1.1 : rien ne déborde
+06:23:18   OK  appli 1.1.1 : bouton « Mettre à jour KMS Pack » présent
+06:23:18 Success
+06:23:19 Serving...
 Performing Incremental Install
 Success
-Install command complete in 1135 ms
-06:12:27   OK  nouvelle appli installée
-06:12:27 ['versionCode=4', 'minSdk=21', 'targetSdk=34', 'versionName=1.1.2']
-06:12:45 photo 2 sans_internet
-06:12:45 sans internet {"adresse": "file:///android_asset/www/index.html", "genre": "mobile", "isTV": false, "type": "mobile", "pack": "1.1.2", "applis": ["KMS Tube", "KMS Player", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": false, "sous": "Installe et met à jour les applis KMS pour téléphone et tablette. Android demande de confirmer chaque installation.", "mot": "", "large": 0, "taille": "1280x716", "ecran": 2, "pointeurs": ["fine"], "points": 5, "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Safari/537.36"}
-06:12:45   OK  sans internet : l'appareil est reconnu (mobile)
-06:12:45   OK  sans internet : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan']
-06:12:45   OK  sans internet : KMS TV n’est pas montrée
-06:12:45   OK  sans internet : rien ne déborde
-06:12:45   OK  sans internet : bouton « Mettre à jour KMS Pack » absent
-06:12:45   OK  sans internet : « Installe et met à jour les applis KMS pour téléphone et tablette. Andr »
-06:12:45   OK  sans internet : page fournie avec l’appli
-06:13:09 photo 3 nouvelle_appli
-06:13:09 appli 1.1.2 {"adresse": "https://vander185.github.io/kms/pack/", "genre": "mobile", "isTV": false, "type": "mobile", "pack": "1.1.2", "applis": ["KMS Tube", "KMS Player", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": false, "sous": "Installe et met à jour les applis KMS pour téléphone et tablette. Android demande de confirmer chaque installation.", "mot": "", "large": 0, "taille": "1280x716", "ecran": 2, "pointeurs": ["fine"], "points": 5, "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Safari/537.36"}
-06:13:09   OK  appli 1.1.2 : l'appareil est reconnu (mobile)
-06:13:09   OK  appli 1.1.2 : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan']
-06:13:09   OK  appli 1.1.2 : KMS TV n’est pas montrée
-06:13:09   OK  appli 1.1.2 : rien ne déborde
-06:13:09   OK  appli 1.1.2 : bouton « Mettre à jour KMS Pack » absent
-06:13:13 photo 4 kmstv_refusee
-06:13:13   OK  installation de KMS TV refusée : « KMS TV est faite pour la télé : elle ne s'installe pas sur un téléphone ou une tablette. »
-Traceback (most recent call last):
-  File "/home/runner/work/SmartTube/SmartTube/essai_pack/pack.py", line 157, in <module>
-    try: parcours()
-         ~~~~~~~~^^
-  File "/home/runner/work/SmartTube/SmartTube/essai_pack/pack.py", line 131, in parcours
-    p.js("document.getElementById('allBtn').scrollIntoView({block:'center'})"); time.sleep(2)
-    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/SmartTube/SmartTube/essai_pack/pack.py", line 68, in js
-    def js(s, c): return s.cmd('Runtime.evaluate', expression=c, returnByValue=True, awaitPromise=True).get('result', {}).get('value')
-                         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/SmartTube/SmartTube/essai_pack/pack.py", line 63, in cmd
-    r = json.loads(s.w.recv())
-                   ~~~~~~~~^^
-  File "/home/runner/.local/lib/python3.14/site-packages/websocket/_core.py", line 429, in recv
-    opcode, data = self.recv_data()
-                   ~~~~~~~~~~~~~~^^
-  File "/home/runner/.local/lib/python3.14/site-packages/websocket/_core.py", line 457, in recv_data
-    opcode, frame = self.recv_data_frame(control_frame)
-                    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
-  File "/home/runner/.local/lib/python3.14/site-packages/websocket/_core.py", line 478, in recv_data_frame
-    frame = self.recv_frame()
-  File "/home/runner/.local/lib/python3.14/site-packages/websocket/_core.py", line 515, in recv_frame
-    return self.frame_buffer.recv_frame()
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/home/runner/.local/lib/python3.14/site-packages/websocket/_abnf.py", line 377, in recv_frame
-    self.recv_header()
-    ~~~~~~~~~~~~~~~~^^
-  File "/home/runner/.local/lib/python3.14/site-packages/websocket/_abnf.py", line 331, in recv_header
-    header = self.recv_strict(2)
-  File "/home/runner/.local/lib/python3.14/site-packages/websocket/_abnf.py", line 420, in recv_strict
-    bytes_ = self.recv(min(16384, shortage))
-  File "/home/runner/.local/lib/python3.14/site-packages/websocket/_core.py", line 645, in _recv
-    return recv(self.sock, bufsize)
-  File "/home/runner/.local/lib/python3.14/site-packages/websocket/_socket.py", line 143, in recv
-    raise WebSocketConnectionClosedException("Connection to remote host was lost.")
-websocket._exceptions.WebSocketConnectionClosedException: Connection to remote host was lost.
-06:13:16   ✗✗  essai interrompu
-06:13:18 photo 5 interrompu
-06:13:18   OK  KMS Pack n'a pas planté
+Install command complete in 890 ms
+06:23:19   OK  nouvelle appli installée
+06:23:19 ['versionCode=4', 'minSdk=21', 'targetSdk=34', 'versionName=1.1.2']
+06:23:37 photo 2 sans_internet
+06:23:37 sans internet {"adresse": "file:///android_asset/www/index.html", "genre": "mobile", "isTV": false, "type": "mobile", "pack": "1.1.2", "applis": ["KMS Tube", "KMS Player", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": false, "sous": "Installe et met à jour les applis KMS pour téléphone et tablette. Android demande de confirmer chaque installation.", "mot": "", "large": 0, "taille": "1280x716", "ecran": 2, "pointeurs": ["fine"], "points": 5, "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Safari/537.36"}
+06:23:37   OK  sans internet : l'appareil est reconnu (mobile)
+06:23:37   OK  sans internet : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan']
+06:23:37   OK  sans internet : KMS TV n’est pas montrée
+06:23:37   OK  sans internet : rien ne déborde
+06:23:37   OK  sans internet : bouton « Mettre à jour KMS Pack » absent
+06:23:37   OK  sans internet : « Installe et met à jour les applis KMS pour téléphone et tablette. Andr »
+06:23:37   OK  sans internet : page fournie avec l’appli
+06:24:00 photo 3 nouvelle_appli
+06:24:00 appli 1.1.2 {"adresse": "https://vander185.github.io/kms/pack/", "genre": "mobile", "isTV": false, "type": "mobile", "pack": "1.1.2", "applis": ["KMS Tube", "KMS Player", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": false, "sous": "Installe et met à jour les applis KMS pour téléphone et tablette. Android demande de confirmer chaque installation.", "mot": "", "large": 0, "taille": "1280x716", "ecran": 2, "pointeurs": ["fine"], "points": 5, "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Safari/537.36"}
+06:24:00   OK  appli 1.1.2 : l'appareil est reconnu (mobile)
+06:24:00   OK  appli 1.1.2 : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan']
+06:24:00   OK  appli 1.1.2 : KMS TV n’est pas montrée
+06:24:00   OK  appli 1.1.2 : rien ne déborde
+06:24:00   OK  appli 1.1.2 : bouton « Mettre à jour KMS Pack » absent
+06:24:04 photo 4 kmstv_refusee
+06:24:04   OK  installation de KMS TV refusée : « KMS TV est faite pour la télé : elle ne s'installe pas sur un téléphone ou une tablette. »
+06:24:16 bouton non lu par Android, touché par la page []
+06:24:24 photo 5 installe_KMS_Tube
+06:24:30 fini : KMS Tube | ['App installed.', 'Done', 'Open']
+06:24:37 photo 6 installe_KMS_Player
+06:24:43 fini : KMS Player | ['App installed.', 'Done', 'Open']
+06:24:48 photo 7 installe_KMS_Athan
+06:24:54 fini : KMS Athan | ['App installed.', 'Done', 'Open']
+06:24:59 installateur ouvert pour : ['KMS Tube', 'KMS Player', 'KMS Athan'] | installées : ['tel', 'player', 'adhan']
+06:24:59   OK  « Tout installer » a installé ['tel', 'player', 'adhan']
+06:24:59   OK  KMS TV n'est pas installée
+06:24:59   OK  KMS TV jamais proposée
+06:25:02 ['Installée · version 0.29.3-ms8594', 'Installée · version 1.0.16', 'Installée · version 1.9.15'] Tout mettre à jour
+06:25:03 photo 8 tout_installe
+06:25:03   OK  les trois applis sont affichées comme installées
+06:25:03 fichiers téléchargés : ['total 29068', 'drwx--S--- 2 u0_a193 u0_a193_cache     4096 2026-12-25 06:24 .', 'drwxrws--x 4 u0_a193 u0_a193_cache     4096 2026-12-25 06:24 ..', '-rw------- 1 u0_a193 u0_a193_cache  4845653 2026-12-25 06:24 adhan.apk', '-rw------- 1 u0_a193 u0_a193_cache  6279282 2026-12-25 06:24 player.apk', '-rw------- 1 u0_a193 u0_a193_cache 18600252 2026-12-25 06:24 tel.apk', '']
+06:25:03   OK  KMS Pack n'a pas planté
 
-21 contrôles, 1 à revoir
- ✗ essai interrompu
+24 contrôles, 0 à revoir
