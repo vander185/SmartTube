@@ -1,66 +1,70 @@
-08:48:01 question fermée
-08:48:12 touche Afficher les infos
-08:48:22 touche TOUJOURS
-08:48:29 touche S'abonner
-08:48:38 absent : Afficher les infos
-08:48:45 touche S'abonner
-08:48:53 absent : Afficher les infos
-08:49:00 touche S'abonner
-08:49:19 question fermée
-08:49:22 question fermée
-08:50:02 photo 1 accueil
-08:50:03 <boolean name="enable_playback_resume" value="false" />
-08:50:21   OK  en quittant l’appli : <string name="minimize_on_exit_key">minimize_on_exit_popup_key</string>
-08:50:21 ========== telecharger - choisir la catégorie en téléchargeant
-08:50:37 ouvre la vidéo 1
-08:50:43 absent : Afficher les infos
-08:50:52 lecteur ('PLAYING', 9.8) | page [0, 0, 1080, 2400]
-08:50:53 photo 2 reel
-08:50:55   OK  bouton Télécharger
-08:51:00 photo 3 fenetre_telechargement
-08:51:02 ['Sans catégorie', 'Tutoriels', '+ Nouvelle catégorie']
-08:51:02   OK  les catégories sont proposées : ['Sans catégorie', 'Tutoriels', '+ Nouvelle catégorie']
-08:51:02   OK  la catégorie donnée par YouTube est déjà choisie
-08:51:09 photo 4 nouvelle_categorie
-08:51:13 touche OK
-08:51:15 [('Sans catégorie',), ('Tutoriels',), ('Recettes',), ('+ Nouvelle catégorie',)]
-08:51:15 photo 5 categorie_choisie
-08:51:15   OK  la nouvelle catégorie est créée et choisie
-08:51:20 photo 6 apres_ok
-08:51:25 ['sdk_gphone64_x86_64', 'fichiers sur sdk_gphone64_x86_64', 'liste', 'sdk_gphone64_x86_64', 'nouveau dossier', 'trier par...', "plus d'options", "impossible d'utiliser ce dossier", 'pour protéger votre vie privée, choisissez un autre dossier', 'créer un dossier', 'alarms', 'android']
-08:51:38 absent : Movies
-08:51:43 touche Utiliser ce dossier
-08:51:46 absent : Autoriser
-08:51:46 photo 7 dossier_choisi
-08:51:51 absent : Movies
-08:51:59 touche Utiliser ce dossier
-08:52:02 absent : Autoriser
-08:52:02 photo 8 dossier_choisi
-08:52:07 absent : Movies
-08:52:20 touche Utiliser ce dossier
-08:52:23 absent : Autoriser
-08:52:23 photo 9 dossier_choisi
-08:52:31 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+09:09:08 question fermée
+09:09:19 touche Afficher les infos
+09:09:29 touche TOUJOURS
+09:09:36 touche S'abonner
+09:09:45 absent : Afficher les infos
+09:09:52 touche S'abonner
+09:10:00 absent : Afficher les infos
+09:10:07 touche S'abonner
+09:10:26 question fermée
+09:10:29 question fermée
+09:11:10 photo 1 accueil
+09:11:11 <boolean name="enable_playback_resume" value="false" />
+09:11:28   OK  en quittant l’appli : <string name="minimize_on_exit_key">minimize_on_exit_popup_key</string>
+09:11:28 ========== complet - le téléchargement va au bout, et la vidéo est dans sa catégorie
+09:11:45 ouvre la vidéo 1
+09:11:52 absent : Afficher les infos
+09:12:01 lecteur ('PLAYING', 10.4) | page [0, 0, 1080, 2400]
+09:12:03 photo 2 reel
+09:12:05   OK  bouton Télécharger
+09:12:10 photo 3 fenetre_telechargement
+09:12:12 ['Sans catégorie', 'Tutoriels', '+ Nouvelle catégorie']
+09:12:12   OK  les catégories sont proposées : ['Sans catégorie', 'Tutoriels', '+ Nouvelle catégorie']
+09:12:12   OK  la catégorie donnée par YouTube est déjà choisie
+09:12:19 photo 4 nouvelle_categorie
+09:12:23 touche OK
+09:12:26 [('Sans catégorie',), ('Tutoriels',), ('Recettes',), ('+ Nouvelle catégorie',)]
+09:12:26 photo 5 categorie_choisie
+09:12:26   OK  la nouvelle catégorie est créée et choisie
+09:12:31 photo 6 apres_ok
+09:12:34 ['sdk_gphone64_x86_64', 'fichiers sur sdk_gphone64_x86_64', 'liste', 'sdk_gphone64_x86_64', 'nouveau dossier', 'trier par...', "plus d'options", "impossible d'utiliser ce dossier", 'pour protéger votre vie privée, choisissez un autre dossier', 'créer un dossier', 'alarms', 'alarms']
+09:12:36 dossiers visibles : ["plus d'options", "impossible d'utiliser ce dossier", 'pour protéger votre vie privée, choisissez un autre dossier', 'créer un dossier', 'alarms', 'android', 'audiobooks', 'dcim', 'documents', 'utiliser ce dossier'] | bouton actif false
+09:12:42 dossiers visibles : ['trier par...', "plus d'options", 'aucun élément', 'utiliser ce dossier'] | bouton actif true
+09:12:52 touche Autoriser
+09:12:52 photo 7 dossier_choisi
+09:13:00 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
+    <string name="category_of">{&quot;content:\/\/com.android.externalstorage.documents\/tree\/primary%3ADocuments\/document\/primary%3ADocuments%2FTajine%20de%20poulet%20aux%20olives%20et%20citron%20confit%20_%20la%20recette%20facile%20de%20ma%20grand-m%C3%A8re%2C%20pr%C3%AAte%20en%2030%20minutes%20%F0%9F%98%8B%20%23recette%20%23cuisine.mp4&quot;:&quot;Recettes&quot;}</string>
     <string name="categories">[&quot;Recettes&quot;]</string>
     <string name="removed_categories">[]</string>
-</map>
-
-08:52:31   ✗✗  le téléchargement est rangé dans « Recettes »
-08:52:31 ========== rangees - page des téléchargements : glisser les catégories
-08:53:01 photo 10 categories_avant
-08:53:01 ['Tous', 'Recettes (0)', 'Coran (0)', 'Enfants (0)', 'Foot (0)']
-08:53:01   OK  page des téléchargements ouverte
-08:53:03 photo 11 pendant_7
-08:53:11 photo 12 categories_apres
-08:53:11 ['Tous', 'Enfants (0)', 'Recettes (0)', 'Coran (0)', 'Foot (0)']
-08:53:11   OK  « Enfants (0) » est passée devant : ['Tous', 'Enfants (0)', 'Recettes (0)', 'Coran (0)', 'Foot (0)']
-08:53:11 ['[&quot;Enfants&quot;,&quot;Recettes&quot;,&quot;Coran&quot;,&quot;Foot&quot;]']
-08:53:14 photo 13 categorie_options
-08:53:16   OK  appui long : renommer ou supprimer
-08:53:22 photo 14 recettes_ouverte
-08:53:24 ['Revenir en haut de la page', 'Mes vidéos téléchargées', "Plus d'options", 'Tous', 'Enfants (0)', 'Recettes (0)', 'Coran (0)', 'Foot (0)', 'Pas encore de vidéo téléchargée : appuie sur «\xa0Télécharger\xa0» sur une vidéo']
-08:53:24   OK  l'appli n'a pas planté
+    <string name="channels">{&quot;content:\/\/com.android.externalstorage.documents\/tree\/primary%3ADocuments\/document\/primary%3ADocuments%2FTajine%20de%20poulet%20aux%20olives%20et%20citron%20confit%20_%20la%20recette%20facile%20de%20ma%20grand-m%C3%A8re%2C%20pr%C3%AAte%20en%2030%20minutes%20%F0%9F%98%8B%20%23recette%20%23cuisine.mp4&quo
+09:13:00   OK  le téléchargement est rangé dans « Recettes »
+09:13:06 total 8
+drwxrws--- 2 u0_a187 media_rw 4096 2026-12-25 09:08 .thumbnails
+09:13:12 total 8
+drwxrws--- 2 u0_a187 media_rw 4096 2026-12-25 09:08 .thumbnails
+09:13:18 total 8
+drwxrws--- 2 u0_a187 media_rw 4096 2026-12-25 09:08 .thumbnails
+09:13:24 total 8
+drwxrws--- 2 u0_a187 media_rw 4096 2026-12-25 09:08 .thumbnails
+09:13:30 total 8
+drwxrws--- 2 u0_a187 media_rw 4096 2026-12-25 09:08 .thumbnails
+09:13:36 total 8
+drwxrws--- 2 u0_a187 media_rw 4096 2026-12-25 09:08 .thumbnails
+09:13:42 total 8
+drwxrws--- 2 u0_a187 media_rw 4096 2026-12-25 09:08 .thumbnails
+09:13:48 total 8
+drwxrws--- 2 u0_a187 media_rw 4096 2026-12-25 09:08 .thumbnails
+09:14:00 photo 8 page_apres
+09:14:03 ['Revenir en haut de la page', 'Mes vidéos téléchargées', "Plus d'options", 'Tous', 'Recettes (1)', '+ Catégorie', '1 fichier • 670\u202fko', '01:00', 'Tajine de poulet aux olives et citron confit _ la recette facile de ma grand-mère, prête en 30 minutes 😋 #recette #cuisine', 'Cuisine de Fatima • 670\u202fko • Aujourd’hui', 'Recettes', 'Plus d’options']
+09:14:03   OK  la page montre « Recettes (1) »
+09:14:06 photo 9 recettes_avec_video
+09:14:08 ['Revenir en haut de la page', 'Mes vidéos téléchargées', "Plus d'options", 'Tous', 'Recettes (1)', '+ Catégorie', '1 fichier • 670\u202fko', '01:00', 'Tajine de poulet aux olives et citron confit _ la recette facile de ma grand-mère, prête en 30 minutes 😋 #recette #cuisine', 'Cuisine de Fatima • 670\u202fko • Aujourd’hui', 'Plus d’options']
+09:14:08   OK  la vidéo est dans « Recettes »
+09:14:19 photo 10 video_lue
+09:14:19 lecteur ('PAUSED', 15.5)
+09:14:19   ✗✗  la vidéo téléchargée se lit
+09:14:19   OK  l'appli n'a pas planté
 
 10 contrôles, 1 à revoir
- ✗ le téléchargement est rangé dans « Recettes »
+ ✗ la vidéo téléchargée se lit
