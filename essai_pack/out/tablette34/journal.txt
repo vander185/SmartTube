@@ -1,49 +1,55 @@
-05:46:28 Android 14 sdk_gphone64_x86_64 | Physical size: 2560x1600 Physical density: 320
-05:46:28 fonctions : ['android.hardware.telephony', 'android.hardware.telephony.calling', 'android.hardware.telephony.data', 'android.hardware.telephony.gsm', 'android.hardware.telephony.ims', 'android.hardware.telephony.radio.access', 'android.hardware.telephony.subscription', 'android.hardware.touchscreen', 'android.hardware.touchscreen.multitouch', 'android.hardware.touchscreen.multitouch.distinct', 'android.hardware.touchscreen.multitouch.jazzhand']
-05:46:29 écrans tactiles : [('virtio_input_multi_touch_11', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_10', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_9', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_5', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_8', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_1', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_3', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_2', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('AT Translated Set 2 keyboard', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('Power Button', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_4', 'KEYBOARD | TOUCHSCREEN | STYLUS')]
-05:46:29 batterie : ['present: true']
-05:46:30 Performing Streamed Install
+06:00:04 système userdebug | navigateur pilotable : True
+06:00:04 Android 14 sdk_gphone64_x86_64 | Physical size: 2560x1600 Physical density: 320
+06:00:04 fonctions : ['android.hardware.telephony', 'android.hardware.telephony.calling', 'android.hardware.telephony.data', 'android.hardware.telephony.gsm', 'android.hardware.telephony.ims', 'android.hardware.telephony.radio.access', 'android.hardware.telephony.subscription', 'android.hardware.touchscreen', 'android.hardware.touchscreen.multitouch', 'android.hardware.touchscreen.multitouch.distinct', 'android.hardware.touchscreen.multitouch.jazzhand']
+06:00:05 écrans tactiles : [('virtio_input_multi_touch_11', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_9', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_8', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_7', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_4', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_10', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_3', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('Power Button', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_6', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_5', 'KEYBOARD | TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_1', 'KEYBOARD | TOUCHSCREEN | STYLUS')]
+06:00:05 batterie : ['present: true']
+06:00:09 Performing Streamed Install
 Success
-05:46:48 photo 1 ancienne_appli
-05:46:48 appli 1.1.1 {"adresse": "https://vander185.github.io/kms/pack/", "genre": "mobile", "isTV": false, "type": null, "pack": "1.1.2", "applis": ["KMS Tube", "KMS Player", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": true, "sous": "Installe et met à jour les applis KMS pour téléphone et tablette. Android demande de confirmer chaque installation.", "mot": "", "large": 0, "taille": "1280x716", "ecran": 2, "pointeurs": ["fine"], "points": 5, "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Safari/537.36"}
-05:46:48   OK  appli 1.1.1 : l'appareil est reconnu (mobile)
-05:46:48   OK  appli 1.1.1 : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan']
-05:46:48   OK  appli 1.1.1 : KMS TV n’est pas montrée
-05:46:48   OK  appli 1.1.1 : rien ne déborde
-05:46:48   OK  appli 1.1.1 : bouton « Mettre à jour KMS Pack » présent
-05:46:49 Success
-05:46:50 Serving...
+06:00:26 photo 1 ancienne_appli
+06:00:26 appli 1.1.1 {"adresse": "https://vander185.github.io/kms/pack/", "genre": "mobile", "isTV": false, "type": null, "pack": "1.1.2", "applis": ["KMS Tube", "KMS Player", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": true, "sous": "Installe et met à jour les applis KMS pour téléphone et tablette. Android demande de confirmer chaque installation.", "mot": "", "large": 0, "taille": "1280x716", "ecran": 2, "pointeurs": ["fine"], "points": 5, "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Safari/537.36"}
+06:00:26   OK  appli 1.1.1 : l'appareil est reconnu (mobile)
+06:00:26   OK  appli 1.1.1 : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan']
+06:00:26   OK  appli 1.1.1 : KMS TV n’est pas montrée
+06:00:26   OK  appli 1.1.1 : rien ne déborde
+06:00:26   OK  appli 1.1.1 : bouton « Mettre à jour KMS Pack » présent
+06:00:27 Success
+06:00:29 Serving...
 Performing Incremental Install
 Success
-Install command complete in 1296 ms
-05:46:50   OK  nouvelle appli installée
-05:46:50 ['versionCode=4', 'minSdk=21', 'targetSdk=34', 'versionName=1.1.2']
-05:47:50   ✗✗  sans internet : navigateur intégré introuvable
-05:48:19 photo 2 nouvelle_appli
-05:48:19 appli 1.1.2 {"adresse": "https://vander185.github.io/kms/pack/", "genre": "mobile", "isTV": false, "type": "mobile", "pack": "1.1.2", "applis": ["KMS Tube", "KMS Player", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": false, "sous": "Installe et met à jour les applis KMS pour téléphone et tablette. Android demande de confirmer chaque installation.", "mot": "", "large": 0, "taille": "1280x716", "ecran": 2, "pointeurs": ["fine"], "points": 5, "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Safari/537.36"}
-05:48:19   OK  appli 1.1.2 : l'appareil est reconnu (mobile)
-05:48:19   OK  appli 1.1.2 : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan']
-05:48:19   OK  appli 1.1.2 : KMS TV n’est pas montrée
-05:48:19   OK  appli 1.1.2 : rien ne déborde
-05:48:19   OK  appli 1.1.2 : bouton « Mettre à jour KMS Pack » absent
-05:48:23 photo 3 kmstv_refusee
-05:48:23   OK  installation de KMS TV refusée : « KMS TV est faite pour la télé : elle ne s'installe pas sur un téléphone ou une tablette. »
-05:48:28 bouton non lu par Android, touché par la page []
-05:48:37 photo 4 installe_KMS_Tube
-05:48:43 installée : KMS Tube
-05:48:51 photo 5 installe_KMS_Player
-05:48:57 installée : KMS Player
-05:49:03 photo 6 installe_KMS_Athan
-05:49:09 installée : KMS Athan
-05:49:14 installateur ouvert pour : ['KMS Tube', 'KMS Player', 'KMS Athan'] | installées : ['tel', 'player', 'adhan']
-05:49:14   OK  « Tout installer » a installé ['tel', 'player', 'adhan']
-05:49:14   OK  KMS TV n'est pas installée
-05:49:14   OK  KMS TV jamais proposée
-05:49:17 ['Installée · version 0.29.3-ms8594', 'Installée · version 1.0.16', 'Installée · version 1.9.15'] Tout mettre à jour
-05:49:17 photo 7 tout_installe
-05:49:17   OK  les trois applis sont affichées comme installées
-05:49:17 fichiers téléchargés : ['total 29068', 'drwx--S--- 2 u0_a193 u0_a193_cache     4096 2026-12-25 05:48 .', 'drwxrws--x 4 u0_a193 u0_a193_cache     4096 2026-12-25 05:48 ..', '-rw------- 1 u0_a193 u0_a193_cache  4845653 2026-12-25 05:48 adhan.apk', '-rw------- 1 u0_a193 u0_a193_cache  6279282 2026-12-25 05:48 player.apk', '-rw------- 1 u0_a193 u0_a193_cache 18600252 2026-12-25 05:48 tel.apk', '']
-05:49:17   OK  KMS Pack n'a pas planté
+Install command complete in 1736 ms
+06:00:29   OK  nouvelle appli installée
+06:00:29 ['versionCode=4', 'minSdk=21', 'targetSdk=34', 'versionName=1.1.2']
+06:01:37 photo 2 sans_internet_ratee
+06:01:38 com.google.android.apps.nexuslauncher   12-25 06:01:20.859   548  2263 D OomAdjuster: Not killing cached processes
+12-25 06:01:26.817   548  2150 D OomAdjuster: Not killing cached processes
+12-25 06:01:33.261   548  2204 D OomAdjuster: Not killing cached processes
+
+06:01:38   ✗✗  sans internet : navigateur intégré introuvable
+06:02:07 photo 3 nouvelle_appli
+06:02:07 appli 1.1.2 {"adresse": "https://vander185.github.io/kms/pack/", "genre": "mobile", "isTV": false, "type": "mobile", "pack": "1.1.2", "applis": ["KMS Tube", "KMS Player", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": false, "sous": "Installe et met à jour les applis KMS pour téléphone et tablette. Android demande de confirmer chaque installation.", "mot": "", "large": 0, "taille": "1280x716", "ecran": 2, "pointeurs": ["fine"], "points": 5, "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Safari/537.36"}
+06:02:07   OK  appli 1.1.2 : l'appareil est reconnu (mobile)
+06:02:07   OK  appli 1.1.2 : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan']
+06:02:07   OK  appli 1.1.2 : KMS TV n’est pas montrée
+06:02:07   OK  appli 1.1.2 : rien ne déborde
+06:02:07   OK  appli 1.1.2 : bouton « Mettre à jour KMS Pack » absent
+06:02:11 photo 4 kmstv_refusee
+06:02:11   OK  installation de KMS TV refusée : « KMS TV est faite pour la télé : elle ne s'installe pas sur un téléphone ou une tablette. »
+06:02:17 bouton non lu par Android, touché par la page []
+06:02:29 photo 5 installe_KMS_Tube
+06:02:35 installée : KMS Tube
+06:02:43 photo 6 installe_KMS_Player
+06:02:49 installée : KMS Player
+06:02:55 photo 7 installe_KMS_Athan
+06:03:01 installée : KMS Athan
+06:03:06 installateur ouvert pour : ['KMS Tube', 'KMS Player', 'KMS Athan'] | installées : ['tel', 'player', 'adhan']
+06:03:06   OK  « Tout installer » a installé ['tel', 'player', 'adhan']
+06:03:06   OK  KMS TV n'est pas installée
+06:03:06   OK  KMS TV jamais proposée
+06:03:09 ['Installée · version 0.29.3-ms8594', 'Installée · version 1.0.16', 'Installée · version 1.9.15'] Tout mettre à jour
+06:03:10 photo 8 tout_installe
+06:03:10   OK  les trois applis sont affichées comme installées
+06:03:10 fichiers téléchargés : ['total 29068', 'drwx--S--- 2 u0_a193 u0_a193_cache     4096 2026-12-25 06:02 .', 'drwxrws--x 4 u0_a193 u0_a193_cache     4096 2026-12-25 06:02 ..', '-rw------- 1 u0_a193 u0_a193_cache  4845653 2026-12-25 06:02 adhan.apk', '-rw------- 1 u0_a193 u0_a193_cache  6279282 2026-12-25 06:02 player.apk', '-rw------- 1 u0_a193 u0_a193_cache 18600252 2026-12-25 06:02 tel.apk', '']
+06:03:10   OK  KMS Pack n'a pas planté
 
 18 contrôles, 1 à revoir
  ✗ sans internet : navigateur intégré introuvable
