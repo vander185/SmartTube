@@ -356,6 +356,14 @@ def enquete():
         open(f'{O}enquete_{k}_evenements.txt', 'w').write(sh("logcat -d -b events | grep -E ' (wm|am|input|ssm|sysui)_' | grep -vE 'am_pss|am_mem|low_memory'")[-60000:])
         open(f'{O}enquete_{k}_journal.txt', 'w').write(sh("logcat -d -b main -b system -b crash | grep -iE 'ActivityTaskManager|ActivityManager|Pip|mediashield|newpipe|MainActivity|Router|AndroidRuntime|WindowManagerShell|Transition'")[-90000:])
 
+def icones():
+    """les icônes sous la vidéo sont claires sur le fond sombre, téléphone en mode clair"""
+    dire(sh('cmd uimode night').strip()); propre(); ouvre(0, 11); i = photo('icones'); N = nodes()
+    for t in ('Ajouter à', 'Arrière-plan', 'Flottant', 'Télécharger'):
+        b = cherche(t, N)
+        if not b: ok(False, f'{t} : absent'); continue
+        h = i.crop((b[0], b[1], b[2], b[1] + round((b[3] - b[1]) * .55))).convert('L').histogram(); clair = sum(h[190:]); noir = sum(h[:12]); ok(clair > 60 and noir < 30, f'{t} : {clair} points clairs, {noir} noirs')
+
 def ancienne_barre():
     """option coupée : l'ancienne barre du bas"""
     propre(); ouvre(0, 11)
@@ -394,7 +402,7 @@ def croix():
     if b: tape(b, 3)
     photo('croix'); ok(not carte(), 'la petite fenêtre a disparu'); e = lecteur(); ok(e[0] != 'PLAYING', f'la vidéo est arrêtée : {e}')
 
-SUITE = [preparer, page, reduite, liste, deplacer, lancer, boutons, recherche, autre_video, page_defilee, quitter, ecran_eteint, fermer, lien, course, plein_ecran, reel, verticale, tourner, tourner_page, quitter_retour, croix, jeter, demonstration, file_attente, reglages, ancienne_barre, pincer]
+SUITE = [preparer, icones, page, reduite, liste, deplacer, lancer, boutons, recherche, autre_video, page_defilee, quitter, ecran_eteint, fermer, lien, course, plein_ecran, reel, verticale, tourner, tourner_page, quitter_retour, croix, jeter, demonstration, file_attente, reglages, ancienne_barre, pincer]
 if len(sys.argv) > 2: SUITE = [f for f in SUITE if f.__name__ in sys.argv[2].split(',')]
 for f in SUITE: etape(f)
 open(O + 'crash.txt', 'w').write(sh('logcat -d -b crash')[-9000:])
