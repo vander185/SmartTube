@@ -39,9 +39,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 36, nom: acc36, profil: pixel_6, script: accueil, quoi: "" }
-          - { api: 34, nom: acc34, profil: pixel_6, script: accueil, quoi: "" }
-          - { api: 30, nom: acc30, profil: pixel_4, script: accueil, quoi: "" }
+          - { api: 36, nom: pend36, profil: pixel_6, script: pendant, quoi: "" }
+          - { api: 34, nom: pend34, profil: pixel_6, script: pendant, quoi: "" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
