@@ -333,6 +333,14 @@ def course():
         sh(f"input keyevent 3; sleep {.2 + .25 * k}; am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {P}/org.schabi.newpipe.MainActivity"); time.sleep(5)
         e = lecteur(); i = photo(f'aller_retour_{k}'); ok(e[0] == 'PLAYING' and not epingle(), f'aller-retour {k} : {e}'); m = bouge(zone()); ok(m > 1.5, f"l'image bouge : {m}")
 
+def lien():
+    """un lien YouTube touché dans une autre appli pendant que la fenêtre d'Android est ouverte"""
+    propre(); ouvre(0, 11); accueil(5); ok(epingle(), 'fenêtre d’Android ouverte')
+    for k, v in enumerate((2, 0, 2)):
+        ouvre(v, 11); e = lecteur(); i = photo(f'lien_{k}'); q = laquelle(i); ok(not epingle() and e[0] == 'PLAYING' and q == v, f'lien {k} : vidéo {q} en grand (attendue {v}), {e}'); m = bouge(zone()); ok(m > 1.5, f"l'image bouge : {m}")
+        accueil(5); b = epingle(); i = photo(f'lien_quitte_{k}'); ok(b, f'de nouveau dans la petite fenêtre : {b}')
+        if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}')
+
 def ancienne_barre():
     """option coupée : l'ancienne barre du bas"""
     propre(); ouvre(0, 11)
@@ -371,7 +379,7 @@ def croix():
     if b: tape(b, 3)
     photo('croix'); ok(not carte(), 'la petite fenêtre a disparu'); e = lecteur(); ok(e[0] != 'PLAYING', f'la vidéo est arrêtée : {e}')
 
-SUITE = [preparer, page, reduite, liste, deplacer, lancer, boutons, recherche, autre_video, page_defilee, quitter, ecran_eteint, fermer, plein_ecran, reel, verticale, tourner, tourner_page, quitter_retour, croix, jeter, demonstration, course, file_attente, reglages, ancienne_barre, pincer]
+SUITE = [preparer, page, reduite, liste, deplacer, lancer, boutons, recherche, autre_video, page_defilee, quitter, ecran_eteint, fermer, plein_ecran, reel, verticale, tourner, tourner_page, quitter_retour, croix, jeter, demonstration, course, lien, file_attente, reglages, ancienne_barre, pincer]
 if len(sys.argv) > 2: SUITE = [f for f in SUITE if f.__name__ in sys.argv[2].split(',')]
 for f in SUITE: etape(f)
 open(O + 'crash.txt', 'w').write(sh('logcat -d -b crash')[-9000:])

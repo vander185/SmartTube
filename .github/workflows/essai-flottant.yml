@@ -67,7 +67,7 @@ jobs:
             (python3 essai/serveur.py > /dev/null 2>&1 &) ; sleep 2
             if [ ${{ matrix.api }} = 34 ]; then curl -sL -o ancienne.apk https://github.com/vander185/SmartTube/releases/download/mobile-latest/KMS.apk; adb install ancienne.apk; adb shell am start -n com.mediashield.tube/org.schabi.newpipe.MainActivity; sleep 40; adb shell "dumpsys package com.mediashield.tube | grep versionName; grep -h minimize_on_exit /data/data/com.mediashield.tube/shared_prefs/*.xml" > avant.txt; cat avant.txt; adb shell am force-stop com.mediashield.tube; fi
             adb install -r -d $(ls apk/*.apk | head -n 1)
-            mkdir -p essai/out/api${{ matrix.api }}; python3 essai/flottant.py essai/out/api${{ matrix.api }} preparer,page,reduite,quitter,course,tourner,tourner_page,plein_ecran,reel > essai/out/api${{ matrix.api }}/journal.txt 2>&1 || true
+            mkdir -p essai/out/api${{ matrix.api }}; python3 essai/flottant.py essai/out/api${{ matrix.api }} preparer,page,reduite,quitter,course,lien,tourner,tourner_page,plein_ecran,reel > essai/out/api${{ matrix.api }}/journal.txt 2>&1 || true
       - name: Résultats
         if: always()
         run: |
