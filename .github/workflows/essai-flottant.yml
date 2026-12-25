@@ -39,7 +39,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '21', cache: gradle }
       - run: |
-          chmod +x gradlew; ./gradlew --no-daemon :app:testDebugUnitTest --tests 'org.schabi.newpipe.local.feed.*' > tests.log 2>&1; r=$?
+          set +e; chmod +x gradlew; ./gradlew --no-daemon :app:testDebugUnitTest --tests 'org.schabi.newpipe.local.feed.*' > tests.log 2>&1; r=$?
           (grep -E "^e: |error:|FAILED|Test.*>|BUILD|expected|AssertionError|tests completed" -A2 tests.log | head -80; echo ----; tail -25 tests.log) > essai/tests.txt; cat essai/tests.txt
           git config user.name kms-build; git config user.email kms-build@users.noreply.github.com
           mkdir -p essai/out; cp essai/tests.txt essai/out/tests.txt; git add -f essai/out/tests.txt; git commit -qm "Résultat des tests"; for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 4; done; exit $r
