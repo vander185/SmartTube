@@ -1,26 +1,31 @@
-> Task :app:formatKtlint FAILED
-> Task :shared:compileAndroidMain
-w: Koin compiler plugin: Kotlin 2.4.21 is newer than the newest verified version (2.4.20) — proceeding with the 2.4.20 adapter. If compilation fails, check for a koin-compiler-plugin update. Verified versions: 2.3.20, 2.4.0, 2.4.10, 2.4.20.
+KmsLanguagesTest > without a choice, the phone and the history decide FAILED
+    java.lang.AssertionError at KmsLanguagesTest.kt:66
+
+25 tests completed, 1 failed
+
+> Task :app:testDebugUnitTest FAILED
+
+[Incubating] Problems report is available at: file:///home/runner/work/SmartTube/SmartTube/build/reports/problems/problems-report.html
 --
-BUILD FAILED in 2m 42s
-26 actionable tasks: 26 executed
+BUILD FAILED in 2m 12s
+66 actionable tasks: 66 executed
 Configuration cache entry stored.
 ----
-w: Koin compiler plugin: Kotlin 2.4.21 is newer than the newest verified version (2.4.20) — proceeding with the 2.4.20 adapter. If compilation fails, check for a koin-compiler-plugin update. Verified versions: 2.3.20, 2.4.0, 2.4.10, 2.4.20.
+
+25 tests completed, 1 failed
+
+> Task :app:testDebugUnitTest FAILED
 
 [Incubating] Problems report is available at: file:///home/runner/work/SmartTube/SmartTube/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':app:formatKtlint' (registered in build file 'app/build.gradle.kts').
-> Process 'command '/usr/lib/jvm/temurin-21-jdk-amd64/bin/java'' finished with non-zero exit value 1
+Execution failed for task ':app:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///home/runner/work/SmartTube/SmartTube/app/build/reports/tests/testDebugUnitTest/index.html
 
 * Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -28,7 +33,36 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 2m 42s
-26 actionable tasks: 26 executed
+BUILD FAILED in 2m 12s
+66 actionable tasks: 66 executed
 Configuration cache entry stored.
 ----
+org.schabi.newpipe.local.feed.KmsInterestsTest essais 12 ratés 0 erreurs 0
+    ok a watched channel is enough
+    ok key phrases given by channels make topics
+    ok music clips are left out unless songs are watched
+    ok watched videos are known
+    ok a chosen language is not refused because it was never watched
+    ok useless words are left out and words keep their spelling
+    ok titles about watched topics are close, others are not
+    ok video and channel addresses are recognised in any form
+    ok arabic words are the same with or without vowels
+    ok topics come from several videos first
+    ok empty history gives nothing
+    ok languages never watched are refused
+org.schabi.newpipe.local.feed.KmsLanguagesTest essais 6 ratés 1 erreurs 0
+    ok each topic is searched in each preferred language
+    ok reels in preferred languages come first
+    RATÉ without a choice, the phone and the history decide
+    ok preferred languages first, then the others
+    ok the language of a title is recognized
+    ok an arabic channel with an english title is arabic
+org.schabi.newpipe.local.feed.KmsMenuTest essais 2 ratés 0 erreurs 0
+    ok an own button searches for its new name, an app button only changes its label
+    ok a dragged button moves among the shown ones, hidden ones keep their place
+org.schabi.newpipe.util.KmsOriginalTitlesTest essais 5 ratés 0 erreurs 0
+    ok help numbers, errors and unknown age limits are asked again in english
+    ok dates are given back in english
+    ok lists are asked without translation
+    ok everything else stays in english
+    ok texts read by the extractor are given back in english
