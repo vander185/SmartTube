@@ -994,7 +994,8 @@ class FeedFragment : BaseStateFragment<FeedState>() {
                     // Context can be null in some cases, so we have to make sure it is not null in
                     // order to avoid a NullPointerException
                     context?.let {
-                        if (DeviceUtils.hasAnimationsAnimatorDurationEnabled(it)) {
+                        // KMS : tant que la nouvelle liste attend, le bouton reste
+                        if (!kmsWaiting && DeviceUtils.hasAnimationsAnimatorDurationEnabled(it)) {
                             // Hide the new items button after 10s
                             hideNewItemsLoaded(true, 10000)
                         }

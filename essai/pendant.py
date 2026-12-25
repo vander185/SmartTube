@@ -17,13 +17,13 @@ dire('===== préparation'); appli(.1); time.sleep(5); attendre_fin(120); time.sl
 
 dire('===== A. ouvrir une vidéo pendant la mise à jour'); e = relancer(); time.sleep(1.5); photo('avant'); e = etat(); sh(f'input tap {W//2} {round(H*.76)}'); t0 = time.time(); u = None
 while time.time() - t0 < 30 and lecteur()[0] != 'PLAYING': u = etat()['ligne']; time.sleep(.7)
-photo('ouverte'); ok(e['ligne'], 'la mise à jour tournait quand on a touché la vidéo'); ok(lecteur()[0] == 'PLAYING', f'la vidéo s’ouvre et joue : {lecteur()}, mise à jour encore en cours pendant l’ouverture : {u}')
-lent(False); attendre_fin(120); time.sleep(3); ok(lecteur()[0] == 'PLAYING', 'la vidéo joue toujours quand la mise à jour finit'); photo('apres_maj'); retour(1); time.sleep(3); photo('reduite'); fermer(); time.sleep(2); photo('fermee'); e = etat(); ok(e['liste'], f'la liste est là après la vidéo : {e}')
+photo('ouverte'); ok(e['ligne'], 'la mise à jour tournait quand on a touché la vidéo'); ok('detail_title_root_layout' in sh(f'dumpsys activity {P}/org.schabi.newpipe.MainActivity'), f'la page de la vidéo s’ouvre pendant la mise à jour (encore en cours : {u}, lecture sur réseau très lent : {lecteur()[0]})')
+lent(False); attendre_fin(120); time.sleep(8); ok(lecteur()[0] == 'PLAYING', 'la vidéo joue toujours quand la mise à jour finit'); photo('apres_maj'); retour(1); time.sleep(3); photo('reduite'); fermer(); time.sleep(2); photo('fermee'); e = etat(); ok(e['liste'], f'la liste est là après la vidéo : {e}')
 
 dire('===== B. faire défiler pendant la mise à jour'); e = relancer()
 for _ in range(3): sh(f'input swipe {W//2} {round(H*.75)} {W//2} {round(H*.35)} 450'); time.sleep(.8)
 time.sleep(1); e = etat(); photo('defile'); ok(e['ligne'], 'la mise à jour tourne encore après le défilement'); lent(False); ok(attendre_fin(150), 'mise à jour finie'); time.sleep(6); photo('defile_fini'); p2 = premier(); e = etat(); dire(e, p2[:3])
-ok(e['bouton'], 'le bouton « Nouvelles vidéos » est là')
+ok(e['bouton'], 'le bouton « Nouvelles vidéos » est là'); time.sleep(12); e = etat(); ok(e['bouton'], 'et il reste tant qu’on ne l’a pas touché'); photo('bouton_reste')
 if e['bouton']:
     N = nodes(); z = noeud('new_items_loaded_button', N); dire(texte(z), box(z)); ok(nz(texte(z)) == 'nouvelles vidéos', 'bon texte'); tape(box(z), 4); photo('nouvelles'); p3 = premier(); e = etat(); dire(p3[:3], e); ok(p3[:1] != p2[:1], 'le bouton ramène en haut, sur les nouvelles vidéos'); ok(not e['bouton'], 'puis il disparaît')
 open(O + 'crash.txt', 'w').write(sh('logcat -d -b crash')[-9000:]); ok(P not in open(O + 'crash.txt').read(), "l'appli n'a pas planté")

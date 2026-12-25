@@ -73,13 +73,7 @@ def vieillir(c):
     c.execute('update feed_last_updated set last_updated = ?', (int(time.time() * 1000) - 7200000,)); n = c.execute('delete from feed where stream_id in (select f.stream_id from feed f join streams s on s.uid = f.stream_id order by s.upload_date desc limit 40)').rowcount; return n
 dire('vidéos retirées, pour en avoir de nouvelles :', base(vieillir)); run('adb', 'emu', 'network', 'speed', '500', '500'); run('adb', 'emu', 'network', 'delay', '900'); sh('logcat -c'); appli(.1); L = suivre(16, 'mise_a_jour'); T = [e for e in L if e['ligne']]
 ok(T and all(e['liste'] and e['titres'] > 0 for e in T), f'pendant la mise à jour, des vidéos sont toujours à l’écran ({len(T)} contrôles)'); ok(not any(e['gris'] or e['vide'] or e['compteur'] for e in L), 'jamais d’écran vide ni de compteur')
-if etat()['ligne']:
-    v = premier(); dire(v[:2]); photo('avant_toucher'); v and tape(v[0][1], 6); [time.sleep(2) for _ in range(12) if lecteur()[0] != 'PLAYING']; photo('video_pendant'); ok(lecteur()[0] == 'PLAYING', f'une vidéo s’ouvre pendant la mise à jour : {lecteur()}'); dire('mise à jour encore en cours :', etat()['ligne']); retour(3); fermer(); time.sleep(1)
-    for _ in range(3): sh(f'input swipe {W//2} {round(H*.75)} {W//2} {round(H*.3)} 500'); time.sleep(1)
-    time.sleep(1); a = photo('defile_pendant'); en_cours = etat()['ligne']; p1 = premier(); dire('en cours :', en_cours, p1[:3]); ok(attendre_fin(150), 'mise à jour finie'); time.sleep(4); b = photo('defile_apres'); p2 = premier(); e = etat(); dire(p2[:3], e); ok(p1[:2] == p2[:2], 'la liste n’a pas bougé sous le doigt'); 
-    if e['bouton']: N = nodes(); z = noeud('new_items_loaded_button', N); dire(texte(z)); ok(nz(texte(z)) == 'nouvelles vidéos', 'bouton « Nouvelles vidéos »'); tape(box(z), 4); photo('nouvelles_montrees'); ok(premier()[:1] != p2[:1], 'le bouton ramène en haut')
-    else: ok(False, 'le bouton « Nouvelles vidéos » n’est pas là')
-else: dire('mise à jour déjà finie : pas d’essai pendant'); ok(attendre_fin(), 'finie')
+ok(attendre_fin(150), 'mise à jour finie')   # toucher et défiler pendant : voir pendant.py
 run('adb', 'emu', 'network', 'speed', 'full'); run('adb', 'emu', 'network', 'delay', 'none'); haut(); time.sleep(6); B = titres(14, 'accueil2')
 
 dire('===== 3. tirer pour actualiser'); haut(); base_t = time.time(); sh(f'input swipe {W//2} {round(H*.45)} {W//2} {round(H*.85)} 400'); L = suivre(5, 'tire'); ok(all(e['liste'] and e['titres'] for e in L), 'la liste reste là aussi en tirant pour actualiser'); attendre_fin()
