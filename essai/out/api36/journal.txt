@@ -1,0 +1,46 @@
+00:35:01 == preparer - langue, abonnements pour avoir une liste derrière
+00:36:15 question fermée
+00:36:27 touche Afficher les infos
+00:36:37 touche TOUJOURS
+00:36:44 touche S'abonner
+00:36:52 absent : Afficher les infos
+00:37:00 touche S'abonner
+00:37:08 absent : Afficher les infos
+00:37:15 touche S'abonner
+00:37:34 question fermée
+00:37:37 question fermée
+00:38:18 photo 1 accueil
+00:38:35   OK  en quittant l’appli : <string name="minimize_on_exit_key">minimize_on_exit_popup_key</string>
+00:38:36      évènement configuration_changed: 536894968
+00:38:36      évènement configuration_changed: 512
+00:38:36      évènement configuration_changed: 268468224
+00:38:36      évènement configuration_changed: -2147483648
+00:38:36      évènement configuration_changed: 3
+00:38:36      évènement configuration_changed: -2147483648
+00:38:36      évènement configuration_changed: 536894968
+00:38:36      évènement configuration_changed: 512
+00:38:36      évènement configuration_changed: 268468224
+00:38:36      évènement configuration_changed: 3
+00:38:36      évènement configuration_changed: -2147483648
+00:38:36      évènement wm_create_activity: [0,10068714,6,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
+00:38:36      évènement wm_on_create_called: [10068714,org.schabi.newpipe.MainActivity,performCreate,595]
+00:38:36      évènement wm_create_activity: [0,112706105,10,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
+00:38:36      évènement wm_on_create_called: [112706105,org.schabi.newpipe.MainActivity,performCreate,1066]
+00:38:36      évènement wm_create_activity: [0,145577273,11,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
+00:38:36      évènement wm_on_create_called: [145577273,org.schabi.newpipe.MainActivity,performCreate,552]
+00:38:38 == enquete - ce que fait Android quand un lien est touché pendant la petite fenêtre
+00:38:52 ouvre la vidéo 0
+00:38:59 absent : Afficher les infos
+00:39:11   OK  fenêtre d’Android ouverte
+00:39:12 ouvre la vidéo 2
+00:39:20 absent : Afficher les infos
+00:39:20 photo 2 enquete_0
+00:39:35 ouvre la vidéo 0
+00:39:43 absent : Afficher les infos
+00:39:55   OK  fenêtre d’Android ouverte
+00:39:55 ouvre la vidéo 0
+00:40:02 absent : Afficher les infos
+00:40:02 photo 3 enquete_1
+00:40:03   OK  l'appli n'a pas planté
+
+4 contrôles, 0 à revoir
