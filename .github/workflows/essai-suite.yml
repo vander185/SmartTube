@@ -1,0 +1,56 @@
+name: Suite de l'essai (même appli, déjà fabriquée)
+on:
+  push:
+    branches: [ "essai-flottant" ]
+    paths: [ "essai/suite/**" ]
+permissions:
+  contents: write
+concurrency:
+  group: essai-suite
+  cancel-in-progress: true
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 36, nom: api36t, profil: pixel_6, script: nouveautes, quoi: "telecharger rangees" }
+          - { api: 34, nom: api34t, profil: pixel_6, script: nouveautes, quoi: "telecharger rangees" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: app/build/outputs/apk/release
+          fail-on-cache-miss: true
+          key: "apk-${{ hashFiles('app/src/**', 'shared/src/**', '**/*.gradle.kts') }}"
+      - run: cp essai/suite/*.py essai/ && mkdir -p apk && cp app/build/outputs/apk/release/*.apk apk/ && ls -la apk
+      - run: pip3 install --break-system-packages -q pillow || pip3 install -q pillow
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        env: { QUOI: "${{ matrix.quoi }}" }
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.profil }}
+          ram-size: 4096M
+          cores: 4
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            adb root; sleep 5; adb wait-for-device
+            (python3 essai/serveur.py > /dev/null 2>&1 &) ; sleep 2
+            adb install -r apk/*.apk
+            mkdir -p essai/out/${{ matrix.nom }}; python3 essai/${{ matrix.script }}.py essai/out/${{ matrix.nom }} > essai/out/${{ matrix.nom }}/journal.txt 2>&1 || true
+      - name: Résultats
+        if: always()
+        run: |
+          mkdir -p essai/out/${{ matrix.nom }}; cp essai/serveur.log essai/out/${{ matrix.nom }}/ || true
+          git config user.name kms-build; git config user.email kms-build@users.noreply.github.com
+          git add -f essai/out/${{ matrix.nom }}; git commit -qm "Résultats de l'essai (${{ matrix.nom }})" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((i*4)); done
