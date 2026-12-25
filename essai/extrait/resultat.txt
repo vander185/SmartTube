@@ -1,65 +1,100 @@
-1241 vidéos, 1207 titres d'origine ; 51 demandes changées, 0 redemandées
-
-########## AVANT
-V recette tajine                   titres d'origine  12/ 39 | sans date 0 | mêmes vidéos 39 : dates justes 39, vues justes 39 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | suite 19
-V recette facile four              titres d'origine  23/ 40 | sans date 0 | mêmes vidéos 40 : dates justes 40, vues justes 40 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | suite 20
-V galaxy s26 ultra                 titres d'origine  37/ 37 | sans date 0 | mêmes vidéos 38 : dates justes 38, vues justes 38 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | suite 18
-V شهيوات مغربية                    titres d'origine  20/ 39 | sans date 0 | mêmes vidéos 40 : dates justes 40, vues justes 40 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | suite 20
-V astuce téléphone                 titres d'origine  30/ 40 | sans date 0 | mêmes vidéos 40 : dates justes 40, vues justes 40 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | suite 20
-V actualités belgique              titres d'origine  14/ 39 | sans date 0 | mêmes vidéos 39 : dates justes 39, vues justes 39 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | suite 19
-V vaccin covid                     titres d'origine  38/ 39 | sans date 0 | mêmes vidéos 40 : dates justes 40, vues justes 40 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | suite 20
-V élection président               titres d'origine  26/ 39 | sans date 0 | mêmes vidéos 39 : dates justes 39, vues justes 39 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | suite 19
-TOUT choumicha                     titres d'origine  20/ 24 | sans date 0 | mêmes vidéos 24 : dates justes 24, vues justes 24 | directs 0 | courts 0 | chaînes [789000] | erreurs 0 [] | suite 19
-TOUT mrbeast                       titres d'origine  38/ 38 | sans date 0 | mêmes vidéos 35 : dates justes 35, vues justes 35 | directs 0 | courts 3 | chaînes [532000000, 64000000] | erreurs 0 [] | suite 20
-TOUT lofi                          titres d'origine  37/ 37 | sans date 9 | mêmes vidéos 38 : dates justes 38, vues justes 38 | directs 9 | courts 0 | chaînes [15800000] | erreurs 0 [] | suite 19
-CHAÎNE UCxFddzDyfOslMAfG900Bvgw    titres d'origine  14/ 78 | sans date 0 | mêmes vidéos 30 : dates justes 30, vues justes 30 | directs 0 | courts 48 | chaînes [] | erreurs 0 [] | Laurent Mariotte 80100 abonnés, onglets [videos, shorts, podcasts, playlists], « Ici, on parle cuisine comme on la vit ! Simple, gé »
-CHAÎNE UC6joDErOGcFJC1vHNSfsYQg    titres d'origine   4/ 58 | sans date 0 | mêmes vidéos 32 : dates justes 32, vues justes 32 | directs 0 | courts 48 | chaînes [] | erreurs 0 [] | 01net 143000 abonnés, onglets [videos, shorts, livestreams, playlists], « Bienvenue sur la chaîne YouTube de 01net.
-Vous y r »
-CHAÎNE UCBJycsmduvYEL83R_U4JriQ    titres d'origine  83/ 83 | sans date 0 | mêmes vidéos 35 : dates justes 35, vues justes 35 | directs 0 | courts 48 | chaînes [] | erreurs 0 [] | Marques Brownlee 21500000 abonnés, onglets [videos, shorts, livestreams, playlists], « MKBHD: Quality Tech Videos | YouTuber | Geek | Con »
-CHAÎNE UC6gp7J28ytBm_u9rxXICDAA    titres d'origine   1/ 30 | sans date 0 | mêmes vidéos 30 : dates justes 30, vues justes 30 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | Choumicha Chafay 789000 abonnés, onglets [videos, playlists], « Welcome to Choumicha Chafay's channel 🍳🥄. Here,  »
-CHAÎNE UCSJ4gkVC6NrvII8umztf0Ow    titres d'origine 102/102 | sans date 22 | mêmes vidéos 54 : dates justes 54, vues justes 54 | directs 22 | courts 48 | chaînes [] | erreurs 0 [] | Lofi Girl 15800000 abonnés, onglets [videos, shorts, livestreams, albums, podcasts, playlists], « Lofi House is now available! 🌇
- »
-LISTE                              titres d'origine 100/100 | sans date 0 | mêmes vidéos 100 : dates justes 100, vues justes 100 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | Popular Music Videos 182
-DIRECT                             titres d'origine  14/ 14 | sans date 15 | mêmes vidéos 15 : dates justes 15, vues justes 15 | directs 15 | courts 0 | chaînes [] | erreurs 0 [] | 
-VIDÉO UGsvfsrP2fo                  titres d'origine  14/ 19 | sans date 0 | mêmes vidéos 20 : dates justes 20, vues justes 20 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | 155326 j'aime, 14068186 vues, 476000 abonnés, âge 0, 0 chapitres null, « This weekend is Candlemas, another opportunity (yet another  », 0 panneaux
-VIDÉO 0yVOub4EvmU                  titres d'origine  13/ 20 | sans date 0 | mêmes vidéos 20 : dates justes 20, vues justes 20 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | 2556 j'aime, 213979 vues, 56900 abonnés, âge 0, 7 chapitres Introduction, « 🎄 <b>*YULE LOG SPONGE CAKE: THE FOOLPROOF RECIPE WITH 3 ING », 0 panneaux
-VIDÉO WfVAYkuqzJI                  titres d'origine  10/ 19 | sans date 0 | mêmes vidéos 20 : dates justes 20, vues justes 20 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | 9705 j'aime, 857228 vues, 401000 abonnés, âge 0, 0 chapitres null, « My very first cookbook, “On va s’aimer” (We&apos;re Going to », 0 panneaux
-VIDÉO nfHRMqqO578                  titres d'origine  20/ 20 | sans date 0 | mêmes vidéos 20 : dates justes 20, vues justes 20 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | 117711 j'aime, 4850748 vues, 21500000 abonnés, âge 0, 0 chapitres null, « The price is the most &quot;ultra&quot; thing about the S26  », 0 panneaux
-VIDÉO jfKfPfyJRdk                  titres d'origine  19/ 20 | sans date 5 | mêmes vidéos 20 : dates justes 20, vues justes 20 | directs 5 | courts 0 | chaînes [] | erreurs 0 [] | 3476263 j'aime, 651847123 vues, 15800000 abonnés, âge 0, 0 chapitres null, « 🎼 | Listen on Spotify, Apple music and more<br>→ &nbsp;<a h », 0 panneaux
-VIDÉO o6muwQTMGxY                  titres d'origine  15/ 17 | sans date 0 | mêmes vidéos 20 : dates justes 20, vues justes 20 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | 20 j'aime, 319 vues, 80100 abonnés, âge 0, 0 chapitres null, « For Christmas, I&apos;m sharing my recipe for turkey with ch », 0 panneaux
-VIDÉO HtVdAasjOgU                  titres d'origine   0/  0 | sans date 0 | mêmes vidéos 0 : dates justes 0, vues justes 0 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | 77777 j'aime, 5803519 vues, 640000 abonnés, âge 0, 0 chapitres null, «  », 0 panneaux
-VIDÉO 6kLq3WMV1nU                  titres d'origine   0/  0 | sans date 0 | mêmes vidéos 0 : dates justes 0, vues justes 0 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | 10155 j'aime, 1717137 vues, 1390000 abonnés, âge 18, 0 chapitres null, «  », 0 panneaux
-VIDÉO Tq92D6wQ1mg                  titres d'origine   0/  0 | sans date 0 | mêmes vidéos 0 : dates justes 0, vues justes 0 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | 6585 j'aime, 181451 vues, 640000 abonnés, âge 18, 0 chapitres null, «  », 0 panneaux
-TOTAL 704/991
-
-########## VRAIS TITRES
-V recette tajine                   titres d'origine  38/ 39 | sans date 0 | mêmes vidéos 28 : dates justes 28, vues justes 28 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | suite 19
-V recette facile four              titres d'origine  34/ 35 | sans date 0 | mêmes vidéos 13 : dates justes 13, vues justes 13 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | suite 15
-V galaxy s26 ultra                 titres d'origine  37/ 37 | sans date 0 | mêmes vidéos 27 : dates justes 27, vues justes 27 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | suite 19
-V شهيوات مغربية                    titres d'origine  40/ 40 | sans date 0 | mêmes vidéos 32 : dates justes 32, vues justes 32 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | suite 20
-V astuce téléphone                 titres d'origine  36/ 40 | sans date 0 | mêmes vidéos 11 : dates justes 11, vues justes 11 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | suite 20
-V actualités belgique              titres d'origine  40/ 40 | sans date 0 | mêmes vidéos 30 : dates justes 30, vues justes 30 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | suite 20
-V vaccin covid                     titres d'origine  32/ 34 | sans date 0 | mêmes vidéos 10 : dates justes 10, vues justes 10 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | suite 15
-V élection président               titres d'origine  37/ 39 | sans date 0 | mêmes vidéos 18 : dates justes 18, vues justes 18 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | suite 19
-TOUT choumicha                     titres d'origine  23/ 27 | sans date 0 | mêmes vidéos 16 : dates justes 16, vues justes 16 | directs 0 | courts 0 | chaînes [789000, 6410, 14900] | erreurs 0 [] | suite 20
-TOUT mrbeast                       titres d'origine  36/ 36 | sans date 0 | mêmes vidéos 16 : dates justes 16, vues justes 16 | directs 0 | courts 9 | chaînes [64000000, 26800000] | erreurs 0 [] | suite 19
-TOUT lofi                          titres d'origine  39/ 39 | sans date 5 | mêmes vidéos 20 : dates justes 20, vues justes 20 | directs 5 | courts 0 | chaînes [] | erreurs 0 [] | suite 20
-CHAÎNE UCxFddzDyfOslMAfG900Bvgw    titres d'origine  77/ 78 | sans date 0 | mêmes vidéos 30 : dates justes 30, vues justes 30 | directs 0 | courts 48 | chaînes [] | erreurs 0 [] | Laurent Mariotte 80100 abonnés, onglets [videos, shorts, podcasts, playlists], « Ici, on parle cuisine comme on la vit ! Simple, gé »
-CHAÎNE UC6joDErOGcFJC1vHNSfsYQg    titres d'origine  58/ 58 | sans date 0 | mêmes vidéos 32 : dates justes 32, vues justes 32 | directs 0 | courts 48 | chaînes [] | erreurs 0 [] | 01net 143000 abonnés, onglets [videos, shorts, livestreams, playlists], « Bienvenue sur la chaîne YouTube de 01net.
-Vous y r »
-CHAÎNE UCBJycsmduvYEL83R_U4JriQ    titres d'origine  83/ 83 | sans date 0 | mêmes vidéos 35 : dates justes 35, vues justes 35 | directs 0 | courts 48 | chaînes [] | erreurs 0 [] | Marques Brownlee 21500000 abonnés, onglets [videos, shorts, livestreams, playlists], « MKBHD: Quality Tech Videos | YouTuber | Geek | Con »
-CHAÎNE UC6gp7J28ytBm_u9rxXICDAA    titres d'origine  30/ 30 | sans date 0 | mêmes vidéos 30 : dates justes 30, vues justes 30 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | Choumicha Chafay 789000 abonnés, onglets [videos, playlists], « Bienvenue dans la chaîne de Choumicha Chafay 🍳🥄. »
-CHAÎNE UCSJ4gkVC6NrvII8umztf0Ow    titres d'origine 102/102 | sans date 22 | mêmes vidéos 54 : dates justes 54, vues justes 54 | directs 22 | courts 48 | chaînes [] | erreurs 0 [] | Lofi Girl 15800000 abonnés, onglets [videos, shorts, livestreams, albums, podcasts, playlists], « Lofi House is now available! 🌇
- »
-LISTE                              titres d'origine 100/100 | sans date 0 | mêmes vidéos 100 : dates justes 100, vues justes 100 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | Amavidiyo omculo adumile 182
-DIRECT                             titres d'origine  14/ 14 | sans date 15 | mêmes vidéos 15 : dates justes 15, vues justes 15 | directs 15 | courts 0 | chaînes [] | erreurs 0 [] | 
-VIDÉO UGsvfsrP2fo                  titres d'origine  17/ 18 | sans date 0 | mêmes vidéos 7 : dates justes 7, vues justes 7 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | 155326 j'aime, 14068186 vues, 476000 abonnés, âge 0, 0 chapitres null, « Ce weekend c&apos;est la chandeleur, une occasion ( de plus  », 0 panneaux
-VIDÉO 0yVOub4EvmU                  titres d'origine  20/ 20 | sans date 0 | mêmes vidéos 7 : dates justes 7, vues justes 7 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | 2556 j'aime, 213979 vues, 56900 abonnés, âge 0, 7 chapitres Introduction, « 🎄 <b>*GÉNOISE POUR BÛCHE DE NOËL : LA RECETTE INRATABLE AVE », 0 panneaux
-VIDÉO WfVAYkuqzJI                  titres d'origine  18/ 20 | sans date 0 | mêmes vidéos 6 : dates justes 6, vues justes 6 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | 9705 j'aime, 857228 vues, 401000 abonnés, âge 0, 0 chapitres null, « Mon tout premier livre de recettes “On va s’aimer” est dispo », 0 panneaux
-VIDÉO nfHRMqqO578                  titres d'origine  18/ 18 | sans date 0 | mêmes vidéos 8 : dates justes 8, vues justes 8 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | 117711 j'aime, 4850748 vues, 21500000 abonnés, âge 0, 0 chapitres null, « The price is the most &quot;ultra&quot; thing about the S26  », 0 panneaux
-VIDÉO jfKfPfyJRdk                  titres d'origine  18/ 19 | sans date 5 | mêmes vidéos 5 : dates justes 5, vues justes 5 | directs 5 | courts 0 | chaînes [] | erreurs 0 [] | 3476263 j'aime, 651847123 vues, 15800000 abonnés, âge 0, 0 chapitres null, « 🎼 | Listen on Spotify, Apple music and more<br>→ &nbsp;<a h », 0 panneaux
-VIDÉO o6muwQTMGxY                  titres d'origine  17/ 18 | sans date 0 | mêmes vidéos 5 : dates justes 5, vues justes 5 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | 20 j'aime, 319 vues, 80100 abonnés, âge 0, 0 chapitres null, « Pour Noël, je vous donne ma recette de dinde aux marrons et  », 0 panneaux
-VIDÉO HtVdAasjOgU                  titres d'origine   0/  0 | sans date 0 | mêmes vidéos 0 : dates justes 0, vues justes 0 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | 77777 j'aime, 5803519 vues, 640000 abonnés, âge 0, 0 chapitres null, «  », 0 panneaux
-VIDÉO 6kLq3WMV1nU                  titres d'origine   0/  0 | sans date 0 | mêmes vidéos 0 : dates justes 0, vues justes 0 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | 10155 j'aime, 1717137 vues, 1390000 abonnés, âge 0, 0 chapitres null, «  », 0 panneaux
-VIDÉO Tq92D6wQ1mg                  titres d'origine   0/  0 | sans date 0 | mêmes vidéos 0 : dates justes 0, vues justes 0 | directs 0 | courts 0 | chaînes [] | erreurs 0 [] | 6585 j'aime, 181451 vues, 640000 abonnés, âge 0, 0 chapitres null, «  », 0 panneaux
-TOTAL 964/984
+135 pages de vidéos
+   redemandé en anglais (200) https://www.youtube.com/youtubei/v1/next?prettyPrint=false
+135 demandes changées, 1 redemandées
+  DIFFÉRENT WXaHeMiCEHc
+     aime 684 | vues 90947 | abonnés 70400 | âge 0 | chapitres 8 | chaîne chaine | vérifiée false | panneaux 0 | erreurs [] | similaires 20
+     aime 684 | vues 90949 | abonnés 70400 | âge 0 | chapitres 8 | chaîne chaine | vérifiée false | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT vs4f0Gw1wRc
+     aime 268 | vues 33844 | abonnés 2430000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 1 | erreurs [] | similaires 19
+     aime 268 | vues 33844 | abonnés 2430000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT -7rurBIgjgw
+     aime 3401 | vues 81 | abonnés 15200000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+     aime 3401 | vues 79 | abonnés 15200000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT 1NnJYU17ulc
+     aime 2199 | vues 79 | abonnés 15200000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+     aime 2199 | vues 77 | abonnés 15200000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT tj4knR4r1UU
+     aime 7223 | vues 153 | abonnés 626000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+     aime 7223 | vues 154 | abonnés 626000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT Hvk5nL_X_6Y
+     aime 1542 | vues 122120 | abonnés 5450000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 1 | erreurs [] | similaires 20
+     aime 1542 | vues 122158 | abonnés 5450000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT U8La1qv4UOk
+     aime 18339 | vues 8175 | abonnés 4770000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+     aime 18340 | vues 8159 | abonnés 4770000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 19
+  DIFFÉRENT fO9e9jnhYK8
+     aime 138667 | vues 279 | abonnés 176000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+     aime 138667 | vues 274 | abonnés 176000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT Jm8wRjD3xVA
+     aime 47230 | vues 377 | abonnés 1570000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+     aime 47230 | vues 376 | abonnés 1570000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT 4QJEibrt9B8
+     aime 17930 | vues 70 | abonnés 199000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+     aime 17930 | vues 69 | abonnés 199000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT n7ou8ZRJIlQ
+     aime 1844 | vues 274069 | abonnés 53500 | âge 0 | chapitres 0 | chaîne chaine | vérifiée false | panneaux 0 | erreurs [] | similaires 20
+     aime 1845 | vues 277515 | abonnés 53500 | âge 0 | chapitres 0 | chaîne chaine | vérifiée false | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT dHtT9knd-pc
+     aime 12944 | vues 1877103 | abonnés 509000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+     aime 12944 | vues 1878153 | abonnés 509000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT VYfv8aytE2w
+     aime 1300 | vues 286562 | abonnés 30900 | âge 0 | chapitres 0 | chaîne chaine | vérifiée false | panneaux 0 | erreurs [] | similaires 20
+     aime 1300 | vues 286567 | abonnés 30900 | âge 0 | chapitres 0 | chaîne chaine | vérifiée false | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT 9YZkCCABRJ4
+     aime 2684 | vues 529947 | abonnés 5730 | âge 0 | chapitres 0 | chaîne chaine | vérifiée false | panneaux 0 | erreurs [] | similaires 20
+     aime 2684 | vues 529932 | abonnés 5730 | âge 0 | chapitres 0 | chaîne chaine | vérifiée false | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT 5ckwqQPZQag
+     aime 1535 | vues 1931748 | abonnés 449000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+     aime 1535 | vues 1931745 | abonnés 449000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT rFZHOHl-L8A
+     aime 77971 | vues 5669 | abonnés 15800000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+     aime 77971 | vues 5711 | abonnés 15800000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT 4t4AQ15yj1M
+     aime 22483 | vues 5564 | abonnés 15800000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+     aime 22483 | vues 5545 | abonnés 15800000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT 4xDzrJKXOOY
+     aime 449970 | vues 955 | abonnés 15800000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+     aime 449970 | vues 951 | abonnés 15800000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT E2vONfzoyRI
+     aime 14666 | vues 399 | abonnés 15800000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+     aime 14666 | vues 397 | abonnés 15800000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT TvAo1Urrndg
+     aime 2689 | vues 428223 | abonnés 12300000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+     aime 2690 | vues 428223 | abonnés 12300000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+  DIFFÉRENT oSaONgpZ3YI
+     aime 4636 | vues 215693 | abonnés 15600000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+     aime 4637 | vues 215693 | abonnés 15600000 | âge 0 | chapitres 0 | chaîne chaine | vérifiée true | panneaux 0 | erreurs [] | similaires 20
+pages identiques : 114 sur 135
+similaires : 2682, sans date 0, à venir 0, textes restés en zoulou : []
+== avant
+  commentaires 0yVOub4EvmU : 108 commentaires, coupés false, page de 20, sans date 0, 1er : 1 day ago 0 j'aime, erreurs 0
+  commentaires nfHRMqqO578 : 6599 commentaires, coupés false, page de 20, sans date 0, 1er : 9 months ago 14000 j'aime, erreurs 0
+  commentaires UGsvfsrP2fo : 5113 commentaires, coupés false, page de 20, sans date 0, 1er : 2 years ago 512 j'aime, erreurs 0
+  commentaires o6muwQTMGxY : 0 commentaires, coupés false, page de 0, sans date 0, 1er : null null j'aime, erreurs 0
+  commentaires 6kLq3WMV1nU : -1 commentaires, coupés true, page de 0, sans date 0, 1er : null null j'aime, erreurs 0
+  commentaires Tq92D6wQ1mg : -1 commentaires, coupés true, page de 0, sans date 0, 1er : null null j'aime, erreurs 0
+  mix 0yVOub4EvmU : org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Consent is required in some countries to view Mix playlists
+  mix nfHRMqqO578 : org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Consent is required in some countries to view Mix playlists
+  mix UGsvfsrP2fo : org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Consent is required in some countries to view Mix playlists
+  mix o6muwQTMGxY : org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Consent is required in some countries to view Mix playlists
+  chaîne fermée : org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error: "This channel does not exist."
+  chaîne fermée : org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error: "This channel does not exist."
+  chaîne à venir : [NASA's Artemis III Short Stack Live Views from Kennedy Space Center | 28/12/2026, 11:00 | 2026-12-28T11:00:00Z] erreurs []
+== vrais titres
+  commentaires 0yVOub4EvmU : 108 commentaires, coupés false, page de 20, sans date 0, 1er : 31 minutes ago 0 j'aime, erreurs 0
+  commentaires nfHRMqqO578 : 6599 commentaires, coupés false, page de 20, sans date 0, 1er : 9 months ago 14000 j'aime, erreurs 0
+  commentaires UGsvfsrP2fo : 5113 commentaires, coupés false, page de 20, sans date 0, 1er : 2 years ago 512 j'aime, erreurs 0
+  commentaires o6muwQTMGxY : 0 commentaires, coupés false, page de 0, sans date 0, 1er : null null j'aime, erreurs 0
+  commentaires 6kLq3WMV1nU : -1 commentaires, coupés true, page de 0, sans date 0, 1er : null null j'aime, erreurs 0
+  commentaires Tq92D6wQ1mg : -1 commentaires, coupés true, page de 0, sans date 0, 1er : null null j'aime, erreurs 0
+  mix 0yVOub4EvmU : org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Consent is required in some countries to view Mix playlists
+  mix nfHRMqqO578 : org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Consent is required in some countries to view Mix playlists
+  mix UGsvfsrP2fo : org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Consent is required in some countries to view Mix playlists
+  mix o6muwQTMGxY : org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Consent is required in some countries to view Mix playlists
+   redemandé en anglais (200) https://www.youtube.com/youtubei/v1/browse?prettyPrint=false
+  chaîne fermée : org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error: "This channel does not exist."
+   redemandé en anglais (200) https://www.youtube.com/youtubei/v1/browse?prettyPrint=false
+  chaîne fermée : org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error: "This channel does not exist."
+  chaîne à venir : [NASA's Artemis III Short Stack Live Views from Kennedy Space Center | 28/12/2026, 11:00 | 2026-12-28T11:00:00Z] erreurs []
+  liste Anasheed → Anasheed | -2 -2 | 25 25 | [] | []
+listes identiques : 83 sur 84 ; textes restés en zoulou : []
