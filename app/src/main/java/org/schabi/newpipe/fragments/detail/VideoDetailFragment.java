@@ -29,6 +29,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.util.DisplayMetrics;
 import android.util.Log;
@@ -222,6 +223,7 @@ public final class VideoDetailFragment
     private KmsFloatingVideo kmsFloating;
     private boolean kmsInPip = false;
     private boolean kmsPipJustLeft = false;
+    private long kmsPipLeftAt = 0;
 
     private BottomSheetBehavior<FrameLayout> bottomSheetBehavior;
     private BottomSheetBehavior.BottomSheetCallback bottomSheetCallback;
@@ -1184,12 +1186,17 @@ public final class VideoDetailFragment
 
     /**
      * Une vidéo choisie dans une liste pendant qu'une autre joue dans la petite fenêtre prend sa place :
-     * « retour » la réduit à son tour, au lieu de revenir à la page de l'ancienne, à l'arrêt. (Depuis la
-     * page d'une vidéo, « retour » revient toujours à la vidéo d'avant.)
+     * « retour » la réduit à son tour, au lieu de revenir à la page de l'ancienne, à l'arrêt. Pareil pour
+     * un lien touché dans une autre appli pendant que la vidéo est dans la petite fenêtre d'Android.
+     * (Depuis la page d'une vidéo, « retour » revient toujours à la vidéo d'avant.)
      */
     public void kmsForgetPreviousVideos() {
-        if (kmsFloating != null && kmsFloating.isFloating()
-                && bottomSheetState == BottomSheetBehavior.STATE_COLLAPSED) {
+        final boolean reduced = kmsFloating != null && kmsFloating.isFloating()
+                && bottomSheetState == BottomSheetBehavior.STATE_COLLAPSED;
+        // ouvrir un lien fait aussi quitter la petite fenêtre d'Android, juste avant ou juste après
+        final boolean inPip = kmsInPip || kmsIsInPip()
+                || SystemClock.uptimeMillis() - kmsPipLeftAt < 1500;
+        if (reduced || inPip) {
             stack.clear();
         }
     }
@@ -1207,6 +1214,9 @@ public final class VideoDetailFragment
         final boolean closed = kmsInPip && !inPip
                 && !getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED);
         kmsPipJustLeft = kmsInPip && !inPip && !closed;
+        if (kmsInPip && !inPip) {
+            kmsPipLeftAt = SystemClock.uptimeMillis();
+        }
         kmsInPip = inPip;
         if (closed && isPlayerAvailable()) {
             player.pause(); // fermée avec la croix
