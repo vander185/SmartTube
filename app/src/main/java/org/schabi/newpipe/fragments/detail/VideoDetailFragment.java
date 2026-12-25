@@ -1226,6 +1226,19 @@ public final class VideoDetailFragment
         }
     }
 
+    /**
+     * L'appli est en grand, voir MainActivity.
+     * @return vrai si la page se croyait encore dans la petite fenêtre
+     */
+    public boolean kmsBackFromPip() {
+        if (!kmsInPip) {
+            return false;
+        }
+        onPictureInPictureModeChanged(false);
+        kmsPipJustLeft = false;
+        return true;
+    }
+
     /** KMS : les Reels passent tout seuls en plein écran dès qu'ils sont lus. */
     private void kmsReelFullscreenIfNeeded() {
         if (!isResumed() || binding == null || !isPlayerAvailable() || !player.isPlaying()
