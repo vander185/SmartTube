@@ -22,11 +22,14 @@ import android.content.res.Resources;
 import android.database.ContentObserver;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
@@ -84,6 +87,7 @@ import org.schabi.newpipe.util.PermissionHelper;
 import org.schabi.newpipe.util.StreamTypeUtil;
 import org.schabi.newpipe.util.external_communication.KoreUtils;
 import org.schabi.newpipe.util.external_communication.ShareUtils;
+import org.schabi.newpipe.util.image.CoilHelper;
 
 import java.util.Collections;
 import java.util.List;
@@ -98,6 +102,11 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
     private static final int DETAIL_ROOT_MINIMUM_HEIGHT = 85; // dp
     private static final int DETAIL_TITLE_TEXT_SIZE_TV = 16; // sp
     private static final int DETAIL_TITLE_TEXT_SIZE_TABLET = 15; // sp
+
+    // KMS : chaîne et titre d'un Reel
+    private static final int KMS_REEL_TITLE_LINES = 2;
+    private static final int KMS_REEL_TITLE_ALL_LINES = 8;
+    private static final float KMS_REEL_SUBTITLE_PADDING = 0.26f;
 
     private boolean isFullscreen = false;
     private boolean isVerticalVideo = false;
@@ -183,6 +192,12 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
         binding.kmsReelDownload.setOnClickListener(v -> kmsOpenDownloadDialog());
         binding.kmsSaveButton.setOnClickListener(v -> kmsToggleSaved());
         binding.kmsReelSave.setOnClickListener(v -> kmsToggleSaved());
+        // KMS : pour un lecteur d'écran, puisque la chaîne n'est pas un bouton (voir player.xml)
+        ViewCompat.addAccessibilityAction(binding.kmsReelChannel,
+                context.getString(R.string.show_channel_details), (v, arguments) -> {
+                    kmsOpenReelChannel();
+                    return true;
+                });
 
         binding.addToPlaylistButton.setOnClickListener(v ->
                 getParentActivity().map(FragmentActivity::getSupportFragmentManager)
@@ -514,9 +529,78 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
                 .orElse(false);
 
         binding.kmsReelActions.setVisibility(reel ? View.VISIBLE : View.GONE);
+        binding.kmsReelInfo.setVisibility(reel ? View.VISIBLE : View.GONE);
+        binding.kmsReelShade.setVisibility(reel ? View.VISIBLE : View.GONE);
+        if (isFullscreen) {
+            // la chaîne et le titre sont déjà en bas : pas une deuxième fois en haut
+            binding.metadataView.setVisibility(reel ? View.INVISIBLE : View.VISIBLE);
+        }
+        // les sous-titres passent au-dessus du titre
+        binding.subtitleView.setBottomPaddingFraction(reel ? KMS_REEL_SUBTITLE_PADDING
+                : SubtitleView.DEFAULT_BOTTOM_PADDING_FRACTION);
         binding.kmsReelDownload.setVisibility(canDownload ? View.VISIBLE : View.GONE);
         binding.kmsDownloadButton.setVisibility(canDownload && !reel ? View.VISIBLE : View.GONE);
         binding.kmsSaveButton.setVisibility(info.isPresent() && !reel ? View.VISIBLE : View.GONE);
+    }
+
+    /** KMS : nom de la chaîne et titre, affichés pendant un Reel. */
+    private void kmsShowReelInfo(@NonNull final StreamInfo info) {
+        final String channel = info.getUploaderName();
+        binding.kmsReelChannelName.setText(channel);
+        binding.kmsReelChannel.setVisibility(TextUtils.isEmpty(channel) ? View.GONE : View.VISIBLE);
+        binding.kmsReelTitle.setText(info.getName());
+        binding.kmsReelTitle.setMaxLines(KMS_REEL_TITLE_LINES);
+        CoilHelper.INSTANCE.loadAvatar(binding.kmsReelAvatar, info.getUploaderAvatars());
+    }
+
+    /**
+     * KMS : toucher de l'écran pendant un Reel : la chaîne s'ouvre (le Reel continue dans la petite
+     * fenêtre), le titre se déplie ou se replie.
+     *
+     * @return vrai si le doigt était sur l'un des deux
+     */
+    public boolean kmsOnReelTap(@NonNull final MotionEvent event) {
+        if (binding.kmsReelInfo.getVisibility() != View.VISIBLE || isAnyListViewOpen()) {
+            return false;
+        }
+        if (kmsIsOn(binding.kmsReelChannel, event)) {
+            kmsOpenReelChannel();
+            return true;
+        }
+        if (kmsIsOn(binding.kmsReelTitle, event)) {
+            binding.kmsReelTitle.setMaxLines(
+                    binding.kmsReelTitle.getMaxLines() == KMS_REEL_TITLE_LINES
+                            ? KMS_REEL_TITLE_ALL_LINES : KMS_REEL_TITLE_LINES);
+            return true;
+        }
+        return false;
+    }
+
+    private static boolean kmsIsOn(@NonNull final View view, @NonNull final MotionEvent event) {
+        final Rect area = new Rect();
+        return view.getVisibility() == View.VISIBLE && view.getGlobalVisibleRect(area)
+                && kmsOnScreen(view, area).contains((int) event.getRawX(), (int) event.getRawY());
+    }
+
+    /** La place donnée par getGlobalVisibleRect est dans la fenêtre : on veut celle sur l'écran. */
+    private static Rect kmsOnScreen(@NonNull final View view, @NonNull final Rect inWindow) {
+        final int[] window = new int[2];
+        final int[] screen = new int[2];
+        view.getLocationInWindow(window);
+        view.getLocationOnScreen(screen);
+        inWindow.offset(screen[0] - window[0], screen[1] - window[1]);
+        return inWindow;
+    }
+
+    private void kmsOpenReelChannel() {
+        getParentActivity().ifPresent(activity -> player.getCurrentStreamInfo().ifPresent(info -> {
+            if (TextUtils.isEmpty(info.getUploaderUrl())
+                    || activity.getSupportFragmentManager().isStateSaved()) {
+                return;
+            }
+            NavigationHelper.openChannelFragment(activity.getSupportFragmentManager(),
+                    info.getServiceId(), info.getUploaderUrl(), info.getUploaderName());
+        }));
     }
 
     private void kmsShowSaved(final boolean saved) {
@@ -585,7 +669,10 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
 
     @Override
     public void showSystemUIPartially() {
-        if (isFullscreen) {
+        // KMS : seulement quand la page de la vidéo est ouverte. Un Reel réduit ou fermé est encore
+        // « en plein écran » : l'appli derrière lui passait alors sous l'heure et la batterie
+        if (isFullscreen && player.getFragmentListener()
+                .map(PlayerServiceEventListener::kmsIsPageOpen).orElse(false)) {
             getParentActivity().map(Activity::getWindow).ifPresent(window -> {
                 window.setStatusBarColor(Color.TRANSPARENT);
                 window.setNavigationBarColor(Color.TRANSPARENT);
@@ -716,6 +803,7 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
     public void onMetadataChanged(@NonNull final StreamInfo info) {
         super.onMetadataChanged(info);
         showHideKodiButton();
+        kmsShowReelInfo(info);
         kmsUpdateButtons();
         kmsLoadSaved(info);
         if (areSegmentsVisible) {

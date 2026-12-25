@@ -129,7 +129,7 @@ class KmsMenuFragment : Fragment() {
 
     private fun addButton(text: String) {
         if (text.isEmpty()) return
-        if (entries.any { KmsMenu.label(requireContext(), it.id).equals(text, ignoreCase = true) }) {
+        if (entries.any { KmsMenu.label(requireContext(), it).equals(text, ignoreCase = true) }) {
             Toast.makeText(requireContext(), R.string.kms_menu_add_exists, Toast.LENGTH_SHORT).show()
             return
         }
@@ -150,7 +150,7 @@ class KmsMenuFragment : Fragment() {
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val entry = entries[position]
             holder.check.setOnCheckedChangeListener(null)
-            holder.check.text = KmsMenu.label(holder.itemView.context, entry.id)
+            holder.check.text = KmsMenu.label(holder.itemView.context, entry)
             holder.check.isChecked = entry.visible
             holder.check.isEnabled = entry.id != KmsMenu.ALL
             holder.check.setOnCheckedChangeListener { _, checked ->

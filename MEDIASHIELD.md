@@ -111,3 +111,24 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
   dans une autre appli pendant la petite fenêtre fermait KMS Tube) ; `MainActivity` attend la fin des tailles intermédiaires
   d'Android et vérifie elle-même le retour en grand (`kmsCheckBackFromPip`) ; mode clair ou sombre choisi dans `App.onCreate`
   (sinon icônes noires sur bleu nuit sous la vidéo, Android 15 et 16).
+- **Barre du haut sous l'heure, et « Coller »** (25/12/2026, signalé par Ahmed avec une capture) : après un Reel réduit en tirant son
+  titre puis fermé dans la petite fenêtre, l'écran restait en « plein écran » alors que la page vidéo était fermée : la barre de
+  recherche passait sous l'heure et les appuis allaient au téléphone, donc pas de menu « Coller ». `showSystemUIPartially` ne le
+  fait plus que si la page vidéo est ouverte (`kmsIsPageOpen`), et `VideoDetailFragment.kmsRestoreSystemUi` remet l'écran normal à la
+  fermeture. En plus : bouton « Coller » dans la recherche vide (`fragments/list/search/KmsPaste.kt`) ; un lien collé s'ouvre tout de suite.
+- **Chaîne et titre pendant un Reel** (25/12/2026, demande d'Ahmed) : en bas à gauche (`kmsReelInfo` dans `player.xml`,
+  `MainPlayerUi.kmsShowReelInfo`). Toucher la chaîne l'ouvre (le Reel continue en petit) ; toucher le titre le déplie.
+- **Menus à ranger avec le doigt** (25/12/2026, demande d'Ahmed) : appui long sur un bouton, puis on le glisse ; relâché sur place, il
+  propose de le renommer, l'enlever, en ajouter un. Menu de l'accueil (`local/feed/KmsMenuEditor.kt`), catégories des téléchargements
+  (`download/KmsDownloadsActivity.kt`) et onglets du bas (`MainFragment.kmsSetupTabDrag`), avec le même code (`views/KmsDragSort.kt`).
+  Piège réglé : `kmsSaveTabs` refait les onglets APRÈS l'enregistrement, pas pendant, sinon une page remplacée est encore prévenue du
+  changement et l'appli s'arrête.
+- **Catégorie choisie au téléchargement** (25/12/2026, demande d'Ahmed) : rangée « Catégorie » de la fenêtre de téléchargement
+  (`download/KmsCategoryPicker.kt`), la catégorie qui correspond au sujet donné par YouTube est déjà choisie, « + Nouvelle catégorie » au bout.
+- **Suggestions et Reels selon ce qui est regardé** (25/12/2026, signalé par Ahmed : rien à voir avec ce qu'il regarde) : sans compte,
+  YouTube complète les « vidéos similaires » avec des vidéos à la mode sans rapport. Elles ne servent plus. `local/feed/KmsInterests.kt`
+  tire des sujets des titres de l'historique (qui reste sur le téléphone), `KmsSuggestions.kt` les cherche et vérifie chaque titre,
+  `KmsReelSearch.kt` cherche des Shorts sur les mêmes sujets (l'extracteur les ignore), `KmsReels.kt` en met deux pour un Reel d'une
+  chaîne suivie. Dans « Tous », les abonnements vraiment regardés passent devant, avec une suggestion après chaque vidéo. Dernière
+  liste gardée sur le téléphone (`KmsListCache.kt`) pour un accueil immédiat. Essais : `app/src/test/.../KmsInterestsTest.kt`, `KmsMenuTest.kt`.
+  Sauvegarde d'avant ces cinq points : branche `sauvegarde-mobile-2026-12-25-avant-suggestions-et-menus`.

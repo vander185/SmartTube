@@ -21,6 +21,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.rx3.rxCompletable
 import kotlinx.coroutines.rx3.rxMaybe
 import kotlinx.coroutines.withContext
+import org.schabi.newpipe.App
 import org.schabi.newpipe.NewPipeDatabase
 import org.schabi.newpipe.R
 import org.schabi.newpipe.database.LocalItem
@@ -36,6 +37,7 @@ import org.schabi.newpipe.extractor.InfoItem
 import org.schabi.newpipe.extractor.stream.StreamInfo
 import org.schabi.newpipe.extractor.stream.StreamInfoItem
 import org.schabi.newpipe.local.feed.FeedViewModel
+import org.schabi.newpipe.local.feed.KmsWatchedTags
 import org.schabi.newpipe.player.playqueue.PlayQueueItem
 import org.schabi.newpipe.util.ExtractorHelper
 
@@ -123,6 +125,7 @@ class HistoryRecordManager(context: Context) {
 
         val currentTime = OffsetDateTime.now(ZoneOffset.UTC)
         return rxMaybe(Dispatchers.IO) {
+            KmsWatchedTags.remember(App.instance, info) // KMS : pour les suggestions
             database.withWriteTransaction {
                 val streamId = streamTable.upsert(StreamEntity(info))
                 val latestEntry = streamHistoryTable.getLatestEntry(streamId)

@@ -25,7 +25,8 @@ object KmsMenu {
     private const val CUSTOM_PREFIX = "q:" // bouton ajouté par l'utilisateur : recherche de ce texte
     private const val PREF = "kms_horizontal_menu"
 
-    data class Entry(val id: String, var visible: Boolean = true)
+    /** @param name nom choisi par l'utilisateur pour un bouton de l'appli, null = nom d'origine */
+    data class Entry(val id: String, var visible: Boolean = true, var name: String? = null)
 
     private val LABELS = linkedMapOf(
         ALL to R.string.kms_chip_all,
@@ -47,8 +48,8 @@ object KmsMenu {
     fun isCustom(id: String) = id.startsWith(CUSTOM_PREFIX)
     fun customText(id: String) = id.removePrefix(CUSTOM_PREFIX)
 
-    fun label(context: Context, id: String): String =
-        LABELS[id]?.let { context.getString(it) } ?: customText(id)
+    fun label(context: Context, entry: Entry): String =
+        entry.name ?: LABELS[entry.id]?.let { context.getString(it) } ?: customText(entry.id)
 
     private fun prefs(context: Context) = PreferenceManager.getDefaultSharedPreferences(context)
 
@@ -65,7 +66,7 @@ object KmsMenu {
                     val item = array.getJSONObject(i)
                     val id = item.getString("id")
                     if ((LABELS.containsKey(id) || isCustom(id)) && entries.none { it.id == id }) {
-                        entries.add(Entry(id, item.optBoolean("on", true)))
+                        entries.add(Entry(id, item.optBoolean("on", true), item.optString("name").ifEmpty { null }))
                     }
                 }
             }
@@ -81,9 +82,33 @@ object KmsMenu {
 
     fun save(context: Context, entries: List<Entry>) {
         val array = JSONArray()
-        entries.forEach { array.put(JSONObject().put("id", it.id).put("on", it.visible)) }
+        entries.forEach { array.put(JSONObject().put("id", it.id).put("on", it.visible).putOpt("name", it.name)) }
         prefs(context).edit { putString(PREF, array.toString()) }
     }
 
     fun reset(context: Context) = prefs(context).edit { remove(PREF) }
+
+    /**
+     * Le bouton affiché [from] a été glissé à la place [to] (numéros parmi les boutons affichés).
+     * Les boutons cachés gardent leur place dans la liste complète.
+     */
+    fun move(entries: List<Entry>, from: Int, to: Int): List<Entry> {
+        val shown = entries.filter { it.visible }.toMutableList()
+        if (from !in shown.indices || to !in shown.indices) return entries
+        shown.add(to, shown.removeAt(from))
+        val next = shown.iterator()
+        return entries.map { if (it.visible) next.next() else it }
+    }
+
+    /**
+     * Change le nom d'un bouton. Un bouton ajouté par l'utilisateur cherche ce qui est écrit dessus :
+     * son nouveau nom est aussi sa nouvelle recherche.
+     */
+    fun rename(entries: List<Entry>, id: String, name: String): List<Entry> = entries.map {
+        when {
+            it.id != id -> it
+            isCustom(id) -> Entry(customId(name), it.visible)
+            else -> Entry(id, it.visible, name)
+        }
+    }
 }

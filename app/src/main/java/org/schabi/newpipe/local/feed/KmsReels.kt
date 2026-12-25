@@ -1,5 +1,7 @@
 package org.schabi.newpipe.local.feed
 
+import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,28 +18,26 @@ import io.reactivex.rxjava3.disposables.Disposable
 import io.reactivex.rxjava3.schedulers.Schedulers
 import org.schabi.newpipe.NewPipeDatabase
 import org.schabi.newpipe.R
-import org.schabi.newpipe.extractor.NewPipe
 import org.schabi.newpipe.extractor.channel.tabs.ChannelTabs
 import org.schabi.newpipe.extractor.stream.StreamInfoItem
 import org.schabi.newpipe.player.Player
 import org.schabi.newpipe.player.playqueue.PlayQueue
 import org.schabi.newpipe.player.playqueue.SinglePlayQueue
-import org.schabi.newpipe.util.ExtractorHelper
 import org.schabi.newpipe.util.Localization
 import org.schabi.newpipe.util.image.CoilHelper
 import java.util.concurrent.TimeUnit
 
 /**
  * KMS : rangée « Reels » en haut de l'écran des vidéos (comme les Shorts de YouTube).
- * Les Reels viennent de l'onglet « Shorts » des chaînes suivies qui ont publié le plus récemment.
+ * Les Reels viennent de recherches sur les sujets regardés ([KmsInterests]) et de l'onglet « Shorts » des
+ * chaînes suivies.
  */
 object KmsReelsLoader {
     // identifiants des Reels déjà proposés dans la rangée : sert à les reconnaître dans le lecteur
     private val knownReels = java.util.Collections.synchronizedSet(HashSet<String>())
     private const val REEL_MAX_SECONDS = 180L
 
-    private fun videoId(url: String): String =
-        url.substringAfter("v=", url.substringAfterLast('/')).substringBefore('&').substringBefore('?')
+    private fun videoId(url: String): String = KmsInterests.videoId(url)
 
     /** Cette vidéo vient de la rangée « Reels » */
     @JvmStatic
@@ -73,58 +73,118 @@ object KmsReelsLoader {
     }
 
     private const val MAX_CHANNELS = 14
-    private const val MAX_REELS = 40
-    private const val CACHE_MS = 30 * 60 * 1000L
+    private const val CHANNELS_WITH_TOPICS = 8
+    private const val PER_CHANNEL = 6
+    private const val TOPICS = 5
+    private const val PER_TOPIC = 10
+    private const val MAX_REELS = 60
+    private const val CACHE_MS = 60 * 60 * 1000L
+    private const val KEEP_MS = 2 * 24 * 60 * 60 * 1000L
+    private const val CACHE_NAME = "reels"
+    private const val TIMEOUT_S = 20L
 
+    @Volatile
     private var cache: List<StreamInfoItem> = emptyList()
+
+    @Volatile
     private var cacheTime = 0L
 
     fun cached(): List<StreamInfoItem>? =
         if (cache.isNotEmpty() && System.currentTimeMillis() - cacheTime < CACHE_MS) cache else null
 
-    /** channels : adresses des chaînes (service, url), de la plus récente à la plus ancienne */
-    fun load(channels: List<Pair<Int, String>>, force: Boolean): Single<List<StreamInfoItem>> {
-        if (!force) cached()?.let { return Single.just(it) }
-        val picked = channels.distinctBy { it.second }.take(MAX_CHANNELS)
-        if (picked.isEmpty()) return Single.just(emptyList())
-        return Observable.fromIterable(picked.indices.toList())
-            .flatMap({ index: Int ->
-                val ch: Pair<Int, String> = picked[index]
-                shortsOf(ch.first, ch.second)
-                    .map { list: List<StreamInfoItem> -> Pair(index, list) }
-                    .timeout(20, TimeUnit.SECONDS)
-                    .onErrorReturnItem(Pair(index, emptyList<StreamInfoItem>()))
-                    .toObservable()
-            }, 4)
-            .toList()
-            .map { results: List<Pair<Int, List<StreamInfoItem>>> ->
-                // on mélange les chaînes (1er Reel de chaque chaîne, puis le 2e, etc.)
-                val lists = results.sortedBy { it.first }.map { it.second.take(6) }
-                val out = ArrayList<StreamInfoItem>()
-                var round = 0
-                while (out.size < MAX_REELS && lists.any { it.size > round }) {
-                    lists.forEach { if (it.size > round && out.size < MAX_REELS) out.add(it[round]) }
-                    round++
-                }
-                out.distinctBy { it.url }
-            }
-            .doOnSuccess { list ->
-                if (list.isNotEmpty()) {
-                    list.forEach { knownReels.add(videoId(it.url)) }
-                    cache = list
-                    cacheTime = System.currentTimeMillis()
-                }
-            }
-            .subscribeOn(Schedulers.io())
+    private fun keep(list: List<StreamInfoItem>, time: Long) {
+        list.forEach { knownReels.add(videoId(it.url)) }
+        cache = list
+        cacheTime = time
     }
 
-    private fun shortsOf(serviceId: Int, channelUrl: String): Single<List<StreamInfoItem>> =
-        Single.fromCallable {
-            val service = NewPipe.getService(serviceId)
-            val id = service.channelLHFactory.getId(channelUrl)
-            service.channelTabLHFactory.fromQuery(id, listOf(ChannelTabs.SHORTS), "")
-        }.flatMap { handler -> ExtractorHelper.getChannelTab(serviceId, handler, false) }
-            .map { info -> info.relatedItems.filterIsInstance<StreamInfoItem>() }
+    /**
+     * Reels sur les sujets regardés et Reels des chaînes suivies, en alternance. Donne d'abord ceux de la
+     * dernière fois (gardés sur le téléphone), puis des nouveaux s'ils ont plus d'une heure ou si [force].
+     *
+     * @param channels adresses des chaînes suivies (service, url), de la plus récente à la plus ancienne
+     */
+    fun load(context: Context, channels: List<Pair<Int, String>>, force: Boolean): Observable<List<StreamInfoItem>> {
+        val app = context.applicationContext
+        val saved = Observable.defer<List<StreamInfoItem>> {
+            if (cache.isEmpty()) KmsListCache.read(app, CACHE_NAME, KEEP_MS)?.let { keep(it.items, it.time) }
+            if (cache.isEmpty()) Observable.empty() else Observable.just(cache)
+        }
+        val fresh = Observable.defer<List<StreamInfoItem>> {
+            if (!force && cached() != null) Observable.empty() else find(app, channels, force).toObservable()
+        }
+        return Observable.concat(saved, fresh).subscribeOn(Schedulers.io())
+    }
+
+    private fun find(app: Context, channels: List<Pair<Int, String>>, force: Boolean): Single<List<StreamInfoItem>> {
+        val tastes = KmsSuggestions.tastes(app, force)
+        val topics = tastes?.interests?.topics(TOPICS).orEmpty()
+        val byTopic = Observable.fromIterable(topics)
+            .concatMapEager({ topic ->
+                Observable.fromCallable { KmsReelSearch.search(topic.query) }
+                    .timeout(TIMEOUT_S, TimeUnit.SECONDS)
+                    .doOnError { Log.w("KmsReels", "search", it) }
+                    .onErrorReturnItem(emptyList())
+                    .subscribeOn(Schedulers.io())
+            }, 3, 1)
+            .toList()
+        val byChannel = Observable.fromIterable(pickChannels(channels, tastes, if (topics.isEmpty()) MAX_CHANNELS else CHANNELS_WITH_TOPICS))
+            .concatMapEager({ (service, url) ->
+                KmsSuggestions.tabOf(service, url, ChannelTabs.SHORTS)
+                    .timeout(TIMEOUT_S, TimeUnit.SECONDS)
+                    .onErrorReturnItem(emptyList())
+                    .toObservable()
+                    .subscribeOn(Schedulers.io())
+            }, 4, 1)
+            .toList()
+        return Single.zip(byTopic, byChannel) { first, second -> arrange(first, second, tastes) }
+            .doOnSuccess { list ->
+                if (list.isNotEmpty()) {
+                    keep(list, System.currentTimeMillis())
+                    KmsListCache.save(app, CACHE_NAME, list)
+                }
+            }
+    }
+
+    /** Les chaînes suivies que la personne regarde vraiment, puis celles qui viennent de publier. */
+    private fun pickChannels(channels: List<Pair<Int, String>>, tastes: KmsSuggestions.Tastes?, max: Int): List<Pair<Int, String>> {
+        val all = channels.distinctBy { it.second }
+        val liked = all.map { it to (tastes?.interests?.channelScore(it.second, null) ?: 0.0) }
+            .filter { it.second > 0 }.sortedByDescending { it.second }.map { it.first }.take(max * 2 / 3)
+        return (liked + all).distinct().take(max)
+    }
+
+    /** Deux Reels sur les sujets regardés, puis un d'une chaîne suivie ; jamais un Reel déjà vu. */
+    private fun arrange(
+        byTopic: List<List<StreamInfoItem>>,
+        byChannel: List<List<StreamInfoItem>>,
+        tastes: KmsSuggestions.Tastes?
+    ): List<StreamInfoItem> {
+        val interests = tastes?.interests
+        val topics = shuffleTogether(
+            byTopic.map { list ->
+                list.filter { interests == null || (!interests.isWatched(it.url) && interests.score(it.name, null, null) >= 0) }
+                    .take(PER_TOPIC)
+            }
+        )
+        val followed = shuffleTogether(
+            byChannel.map { list -> list.filter { interests?.isWatched(it.url) != true }.take(PER_CHANNEL) }
+        )
+        val out = LinkedHashMap<String, StreamInfoItem>()
+        val first = ArrayDeque(topics)
+        val second = ArrayDeque(followed)
+        while (out.size < MAX_REELS && (first.isNotEmpty() || second.isNotEmpty())) {
+            repeat(2) { first.removeFirstOrNull()?.let { out.putIfAbsent(videoId(it.url), it) } }
+            second.removeFirstOrNull()?.let { out.putIfAbsent(videoId(it.url), it) }
+        }
+        return out.values.toList()
+    }
+
+    /** Le premier de chaque liste, puis le deuxième de chaque liste, etc. */
+    private fun shuffleTogether(lists: List<List<StreamInfoItem>>): List<StreamInfoItem> {
+        val longest = lists.maxOfOrNull { it.size } ?: 0
+        return (0 until longest).flatMap { round -> lists.mapNotNull { it.getOrNull(round) } }
+    }
 
     /** Chaînes suivies, dans l'ordre des vidéos les plus récentes du fil */
     fun channelsFrom(items: List<org.schabi.newpipe.local.feed.item.StreamItem>): List<Pair<Int, String>> =

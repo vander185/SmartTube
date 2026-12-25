@@ -293,6 +293,7 @@ public final class VideoDetailFragment
         // the binding could be null at this point, if the app is finishing
         if (binding != null) {
             restoreDefaultBrightness();
+            kmsRestoreSystemUi();
             kmsRefreshFloating();
         }
     }
@@ -398,6 +399,7 @@ public final class VideoDetailFragment
         kmsPipJustLeft = false;
         kmsSetOwnPageOpening(false);
         kmsRefreshFloating();
+        kmsRestoreSystemUi();
 
         activity.sendBroadcast(new Intent(ACTION_VIDEO_FRAGMENT_RESUMED));
 
@@ -2269,6 +2271,31 @@ public final class VideoDetailFragment
         }
     }
 
+    @Override
+    public boolean kmsIsPageOpen() {
+        return bottomSheetBehavior != null
+                && bottomSheetBehavior.getState() == BottomSheetBehavior.STATE_EXPANDED;
+    }
+
+    /**
+     * KMS : l'appli ne passe sous l'heure et la batterie que pour une vidéo en plein écran. Page
+     * réduite ou fermée, lecteur arrêté : on remet la barre du téléphone, sinon la recherche serait
+     * dessinée dessous, et ne recevrait plus les touchers (d'où « Coller » qui n'apparaissait pas).
+     */
+    private void kmsRestoreSystemUi() {
+        if (activity == null || !isAdded() || (isFullscreen() && kmsIsPageOpen())) {
+            return;
+        }
+        final int fullscreenFlags = View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION;
+        final int current = activity.getWindow().getDecorView().getSystemUiVisibility();
+        if ((current & fullscreenFlags) != 0) {
+            showSystemUi();
+        }
+    }
+
     private boolean isFullscreen() {
         return isPlayerAvailable() && player.UIs().get(VideoPlayerUi.class)
                 .map(VideoPlayerUi::isFullscreen).orElse(false);
@@ -2604,6 +2631,7 @@ public final class VideoDetailFragment
 
                         bottomSheetBehavior.setPeekHeight(0);
                         cleanUp();
+                        kmsRestoreSystemUi();
                         break;
                     case BottomSheetBehavior.STATE_EXPANDED:
                         moveFocusToMainFragment(false);
@@ -2641,6 +2669,7 @@ public final class VideoDetailFragment
                                     .ifPresent(MainPlayerUi::closeItemsList);
                         }
                         setOverlayLook(binding.appBarLayout, behavior, 0);
+                        kmsRestoreSystemUi();
                         break;
                     case BottomSheetBehavior.STATE_DRAGGING:
                     case BottomSheetBehavior.STATE_SETTLING:

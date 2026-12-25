@@ -69,6 +69,9 @@ class MainPlayerGestureListener(
         }
         super.onSingleTapConfirmed(e)
 
+        if (playerUi.kmsOnReelTap(e)) { // KMS : chaîne ou titre d'un Reel
+            return true
+        }
         if (player.currentState != Player.STATE_BLOCKED) {
             onSingleTapPlayPause(e)
         }

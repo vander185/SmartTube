@@ -308,6 +308,11 @@ public final class PlayerHolder {
                 }
 
                 @Override
+                public boolean kmsIsPageOpen() {
+                    return listener != null && listener.kmsIsPageOpen();
+                }
+
+                @Override
                 public void onQueueUpdate(final PlayQueue queue) {
                     if (listener != null) {
                         listener.onQueueUpdate(queue);

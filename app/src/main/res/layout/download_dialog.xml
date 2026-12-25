@@ -29,11 +29,41 @@
         android:inputType="text"
         android:maxLines="1" />
 
+    <!-- KMS : catégorie où ranger la vidéo, voir KmsCategoryPicker -->
+    <org.schabi.newpipe.views.NewPipeTextView
+        android:id="@+id/kms_category_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/file_name"
+        android:layout_marginLeft="24dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginRight="24dp"
+        android:text="@string/kms_dl_category" />
+
+    <HorizontalScrollView
+        android:id="@+id/kms_category_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/kms_category_label"
+        android:clipToPadding="false"
+        android:paddingStart="24dp"
+        android:paddingEnd="16dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/kms_category_row"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="8dp"
+            android:paddingBottom="10dp" />
+    </HorizontalScrollView>
+
     <RadioGroup
         android:id="@+id/video_audio_group"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/file_name"
+        android:layout_below="@+id/kms_category_scroll"
         android:layout_marginLeft="20dp"
         android:layout_marginBottom="6dp"
         android:gravity="left"

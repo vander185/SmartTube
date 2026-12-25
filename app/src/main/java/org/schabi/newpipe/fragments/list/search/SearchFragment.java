@@ -173,6 +173,8 @@ public class SearchFragment extends BaseListFragment<SearchInfo, ListExtractor.I
     private View searchToolbarContainer;
     private EditText searchEditText;
     private View searchClear;
+    @Nullable
+    private KmsPaste kmsPaste; // KMS : bouton « Coller »
 
     private boolean suggestionsPanelVisible = false;
 
@@ -644,6 +646,12 @@ public class SearchFragment extends BaseListFragment<SearchInfo, ListExtractor.I
             }
         };
         searchEditText.addTextChangedListener(textWatcher);
+        if (kmsPaste != null) {
+            kmsPaste.stop();
+        }
+        kmsPaste = new KmsPaste(searchEditText,
+                searchToolbarContainer.findViewById(R.id.kms_search_paste),
+                link -> search(link, new String[0], ""), this::showKeyboardSearch);
         searchEditText.setOnEditorActionListener(
                 (final TextView v, final int actionId, final KeyEvent event) -> {
                     if (DEBUG) {
@@ -681,6 +689,10 @@ public class SearchFragment extends BaseListFragment<SearchInfo, ListExtractor.I
             searchEditText.removeTextChangedListener(textWatcher);
         }
         textWatcher = null;
+        if (kmsPaste != null) {
+            kmsPaste.stop();
+            kmsPaste = null;
+        }
     }
 
     private void showSuggestionsPanel() {

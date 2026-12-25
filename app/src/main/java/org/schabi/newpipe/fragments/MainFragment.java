@@ -20,6 +20,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.PopupMenu;
 import android.widget.RelativeLayout;
 
 import androidx.annotation.ColorInt;
@@ -41,12 +42,14 @@ import org.schabi.newpipe.databinding.FragmentMainBinding;
 import org.schabi.newpipe.error.ErrorInfo;
 import org.schabi.newpipe.error.ErrorUtil;
 import org.schabi.newpipe.error.UserAction;
+import org.schabi.newpipe.local.feed.KmsMenuEditor;
 import org.schabi.newpipe.local.playlist.LocalPlaylistFragment;
 import org.schabi.newpipe.settings.tabs.Tab;
 import org.schabi.newpipe.settings.tabs.TabsManager;
 import org.schabi.newpipe.util.NavigationHelper;
 import org.schabi.newpipe.util.ServiceHelper;
 import org.schabi.newpipe.util.ThemeHelper;
+import org.schabi.newpipe.views.KmsDragSort;
 import org.schabi.newpipe.views.ScrollableTabLayout;
 
 import java.util.ArrayList;
@@ -60,6 +63,7 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
     private TabsManager tabsManager;
 
     private boolean hasTabsChanged = false;
+    private boolean kmsSavingTabs = false;
 
     private SharedPreferences prefs;
     private boolean youtubeRestrictedModeEnabled;
@@ -82,7 +86,7 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
                 Log.d(TAG, "TabsManager.SavedTabsChangeListener: "
                         + "onTabsChanged called, isResumed = " + isResumed());
             }
-            if (isResumed()) {
+            if (isResumed() && !kmsSavingTabs) {
                 setupTabs();
             } else {
                 hasTabsChanged = true;
@@ -299,6 +303,107 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
                 tabToSet.setText(kmsShortTabName(tab.getTabName(requireContext())));
             }
         }
+        kmsSetupTabDrag();
+    }
+
+    /**
+     * KMS : ranger les onglets avec le doigt. Appui long sur un onglet, puis on le glisse où on veut ;
+     * relâché sur place, il propose de l'enlever ou de choisir les onglets.
+     */
+    private void kmsSetupTabDrag() {
+        final View row = binding.mainTabLayout.getChildAt(0);
+        if (!(row instanceof ViewGroup)) {
+            return;
+        }
+        new KmsDragSort(binding.mainTabLayout, (ViewGroup) row, new KmsDragSort.Listener() {
+            @Override
+            public boolean canMove(final int index) {
+                return index < tabsList.size();
+            }
+
+            @Override
+            public void onMoved(final int from, final int to) {
+                kmsMoveTab(from, to);
+            }
+
+            @Override
+            public void onHold(final int index, @NonNull final View view) {
+                kmsShowTabOptions(index, view);
+            }
+        }).attach();
+    }
+
+    private void kmsMoveTab(final int from, final int to) {
+        if (binding == null || from >= tabsList.size() || to >= tabsList.size()) {
+            return;
+        }
+        final List<Tab> tabs = new ArrayList<>(tabsList);
+        final Tab open = tabs.get(binding.pager.getCurrentItem());
+        tabs.add(to, tabs.remove(from));
+        kmsSaveTabs(tabs, open);
+    }
+
+    /**
+     * Enregistre les onglets, puis refait la barre en restant sur l'onglet ouvert. Pas pendant
+     * l'enregistrement : les pages remplacées sont prévenues du changement elles aussi, et ne
+     * doivent pas avoir disparu entre-temps (l'appli s'arrêtait).
+     */
+    private void kmsSaveTabs(final List<Tab> tabs, final Tab open) {
+        kmsSavingTabs = true;
+        tabsManager.saveTabs(tabs);
+        kmsSavingTabs = false;
+        if (binding == null) {
+            return; // refaite au prochain affichage, voir onResume()
+        }
+        setupTabs();
+        final int position = tabs.indexOf(open);
+        if (position >= 0) {
+            binding.pager.setCurrentItem(position, false);
+        }
+    }
+
+    private void kmsShowTabOptions(final int index, final View anchor) {
+        if (index >= tabsList.size()) {
+            return;
+        }
+        final PopupMenu popup = new PopupMenu(requireContext(), anchor);
+        final Menu menu = popup.getMenu();
+        if (KmsMenuEditor.needsMoveButtons(anchor)) {
+            if (index > 0) {
+                menu.add(0, 1, 0, R.string.kms_move_before);
+            }
+            if (index < tabsList.size() - 1) {
+                menu.add(0, 2, 1, R.string.kms_move_after);
+            }
+        }
+        if (tabsList.size() > 1) {
+            menu.add(0, 3, 2, R.string.kms_tab_remove);
+        }
+        menu.add(0, 4, 3, R.string.kms_tab_choose);
+        popup.setOnMenuItemClickListener(item -> {
+            if (binding == null) {
+                return true;
+            }
+            switch (item.getItemId()) {
+                case 1:
+                    kmsMoveTab(index, index - 1);
+                    break;
+                case 2:
+                    kmsMoveTab(index, index + 1);
+                    break;
+                case 3:
+                    final List<Tab> tabs = new ArrayList<>(tabsList);
+                    final Tab open = tabs.get(binding.pager.getCurrentItem());
+                    tabs.remove(index);
+                    kmsSaveTabs(tabs, open);
+                    break;
+                default:
+                    KmsMenuEditor.openCustomize(requireContext());
+                    break;
+            }
+            return true;
+        });
+        popup.show();
     }
 
     private void updateTitleForTab(final int tabPosition) {

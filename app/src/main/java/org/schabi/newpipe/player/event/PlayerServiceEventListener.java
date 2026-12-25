@@ -14,4 +14,7 @@ public interface PlayerServiceEventListener extends PlayerEventListener {
     void onPlayerError(PlaybackException error, boolean isCatchableException);
 
     void hideSystemUiIfNeeded();
+
+    /** KMS : la page de la vidéo est ouverte en grand (ni réduite, ni fermée, ni en train de l'être). */
+    boolean kmsIsPageOpen();
 }
