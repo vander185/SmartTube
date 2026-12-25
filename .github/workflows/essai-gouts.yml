@@ -1,0 +1,22 @@
+name: Essai des suggestions
+on:
+  push:
+    branches: [ "essai-flottant" ]
+    paths: [ "essai/gouts/**" ]
+permissions: { contents: write }
+concurrency: { group: essai-gouts, cancel-in-progress: true }
+jobs:
+  gouts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.12' }
+      - run: cd essai/gouts && (gradle -q --no-daemon run > resultat.txt 2>&1 || true); tail -5 resultat.txt
+      - run: |
+          git config user.name kms-build; git config user.email kms-build@users.noreply.github.com
+          git add -f essai/gouts/resultat.txt; git commit -qm "Suggestions : résultats" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 4; done
