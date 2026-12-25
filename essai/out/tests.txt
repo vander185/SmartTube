@@ -1,22 +1,26 @@
-BUILD SUCCESSFUL in 2m 49s
-66 actionable tasks: 66 executed
+> Task :app:formatKtlint FAILED
+> Task :shared:compileAndroidMain
+w: Koin compiler plugin: Kotlin 2.4.21 is newer than the newest verified version (2.4.20) — proceeding with the 2.4.20 adapter. If compilation fails, check for a koin-compiler-plugin update. Verified versions: 2.3.20, 2.4.0, 2.4.10, 2.4.20.
+--
+BUILD FAILED in 2m 42s
+26 actionable tasks: 26 executed
 Configuration cache entry stored.
 ----
-w: file:///home/runner/work/SmartTube/SmartTube/app/src/test/java/org/schabi/newpipe/settings/ImportAllCombinationsTest.kt:102:54 'fun loadSerializedPrefs(zipFile: StoredFileHelper, preferences: SharedPreferences): Unit' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
-w: file:///home/runner/work/SmartTube/SmartTube/app/src/test/java/org/schabi/newpipe/settings/ImportAllCombinationsTest.kt:110:69 'fun exportHasSerializedPrefs(zipFile: StoredFileHelper): Boolean' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
-w: file:///home/runner/work/SmartTube/SmartTube/app/src/test/java/org/schabi/newpipe/settings/ImportAllCombinationsTest.kt:112:54 'fun loadSerializedPrefs(zipFile: StoredFileHelper, preferences: SharedPreferences): Unit' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
-w: file:///home/runner/work/SmartTube/SmartTube/app/src/test/java/org/schabi/newpipe/settings/ImportExportManagerTest.kt:153:53 'fun exportHasSerializedPrefs(zipFile: StoredFileHelper): Boolean' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
-w: file:///home/runner/work/SmartTube/SmartTube/app/src/test/java/org/schabi/newpipe/settings/ImportExportManagerTest.kt:160:54 'fun exportHasSerializedPrefs(zipFile: StoredFileHelper): Boolean' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
-w: file:///home/runner/work/SmartTube/SmartTube/app/src/test/java/org/schabi/newpipe/settings/ImportExportManagerTest.kt:173:42 'fun loadSerializedPrefs(zipFile: StoredFileHelper, preferences: SharedPreferences): Unit' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
-w: file:///home/runner/work/SmartTube/SmartTube/app/src/test/java/org/schabi/newpipe/settings/ImportExportManagerTest.kt:188:46 'fun loadSerializedPrefs(zipFile: StoredFileHelper, preferences: SharedPreferences): Unit' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
-
-> Task :app:compressDebugUnitTestJavaRes
-> Task :app:extractDebugUnitTestJavaRes
-> Task :app:compileDebugUnitTestJavaWithJavac
-> Task :app:copyRoomSchemas NO-SOURCE
-> Task :app:testDebugUnitTest
+w: Koin compiler plugin: Kotlin 2.4.21 is newer than the newest verified version (2.4.20) — proceeding with the 2.4.20 adapter. If compilation fails, check for a koin-compiler-plugin update. Verified versions: 2.3.20, 2.4.0, 2.4.10, 2.4.20.
 
 [Incubating] Problems report is available at: file:///home/runner/work/SmartTube/SmartTube/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:formatKtlint' (registered in build file 'app/build.gradle.kts').
+> Process 'command '/usr/lib/jvm/temurin-21-jdk-amd64/bin/java'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -24,21 +28,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 49s
-66 actionable tasks: 66 executed
+BUILD FAILED in 2m 42s
+26 actionable tasks: 26 executed
 Configuration cache entry stored.
 ----
-org.schabi.newpipe.local.feed.KmsInterestsTest essais 10 ratés 0 erreurs 0
-    ok a watched channel is enough
-    ok key phrases given by channels make topics
-    ok watched videos are known
-    ok useless words are left out and words keep their spelling
-    ok titles about watched topics are close, others are not
-    ok video and channel addresses are recognised in any form
-    ok arabic words are the same with or without vowels
-    ok topics come from several videos first
-    ok empty history gives nothing
-    ok languages never watched are refused
-org.schabi.newpipe.local.feed.KmsMenuTest essais 2 ratés 0 erreurs 0
-    ok an own button searches for its new name, an app button only changes its label
-    ok a dragged button moves among the shown ones, hidden ones keep their place
