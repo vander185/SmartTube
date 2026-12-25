@@ -1,0 +1,36 @@
+02:57:19 avant : ['versionCode=101708561', 'minSdk=23', 'targetSdk=35', 'versionName=0.29.3-ms8561'] <string name="minimize_on_exit_key">minimize_on_exit_background_key</string>
+02:57:20 Performing Streamed Install
+Success
+02:57:20   OK  installée par-dessus la version précédente
+02:57:20 après : ['versionCode=101708594', 'minSdk=23', 'targetSdk=35', 'versionName=0.29.3-ms8594']
+02:57:20   OK  c’est bien la version publiée
+02:58:31 question fermée
+02:58:34 question fermée
+02:58:38 question fermée
+02:58:49 touche Afficher les infos
+02:58:59 touche TOUJOURS
+02:59:06 touche S'abonner
+02:59:14 absent : Afficher les infos
+02:59:21 touche S'abonner
+02:59:29 absent : Afficher les infos
+02:59:36 touche S'abonner
+03:00:31 photo 1 accueil
+03:00:32 <boolean name="enable_playback_resume" value="false" />
+03:00:49   OK  en quittant l’appli : <string name="minimize_on_exit_key">minimize_on_exit_popup_key</string>
+03:01:03 absent : Afficher les infos
+03:01:15 photo 2 vraie_video
+03:01:17 ['Lecture vidéo, durée :', 'Lire', '03:33', 'Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)', "Miniature de l'avatar de la chaine", 'Rick Astley', '4,6\xa0M abonnés', '1\u202f849\u202f581\u202f611 vues', 'J’aime', '20\xa0M', 'Ajouter à', 'Arrière-plan', 'Flottant', 'Télécharger', 'Suivant', 'Ajout auto. à la file', '05:40', 'B', 'The Entire Bee Movie but every time it says bee it speeds up by 15%', 'butterbox', '  •  ', '10\xa0M vues • il y a 9 ans', 'Flux associés', 'Commentaires', 'Description']
+03:01:17 ('PLAYING', 22.3)
+03:01:21 photo 3 vraie_reduite
+03:01:24   OK  petite fenêtre
+03:01:30 photo 4 vraie_dehors
+03:01:30   OK  fenêtre d’Android
+03:01:45 photo 5 accueil_apres
+03:01:49 touche Ouvrir le menu
+03:01:54 touche Paramètres
+03:01:59 touche Personnaliser
+03:01:59 photo 6 personnaliser_publiee
+03:02:01   OK  le réglage « Petite vidéo flottante » est là
+03:02:01   OK  l'appli n'a pas planté
+
+7 contrôles, 0 à revoir
