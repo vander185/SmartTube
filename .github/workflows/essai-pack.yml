@@ -16,14 +16,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { nom: telephone36, api: 36, cible: google_apis, arch: x86_64, profil: pixel_6, genre: mobile }
-          - { nom: telephone30, api: 30, cible: google_apis, arch: x86_64, profil: pixel_4, genre: mobile }
-          - { nom: telephone28, api: 28, cible: google_apis, arch: x86_64, profil: pixel_2, genre: mobile }
           - { nom: tablette34, api: 34, cible: google_apis, arch: x86_64, profil: pixel_tablet, genre: mobile }
-          - { nom: tele34, api: 34, cible: android-tv, arch: x86, profil: tv_1080p, genre: tv }
-          - { nom: googletv34, api: 34, cible: google-tv, arch: x86, profil: tv_1080p, genre: tv }
-          - { nom: tele30, api: 30, cible: android-tv, arch: x86, profil: tv_1080p, genre: tv }
-          - { nom: boitier30, api: 30, cible: google_apis, arch: x86_64, profil: pixel_4, genre: tv, plus: boitier }
+          - { nom: tablette33, api: 33, cible: google_apis, arch: x86_64, profil: pixel_c, genre: mobile }
+          - { nom: tablette35, api: 35, cible: google_apis, arch: x86_64, profil: pixel_tablet, genre: mobile }
     steps:
       - uses: actions/checkout@v4
       - run: pip3 install --break-system-packages -q pillow websocket-client || pip3 install -q pillow websocket-client

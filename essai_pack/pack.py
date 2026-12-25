@@ -155,6 +155,8 @@ def parcours():
     time.sleep(3); e = json.loads(p.etat()); dire(e['etats'], e['tout']); photo('tout_installe'); ok(e['tout'] == 'Tout mettre à jour' and all('Installée' in x for x in e['etats']), 'les trois applis sont affichées comme installées')
     dire('fichiers téléchargés :', sh(f'ls -la /data/data/{P}/cache/apk').split('\n'))
 try: parcours()
-except Exception: traceback.print_exc(file=sys.stdout); ok(False, 'essai interrompu'); photo('interrompu')
+except Exception:
+    traceback.print_exc(file=sys.stdout); ok(False, 'essai interrompu'); photo('interrompu')
+    dire('devant :', devant(), '| processus :', sh(f'pidof {P}')); print(sh('logcat -d -b events | grep -E "am_kill|am_proc_died|am_proc_start|wm_finish|wm_destroy|am_crash|am_low|wm_restart|wm_on_" | tail -60')[-7000:]); print(sh('logcat -d | grep -iE "killing|kmsdigitals|has died|lowmemorykiller|sandboxed|WebViewUpdate" | tail -60')[-7000:])
 c = sh('logcat -d -b crash'); open(O + 'plantages.txt', 'w').write(c[-6000:]); ok(P not in c, "KMS Pack n'a pas planté")
 print(f'\n{len(bilan)} contrôles, {len([1 for c, m in bilan if not c])} à revoir'); [print(' ✗', m) for c, m in bilan if not c]
