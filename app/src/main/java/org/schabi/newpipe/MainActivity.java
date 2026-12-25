@@ -143,6 +143,8 @@ public class MainActivity extends AppCompatActivity {
     // KMS : taille d'écran pour laquelle l'écran a été construit
     private static final long KMS_PIP_SETTLE_MS = 700;
     private final Handler kmsHandler = new Handler(Looper.getMainLooper());
+    private final Runnable kmsNewScreen = this::kmsRecreateIfNewScreen;
+    private final Runnable kmsBackFromPip = this::kmsCheckBackFromPip;
     private Configuration kmsScreen;
     private boolean kmsInPip = false;
     private long kmsPipChangedAt = -KMS_PIP_SETTLE_MS;
@@ -311,11 +313,43 @@ public class MainActivity extends AppCompatActivity {
         kmsInPip = inPip;
         kmsPipChangedAt = SystemClock.uptimeMillis();
         kmsCheckScreenLater();
+        kmsCheckBackFromPipLater();
+    }
+
+    @Override
+    public void onWindowFocusChanged(final boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            kmsCheckBackFromPipLater();
+        }
+    }
+
+    private void kmsCheckBackFromPipLater() {
+        kmsHandler.removeCallbacks(kmsBackFromPip);
+        kmsHandler.postDelayed(kmsBackFromPip, 2 * KMS_PIP_SETTLE_MS);
+    }
+
+    /**
+     * Quand on revient dans l'appli à peine sorti, il arrive qu'Android oublie de dire que la petite
+     * fenêtre est finie : la vidéo resterait agrandie sur tout l'écran. Seule une appli en grand peut
+     * être « devant » (avoir le focus), jamais la petite fenêtre.
+     */
+    private void kmsCheckBackFromPip() {
+        if (!getWindow().getDecorView().hasWindowFocus()) {
+            return;
+        }
+        final VideoDetailFragment page = kmsVideoPage();
+        if ((page != null && page.kmsBackFromPip()) || kmsInPip) {
+            Log.i(TAG, "KMS : revenu de la petite fenêtre sans avoir été prévenu");
+            kmsInPip = false;
+            kmsPipChangedAt = SystemClock.uptimeMillis();
+            kmsCheckScreenLater();
+        }
     }
 
     private void kmsCheckScreenLater() {
-        kmsHandler.removeCallbacksAndMessages(null);
-        kmsHandler.postDelayed(this::kmsRecreateIfNewScreen, KMS_PIP_SETTLE_MS);
+        kmsHandler.removeCallbacks(kmsNewScreen);
+        kmsHandler.postDelayed(kmsNewScreen, KMS_PIP_SETTLE_MS);
     }
 
     private void kmsRecreateIfNewScreen() {
@@ -364,6 +398,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onStart() {
         super.onStart();
         kmsInPip = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && isInPictureInPictureMode();
+        kmsCheckBackFromPipLater();
         sharedPrefEditor.putBoolean(KEY_IS_IN_BACKGROUND, false).apply();
         Log.d(TAG, "App moved to foreground");
     }
