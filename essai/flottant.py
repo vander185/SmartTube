@@ -341,6 +341,14 @@ def lien():
         accueil(5); b = epingle(); i = photo(f'lien_quitte_{k}'); ok(b, f'de nouveau dans la petite fenêtre : {b}')
         if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}')
 
+def enquete():
+    """ce que fait Android quand un lien est touché pendant la petite fenêtre"""
+    for k, v in enumerate((2, 0)):
+        propre(); ouvre(0, 11); accueil(5); ok(epingle(), 'fenêtre d’Android ouverte'); sh('logcat -c -b all')
+        ouvre(v, 4); photo(f'enquete_{k}')
+        open(f'{O}enquete_{k}_evenements.txt', 'w').write(sh("logcat -d -b events | grep -E ' (wm|am|input|ssm|sysui)_' | grep -vE 'am_pss|am_mem|low_memory'")[-60000:])
+        open(f'{O}enquete_{k}_journal.txt', 'w').write(sh("logcat -d -b main -b system -b crash | grep -iE 'ActivityTaskManager|ActivityManager|Pip|mediashield|newpipe|MainActivity|Router|AndroidRuntime|WindowManagerShell|Transition'")[-90000:])
+
 def ancienne_barre():
     """option coupée : l'ancienne barre du bas"""
     propre(); ouvre(0, 11)
@@ -379,7 +387,7 @@ def croix():
     if b: tape(b, 3)
     photo('croix'); ok(not carte(), 'la petite fenêtre a disparu'); e = lecteur(); ok(e[0] != 'PLAYING', f'la vidéo est arrêtée : {e}')
 
-SUITE = [preparer, page, reduite, liste, deplacer, lancer, boutons, recherche, autre_video, page_defilee, quitter, ecran_eteint, fermer, plein_ecran, reel, verticale, tourner, tourner_page, quitter_retour, croix, jeter, demonstration, course, lien, file_attente, reglages, ancienne_barre, pincer]
+SUITE = [preparer, page, reduite, liste, deplacer, lancer, boutons, recherche, autre_video, page_defilee, quitter, ecran_eteint, fermer, plein_ecran, reel, verticale, tourner, tourner_page, quitter_retour, croix, jeter, demonstration, enquete, course, lien, file_attente, reglages, ancienne_barre, pincer]
 if len(sys.argv) > 2: SUITE = [f for f in SUITE if f.__name__ in sys.argv[2].split(',')]
 for f in SUITE: etape(f)
 open(O + 'crash.txt', 'w').write(sh('logcat -d -b crash')[-9000:])
