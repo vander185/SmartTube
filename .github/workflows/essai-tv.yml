@@ -11,8 +11,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: pip3 install --break-system-packages -q playwright && python3 -m playwright install --with-deps chromium > /dev/null 2>&1; echo pret
-      - run: mkdir -p essai/out/tv && (python3 essai/tv/vrai_youtube.py > essai/out/tv/journal.txt 2>&1 || true); cp essai/tv/accueil.png essai/out/tv/ || true; tail -5 essai/out/tv/journal.txt
+      - run: mkdir -p essai/out/tv && (python3 essai/tv/clients.py > essai/out/tv/clients.txt 2>&1 || true); tail -5 essai/out/tv/clients.txt
       - run: |
           git config user.name kms-build; git config user.email kms-build@users.noreply.github.com
           git add -f essai/out/tv; git commit -qm "KMS TV Samsung : résultats" || exit 0
