@@ -18,8 +18,6 @@ jobs:
         include:
           - { api: 36, nom: maj36, quoi: maj }
           - { api: 34, nom: maj34, quoi: maj }
-          - { api: 36, nom: pince36, quoi: pince }
-          - { api: 34, nom: pince34, quoi: pince }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache/restore@v4

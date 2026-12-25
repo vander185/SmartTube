@@ -63,10 +63,17 @@ appli(16); dialogues(); nouveautes_onglet(); photo('accueil_ancienne'); L1 = puc
 x = verifier('ancienne'); ok('KMS.apk' in x, 'ancienne version : le bouton trouve la nouvelle et ouvre son téléchargement')
 sh('cmd statusbar expand-notifications'); time.sleep(2); photo('notifications'); dire([t for t in txt() if t][:30]); sh('cmd statusbar collapse'); accueil(2)
 # 2. la mise à jour, avec l'appli ouverte comme chez lui
-appli(5); r = run('adb', 'install', '-r', 'nouvelle.apk', t=300).decode(); dire(r.strip()); ok('Success' in r, 'installée par-dessus la version précédente'); v = installee(); dire('après :', v); ok('0.29.3-ms8601' in v, 'c’est bien la version publiée')
+appli(5); r = run('adb', 'install', '-r', 'nouvelle.apk', t=300).decode(); dire(r.strip()); ok('Success' in r, 'installée par-dessus la version précédente'); v = installee(); dire('après :', v); ok('0.29.3-ms8604' in v, 'c’est bien la version publiée')
 # 3. tout est resté
 apres = compte(); dire('nouvelle version :', apres); ok(apres == avant, f'abonnements et historique gardés : {avant} puis {apres}')
-sh('logcat -c -b all'); appli(18); dialogues(); nouveautes_onglet(); photo('accueil_nouvelle'); L2 = puces(); dire(L2); ok(L1 == L2, 'le menu est resté dans le même ordre'); telechargees('nouvelle')
+sh('logcat -c -b all')
+def vues(): return re.findall(r'\{\w+ (\S+) \S+ (-?\d+),(-?\d+)-(-?\d+),(-?\d+) #\w+ app:id/(\w+)', sh(f'dumpsys activity {P}/org.schabi.newpipe.MainActivity'))
+def rond():
+    v = vues(); f = lambda i: any(x[5] == i and x[0][0] == 'V' for x in v); return dict(liste=f('items_list'), ligne=f('loading_progress_bar'), compteur=any(x[5] == 'loading_progress_text' for x in v), titres=sum(x[5] == 'itemVideoTitleView' and x[0][0] == 'V' for x in v))
+sh(f'am force-stop {P}'); t0 = time.time(); sh(f'am start -n {P}/org.schabi.newpipe.MainActivity'); E = []
+while time.time() - t0 < 16: e = rond(); e['t'] = round(time.time() - t0, 1); E.append(e); dire('    ', e); len(E) in (3, 6, 10) and photo(f'ouverture_{e["t"]}'); time.sleep(.5)
+ok(E and not any(e['compteur'] for e in E), 'nouvelle version : plus de compteur « 23/27 »'); ok(any(e['liste'] and e['titres'] for e in E), 'nouvelle version : les vidéos sont là dès l’ouverture')
+appli(12); dialogues(); nouveautes_onglet(); photo('accueil_nouvelle'); L2 = puces(); dire(L2); ok(L1 == L2, 'le menu est resté dans le même ordre'); telechargees('nouvelle')
 sh(f'am force-stop {P}'); appli(45); dialogues(); photo('suggestions_0')
 for k in range(1, 5): sh(f'input swipe {W//2} {round(H*.75)} {W//2} {round(H*.3)} 500'); time.sleep(1.5); photo(f'suggestions_{k}')
 T = ' '.join(txt()); dire(T[:900])
