@@ -319,6 +319,20 @@ def file_attente():
     if b: ok(bords(i, b) == 'GHDB', f'image entière : {bords(i, b)}'); m = bouge(b); ok(m > 1.5, f"l'image bouge : {m}")
     appli(5); photo('file_revenue')
 
+def laquelle(i):
+    """quelle vidéo d'essai est affichée dans la page : 0 (fond bleu) ou 2 (fond vert)"""
+    z = zone(); p = i.getpixel((round(W * .12), (z[1] + z[3]) // 2 + 60)); return 0 if p[2] > p[1] + 20 else 2 if p[1] > p[2] + 20 else p
+
+def course():
+    """beaucoup d'ouvertures à la suite, et des sorties suivies d'un retour immédiat"""
+    propre(); ouvre(0, 11); reduire(); time.sleep(3)
+    for k in range(8):
+        v = 0 if k % 2 else 2; ouvre(v, 10); e = lecteur(); i = photo(f'course_{k}'); q = laquelle(i); ok(e[0] == 'PLAYING' and q == v, f'ouverture {k} : vidéo {q} (attendue {v}), {e}'); retour(3.5); ok(carte(), 'réduite')
+    for k in range(6):
+        if carte(): tape(carte(), 3)
+        sh(f"input keyevent 3; sleep {.2 + .25 * k}; am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {P}/org.schabi.newpipe.MainActivity"); time.sleep(5)
+        e = lecteur(); i = photo(f'aller_retour_{k}'); ok(e[0] == 'PLAYING' and not epingle(), f'aller-retour {k} : {e}'); m = bouge(zone()); ok(m > 1.5, f"l'image bouge : {m}")
+
 def ancienne_barre():
     """option coupée : l'ancienne barre du bas"""
     propre(); ouvre(0, 11)
@@ -357,7 +371,7 @@ def croix():
     if b: tape(b, 3)
     photo('croix'); ok(not carte(), 'la petite fenêtre a disparu'); e = lecteur(); ok(e[0] != 'PLAYING', f'la vidéo est arrêtée : {e}')
 
-SUITE = [preparer, page, reduite, liste, deplacer, lancer, boutons, recherche, autre_video, page_defilee, quitter, ecran_eteint, fermer, plein_ecran, reel, verticale, tourner, tourner_page, quitter_retour, croix, jeter, demonstration, file_attente, reglages, ancienne_barre, pincer]
+SUITE = [preparer, page, reduite, liste, deplacer, lancer, boutons, recherche, autre_video, page_defilee, quitter, ecran_eteint, fermer, plein_ecran, reel, verticale, tourner, tourner_page, quitter_retour, croix, jeter, demonstration, course, file_attente, reglages, ancienne_barre, pincer]
 if len(sys.argv) > 2: SUITE = [f for f in SUITE if f.__name__ in sys.argv[2].split(',')]
 for f in SUITE: etape(f)
 open(O + 'crash.txt', 'w').write(sh('logcat -d -b crash')[-9000:])
