@@ -1,0 +1,28 @@
+12:33:13 14 mode Night mode: no
+12:34:25 question fermée
+12:34:37 touche Afficher les infos
+12:34:47 touche TOUJOURS
+12:34:54 touche S'abonner
+12:35:03 absent : Afficher les infos
+12:35:10 touche S'abonner
+12:35:18 absent : Afficher les infos
+12:35:25 touche S'abonner
+12:35:44 question fermée
+12:35:48 question fermée
+12:36:28 photo 1 accueil
+12:36:29 <boolean name="enable_playback_resume" value="false" />
+12:36:47   OK  en quittant l’appli : <string name="minimize_on_exit_key">minimize_on_exit_popup_key</string>
+12:37:27 photo 2 prete
+12:37:31 mode Night mode: no
+12:37:39 no 0 LaunchState: COLD Activity: com.mediashield.tube/org.schabi.newpipe.MainActivity TotalTime: 2850 WaitTime: 2854 Complete
+12:37:46 photo 3 apres_no_0
+12:37:53 no 1 LaunchState: COLD Activity: com.mediashield.tube/org.schabi.newpipe.MainActivity TotalTime: 2279 WaitTime: 2282 Complete
+12:38:00 photo 4 apres_no_1
+12:38:04 mode Night mode: yes
+12:38:12 yes 0 LaunchState: COLD Activity: com.mediashield.tube/org.schabi.newpipe.MainActivity TotalTime: 2494 WaitTime: 2569 Complete
+12:38:18 photo 5 apres_yes_0
+12:38:26 yes 1 LaunchState: COLD Activity: com.mediashield.tube/org.schabi.newpipe.MainActivity TotalTime: 2447 WaitTime: 2451 Complete
+12:38:33 photo 6 apres_yes_1
+12:38:33   OK  l'appli n'a pas planté
+
+2 contrôles, 0 à revoir
