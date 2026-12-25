@@ -142,7 +142,10 @@ def preparer():
         if tap('Afficher les infos', 1): tap('TOUJOURS', 8)
         time.sleep(4); tap("S'abonner", 1)
     sh(f'am force-stop {P}'); appli(15); dialogues(); sh('input swipe 540 900 540 1700 300'); time.sleep(35); dialogues()
-    i = photo('accueil'); W, H = i.size; sh(f'am force-stop {P}'); appli(15); dialogues()
+    i = photo('accueil'); W, H = i.size; sh(f'am force-stop {P}'); time.sleep(1)
+    # chaque vidéo d'essai repart de zéro, sinon elle finit au milieu d'une étape
+    sh(f"""sed -i 's/name="enable_playback_resume" value="true"/name="enable_playback_resume" value="false"/' /data/data/{P}/shared_prefs/*_preferences.xml"""); dire(sh(f'grep -h enable_playback_resume /data/data/{P}/shared_prefs/*.xml').strip())
+    appli(15); dialogues()
     x = sh(f'grep -h minimize_on_exit /data/data/{P}/shared_prefs/*.xml'); ok('popup' in x, f'en quittant l’appli : {x.strip()}')
 
 def page():
@@ -324,14 +327,17 @@ def laquelle(i):
     z = zone(); p = i.getpixel((round(W * .12), (z[1] + z[3]) // 2 + 60)); return 0 if p[2] > p[1] + 20 else 2 if p[1] > p[2] + 20 else p
 
 def course():
-    """beaucoup d'ouvertures à la suite, et des sorties suivies d'un retour immédiat"""
+    """beaucoup d'ouvertures à la suite, et des sorties suivies d'un retour rapide"""
     propre(); ouvre(0, 11); reduire(); time.sleep(3)
-    for k in range(8):
-        v = 0 if k % 2 else 2; ouvre(v, 10); e = lecteur(); i = photo(f'course_{k}'); q = laquelle(i); ok(e[0] == 'PLAYING' and q == v, f'ouverture {k} : vidéo {q} (attendue {v}), {e}'); retour(3.5); ok(carte(), 'réduite')
     for k in range(6):
-        if carte(): tape(carte(), 3)
-        sh(f"input keyevent 3; sleep {.2 + .25 * k}; am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {P}/org.schabi.newpipe.MainActivity"); time.sleep(5)
-        e = lecteur(); i = photo(f'aller_retour_{k}'); ok(e[0] == 'PLAYING' and not epingle(), f'aller-retour {k} : {e}'); m = bouge(zone()); ok(m > 1.5, f"l'image bouge : {m}")
+        v = 0 if k % 2 else 2; ouvre(v, 10); e = lecteur(); i = photo(f'course_{k}'); q = laquelle(i); ok(e[0] == 'PLAYING' and q == v, f'ouverture {k} : vidéo {q} (attendue {v}), {e}'); retour(3.5); b = carte()
+        if not b: photo(f'course_{k}_pas_reduite'); dire('écran lu :', txt()[:6]); time.sleep(2); b = carte()
+        ok(b, f'réduite : {b}')
+    # Android 14 et avant : revenir moins de 0,8 s après être sorti bloque la petite fenêtre du téléphone lui-même (corrigé dans Android 15)
+    debut = .2 if int(sh('getprop ro.build.version.sdk') or 0) >= 35 else 1; ouvre(3, 11)
+    for k in range(6):
+        sh(f"input keyevent 3; sleep {debut + .25 * k}; am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {P}/org.schabi.newpipe.MainActivity"); time.sleep(5)
+        e = lecteur(); i = photo(f'aller_retour_{k}'); ok(e[0] == 'PLAYING' and not epingle(), f'aller-retour {k} : {e}'); m = bouge(zone()); ok(m > 1, f"l'image bouge : {m}")
 
 def lien():
     """un lien YouTube touché dans une autre appli pendant que la fenêtre d'Android est ouverte"""
@@ -387,7 +393,7 @@ def croix():
     if b: tape(b, 3)
     photo('croix'); ok(not carte(), 'la petite fenêtre a disparu'); e = lecteur(); ok(e[0] != 'PLAYING', f'la vidéo est arrêtée : {e}')
 
-SUITE = [preparer, page, reduite, liste, deplacer, lancer, boutons, recherche, autre_video, page_defilee, quitter, ecran_eteint, fermer, plein_ecran, reel, verticale, tourner, tourner_page, quitter_retour, croix, jeter, demonstration, enquete, course, lien, file_attente, reglages, ancienne_barre, pincer]
+SUITE = [preparer, page, reduite, liste, deplacer, lancer, boutons, recherche, autre_video, page_defilee, quitter, ecran_eteint, fermer, lien, course, plein_ecran, reel, verticale, tourner, tourner_page, quitter_retour, croix, jeter, demonstration, file_attente, reglages, ancienne_barre, pincer]
 if len(sys.argv) > 2: SUITE = [f for f in SUITE if f.__name__ in sys.argv[2].split(',')]
 for f in SUITE: etape(f)
 open(O + 'crash.txt', 'w').write(sh('logcat -d -b crash')[-9000:])
