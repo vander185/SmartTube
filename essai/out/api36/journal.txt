@@ -1,0 +1,130 @@
+07:30:44 question fermée
+07:30:56 touche Afficher les infos
+07:31:06 touche TOUJOURS
+07:31:13 touche S'abonner
+07:31:21 absent : Afficher les infos
+07:31:28 touche S'abonner
+07:31:36 absent : Afficher les infos
+07:31:43 touche S'abonner
+07:32:02 question fermée
+07:32:06 question fermée
+07:32:46 photo 1 accueil
+07:32:47 <boolean name="enable_playback_resume" value="false" />
+07:33:04   OK  en quittant l’appli : <string name="minimize_on_exit_key">minimize_on_exit_popup_key</string>
+07:33:04 ===== rien_avant
+07:33:22 page vidéo : fermée
+07:33:28 photo 2 barre_rien_avant
+07:33:28 barre d’état jusqu’à 128 | barre du haut [0, 128, 1080, 275] | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+07:33:28   OK  rien_avant : la barre de recherche est sous l’heure, pas dessous (haut = 128, barre d’état = 128)
+07:33:39 photo 3 coller_rien_avant
+07:33:41 après un appui long : ['07:33', 'notification système android\xa0:', 'signal wi-fi excellent', 't-mobile, bon.', 'batterie en charge\xa0: 100\xa0%.', 'coller', 'coller', "plus d'options", 'ouvrir le menu des fonctionnalités', "coller l'élément", 'https://youtu.be/lqfpu9l3ge8', 'utiliser la saisie vocale', 'a', '1', 'z', '2']
+07:33:41   OK  rien_avant : « Coller » apparaît dans le champ vide
+07:33:45   OK  rien_avant : le lien est collé (https://youtu.be/LQFPu9L3Ge8)
+07:33:45 photo 4 colle_rien_avant
+07:33:46 ===== reel_retour
+07:34:02 ouvre la vidéo 1
+07:34:08 absent : Afficher les infos
+07:34:18 lecteur ('PLAYING', 10.6) | page [0, 0, 1080, 2400]
+07:34:18 photo 5 reel
+07:34:24 page vidéo : fermée
+07:34:30 photo 6 barre_reel_retour
+07:34:30 barre d’état jusqu’à 128 | barre du haut [0, 128, 1080, 275] | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+07:34:30   OK  reel_retour : la barre de recherche est sous l’heure, pas dessous (haut = 128, barre d’état = 128)
+07:34:30 ===== reel_titre_glisse
+07:34:46 ouvre la vidéo 1
+07:34:52 absent : Afficher les infos
+07:35:01 lecteur ('PLAYING', 10.4) | page [0, 0, 1080, 2400]
+07:35:02 photo 7 reel
+07:35:04 photo 8 commandes
+07:35:08 photo 9 titre_glisse
+07:35:11 page [714, 1441, 1054, 2137] | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+07:35:13 page vidéo : [714, 1441, 1054, 2137]
+07:35:19 photo 10 barre_reel_titre_glisse
+07:35:19 barre d’état jusqu’à 128 | barre du haut [0, 128, 1080, 275] | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+07:35:19   OK  reel_titre_glisse : la barre de recherche est sous l’heure, pas dessous (haut = 128, barre d’état = 128)
+07:35:19 ===== reel_titre_glisse_ferme
+07:35:35 ouvre la vidéo 1
+07:35:41 absent : Afficher les infos
+07:35:51 lecteur ('PLAYING', 10.1) | page [0, 0, 1080, 2400]
+07:35:51 photo 11 reel
+07:35:53 photo 12 commandes
+07:35:58 photo 13 titre_glisse
+07:36:00 page [714, 1441, 1054, 2137] | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+07:36:02 petite fenêtre [714, 1517, 1054, 2122]
+07:36:07 touche Fermer
+07:36:08 photo 14 fermee
+07:36:10 page fermée | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+07:36:12 page vidéo : fermée
+07:36:18 photo 15 barre_reel_titre_glisse_ferme
+07:36:18 barre d’état jusqu’à 128 | barre du haut None | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+07:36:18   ✗✗  reel_titre_glisse_ferme : la barre de recherche est sous l’heure, pas dessous (haut = None, barre d’état = 128)
+07:36:20   ✗✗  reel_titre_glisse_ferme : champ de recherche absent
+07:36:20 ===== lien_dans_recherche
+07:36:38 page vidéo : fermée
+07:36:43 [0, 128, 1080, 275]
+07:36:47 photo 16 lien_tape
+07:37:02 lecteur ('PLAYING', 9.6) | page [0, 0, 1080, 2400]
+07:37:02 photo 17 lien_ouvert
+07:37:07 photo 18 lien_retour
+07:37:09 page vidéo : fermée
+07:37:14 photo 19 barre_lien_dans_recherche
+07:37:14 barre d’état jusqu’à 128 | barre du haut [0, 128, 1080, 275] | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+07:37:14   OK  lien_dans_recherche : la barre de recherche est sous l’heure, pas dessous (haut = 128, barre d’état = 128)
+07:37:25 photo 20 coller_lien_dans_recherche
+07:37:28 après un appui long : ['07:37', 'notification système android\xa0:', 'signal wi-fi excellent', 't-mobile, excellent signal.', 'batterie en charge\xa0: 100\xa0%.', 'coller', 'coller', "plus d'options", 'ouvrir le menu des fonctionnalités', "coller l'élément", 'https://youtu.be/lqfpu9l3ge8', 'utiliser la saisie vocale', 'a', '1', 'z', '2']
+07:37:28   OK  lien_dans_recherche : « Coller » apparaît dans le champ vide
+07:37:32   OK  lien_dans_recherche : le lien est collé (https://youtu.be/LQFPu9L3Ge8)
+07:37:32 photo 21 colle_lien_dans_recherche
+07:37:33 ===== reel_fenetre_android_fermee
+07:37:49 ouvre la vidéo 1
+07:37:55 absent : Afficher les infos
+07:38:05 lecteur ('PLAYING', 10.3) | page [0, 0, 1080, 2400]
+07:38:05 photo 22 reel
+07:38:10 fenêtre d’Android [701, 1232, 1038, 1831]
+07:38:16 après fermeture None
+07:38:22 photo 23 revenu_apres_croix
+07:38:24 page [0, 0, 1080, 2400]
+07:38:31 page vidéo : fermée
+07:38:36 photo 24 barre_reel_fenetre_android_fermee
+07:38:36 barre d’état jusqu’à 128 | barre du haut [0, 128, 1080, 275] | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+07:38:36   OK  reel_fenetre_android_fermee : la barre de recherche est sous l’heure, pas dessous (haut = 128, barre d’état = 128)
+07:38:36 ===== reel_page_reduite_fermee
+07:38:52 ouvre la vidéo 1
+07:38:59 absent : Afficher les infos
+07:39:08 lecteur ('PLAYING', 10.3) | page [0, 0, 1080, 2400]
+07:39:08 photo 25 reel
+07:39:10 photo 26 commandes
+07:39:14 bouton False
+07:39:14 photo 27 page_reel
+07:39:18 photo 28 page_reduite
+07:39:20 page [0, 0, 1080, 2400] vsysui=HIDE_NAVIGATION FULLSCREEN LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN IMMERSIVE_STICKY
+07:39:22 petite fenêtre None
+07:39:24 absent : Fermer
+07:39:26 absent : Fermer la vidéo
+07:39:27 photo 29 fermee
+07:39:29 page [0, 0, 1080, 2400] | vsysui=HIDE_NAVIGATION FULLSCREEN LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN IMMERSIVE_STICKY
+07:39:31 page vidéo : [0, 0, 1080, 2400]
+07:39:37 photo 30 barre_reel_page_reduite_fermee
+07:39:37 barre d’état jusqu’à 128 | barre du haut None | vsysui=HIDE_NAVIGATION FULLSCREEN LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN IMMERSIVE_STICKY
+07:39:37   ✗✗  reel_page_reduite_fermee : la barre de recherche est sous l’heure, pas dessous (haut = None, barre d’état = 128)
+07:39:37 ===== reel_tourne
+07:39:53 ouvre la vidéo 1
+07:40:00 absent : Afficher les infos
+07:40:09 lecteur ('PLAYING', 10.3) | page [0, 0, 1080, 2400]
+07:40:09 photo 31 reel
+07:40:09 rotation OK
+07:40:17 photo 32 tourne
+07:40:17 rotation OK
+07:40:19 rotation OK
+07:40:20 rotation OK
+07:40:28 photo 33 redresse
+07:40:34 page vidéo : fermée
+07:40:40 photo 34 barre_reel_tourne
+07:40:40 barre d’état jusqu’à 128 | barre du haut [0, 128, 1080, 275] | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+07:40:40   OK  reel_tourne : la barre de recherche est sous l’heure, pas dessous (haut = 128, barre d’état = 128)
+07:40:40   OK  l'appli n'a pas planté
+
+15 contrôles, 3 à revoir
+ ✗ reel_titre_glisse_ferme : la barre de recherche est sous l’heure, pas dessous (haut = None, barre d’état = 128)
+ ✗ reel_titre_glisse_ferme : champ de recherche absent
+ ✗ reel_page_reduite_fermee : la barre de recherche est sous l’heure, pas dessous (haut = None, barre d’état = 128)
