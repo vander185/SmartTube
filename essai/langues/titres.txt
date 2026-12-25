@@ -1,0 +1,328 @@
+
+################ recette Shorts
+{'fr BE': 35, 'fr FR': 38, 'fr-FR FR': 39, 'fr BE + Accept-Language fr': 30, 'en US': 37, 'ar MA': 32, 'fr MA': 34, 'MWEB fr BE': 33, 'ANDROID fr BE': 0}
+
+o6muwQTMGxY | ORIGINAL : Ma recette de dinde aux marrons — Laurent Mariotte
+     fr BE                        ('Ma recette de dinde aux marrons', '', '', '', 'short')
+     fr FR                        ('Ma recette de dinde aux marrons', '', '', '', 'short')
+     fr-FR FR                     ('Ma recette de dinde aux marrons', '', '', '', 'short')
+     fr BE + Accept-Language fr   ('Ma recette de dinde aux marrons', '', '', '', 'short')
+     en US                        ('My Chestnut Turkey Recipe', '', '', '', 'short')
+     ar MA                        ('Ma recette de dinde aux marrons', '', '', '', 'short')
+     fr MA                        ('Ma recette de dinde aux marrons', '', '', '', 'short')
+     MWEB fr BE                   ('Ma recette de dinde aux marrons', '', '', '', 'short')
+
+DcBXf8vPojc | ORIGINAL : Astuce, fête de Noël #food #artculinaire #recette #bonnecuisine #cuisine #recettefacile — Magickitchen
+     fr BE                        ('Astuce, fête de Noël #food #artculinaire #recette #bonnecuisine #cuisine #recettefacile', '', '', '', 'short')
+     fr FR                        ('Astuce, fête de Noël #food #artculinaire #recette #bonnecuisine #cuisine #recettefacile', '', '', '', 'short')
+     fr-FR FR                     ('Astuce, fête de Noël #food #artculinaire #recette #bonnecuisine #cuisine #recettefacile', '', '', '', 'short')
+     fr BE + Accept-Language fr   ('Astuce, fête de Noël #food #artculinaire #recette #bonnecuisine #cuisine #recettefacile', '', '', '', 'short')
+     en US                        ('Christmas party hack #food #culinaryarts #recipe #goodcooking #cooking #easyrecipe', '', '', '', 'short')
+     ar MA                        ('Astuce, fête de Noël #food #artculinaire #recette #bonnecuisine #cuisine #recettefacile', '', '', '', 'short')
+     fr MA                        ('Astuce, fête de Noël #food #artculinaire #recette #bonnecuisine #cuisine #recettefacile', '', '', '', 'short')
+     MWEB fr BE                   ('Astuce, fête de Noël #food #artculinaire #recette #bonnecuisine #cuisine #recettefacile', '', '', '', 'short')
+
+5gyp1NO-08E | ORIGINAL : BÛCHE APÉRITIVE ✨ La préférée de mon papa ♥️ la recette complète dans le 1er commentaire 😘 — Lou fait des vidéos 
+     fr BE                        ('BÛCHE APÉRITIVE ✨ La préférée de mon papa ♥️ la recette complète dans le 1er commentaire 😘', '', '', '', 'short')
+     fr FR                        ('BÛCHE APÉRITIVE ✨ La préférée de mon papa ♥️ la recette complète dans le 1er commentaire 😘', '', '', '', 'short')
+     fr-FR FR                     ('BÛCHE APÉRITIVE ✨ La préférée de mon papa ♥️ la recette complète dans le 1er commentaire 😘', '', '', '', 'short')
+     fr BE + Accept-Language fr   ('BÛCHE APÉRITIVE ✨ La préférée de mon papa ♥️ la recette complète dans le 1er commentaire 😘', '', '', '', 'short')
+     en US                        ("Appetizer Yule Log ✨ My dad's favorite ♥️ Full recipe in the first comment 😘", '', '', '', 'short')
+     ar MA                        ('BÛCHE APÉRITIVE ✨ La préférée de mon papa ♥️ la recette complète dans le 1er commentaire 😘', '', '', '', 'short')
+     fr MA                        ('BÛCHE APÉRITIVE ✨ La préférée de mon papa ♥️ la recette complète dans le 1er commentaire 😘', '', '', '', 'short')
+     MWEB fr BE                   ('BÛCHE APÉRITIVE ✨ La préférée de mon papa ♥️ la recette complète dans le 1er commentaire 😘', '', '', '', 'short')
+
+T7PjGMD1w24 | ORIGINAL : PETITS-DÉJ À CONGELER 🎄 — Zoe Boury
+     fr BE                        ('PETITS-DÉJ À CONGELER 🎄', '', '', '', 'short')
+     fr FR                        ('PETITS-DÉJ À CONGELER 🎄', '', '', '', 'short')
+     fr-FR FR                     ('PETITS-DÉJ À CONGELER 🎄', '', '', '', 'short')
+     fr BE + Accept-Language fr   ('PETITS-DÉJ À CONGELER 🎄', '', '', '', 'short')
+     en US                        ('BREAKFASTS TO FREEZE 🎄', '', '', '', 'short')
+     ar MA                        ('PETITS-DÉJ À CONGELER 🎄', '', '', '', 'short')
+     fr MA                        ('PETITS-DÉJ À CONGELER 🎄', '', '', '', 'short')
+     MWEB fr BE                   ('PETITS-DÉJ À CONGELER 🎄', '', '', '', 'short')
+
+w7_L6NJUHo8 | ORIGINAL : Recette de Gnocchi étudiante ! 🤤 — SEIZEMAY
+     fr BE                        ('Recette de Gnocchi étudiante ! 🤤', '', '', '', 'short')
+     fr-FR FR                     ('Recette de Gnocchi étudiante ! 🤤', '', '', '', 'short')
+     fr BE + Accept-Language fr   ('Recette de Gnocchi étudiante ! 🤤', '', '', '', 'short')
+     en US                        ('Student Gnocchi Recipe! 🤤', '', '', '', 'short')
+     ar MA                        ('Recette de Gnocchi étudiante ! 🤤', '', '', '', 'short')
+     fr MA                        ('Recette de Gnocchi étudiante ! 🤤', '', '', '', 'short')
+
+Wnc1A28puOg | ORIGINAL : Pâtes au poulet hyper faciles 🍝🍗 #foodie #recettefacile #pasta #recette #food #cuisine #recipe — Malcom's Food
+     fr BE                        ('Pâtes au poulet hyper faciles 🍝🍗 #foodie #recettefacile #pasta #recette #food #cuisine #recipe', '', '', '', 'short')
+     fr FR                        ('Pâtes au poulet hyper faciles 🍝🍗 #foodie #recettefacile #pasta #recette #food #cuisine #recipe', '', '', '', 'short')
+     fr-FR FR                     ('Pâtes au poulet hyper faciles 🍝🍗 #foodie #recettefacile #pasta #recette #food #cuisine #recipe', '', '', '', 'short')
+     fr MA                        ('Pâtes au poulet hyper faciles 🍝🍗 #foodie #recettefacile #pasta #recette #food #cuisine #recipe', '', '', '', 'short')
+     MWEB fr BE                   ('Pâtes au poulet hyper faciles 🍝🍗 #foodie #recettefacile #pasta #recette #food #cuisine #recipe', '', '', '', 'short')
+
+HHctUrnaLF4 | ORIGINAL : 3 ingrédients pour une recette rapide et incroyable 😍😱🧀✨ — Jo & Tips 🧪💡
+     fr BE                        ('3 ingrédients pour une recette rapide et incroyable 😍😱🧀✨', '', '', '', 'short')
+     fr FR                        ('3 ingrédients pour une recette rapide et incroyable 😍😱🧀✨', '', '', '', 'short')
+     fr-FR FR                     ('3 ingrédients pour une recette rapide et incroyable 😍😱🧀✨', '', '', '', 'short')
+     fr BE + Accept-Language fr   ('3 ingrédients pour une recette rapide et incroyable 😍😱🧀✨', '', '', '', 'short')
+     en US                        ('3 ingredients for a quick and incredible recipe 😍😱🧀✨', '', '', '', 'short')
+     ar MA                        ('3 ingrédients pour une recette rapide et incroyable 😍😱🧀✨', '', '', '', 'short')
+     fr MA                        ('3 ingrédients pour une recette rapide et incroyable 😍😱🧀✨', '', '', '', 'short')
+     MWEB fr BE                   ('3 ingrédients pour une recette rapide et incroyable 😍😱🧀✨', '', '', '', 'short')
+
+tdQYxKsglPE | ORIGINAL : Boules aux fromage 🧀 (les quantité sur insta) #food #foodie #recette #recipe #instafood #easyrecipe — Malcom's Food
+     fr BE                        ('Boules aux fromage 🧀 (les quantité sur insta) #food #foodie #recette #recipe #instafood #easyrecipe', '', '', '', 'short')
+     fr FR                        ('Boules aux fromage 🧀 (les quantité sur insta) #food #foodie #recette #recipe #instafood #easyrecipe', '', '', '', 'short')
+     fr-FR FR                     ('Boules aux fromage 🧀 (les quantité sur insta) #food #foodie #recette #recipe #instafood #easyrecipe', '', '', '', 'short')
+     fr MA                        ('Boules aux fromage 🧀 (les quantité sur insta) #food #foodie #recette #recipe #instafood #easyrecipe', '', '', '', 'short')
+     MWEB fr BE                   ('Boules aux fromage 🧀 (les quantité sur insta) #food #foodie #recette #recipe #instafood #easyrecipe', '', '', '', 'short')
+
+2Vu-rWi4m-A | ORIGINAL : 👩🏼‍🍳Recette : Authentique Churros🇪🇦🍫 #food #recipe #asmr #mukbang #chocolate #cake #nutella #eat — Chunky_cooker
+     fr BE                        ('👩🏼\u200d🍳Recette : Authentique Churros🇪🇦🍫 #food #recipe #asmr #mukbang #chocolate #cake #nutella #eat', '', '', '', 'short')
+     fr FR                        ('👩🏼\u200d🍳Recette : Authentique Churros🇪🇦🍫 #food #recipe #asmr #mukbang #chocolate #cake #nutella #eat', '', '', '', 'short')
+     fr-FR FR                     ('👩🏼\u200d🍳Recette : Authentique Churros🇪🇦🍫 #food #recipe #asmr #mukbang #chocolate #cake #nutella #eat', '', '', '', 'short')
+     fr MA                        ('👩🏼\u200d🍳Recette : Authentique Churros🇪🇦🍫 #food #recipe #asmr #mukbang #chocolate #cake #nutella #eat', '', '', '', 'short')
+     MWEB fr BE                   ('👩🏼\u200d🍳Recette : Authentique Churros🇪🇦🍫 #food #recipe #asmr #mukbang #chocolate #cake #nutella #eat', '', '', '', 'short')
+
+1dnMj4UqaLk | ORIGINAL : Recette inratable💯#ideerecette #cuisinefacile #beignets #shortvideo #viralvideo #shorts #pourtoi — Cuisine Facile 
+     fr BE                        ('Recette inratable💯#ideerecette #cuisinefacile #beignets #shortvideo #viralvideo #shorts #pourtoi', '', '', '', 'short')
+     ar MA                        ('Recette inratable💯#ideerecette #cuisinefacile #beignets #shortvideo #viralvideo #shorts #pourtoi', '', '', '', 'short')
+     MWEB fr BE                   ('Recette inratable💯#ideerecette #cuisinefacile #beignets #shortvideo #viralvideo #shorts #pourtoi', '', '', '', 'short')
+
+Wa7wfQuGMlo | ORIGINAL : Recette de poulet à faire #food #recette #cuisine — La cuisine de marina
+     fr BE                        ('Recette de poulet à faire #food #recette #cuisine', '', '', '', 'short')
+     fr FR                        ('Recette de poulet à faire #food #recette #cuisine', '', '', '', 'short')
+     fr-FR FR                     ('Recette de poulet à faire #food #recette #cuisine', '', '', '', 'short')
+     fr BE + Accept-Language fr   ('Recette de poulet à faire #food #recette #cuisine', '', '', '', 'short')
+     fr MA                        ('Recette de poulet à faire #food #recette #cuisine', '', '', '', 'short')
+     MWEB fr BE                   ('Recette de poulet à faire #food #recette #cuisine', '', '', '', 'short')
+
+fuuuhDPCITU | ORIGINAL : Recette rapide et tellement délicieux 🤤 #food #cuisine #recette #cooking #alloco — La cuisine de marina
+     fr BE                        ('Recette rapide et tellement délicieux 🤤 #food #cuisine #recette #cooking #alloco', '', '', '', 'short')
+     fr FR                        ('Recette rapide et tellement délicieux 🤤 #food #cuisine #recette #cooking #alloco', '', '', '', 'short')
+     fr-FR FR                     ('Recette rapide et tellement délicieux 🤤 #food #cuisine #recette #cooking #alloco', '', '', '', 'short')
+     fr MA                        ('Recette rapide et tellement délicieux 🤤 #food #cuisine #recette #cooking #alloco', '', '', '', 'short')
+     MWEB fr BE                   ('Recette rapide et tellement délicieux 🤤 #food #cuisine #recette #cooking #alloco', '', '', '', 'short')
+
+_PTjAnl8Hyo | ORIGINAL : Maman de 6 enfants | Soirée film avec les deux grands 🍜 #recette #cuisine #ramen #maman #shorts — Arianelifematters
+     fr BE                        ('Maman de 6 enfants | Soirée film avec les deux grands 🍜 #recette #cuisine #ramen #maman #shorts', '', '', '', 'short')
+     fr FR                        ('Maman de 6 enfants | Soirée film avec les deux grands 🍜 #recette #cuisine #ramen #maman #shorts', '', '', '', 'short')
+     fr-FR FR                     ('Maman de 6 enfants | Soirée film avec les deux grands 🍜 #recette #cuisine #ramen #maman #shorts', '', '', '', 'short')
+     fr MA                        ('Maman de 6 enfants | Soirée film avec les deux grands 🍜 #recette #cuisine #ramen #maman #shorts', '', '', '', 'short')
+     MWEB fr BE                   ('Maman de 6 enfants | Soirée film avec les deux grands 🍜 #recette #cuisine #ramen #maman #shorts', '', '', '', 'short')
+
+j8YHGxphe0E | ORIGINAL : Recette du Poulet Farci pour les Fête ❤️ — Les Délices de Mael
+     fr BE                        ('Recette du Poulet Farci pour les Fête ❤️', '', '', '', 'short')
+     fr FR                        ('Recette du Poulet Farci pour les Fête ❤️', '', '', '', 'short')
+     fr-FR FR                     ('Recette du Poulet Farci pour les Fête ❤️', '', '', '', 'short')
+     fr MA                        ('Recette du Poulet Farci pour les Fête ❤️', '', '', '', 'short')
+     MWEB fr BE                   ('Recette du Poulet Farci pour les Fête ❤️', '', '', '', 'short')
+
+################ recette vidéos
+{'fr BE': 20, 'fr FR': 20, 'fr-FR FR': 20, 'fr BE + Accept-Language fr': 20, 'en US': 20, 'ar MA': 20, 'fr MA': 20, 'MWEB fr BE': 0, 'ANDROID fr BE': 0}
+
+9kBpbQDZdbQ | ORIGINAL : Jeck & Carla - La recette (Clip officiel) — JECK
+     fr BE                        ('Jeck & Carla - La recette (Clip officiel)', 'JECK', '18\u202f734\u202f210\xa0vues', 'il y a 11 mois', '2:59')
+     fr FR                        ('Jeck & Carla - La recette (Clip officiel)', 'JECK', '18\u202f734\u202f210\xa0vues', 'il y a 11 mois', '2:59')
+     fr BE + Accept-Language fr   ('Jeck & Carla - La recette (Clip officiel)', 'JECK', '18\u202f734\u202f210\xa0vues', 'il y a 11 mois', '2:59')
+     en US                        ('Jeck & Carla - La recette (Clip officiel)', 'JECK', '18,734,210 views', '11 months ago', '2:59')
+     ar MA                        ('Jeck & Carla - La recette (Clip officiel)', 'JECK', '18,734,210 مشاهدات', 'قبل 11 شهرًا', '2:59')
+
+UGsvfsrP2fo | ORIGINAL : La recette des crêpes ! — Les Pépites de Cloé
+     fr BE                        ('La recette des crêpes !', 'Les Pépites de Cloé', '14\u202f068\u202f082\xa0vues', 'il y a 6 ans', '3:07')
+     fr FR                        ('La recette des crêpes !', 'Les Pépites de Cloé', '14\u202f068\u202f082\xa0vues', 'il y a 6 ans', '3:07')
+     fr BE + Accept-Language fr   ('La recette des crêpes !', 'Les Pépites de Cloé', '14\u202f068\u202f082\xa0vues', 'il y a 6 ans', '3:07')
+     en US                        ('The Best Crepe Recipe!', 'Les Pépites de Cloé', '14,068,082 views', '6 years ago', '3:07')
+     ar MA                        ('La recette des crêpes !', 'Les Pépites de Cloé', '14,068,082 مشاهدة', 'قبل 6 سنوات', '3:07')
+
+BDqiBBBVNz0 | ORIGINAL : Poulet Mayo || Une Delicieuse Recette du Poulet Mayonnaise || Recette Congolaise — Noelia's Cooking
+     fr BE                        ('Poulet Mayo || Une Delicieuse Recette du Poulet Mayonnaise || Recette Congolaise', "Noelia's Cooking", '676\u202f866\xa0vues', 'il y a 2 ans', '3:55')
+     fr FR                        ('Poulet Mayo || Une Delicieuse Recette du Poulet Mayonnaise || Recette Congolaise', "Noelia's Cooking", '676\u202f866\xa0vues', 'il y a 2 ans', '3:55')
+     fr BE + Accept-Language fr   ('Poulet Mayo || Une Delicieuse Recette du Poulet Mayonnaise || Recette Congolaise', "Noelia's Cooking", '676\u202f866\xa0vues', 'il y a 2 ans', '3:55')
+     ar MA                        ('Poulet Mayo || Une Delicieuse Recette du Poulet Mayonnaise || Recette Congolaise', "Noelia's Cooking", '676,866 مشاهدة', 'قبل سنتين', '3:55')
+
+0Zos5Md8B7g | ORIGINAL : ROCHERS AUX AMANDES : 3 INGRÉDIENTS (SANS SUCRE !)✨Recette des Fêtes Minute — Un jour Une recette
+     fr BE                        ('ROCHERS AUX AMANDES : 3 INGRÉDIENTS (SANS SUCRE !)✨Recette des Fêtes Minute', 'Un jour Une recette', '65\u202f242\xa0vues', 'il y a 2 jours', '4:22')
+     fr FR                        ('ROCHERS AUX AMANDES : 3 INGRÉDIENTS (SANS SUCRE !)✨Recette des Fêtes Minute', 'Un jour Une recette', '65\u202f242\xa0vues', 'il y a 2 jours', '4:22')
+     fr-FR FR                     ('ROCHERS AUX AMANDES : 3 INGRÉDIENTS (SANS SUCRE !)✨Recette des Fêtes Minute', 'Un jour Une recette', '65\u202f242\xa0vues', 'il y a 2 jours', '4:22')
+     fr BE + Accept-Language fr   ('ROCHERS AUX AMANDES : 3 INGRÉDIENTS (SANS SUCRE !)✨Recette des Fêtes Minute', 'Un jour Une recette', '65\u202f242\xa0vues', 'il y a 2 jours', '4:22')
+     en US                        ('ROCHERS AUX AMANDES : 3 INGRÉDIENTS (SANS SUCRE !)✨Recette des Fêtes Minute', 'Un jour Une recette', '65,242 views', '2 days ago', '4:22')
+     ar MA                        ('ROCHERS AUX AMANDES : 3 INGRÉDIENTS (SANS SUCRE !)✨Recette des Fêtes Minute', 'Un jour Une recette', '65,242 مشاهدة', 'قبل يومين', '4:22')
+     fr MA                        ('ROCHERS AUX AMANDES : 3 INGRÉDIENTS (SANS SUCRE !)✨Recette des Fêtes Minute', 'Un jour Une recette', '65\u202f242\xa0vues', 'il y a 2 jours', '4:22')
+
+kFja_FqyEoI | ORIGINAL : Le dessert le plus facile et gourmand en 5 min, sans farine 😋🍮😍 (4 ingrédients) Recette n° 823 — Recettes du Pays Gourmand
+     fr BE                        ('Le dessert le plus facile et gourmand en 5 min, sans farine 😋🍮😍 (4 ingrédients) Recette n° 823', 'Recettes du Pays Gourmand', '180\u202f355\xa0vues', 'il y a 1 mois', '8:03')
+     fr-FR FR                     ('Le dessert le plus facile et gourmand en 5 min, sans farine 😋🍮😍 (4 ingrédients) Recette n° 823', 'Recettes du Pays Gourmand', '180\u202f355\xa0vues', 'il y a 1 mois', '8:03')
+     fr BE + Accept-Language fr   ('Le dessert le plus facile et gourmand en 5 min, sans farine 😋🍮😍 (4 ingrédients) Recette n° 823', 'Recettes du Pays Gourmand', '180\u202f355\xa0vues', 'il y a 1 mois', '8:03')
+     fr MA                        ('Le dessert le plus facile et gourmand en 5 min, sans farine 😋🍮😍 (4 ingrédients) Recette n° 823', 'Recettes du Pays Gourmand', '180\u202f355\xa0vues', 'il y a 1 mois', '8:03')
+
+aIEGtMHrC0M | ORIGINAL : 🥣 La sauce au poivre — Philippe Etchebest
+     fr BE                        ('🥣 La sauce au poivre', 'Philippe Etchebest', '1\u202f239\u202f029\xa0vues', 'il y a 2 ans', '3:59')
+     fr FR                        ('🥣 La sauce au poivre', 'Philippe Etchebest', '1\u202f239\u202f029\xa0vues', 'il y a 2 ans', '3:59')
+     fr-FR FR                     ('🥣 La sauce au poivre', 'Philippe Etchebest', '1\u202f239\u202f029\xa0vues', 'il y a 2 ans', '3:59')
+     fr BE + Accept-Language fr   ('🥣 La sauce au poivre', 'Philippe Etchebest', '1\u202f239\u202f029\xa0vues', 'il y a 2 ans', '3:59')
+     ar MA                        ('🥣 La sauce au poivre', 'Philippe Etchebest', '1,239,029 مشاهدة', 'قبل سنتين', '3:59')
+
+0yVOub4EvmU | ORIGINAL : Génoise pour bûche de noël - Recette INRATABLE - 10 mn et 3 ingrédients ! — Cuisine Ophélie
+     fr BE                        ('Génoise pour bûche de noël - Recette INRATABLE - 10 mn et 3 ingrédients !', 'Cuisine Ophélie', '213\u202f866\xa0vues', 'il y a 4 semaines', '4:45')
+     fr FR                        ('Génoise pour bûche de noël - Recette INRATABLE - 10 mn et 3 ingrédients !', 'Cuisine Ophélie', '213\u202f866\xa0vues', 'il y a 4 semaines', '4:45')
+     fr-FR FR                     ('Génoise pour bûche de noël - Recette INRATABLE - 10 mn et 3 ingrédients !', 'Cuisine Ophélie', '213\u202f866\xa0vues', 'il y a 4 semaines', '4:45')
+     fr BE + Accept-Language fr   ('Génoise pour bûche de noël - Recette INRATABLE - 10 mn et 3 ingrédients !', 'Cuisine Ophélie', '213\u202f866\xa0vues', 'il y a 4 semaines', '4:45')
+     en US                        ('Genoise Sponge for Yule Log - FAIL-PROOF recipe - 10 mins and 3 ingredients!', 'Cuisine Ophélie', '213,866 views', '4 weeks ago', '4:45')
+     ar MA                        ('Génoise pour bûche de noël - Recette INRATABLE - 10 mn et 3 ingrédients !', 'Cuisine Ophélie', '213,866 مشاهدة', 'قبل 4 أسابيع', '4:45')
+
+4kUbkttXxrs | ORIGINAL : Riz Sauté au Poulet || Fried Rice || Recette Simple et Facile — Noelia's Cooking
+     fr BE                        ('Riz Sauté au Poulet || Fried Rice || Recette Simple et Facile', "Noelia's Cooking", '1\u202f031\u202f769\xa0vues', 'il y a 4 ans', '6:30')
+     fr FR                        ('Riz Sauté au Poulet || Fried Rice || Recette Simple et Facile', "Noelia's Cooking", '1\u202f031\u202f769\xa0vues', 'il y a 4 ans', '6:30')
+     fr BE + Accept-Language fr   ('Riz Sauté au Poulet || Fried Rice || Recette Simple et Facile', "Noelia's Cooking", '1\u202f031\u202f769\xa0vues', 'il y a 4 ans', '6:30')
+     ar MA                        ('Riz Sauté au Poulet || Fried Rice || Recette Simple et Facile', "Noelia's Cooking", '1,031,769 مشاهدة', 'قبل 4 سنوات', '6:30')
+
+Q5CQWqIWUIo | ORIGINAL : Jeck & Carla - La recette (Lyrics) — Justified Melody
+     fr BE                        ('Jeck & Carla - La recette (Lyrics)', 'Justified Melody', '543\u202f988\xa0vues', 'il y a 10 mois', '2:59')
+     fr FR                        ('Jeck & Carla - La recette (Lyrics)', 'Justified Melody', '543\u202f988\xa0vues', 'il y a 10 mois', '2:59')
+     fr BE + Accept-Language fr   ('Jeck & Carla - La recette (Lyrics)', 'Justified Melody', '543\u202f988\xa0vues', 'il y a 10 mois', '2:59')
+     en US                        ('Jeck & Carla - The Recipe (Lyrics)', 'Justified Melody', '543,988 views', '10 months ago', '2:59')
+     ar MA                        ('Jeck & Carla - La recette (Lyrics)', 'Justified Melody', '543,988 مشاهدة', 'قبل 10 أشهر', '2:59')
+
+WfVAYkuqzJI | ORIGINAL : 10 RECETTES de la FLEMME avec seulement 5 INGRÉDIENTS — Eloy Spinnler
+     fr BE                        ('10 RECETTES de la FLEMME avec seulement 5 INGRÉDIENTS', 'Eloy Spinnler', '857\u202f192\xa0vues', 'il y a 3 semaines', '31:39')
+     fr FR                        ('10 RECETTES de la FLEMME avec seulement 5 INGRÉDIENTS', 'Eloy Spinnler', '857\u202f192\xa0vues', 'il y a 3 semaines', '31:39')
+     fr-FR FR                     ('10 RECETTES de la FLEMME avec seulement 5 INGRÉDIENTS', 'Eloy Spinnler', '857\u202f192\xa0vues', 'il y a 3 semaines', '31:39')
+     fr BE + Accept-Language fr   ('10 RECETTES de la FLEMME avec seulement 5 INGRÉDIENTS', 'Eloy Spinnler', '857\u202f192\xa0vues', 'il y a 3 semaines', '31:39')
+     en US                        ('10 Lazy Recipes with Only 5 Ingredients', 'Eloy Spinnler', '857,192 views', '3 weeks ago', '31:39')
+     ar MA                        ('10 RECETTES de la FLEMME avec seulement 5 INGRÉDIENTS', 'Eloy Spinnler', '857,192 مشاهدة', 'قبل 3 أسابيع', '31:39')
+     fr MA                        ('10 RECETTES de la FLEMME avec seulement 5 INGRÉDIENTS', 'Eloy Spinnler', '857\u202f192\xa0vues', 'il y a 3 semaines', '31:39')
+
+kaex24cztIU | ORIGINAL : La Recette la Plus Savoureuse et la Plus Facile que j'ai Jamais Mangée ! Saumon à la Toscane ! — Gourmandises by Nora
+     fr BE                        ("La Recette la Plus Savoureuse et la Plus Facile que j'ai Jamais Mangée ! Saumon à la Toscane !", 'Gourmandises by Nora', '1\u202f229\u202f107\xa0vues', 'il y a 2 ans', '4:48')
+     fr FR                        ("La Recette la Plus Savoureuse et la Plus Facile que j'ai Jamais Mangée ! Saumon à la Toscane !", 'Gourmandises by Nora', '1\u202f229\u202f107\xa0vues', 'il y a 2 ans', '4:48')
+     fr BE + Accept-Language fr   ("La Recette la Plus Savoureuse et la Plus Facile que j'ai Jamais Mangée ! Saumon à la Toscane !", 'Gourmandises by Nora', '1\u202f229\u202f107\xa0vues', 'il y a 2 ans', '4:48')
+     en US                        ("La Recette la Plus Savoureuse et la Plus Facile que j'ai Jamais Mangée ! Saumon à la Toscane !", 'Gourmandises by Nora', '1,229,107 views', '2 years ago', '4:48')
+     fr MA                        ("La Recette la Plus Savoureuse et la Plus Facile que j'ai Jamais Mangée ! Saumon à la Toscane !", 'Gourmandises by Nora', '1\u202f229\u202f107\xa0vues', 'il y a 2 ans', '4:48')
+
+EWfs6EznmX8 | ORIGINAL : Sain et Délicieux 😍 | Saumon Crème Citron & Aneth – Facile & Rapide ! — Gourmandises by Nora
+     fr BE                        ('Sain et Délicieux 😍 | Saumon Crème Citron & Aneth – Facile & Rapide !', 'Gourmandises by Nora', '413\u202f221\xa0vues', 'il y a 9 mois', '3:22')
+     fr BE + Accept-Language fr   ('Sain et Délicieux 😍 | Saumon Crème Citron & Aneth – Facile & Rapide !', 'Gourmandises by Nora', '413\u202f245\xa0vues', 'il y a 9 mois', '3:22')
+     ar MA                        ('Sain et Délicieux 😍 | Saumon Crème Citron & Aneth – Facile & Rapide !', 'Gourmandises by Nora', '413,245 مشاهدة', 'قبل 9 أشهر', '3:22')
+     fr MA                        ('Sain et Délicieux 😍 | Saumon Crème Citron & Aneth – Facile & Rapide !', 'Gourmandises by Nora', '413\u202f245\xa0vues', 'il y a 9 mois', '3:22')
+
+3La4neEAYhM | ORIGINAL : Petits Croissants au Thon : La Recette Express & Inratable ! — cuisinerapide - diététique
+     fr BE                        ('Petits Croissants au Thon : La Recette Express & Inratable !', 'cuisinerapide - diététique', '14\u202f240\xa0vues', 'il y a 3 jours', '1:58')
+     fr FR                        ('Petits Croissants au Thon : La Recette Express & Inratable !', 'cuisinerapide - diététique', '14\u202f240\xa0vues', 'il y a 3 jours', '1:58')
+
+F4_pWCweS5w | ORIGINAL : <HTTPError 401: 'Unauthorized'> — 
+     fr BE                        ("Je n'ai jamais mangé de bœuf dans une sauce aussi délicieuse ! Délicieux et simple !", 'Feast Hub', '4\u202f789\u202f027\xa0vues', 'il y a 2 ans', '14:10')
+     fr BE + Accept-Language fr   ("Je n'ai jamais mangé de bœuf dans une sauce aussi délicieuse ! Délicieux et simple !", 'Feast Hub', '4\u202f789\u202f027\xa0vues', 'il y a 2 ans', '14:10')
+     en US                        ("Je n'ai jamais mangé de bœuf dans une sauce aussi délicieuse ! Délicieux et simple !", 'Feast Hub', '4,789,027 views', '2 years ago', '14:10')
+
+################ galaxy s26 ultra vidéos
+{'fr BE': 20, 'fr FR': 20, 'fr-FR FR': 20, 'fr BE + Accept-Language fr': 20, 'en US': 20, 'ar MA': 20, 'fr MA': 20, 'MWEB fr BE': 0, 'ANDROID fr BE': 0}
+
+nfHRMqqO578 | ORIGINAL : Samsung Galaxy S26 Ultra Review: There's a Catch — Marques Brownlee
+     fr BE                        ("Samsung Galaxy S26 Ultra Review: There's a Catch", 'Marques Brownlee', '4\u202f850\u202f605\xa0vues', 'il y a 9 mois', '12:36')
+     fr FR                        ("Samsung Galaxy S26 Ultra Review: There's a Catch", 'Marques Brownlee', '4\u202f850\u202f605\xa0vues', 'il y a 9 mois', '12:36')
+     fr-FR FR                     ("Samsung Galaxy S26 Ultra Review: There's a Catch", 'Marques Brownlee', '4\u202f850\u202f605\xa0vues', 'il y a 9 mois', '12:36')
+     fr BE + Accept-Language fr   ("Samsung Galaxy S26 Ultra Review: There's a Catch", 'Marques Brownlee', '4\u202f850\u202f605\xa0vues', 'il y a 9 mois', '12:36')
+     en US                        ("Samsung Galaxy S26 Ultra Review: There's a Catch", 'Marques Brownlee', '4,850,605 views', '9 months ago', '12:36')
+     fr MA                        ("Samsung Galaxy S26 Ultra Review: There's a Catch", 'Marques Brownlee', '4\u202f850\u202f605\xa0vues', 'il y a 9 mois', '12:36')
+
+TyOUIdovl-E | ORIGINAL : Samsung Galaxy S26 Ultra - TIPS, TRICKS & HIDDEN FEATURES! — Hayls World
+     fr BE                        ('Samsung Galaxy S26 Ultra - TIPS, TRICKS & HIDDEN FEATURES!', 'Hayls World', '1\u202f559\u202f035\xa0vues', 'il y a 8 mois', '16:07')
+     fr FR                        ('Samsung Galaxy S26 Ultra - TIPS, TRICKS & HIDDEN FEATURES!', 'Hayls World', '1\u202f559\u202f035\xa0vues', 'il y a 8 mois', '16:07')
+     fr-FR FR                     ('Samsung Galaxy S26 Ultra - TIPS, TRICKS & HIDDEN FEATURES!', 'Hayls World', '1\u202f559\u202f035\xa0vues', 'il y a 8 mois', '16:07')
+     fr BE + Accept-Language fr   ('Samsung Galaxy S26 Ultra - TIPS, TRICKS & HIDDEN FEATURES!', 'Hayls World', '1\u202f559\u202f035\xa0vues', 'il y a 8 mois', '16:07')
+     en US                        ('Samsung Galaxy S26 Ultra - TIPS, TRICKS & HIDDEN FEATURES!', 'Hayls World', '1,559,035 views', '8 months ago', '16:07')
+     fr MA                        ('Samsung Galaxy S26 Ultra - TIPS, TRICKS & HIDDEN FEATURES!', 'Hayls World', '1\u202f559\u202f035\xa0vues', 'il y a 8 mois', '16:07')
+
+n4crRaShcD8 | ORIGINAL : Galaxy S26 Ultra - First 26 Things To Do! (Tips & Tricks) — Brandon Butch
+     fr BE                        ('Galaxy S26 Ultra - First 26 Things To Do! (Tips & Tricks)', 'Brandon Butch', '526\u202f321\xa0vues', 'il y a 9 mois', '41:54')
+     fr FR                        ('Galaxy S26 Ultra - First 26 Things To Do! (Tips & Tricks)', 'Brandon Butch', '526\u202f321\xa0vues', 'il y a 9 mois', '41:54')
+     fr-FR FR                     ('Galaxy S26 Ultra - First 26 Things To Do! (Tips & Tricks)', 'Brandon Butch', '526\u202f321\xa0vues', 'il y a 9 mois', '41:54')
+     fr BE + Accept-Language fr   ('Galaxy S26 Ultra - First 26 Things To Do! (Tips & Tricks)', 'Brandon Butch', '526\u202f321\xa0vues', 'il y a 9 mois', '41:54')
+     en US                        ('Galaxy S26 Ultra - First 26 Things To Do! (Tips & Tricks)', 'Brandon Butch', '526,321 views', '9 months ago', '41:54')
+     fr MA                        ('Galaxy S26 Ultra - First 26 Things To Do! (Tips & Tricks)', 'Brandon Butch', '526\u202f321\xa0vues', 'il y a 9 mois', '41:54')
+
+AmNVQQ-YOoE | ORIGINAL : Samsung S26 Ultra Review - Breaking Point. — Mrwhosetheboss
+     fr BE                        ('Samsung S26 Ultra Review - Breaking Point.', 'Mrwhosetheboss', '5\u202f752\u202f543\xa0vues', 'il y a 9 mois', '16:49')
+     fr FR                        ('Samsung S26 Ultra Review - Breaking Point.', 'Mrwhosetheboss', '5\u202f752\u202f543\xa0vues', 'il y a 9 mois', '16:49')
+     fr-FR FR                     ('Samsung S26 Ultra Review - Breaking Point.', 'Mrwhosetheboss', '5\u202f752\u202f543\xa0vues', 'il y a 9 mois', '16:49')
+     fr BE + Accept-Language fr   ('Samsung S26 Ultra Review - Breaking Point.', 'Mrwhosetheboss', '5\u202f752\u202f543\xa0vues', 'il y a 9 mois', '16:49')
+     en US                        ('Samsung S26 Ultra Review - Breaking Point.', 'Mrwhosetheboss', '5,752,543 views', '9 months ago', '16:49')
+     fr MA                        ('Samsung S26 Ultra Review - Breaking Point.', 'Mrwhosetheboss', '5\u202f752\u202f543\xa0vues', 'il y a 9 mois', '16:49')
+
+aJY_JuGDWSU | ORIGINAL : They didn't mention this... - S26 Ultra Durability Test — JerryRigEverything
+     fr BE                        ("They didn't mention this... - S26 Ultra Durability Test", 'JerryRigEverything', '2\u202f225\u202f871\xa0vues', 'il y a 9 mois', '8:42')
+     fr FR                        ("They didn't mention this... - S26 Ultra Durability Test", 'JerryRigEverything', '2\u202f225\u202f871\xa0vues', 'il y a 9 mois', '8:42')
+     fr-FR FR                     ("They didn't mention this... - S26 Ultra Durability Test", 'JerryRigEverything', '2\u202f225\u202f871\xa0vues', 'il y a 9 mois', '8:42')
+     fr BE + Accept-Language fr   ("They didn't mention this... - S26 Ultra Durability Test", 'JerryRigEverything', '2\u202f225\u202f871\xa0vues', 'il y a 9 mois', '8:42')
+     en US                        ("They didn't mention this... - S26 Ultra Durability Test", 'JerryRigEverything', '2,225,871 views', '9 months ago', '8:42')
+     fr MA                        ("They didn't mention this... - S26 Ultra Durability Test", 'JerryRigEverything', '2\u202f225\u202f871\xa0vues', 'il y a 9 mois', '8:42')
+
+QwQsS2stOb0 | ORIGINAL : S26 Ultra VS 18 Pro Max - I'M SHOCKED! — Hayls World
+     fr BE                        ('S26 Ultra VS 18 Pro Max - JE SUIS SOUS LE CHOC !', 'Hayls World', '2\u202f668\u202f876\xa0vues', 'il y a 2 mois', '17:15')
+     fr FR                        ('S26 Ultra VS 18 Pro Max - JE SUIS SOUS LE CHOC !', 'Hayls World', '2\u202f668\u202f876\xa0vues', 'il y a 2 mois', '17:15')
+     fr-FR FR                     ('S26 Ultra VS 18 Pro Max - JE SUIS SOUS LE CHOC !', 'Hayls World', '2\u202f668\u202f876\xa0vues', 'il y a 2 mois', '17:15')
+     fr BE + Accept-Language fr   ('S26 Ultra VS 18 Pro Max - JE SUIS SOUS LE CHOC !', 'Hayls World', '2\u202f668\u202f876\xa0vues', 'il y a 2 mois', '17:15')
+     en US                        ("S26 Ultra VS 18 Pro Max - I'M SHOCKED!", 'Hayls World', '2,668,876 views', '2 months ago', '17:15')
+
+-kWjVOvpSBA | ORIGINAL : Samsung Galaxy S26 Ultra, One Year Later | Already Creaking? — Tech Spurt
+     fr BE                        ('Samsung Galaxy S26 Ultra, un an après | Déjà essoufflé ?', 'Tech Spurt', '228\u202f307\xa0vues', 'il y a 3 jours', '16:07')
+     fr FR                        ('Samsung Galaxy S26 Ultra, un an après | Déjà essoufflé ?', 'Tech Spurt', '228\u202f307\xa0vues', 'il y a 3 jours', '16:07')
+     fr-FR FR                     ('Samsung Galaxy S26 Ultra, un an après | Déjà essoufflé ?', 'Tech Spurt', '228\u202f307\xa0vues', 'il y a 3 jours', '16:07')
+     fr BE + Accept-Language fr   ('Samsung Galaxy S26 Ultra, un an après | Déjà essoufflé ?', 'Tech Spurt', '228\u202f307\xa0vues', 'il y a 3 jours', '16:07')
+     en US                        ('Samsung Galaxy S26 Ultra, One Year Later | Already Creaking?', 'Tech Spurt', '228,307 views', '3 days ago', '16:07')
+     fr MA                        ('Samsung Galaxy S26 Ultra, un an après | Déjà essoufflé ?', 'Tech Spurt', '228\u202f307\xa0vues', 'il y a 3 jours', '16:07')
+
+RUe-mKfwgZM | ORIGINAL : Galaxy S26 Ultra S-Pen Features You Need To Know! — George Lock
+     fr BE                        ('Galaxy S26 Ultra S-Pen Features You Need To Know!', 'George Lock', '683\u202f491\xa0vues', 'il y a 7 mois', '17:18')
+     fr FR                        ('Galaxy S26 Ultra S-Pen Features You Need To Know!', 'George Lock', '683\u202f491\xa0vues', 'il y a 7 mois', '17:18')
+     fr-FR FR                     ('Galaxy S26 Ultra S-Pen Features You Need To Know!', 'George Lock', '683\u202f491\xa0vues', 'il y a 7 mois', '17:18')
+     fr BE + Accept-Language fr   ('Galaxy S26 Ultra S-Pen Features You Need To Know!', 'George Lock', '683\u202f491\xa0vues', 'il y a 7 mois', '17:18')
+     en US                        ('Galaxy S26 Ultra S-Pen Features You Need To Know!', 'George Lock', '683,491 views', '7 months ago', '17:18')
+
+O6EWNnErWdg | ORIGINAL : Samsung S26 Ultra Review - 6 Months Later — 6 Months Later
+     fr BE                        ('Samsung S26 Ultra Review - 6 Months Later', '6 Months Later', '329\u202f548\xa0vues', 'il y a 2 mois', '14:56')
+     fr FR                        ('Samsung S26 Ultra Review - 6 Months Later', '6 Months Later', '329\u202f548\xa0vues', 'il y a 2 mois', '14:56')
+     fr-FR FR                     ('Samsung S26 Ultra Review - 6 Months Later', '6 Months Later', '329\u202f548\xa0vues', 'il y a 2 mois', '14:56')
+     fr BE + Accept-Language fr   ('Samsung S26 Ultra Review - 6 Months Later', '6 Months Later', '329\u202f548\xa0vues', 'il y a 2 mois', '14:56')
+     en US                        ('Samsung S26 Ultra Review - 6 Months Later', '6 Months Later', '329,548 views', '2 months ago', '14:56')
+     fr MA                        ('Samsung S26 Ultra Review - 6 Months Later', '6 Months Later', '329\u202f548\xa0vues', 'il y a 2 mois', '14:56')
+
+OJoJ6Q4nIWk | ORIGINAL : How good is the Galaxy S26 Ultra really? — 9to5Google
+     fr BE                        ('How good is the Galaxy S26 Ultra really?', '9to5Google', '63\u202f595\xa0vues', 'il y a 6 jours', '10:13')
+     fr FR                        ('How good is the Galaxy S26 Ultra really?', '9to5Google', '63\u202f595\xa0vues', 'il y a 6 jours', '10:13')
+     fr-FR FR                     ('How good is the Galaxy S26 Ultra really?', '9to5Google', '63\u202f595\xa0vues', 'il y a 6 jours', '10:13')
+     fr BE + Accept-Language fr   ('How good is the Galaxy S26 Ultra really?', '9to5Google', '63\u202f595\xa0vues', 'il y a 6 jours', '10:13')
+     en US                        ('How good is the Galaxy S26 Ultra really?', '9to5Google', '63,595 views', '6 days ago', '10:13')
+     fr MA                        ('How good is the Galaxy S26 Ultra really?', '9to5Google', '63\u202f595\xa0vues', 'il y a 6 jours', '10:13')
+
+Hy7BNhbvrX8 | ORIGINAL : Samsung Galaxy S26 Ultra “Real Review” - The Snyder Cut  — Flossy Carter
+     fr BE                        ('Samsung Galaxy S26 Ultra “Real Review” - The Snyder Cut ', 'Flossy Carter', '374\u202f754\xa0vues', 'il y a 9 mois', '2:04:36')
+     fr FR                        ('Samsung Galaxy S26 Ultra “Real Review” - The Snyder Cut ', 'Flossy Carter', '374\u202f754\xa0vues', 'il y a 9 mois', '2:04:36')
+     fr-FR FR                     ('Samsung Galaxy S26 Ultra “Real Review” - The Snyder Cut ', 'Flossy Carter', '374\u202f754\xa0vues', 'il y a 9 mois', '2:04:36')
+     fr BE + Accept-Language fr   ('Samsung Galaxy S26 Ultra “Real Review” - The Snyder Cut ', 'Flossy Carter', '374\u202f754\xa0vues', 'il y a 9 mois', '2:04:36')
+     en US                        ('Samsung Galaxy S26 Ultra “Real Review” - The Snyder Cut ', 'Flossy Carter', '374,754 views', '9 months ago', '2:04:36')
+     ar MA                        ('Samsung Galaxy S26 Ultra “Real Review” - The Snyder Cut ', 'Flossy Carter', '374,754 مشاهدة', 'قبل 9 أشهر', '2:04:36')
+     fr MA                        ('Samsung Galaxy S26 Ultra “Real Review” - The Snyder Cut ', 'Flossy Carter', '374\u202f754\xa0vues', 'il y a 9 mois', '2:04:36')
+
+xAV4G6m6yVk | ORIGINAL : 24 Hours with the Galaxy S26 Ultra (as an iPhone User) — Awesome Olive
+     fr BE                        ("24 heures avec le Galaxy S26 Ultra (en tant qu'utilisateur d'iPhone)", 'Awesome Olive', '311\u202f747\xa0vues', 'il y a 2 semaines', '16:17')
+     fr FR                        ("24 heures avec le Galaxy S26 Ultra (en tant qu'utilisateur d'iPhone)", 'Awesome Olive', '311\u202f747\xa0vues', 'il y a 2 semaines', '16:17')
+     fr-FR FR                     ("24 heures avec le Galaxy S26 Ultra (en tant qu'utilisateur d'iPhone)", 'Awesome Olive', '311\u202f747\xa0vues', 'il y a 2 semaines', '16:17')
+     fr BE + Accept-Language fr   ("24 heures avec le Galaxy S26 Ultra (en tant qu'utilisateur d'iPhone)", 'Awesome Olive', '311\u202f747\xa0vues', 'il y a 2 semaines', '16:17')
+     en US                        ('24 Hours with the Galaxy S26 Ultra (as an iPhone User)', 'Awesome Olive', '311,747 views', '2 weeks ago', '16:17')
+     ar MA                        ('24 ساعة مع هاتف Galaxy S26 Ultra (كمستخدم لهاتف iPhone)', 'Awesome Olive', '311,747 مشاهدة', 'قبل أسبوعين', '16:17')
+
+3K651-T1mcI | ORIGINAL : Samsung Galaxy S26 Ultra - Unboxing and First Impressions — Flossy Carter
+     fr BE                        ('Samsung Galaxy S26 Ultra - Déballage et premières impressions', 'Flossy Carter', '464\u202f046\xa0vues', 'il y a 9 mois', '1:21:29')
+     fr FR                        ('Samsung Galaxy S26 Ultra - Déballage et premières impressions', 'Flossy Carter', '464\u202f046\xa0vues', 'il y a 9 mois', '1:21:29')
+     fr-FR FR                     ('Samsung Galaxy S26 Ultra - Déballage et premières impressions', 'Flossy Carter', '464\u202f046\xa0vues', 'il y a 9 mois', '1:21:29')
+     fr BE + Accept-Language fr   ('Samsung Galaxy S26 Ultra - Déballage et premières impressions', 'Flossy Carter', '464\u202f046\xa0vues', 'il y a 9 mois', '1:21:29')
+     en US                        ('Samsung Galaxy S26 Ultra - Unboxing and First Impressions', 'Flossy Carter', '464,046 views', '9 months ago', '1:21:29')
+     fr MA                        ('Samsung Galaxy S26 Ultra - Déballage et premières impressions', 'Flossy Carter', '464\u202f046\xa0vues', 'il y a 9 mois', '1:21:29')
+
+Z6a07iPRpxg | ORIGINAL : iPhone 18 Pro Max VS Galaxy S26 Ultra : le Gros Comparatif ! — Jojol
+     fr BE                        ('iPhone 18 Pro Max VS Galaxy S26 Ultra : le Gros Comparatif !', 'Jojol', '515\u202f742\xa0vues', 'il y a 2 mois', '23:33')
+     fr FR                        ('iPhone 18 Pro Max VS Galaxy S26 Ultra : le Gros Comparatif !', 'Jojol', '515\u202f742\xa0vues', 'il y a 2 mois', '23:33')
+     fr-FR FR                     ('iPhone 18 Pro Max VS Galaxy S26 Ultra : le Gros Comparatif !', 'Jojol', '515\u202f742\xa0vues', 'il y a 2 mois', '23:33')
+     fr BE + Accept-Language fr   ('iPhone 18 Pro Max VS Galaxy S26 Ultra : le Gros Comparatif !', 'Jojol', '515\u202f742\xa0vues', 'il y a 2 mois', '23:33')
+     fr MA                        ('iPhone 18 Pro Max VS Galaxy S26 Ultra : le Gros Comparatif !', 'Jojol', '515\u202f742\xa0vues', 'il y a 2 mois', '23:33')
+
+corpus : 6163 titres
