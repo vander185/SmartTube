@@ -1,0 +1,80 @@
+08:33:51 question fermée
+08:33:54 question fermée
+08:33:58 question fermée
+08:34:09 touche Afficher les infos
+08:34:19 touche TOUJOURS
+08:34:26 touche S'abonner
+08:34:33 absent : Afficher les infos
+08:34:40 touche S'abonner
+08:34:48 absent : Afficher les infos
+08:34:55 touche S'abonner
+08:35:50 photo 1 accueil
+08:35:51 <boolean name="enable_playback_resume" value="false" />
+08:36:08   OK  en quittant l’appli : <string name="minimize_on_exit_key">minimize_on_exit_popup_key</string>
+08:36:08 ========== reel_infos - nom de la chaîne et titre pendant un Reel
+08:36:23 ouvre la vidéo 1
+08:36:29 absent : Afficher les infos
+08:36:38 lecteur ('PLAYING', 9.9) | page [0, 0, 1080, 2274]
+08:36:38 photo 2 reel
+08:36:40 titre Tajine de poulet aux olives et citron confit : la recette facile de ma grand-mère, prête en 30 minutes 😋 #recette #cuisine [42, 2038, 838, 2137]
+08:36:40 chaîne Cuisine de Fatima [163, 1941, 503, 1998]
+08:36:40   OK  le titre du Reel est affiché
+08:36:40   OK  la chaîne est affichée
+08:36:40   OK  le titre ne passe pas sous les boutons ([42, 2038, 838, 2137] / [838, 1662, 1080, 2059])
+08:36:42 photo 3 commandes
+08:36:46 photo 4 reel_commandes
+08:36:46   OK  le titre n’est pas écrit deux fois quand les commandes sont là
+08:36:53 photo 5 titre_deplie
+08:36:53   OK  le titre se déplie quand on le touche ([42, 2038, 838, 2137] → [42, 1992, 838, 2137])
+08:36:57   OK  la lecture n’a pas été touchée : ('PLAYING', 29.2)
+08:37:06 photo 6 chaine_ouverte
+08:37:08 ['', '', '', '', '', '', '', '', 'agrandir la vidéo', 'mettre en pause', 'fermer', '', '', 'revenir en haut de la page', 'fireship', '', 'rss', 'partager', "plus d'options", '']
+08:37:08   OK  la page de la chaîne s’ouvre
+08:37:10   OK  le Reel continue dans la petite fenêtre
+08:37:10   OK  la barre du haut est à sa place ([0, 63, 1080, 210] / 63)
+08:37:17 photo 7 reel_rouvert
+08:37:19   OK  le Reel rouvert est de nouveau en grand
+08:37:28 photo 8 reel_suivant
+08:37:30 après avoir glissé depuis le titre :  ('STOPPED', 60.0)
+08:37:30 ========== menu - menu de l'accueil : glisser, renommer, enlever
+08:37:48 photo 9 menu_avant
+08:37:48 ['Tous', 'Reels', 'Enregistrées', 'Téléchargées', 'Vidéos']
+08:37:48   OK  menu de l’accueil lu
+08:37:56 photo 10 pendant_12
+08:38:06 photo 11 menu_apres
+08:38:06 ['Tous', 'Enregistrées', 'Téléchargées', 'Vidéos', 'Reels']
+08:38:06   OK  « Reels » a changé de place : ['Tous', 'Enregistrées', 'Téléchargées', 'Vidéos', 'Reels']
+08:38:20   OK  l’ordre est gardé après avoir relancé l’appli : ['Tous', 'Enregistrées', 'Téléchargées', 'Vidéos', 'Reels']
+08:38:25 photo 12 menu_options
+08:38:27 ['Retour', 'Aperçu', 'Accueil', '08:38', 'Notification Système Android\xa0: Console série activée', 'Signal Wi-Fi excellent', 'Signal\xa0: bon', 'Batterie en charge\xa0: 100\xa0%.', 'Renommer', 'Enlever du menu', 'Ajouter un bouton', 'Personnaliser']
+08:38:27   OK  appui long sans bouger : options du bouton
+08:38:34 photo 13 renommer
+08:38:38 touche OK
+08:38:45   ✗✗  bouton renommé : ['Tous', 'Mesa fvoris', 'Téléchargées', 'Vidéos', 'Reels']
+08:38:53 photo 14 reels_choisi
+08:38:54   OK  un simple toucher ouvre toujours le filtre
+08:38:54 ========== onglets - onglets du bas : glisser, options
+08:39:11 ['Nouveautés', 'Abonnements', 'En direct', 'Playlists']
+08:39:11   OK  onglets lus
+08:39:12 photo 15 onglets_avant
+08:39:18 photo 16 pendant_18
+08:39:26 photo 17 onglets_apres
+08:39:26 ['Nouveautés', 'Playlists', 'Abonnements', 'En direct']
+08:39:26   OK  « Playlists » est passé en deuxième : ['Nouveautés', 'Playlists', 'Abonnements', 'En direct']
+08:39:33 photo 18 pendant_19
+08:39:44 photo 19 pendant_19
+08:39:55 photo 20 pendant_19
+08:40:06 photo 21 pendant_19
+08:40:16 photo 22 pendant_19
+08:40:27 photo 23 pendant_19
+08:40:32 ['Playlists', 'En direct', 'Nouveautés', 'Abonnements']
+08:40:32   OK  sept déplacements de suite : ['Playlists', 'En direct', 'Nouveautés', 'Abonnements']
+08:40:32 photo 24 onglets_melanges
+08:40:38 photo 25 onglet_options
+08:40:40   OK  appui long : options de l’onglet
+08:40:48 photo 26 onglet_ouvert
+08:40:48   OK  l’onglet déplacé s’ouvre
+08:40:48   OK  l'appli n'a pas planté
+
+23 contrôles, 1 à revoir
+ ✗ bouton renommé : ['Tous', 'Mesa fvoris', 'Téléchargées', 'Vidéos', 'Reels']
