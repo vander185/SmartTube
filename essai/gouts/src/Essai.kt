@@ -57,20 +57,18 @@ val PROFILS = mapOf(
         v("Club Brugge - Anderlecht | Samenvatting", "Play Sports", 420), v("Elden Ring Nightreign - boss guide", "FightinCowboy"), v("GTA 6 gameplay: everything we know", "IGN"),
         v("PS5 Pro review", "MKBHD"), v("Anderlecht transfernieuws", "Play Sports"), v("GTA 6 map analysis", "DarkViperAU"))
 )
+fun reels(q: String, f: String): List<StreamInfoItem> = try { org.schabi.newpipe.local.feed.KmsReelSearch.search(q, f) } catch (e: Exception) { println("   !! reels « $q » : $e"); emptyList() }
 fun main() {
     NewPipe.init(Net, Localization("fr", "BE"), ContentCountry("BE"))
+    // quel filtre donne des Reels ?
+    listOf("EgIQCfABAQ%3D%3D", "EgIQCQ%3D%3D", "8AEB", "EgIQCRgB").forEach { f -> listOf("recette cuisine", "réparer écran Samsung").forEach { q -> val r = reels(q, f); println("filtre $f « $q » : ${r.size} Reels ; ${r.take(3).map { it.name.take(50) }}") } }
+    listOf("recette #shorts").forEach { q -> val r = reels(q, "8AEB"); println("sans filtre « $q » : ${r.size} Reels ; ${r.take(3).map { it.name.take(50) }}") }
     PROFILS.forEach { (nom, h) ->
         println("\n########## $nom"); val g = KmsInterests(h); val sujets = g.topics(6, Random(7))
+        println("sujets : " + sujets.map { it.query })
         sujets.forEach { t ->
-            println("\n--- cherche « ${t.query} »  ${t.words}")
-            val r = search(t.query, listOf("videos")); println("   ${r.size} résultats, ${r.count { it.isShortFormContent }} Reels, ${r.count { it.duration < 120 }} courts")
-            r.forEachIndexed { i, x -> println("   %5.2f %s | %s | %s | %ds | %s vues | %s".format(g.score(x.name, x.uploaderName, x.uploaderUrl), if (x.isShortFormContent) "R" else " ", x.name.take(80), x.uploaderName, x.duration, x.viewCount, x.textualUploadDate)) }
+            val r = reels(t.query, "EgIQCfABAQ%3D%3D"); println("\n--- Reels « ${t.query} » : ${r.size}")
+            r.take(15).forEach { x -> println("   %5.2f %9d vues | %s | %s | %s".format(g.score(x.name, x.uploaderName, x.uploaderUrl), x.viewCount, x.name.take(95), x.uploaderName, x.thumbnails.firstOrNull()?.let { "${it.width}x${it.height} ${it.url.take(60)}" })) }
         }
-        sujets.take(3).forEach { t -> listOf("${t.query} #shorts", "${t.query} shorts").forEach { q -> val r = search(q); println("\n--- Reels « $q » : ${r.size} résultats, ${r.count { it.isShortFormContent }} Reels, ${r.count { it.duration in 1..180 }} de moins de 3 min")
-            r.filter { it.isShortFormContent || it.duration in 1..180 }.take(12).forEach { x -> println("   %5.2f %s %ds | %s | %s".format(g.score(x.name, x.uploaderName, x.uploaderUrl), if (x.isShortFormContent) "R" else " ", x.duration, x.name.take(90), x.uploaderName)) } } }
-    }
-    // vidéos similaires données par YouTube
-    listOf("https://www.youtube.com/watch?v=dQw4w9WgXcQ").plus(search("recette tajine poulet", listOf("videos")).take(1).map { it.url }).plus(search("test galaxy s26 ultra", listOf("videos")).take(1).map { it.url }).forEach { u ->
-        try { val i = StreamInfo.getInfo(ServiceList.YouTube, u); println("\n=== similaires à « ${i.name} » [${i.category}] ${i.tags.take(10)}"); i.relatedItems.filterIsInstance<StreamInfoItem>().take(15).forEach { println("   ${it.name.take(80)} | ${it.uploaderName} | ${it.duration}s") } } catch (e: Exception) { println("\n=== $u : $e") }
     }
 }
