@@ -1,0 +1,63 @@
+name: Mise à jour de la version publiée, et geste à deux doigts
+on:
+  push:
+    branches: [ "essai-flottant" ]
+    paths: [ "essai/maj/**" ]
+permissions:
+  contents: write
+concurrency:
+  group: essai-maj
+  cancel-in-progress: true
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 36, nom: maj36, quoi: maj }
+          - { api: 34, nom: maj34, quoi: maj }
+          - { api: 36, nom: pince36, quoi: pince }
+          - { api: 34, nom: pince34, quoi: pince }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        if: matrix.quoi == 'pince'
+        with:
+          path: app/build/outputs/apk/release
+          fail-on-cache-miss: true
+          key: "apk-${{ hashFiles('app/src/**', 'shared/src/**', '**/*.gradle.kts') }}"
+      - run: cp essai/suite/*.py essai/maj/*.py essai/; pip3 install --break-system-packages -q pillow uiautomator2 || pip3 install -q pillow uiautomator2
+      - name: Les deux versions
+        if: matrix.quoi == 'maj'
+        run: |
+          curl -fsSL --retry 4 -o ancienne.apk https://www.kmsgen.com/applications/KMS-Tube.apk
+          curl -fsSL --retry 4 -o nouvelle.apk https://github.com/vander185/SmartTube/releases/download/mobile-latest/KMS.apk
+          sha256sum ancienne.apk nouvelle.apk
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          cores: 4
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            adb root; sleep 5; adb wait-for-device
+            (python3 essai/serveur.py > /dev/null 2>&1 &) ; sleep 2
+            mkdir -p essai/out/${{ matrix.nom }}
+            if [ ${{ matrix.quoi }} = maj ]; then adb install ancienne.apk; python3 essai/mise_a_jour.py essai/out/${{ matrix.nom }} > essai/out/${{ matrix.nom }}/journal.txt 2>&1 || true; fi
+            if [ ${{ matrix.quoi }} = pince ]; then adb install -r app/build/outputs/apk/release/*.apk; python3 essai/flottant.py essai/out/${{ matrix.nom }} preparer,pincer > essai/out/${{ matrix.nom }}/journal.txt 2>&1 || true; fi
+      - name: Résultats
+        if: always()
+        run: |
+          rm -f ancienne.apk nouvelle.apk; git config user.name kms-build; git config user.email kms-build@users.noreply.github.com
+          git add -f essai/out/${{ matrix.nom }}; git commit -qm "Résultats de l'essai (${{ matrix.nom }})" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && break; sleep $((i*4)); done
