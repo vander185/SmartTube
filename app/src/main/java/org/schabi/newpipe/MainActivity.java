@@ -288,20 +288,29 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public void onConfigurationChanged(@NonNull final Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
-        final boolean small = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-                && isInPictureInPictureMode();
         final boolean sameScreen = newConfig.orientation == kmsScreen.orientation
                 && newConfig.screenWidthDp == kmsScreen.screenWidthDp
                 && newConfig.screenHeightDp == kmsScreen.screenHeightDp
                 && newConfig.smallestScreenWidthDp == kmsScreen.smallestScreenWidthDp
                 && newConfig.screenLayout == kmsScreen.screenLayout;
-        if (small || sameScreen || isFinishing()) {
+        if (sameScreen || kmsIsSmallWindow(newConfig) || isFinishing()) {
             return;
         }
         Log.i(TAG, "KMS : nouvel écran " + newConfig.screenWidthDp + "x" + newConfig.screenHeightDp
                 + " (avant : " + kmsScreen.screenWidthDp + "x" + kmsScreen.screenHeightDp + ")");
         kmsHideUntilRecreated();
         ActivityCompat.recreate(this);
+    }
+
+    /**
+     * Cette taille d'écran est-elle celle de la petite fenêtre d'Android ? En revenant très vite dans
+     * l'appli, on reçoit encore cette taille alors qu'on n'est déjà plus dans la petite fenêtre : on lit
+     * donc aussi ce que dit l'annonce elle-même (Android 9 et plus).
+     */
+    private boolean kmsIsSmallWindow(@NonNull final Configuration config) {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                && (isInPictureInPictureMode()
+                || config.toString().contains("mWindowingMode=pinned"));
     }
 
     /**
