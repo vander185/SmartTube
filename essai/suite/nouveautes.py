@@ -23,9 +23,15 @@ def debut(zone):
     time.sleep(1.2); return dedans(nodes(), zone)
 def dossier():
     """premier téléchargement : l'appli demande où ranger les vidéos"""
-    for _ in range(3):
-        if not cherche('Utiliser ce dossier'): return
-        tap('Movies', 3); tap('Utiliser ce dossier', 3); tap('Autoriser', 4); photo('dossier_choisi')
+    for k in range(6):
+        N = nodes(); T = [nz(texte(e)) for e in N]
+        if 'utiliser ce dossier' not in T: dire('dossier :', [t for t in T if t][:14]); return
+        if 'autoriser' in T: tape(cherche('Autoriser', N), 4); photo('dossier_choisi'); return
+        b = next((cherche(d, N) for d in ('Movies', 'Documents', 'Pictures', 'Music') if cherche(d, N)), None); u = next(e for e in N if nz(texte(e)) == 'utiliser ce dossier')
+        dire('dossiers visibles :', [t for t in T if t][6:30], '| bouton actif', u.get('enabled'))
+        if u.get('enabled') == 'true' and 'impossible d\'utiliser ce dossier' not in T: tape(box(u), 3); tap('Autoriser', 4); photo('dossier_choisi'); return
+        if b: tape(b, 4)
+        else: time.sleep(2)
 def ecrire(t): sh("input text '" + t.replace(' ', '%s') + "'"); time.sleep(.8)
 def partie(f):
     if f.__name__ not in QUOI: return
