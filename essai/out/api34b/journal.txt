@@ -1,0 +1,105 @@
+08:34:09 question fermée
+08:34:20 touche Afficher les infos
+08:34:31 touche TOUJOURS
+08:34:38 touche S'abonner
+08:34:46 absent : Afficher les infos
+08:34:53 touche S'abonner
+08:35:02 absent : Afficher les infos
+08:35:09 touche S'abonner
+08:35:27 question fermée
+08:35:31 question fermée
+08:36:11 photo 1 accueil
+08:36:13 <boolean name="enable_playback_resume" value="false" />
+08:36:30   OK  en quittant l’appli : <string name="minimize_on_exit_key">minimize_on_exit_popup_key</string>
+08:36:30 ========== menu - menu de l'accueil : glisser, renommer, enlever
+08:36:49 photo 2 menu_avant
+08:36:49 ['Tous', 'Reels', 'Enregistrées', 'Téléchargées', 'Vidéos']
+08:36:49   OK  menu de l’accueil lu
+08:36:53 photo 3 pendant_2
+08:37:02 photo 4 menu_apres
+08:37:02 ['Tous', 'Enregistrées', 'Téléchargées', 'Vidéos', 'Reels']
+08:37:02   OK  « Reels » a changé de place : ['Tous', 'Enregistrées', 'Téléchargées', 'Vidéos', 'Reels']
+08:37:17   OK  l’ordre est gardé après avoir relancé l’appli : ['Tous', 'Enregistrées', 'Téléchargées', 'Vidéos', 'Reels']
+08:37:23 photo 5 menu_options
+08:37:25 ['08:37', 'Notification Système Android\xa0: ', 'Signal Wi-Fi excellent', 'Signal excellent', 'Batterie en charge\xa0: 100\xa0%.', 'Renommer', 'Enlever du menu', 'Ajouter un bouton', 'Personnaliser']
+08:37:25   OK  appui long sans bouger : options du bouton
+08:37:33 photo 6 renommer
+08:37:38 touche OK
+08:37:44   ✗✗  bouton renommé : ['Tous', 'Me sfavoris', 'Téléchargées', 'Vidéos', 'Reels']
+08:37:53 photo 7 reels_choisi
+08:37:55   OK  un simple toucher ouvre toujours le filtre
+08:37:55 ========== onglets - onglets du bas : glisser, options
+08:38:13 ['Nouveautés', 'Abonnements', 'En direct', 'Playlists']
+08:38:13   OK  onglets lus
+08:38:14 photo 8 onglets_avant
+08:38:17 photo 9 pendant_8
+08:38:25 photo 10 onglets_apres
+08:38:25 ['Nouveautés', 'Playlists', 'Abonnements', 'En direct']
+08:38:25   OK  « Playlists » est passé en deuxième : ['Nouveautés', 'Playlists', 'Abonnements', 'En direct']
+08:38:29 photo 11 pendant_9
+08:38:38 photo 12 pendant_9
+08:38:45 photo 13 pendant_9
+08:38:53 photo 14 pendant_9
+08:39:00 photo 15 pendant_9
+08:39:07 photo 16 pendant_9
+08:39:12 ['Playlists', 'En direct', 'Nouveautés', 'Abonnements']
+08:39:12   OK  sept déplacements de suite : ['Playlists', 'En direct', 'Nouveautés', 'Abonnements']
+08:39:13 photo 17 onglets_melanges
+08:39:19 photo 18 onglet_options
+08:39:21   OK  appui long : options de l’onglet
+08:39:29 photo 19 onglet_ouvert
+08:39:29   OK  l’onglet déplacé s’ouvre
+08:39:29 ========== telecharger - choisir la catégorie en téléchargeant
+08:39:46 ouvre la vidéo 1
+08:39:53 absent : Afficher les infos
+08:40:02 lecteur ('PLAYING', 10.1) | page [0, 0, 1080, 2400]
+08:40:03 photo 20 reel
+08:40:05   OK  bouton Télécharger
+08:40:13 question fermée
+08:40:24 absent : Movies
+08:40:30 touche Utiliser ce dossier
+08:40:33 absent : Autoriser
+08:40:33 photo 21 dossier_choisi
+08:40:46 touche Movies
+08:40:52 touche Utiliser ce dossier
+08:40:58 touche Autoriser
+08:40:58 photo 22 dossier_choisi
+08:41:00 photo 23 fenetre_telechargement
+08:41:03 []
+08:41:03   ✗✗  les catégories sont proposées : []
+08:41:03   ✗✗  la catégorie donnée par YouTube est déjà choisie
+08:41:04 photo 24 nouvelle_categorie
+08:41:07 absent : OK
+08:41:09 absent : Ok
+08:41:11 []
+08:41:11 photo 25 categorie_choisie
+08:41:11   ✗✗  la nouvelle catégorie est créée et choisie
+08:41:12 photo 26 apres_ok
+08:41:14 ['lecture vidéo, durée :', '720p', '1x', 'ouvrir la file de lecture', "plus d'options", '00:14', '01:00', "changer l'orientation de l'écran", 'lire', 'cuisine de fatima', 'tajine de poulet aux olives et citron confit : la recette facile de ma grand-mère, prête en 30 minutes 😋 #recette #cuisine', 'télécharger']
+08:41:24 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="category_of">{&quot;content:\/\/com.android.externalstorage.documents\/tree\/primary%3AMovies\/document\/primary%3AMovies%2FTajine%20de%20poulet%20aux%20olives%20et%20citron%20confit%20_%20la%20recette%20facile%20de%20ma%20grand-m%C3%A8re%2C%20pr%C3%AAte%20en%2030%20minutes%20%F0%9F%98%8B%20%23recette%20%23cuisine.mp4&quot;:&quot;Tutoriels&quot;}</string>
+    <string name="categories">[&quot;Tutoriels&quot;]</string>
+    <string name="removed_categories">[]</string>
+    <string name="channels">{&quot;content:\/\/com.android.externalstorage.documents\/tree\/primary%3AMovies\/document\/primary%3AMovies%2FTajine%20de%20poulet%20aux%20olives%20et%20citron%20confit%20_%20la%20recette%20facile%20de%20ma%20grand-m%C3%A8re%2C%20pr%C3%AAte%20en%2030%20minutes%20%F0%9F%98%8B%20%23recette%20%23cuisine.mp4&quot;:&quot;C
+08:41:24   ✗✗  le téléchargement est rangé dans « Recettes »
+08:41:24 ========== rangees - page des téléchargements : glisser les catégories
+Traceback (most recent call last):
+  File "/home/runner/work/SmartTube/SmartTube/essai/nouveautes.py", line 33, in partie
+    try: f()
+         ~^^
+  File "/home/runner/work/SmartTube/SmartTube/essai/nouveautes.py", line 107, in rangees
+    open('/tmp/k.xml', 'w').write(n); run('adb', 'push', '/tmp/k.xml', '/data/local/tmp/k.xml'); sh(f'cp /data/local/tmp/k.xml {f}; chown {u}:{u} {f}; chmod 660 {f}; restorecon {f}'); appli(12); tape(dict(dedans(nodes(), 'kms_chips_scroll'))['Téléchargées'], 4)
+                                                                                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'Téléchargées'
+08:41:39   ✗✗  rangees : essai interrompu
+08:41:39 photo 27 interrompu_rangees
+08:41:39   OK  l'appli n'a pas planté
+
+19 contrôles, 6 à revoir
+ ✗ bouton renommé : ['Tous', 'Me sfavoris', 'Téléchargées', 'Vidéos', 'Reels']
+ ✗ les catégories sont proposées : []
+ ✗ la catégorie donnée par YouTube est déjà choisie
+ ✗ la nouvelle catégorie est créée et choisie
+ ✗ le téléchargement est rangé dans « Recettes »
+ ✗ rangees : essai interrompu
