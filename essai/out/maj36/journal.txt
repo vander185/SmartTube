@@ -1,0 +1,97 @@
+09:25:29 installée : versionCode=101708594 minSdk=23 targetSdk=35 versionName=0.29.3-ms8594
+09:26:43 question fermée
+09:26:54 touche Afficher les infos
+09:27:04 touche TOUJOURS
+09:27:12 touche S'abonner
+09:27:20 absent : Afficher les infos
+09:27:27 touche S'abonner
+09:27:35 absent : Afficher les infos
+09:27:42 touche S'abonner
+09:28:01 question fermée
+09:28:04 question fermée
+09:28:45 photo 1 accueil
+09:28:46 <boolean name="enable_playback_resume" value="false" />
+09:29:03   OK  en quittant l’appli : <string name="minimize_on_exit_key">minimize_on_exit_popup_key</string>
+09:29:09 ['/data/data/com.mediashield.tube/databases:', 'downloads.db', 'downloads.db-journal', 'newpipe.db', 'newpipe.db-shm', 'newpipe.db-wal', 'newpipe.db.lck', '/data/data/com.mediashield.tube/shared_prefs:', 'WebViewChromiumPrefs.xml', '_has_set_default_values.xml', 'com.livefront.bridge.BridgeDelegate.xml', 'com.mediashield.tube_preferences.xml']
+09:29:10 total 684
+drwxrwx--- 3 u0_a216 ext_data_rw   4096 2026-12-25 09:29 .
+drwxrws--- 4 u0_a216 ext_data_rw   4096 2026-12-25 09:29 ..
+-rw-rw---- 1 u0_a216 ext_data_rw 669927 2026-12-25 09:29 Tajine de poulet.mp4
+drwxrws--- 2 u0_a216 ext_data_rw   4096 2026-12-25 09:29 pending_downloads
+
+09:29:10 ['CREATE TABLE android_metadata (locale TEXT)', 'CREATE TABLE finished_missions (path TEXT NOT NULL, url TEXT NOT NULL, bytes_downloaded INTEGER NOT NULL, timestamp INTEGER NOT NULL, kind TEXT NOT NULL,  UNIQUE(timestamp, path))', None]
+09:29:11 ancienne version : versionCode=101708594 minSdk=23 targetSdk=35 versionName=0.29.3-ms8594 {'subscriptions': 3, 'stream_history': 14}
+09:29:35 photo 2 accueil_ancienne
+09:30:14 ['Tous', 'Reels', 'cuisine marocaine', 'Téléchargées', 'Actualités', 'Sport', 'Enregistrées', 'Vidéos', 'En direct', 'Non regardées', 'Jeux vidéo', 'Cuisine', 'Personnaliser']
+09:30:14   OK  ancienne version : son menu est bien celui-là
+09:30:20 photo 3 page_ancienne
+09:30:22 ['Revenir en haut de la page', 'Mes vidéos téléchargées', "Plus d'options", 'Tous', 'Recettes (1)', 'Coran (0)', 'Enfants (0)', '+ Catégorie', '1 fichier • 670\u202fko', '01:00', 'Tajine de poulet', 'Cuisine de Fatima • 670\u202fko • Aujourd’hui', 'Recettes', 'Plus d’options']
+09:30:24   OK  ancienne : « Recettes (1) » est là
+09:30:24   ✗✗  ancienne : les autres catégories aussi
+09:30:29   OK  ancienne : la vidéo est dans « Recettes »
+09:30:29 photo 4 recettes_ancienne
+09:30:38 photo 5 lue_ancienne
+09:30:42   OK  ancienne : la vidéo téléchargée se lit, l'image bouge : 8.3
+09:31:05 touche Ouvrir le menu
+09:31:12 touche Paramètres
+09:31:14 photo 6 parametres_ancienne
+09:31:19 touche Mises à jour
+09:31:20 photo 7 mises_a_jour_ancienne
+09:31:22 ['Revenir en haut de la page', 'Mises à jour', 'Mises à jour', 'Afficher une notification pour proposer une mise à jour de l’application lorsqu’une nouvelle version est disponible', 'Vérifier les mises à jour', 'Vérifier manuellement de nouvelles versions']
+09:31:24   OK  ancienne : le bouton pour vérifier : [42, 530, 475, 587]
+09:31:26 photo 8 verifie_ancienne_0
+09:31:29 photo 9 verifie_ancienne_1
+09:31:30 photo 10 verifie_ancienne_2
+09:31:32 photo 11 verifie_ancienne_3
+09:31:33 12-25 09:31:25.063  3321  5058 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://github.com/... flg=0x10000000 xflg=0x4 cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher} with LAUNCH_MULTIPLE from uid 10216 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-25 09:31:25.369  3321  5158 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10160 (sr=4277795) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+09:31:38 photo 12 verifie_ancienne_fin
+09:31:38 devant : mCurrentFocus=Window{7824a36 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}
+09:31:38   ✗✗  ancienne version : le bouton trouve la nouvelle et ouvre son téléchargement
+09:31:40 photo 13 notifications
+09:31:43 ['Silencieux', 'Effacer toutes les notifications silencieuses', 'KMS Tube', '•', 'maintenant', 'Réduire', 'Une mise à jour de NewPipe est disponible !', 'Appuyez pour télécharger 0.29.3-ms8601', 'Système Android', '•', 'Il y a 5\xa0minutes', 'Développer', '2', 'AT Translated Set 2 keyboard configuré', 'Disposition du clavier définie sur Français. Appuyez pour la modifier.', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Gérer', 'Tout effacer', 'Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Modes, Aucun mode actif', 'Modes', '09:31', 'Ven. 25 déc.', 'Signal Wi-Fi excellent']
+09:31:50 Performing Streamed Install
+Success
+09:31:50   OK  installée par-dessus la version précédente
+09:31:51 après : versionCode=101708601 minSdk=23 targetSdk=35 versionName=0.29.3-ms8601
+09:31:51   OK  c’est bien la version publiée
+09:31:51 nouvelle version : {'subscriptions': 3, 'stream_history': 14}
+09:31:51   OK  abonnements et historique gardés : {'subscriptions': 3, 'stream_history': 14} puis {'subscriptions': 3, 'stream_history': 14}
+09:32:18 photo 14 accueil_nouvelle
+09:32:56 ['Tous', 'Reels', 'cuisine marocaine', 'Téléchargées', 'Actualités', 'Sport', 'Enregistrées', 'Vidéos', 'En direct', 'Non regardées', 'Jeux vidéo', 'Cuisine', 'Personnaliser']
+09:32:56   OK  le menu est resté dans le même ordre
+09:33:02 photo 15 page_nouvelle
+09:33:04 ['Revenir en haut de la page', 'Mes vidéos téléchargées', "Plus d'options", 'Tous', 'Recettes (1)', 'Coran (0)', 'Enfants (0)', '+ Catégorie', '1 fichier • 670\u202fko', '01:00', 'Tajine de poulet', 'Cuisine de Fatima • 670\u202fko • Aujourd’hui', 'Recettes', 'Plus d’options']
+09:33:07   OK  nouvelle : « Recettes (1) » est là
+09:33:07   ✗✗  nouvelle : les autres catégories aussi
+09:33:12   OK  nouvelle : la vidéo est dans « Recettes »
+09:33:12 photo 16 recettes_nouvelle
+09:33:21 photo 17 lue_nouvelle
+09:33:24   OK  nouvelle : la vidéo téléchargée se lit, l'image bouge : 8.3
+09:34:19 photo 18 suggestions_0
+09:34:22 photo 19 suggestions_1
+09:34:25 photo 20 suggestions_2
+09:34:28 photo 21 suggestions_3
+09:34:31 photo 22 suggestions_4
+09:34:33 Ouvrir le menu KMS Tube Rechercher Rechercher Afficher/Cacher les flux Plus d'options Tous Reels cuisine marocaine Téléchargées Dernière mise à jour du flux : il y a 5 minutes 24:36 E Ces 7 IA GRATUITES de Google sont surpuissantes ! (Plus besoin de payer) Elliott Pierret   •   Suggestion • 122 k vues • il y a 9 mois 00:39 L LOFI PRO Headphones - Yours Now (Launch trailer) Lofi Girl   •   313 k vues • il y a 2 mois Nouveautés Nouveautés Abonnements Abonnements En direct En direct Playlists enregistrées Playlists
+09:34:50 touche Ouvrir le menu
+09:34:57 touche Paramètres
+09:34:59 photo 23 parametres_nouvelle
+09:35:04 touche Mises à jour
+09:35:05 photo 24 mises_a_jour_nouvelle
+09:35:07 ['Revenir en haut de la page', 'Mises à jour', 'Mises à jour', 'Afficher une notification pour proposer une mise à jour de l’application lorsqu’une nouvelle version est disponible', 'Vérifier les mises à jour', 'Vérifier manuellement de nouvelles versions']
+09:35:09   OK  nouvelle : le bouton pour vérifier : [42, 530, 475, 587]
+09:35:10 photo 25 verifie_nouvelle_0
+09:35:12 photo 26 verifie_nouvelle_1
+09:35:14 photo 27 verifie_nouvelle_2
+09:35:15 photo 28 verifie_nouvelle_3
+09:35:17 
+09:35:21 photo 29 verifie_nouvelle_fin
+09:35:21 devant : mCurrentFocus=Window{3c2f89e u0 com.mediashield.tube/org.schabi.newpipe.settings.SettingsActivity}
+09:35:21   OK  nouvelle version : elle ne se repropose pas elle-même
+09:35:21   OK  l'appli n'a pas planté
+
+19 contrôles, 3 à revoir
+ ✗ ancienne : les autres catégories aussi
+ ✗ ancienne version : le bouton trouve la nouvelle et ouvre son téléchargement
+ ✗ nouvelle : les autres catégories aussi
