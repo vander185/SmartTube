@@ -1,212 +1,184 @@
-10:53:36 question fermée
-10:53:39 photo 1 premier_lancement
-10:53:39 réglages d’une installation neuve : []
-10:53:39   OK  installation neuve : pas de langue choisie d’office
-10:53:44 mise à jour : Performing Streamed Install
-Success ['lastUpdateTime=2026-12-25', '10:53:43', 'firstInstallTime=2026-12-25', '10:52:12']
-10:53:45 abonnements : (16,)
-10:53:45 ===== 1. tout premier chargement
-10:53:46      {'ligne': False, 'liste': False, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 0.4}
-10:53:48 photo 2 tout_premier_0.4
-10:53:51      {'ligne': False, 'liste': False, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 5.0}
-10:53:52      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 6.4}
-10:53:53      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 7.3}
-10:53:55 photo 3 tout_premier_7.3
-10:53:56      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 10.3}
-10:53:57      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 11.2}
-10:53:58      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 12.2}
-10:54:00 photo 4 tout_premier_12.2
-10:54:01   OK  place des vidéos en gris au tout premier chargement
-10:54:01   OK  plus de compteur « 23/27 »
-10:54:22   OK  premier chargement fini
-10:54:35 photo 5 apres_premier
-10:54:35 {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
-10:54:35 ['<set name="kms_languages_then">\n        <string>en</string>\n        <string>es</string>\n    </set>', '<set name="kms_languages_first">\n        <string>ar</string>\n        <string>fr</string>\n    </set>']
-10:54:35   OK  après une mise à jour : arabe et français d’abord
-10:54:38 photo 6 accueil_0
-10:54:43 photo 7 accueil_1
-10:54:48 photo 8 accueil_2
-10:54:53 photo 9 accueil_3
-10:55:28 TITRES accueil :
-     T|Galaxy S27 Ultra : Samsung changerai enfin la donne ! (Rumeurs)
+11:13:57 question fermée
+11:14:00 photo 1 premier_lancement
+11:14:00 réglages d’une installation neuve : []
+11:14:00   OK  installation neuve : pas de langue choisie d’office
+11:14:04 mise à jour : Performing Streamed Install
+Success ['lastUpdateTime=2026-12-25', '11:14:04', 'firstInstallTime=2026-12-25', '11:12:30']
+11:14:05 abonnements : (16,)
+11:14:05 ===== 1. tout premier chargement
+11:14:07      {'ligne': False, 'liste': False, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 1.5}
+11:14:08 photo 2 tout_premier_1.5
+11:14:09      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 3.3}
+11:14:11      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 5.2}
+11:14:12      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 6.3}
+11:14:13 photo 3 tout_premier_6.3
+11:14:14      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 8.5}
+11:14:15      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 9.4}
+11:14:16      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 10.3}
+11:14:18 photo 4 tout_premier_10.3
+11:14:19      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 13.5}
+11:14:20   OK  place des vidéos en gris au tout premier chargement
+11:14:20   OK  plus de compteur « 23/27 »
+11:14:36   OK  premier chargement fini
+11:14:49 photo 5 apres_premier
+11:14:49 {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
+11:14:49 ['<set name="kms_languages_then">\n        <string>en</string>\n        <string>es</string>\n    </set>', '<set name="kms_languages_first">\n        <string>ar</string>\n        <string>fr</string>\n    </set>']
+11:14:49   OK  après une mise à jour : arabe et français d’abord
+11:14:52 photo 6 accueil_0
+11:14:57 photo 7 accueil_1
+11:15:02 photo 8 accueil_2
+11:15:07 photo 9 accueil_3
+11:15:42 TITRES accueil :
+     T|Rumeurs Samsung Galaxy S27 Ultra : toutes les nouveautés, les fuites et le prix !
      T|طريقة تحضير قهوة عربي تونسية بمذاق وطعم لايقاوم | RECETTE KAHWA ARBI TUNISIENNE SUPER BON
      T|Des jouets dopés à l'IA, quels sont les dangers pour nos enfants ? • FRANCE 24
-     T|Défi De Cuisine Moi vs Grand-Mère | Fantastiques Recettes de Cuisine par BaRaDa Challenge
+     T|Poulet Mayo || Une Delicieuse Recette du Poulet Mayonnaise || Recette Congolaise
      T|Test iPhone 18 Pro (par un fan d'Android)
      T|بسطيلة بالدجاج واللوز  معلكة ولذيذة بطريقة ساهلة وعملية recette pastilla poulet amande
-     T|النازحون في إقليم النيل الأزرق يواجهون أوضاعا صعبة
+     T|L'Éthiopie joue-t-elle un rôle dans la guerre au Soudan ? • FRANCE 24
      T|جالكسي اس 26 الترا .. بعد التجربة الكاملة المميزات والعيوب والسعر رأي رقمي في هاتف Galaxy S26 Ultra
-     T|Qu'est que le rasonque, ce nouveau traitement contre le cancer du pancréas ? • FRANCE 24
+     T|Sénégal : l'Ofnac ouvre une enquête anti-corruption après les propos d'Ousmane Sonko
      T|Galaxy S26 Ultra : Toujours le ROI des smartphones Android ? Notre TEST complet
-     T|Un traitement révolutionnaire contre le cancer du pancréas disponible "dès janvier" • FRANCE 24
-10:55:28   ✗✗  11 vidéos dans l’accueil
-10:55:28 [(511,), (16,)]
-10:55:28 ===== 2. ouverture suivante, deux heures après : la liste reste là pendant la mise à jour
-10:55:29 vidéos retirées, pour en avoir de nouvelles : 40
-10:55:29      {'ligne': False, 'liste': False, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 0.1}
-10:55:31 photo 10 mise_a_jour_0.1
-10:55:33      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 3.3}
-10:55:34      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 2, 't': 4.5}
-10:55:36      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 6.4}
-10:55:38 photo 11 mise_a_jour_6.4
-10:55:39      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 9.7}
-10:55:40      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 10.6}
-10:55:41      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 11.3}
-10:55:44 photo 12 mise_a_jour_11.3
-10:55:45      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 15.6}
-10:55:45   OK  pendant la mise à jour, des vidéos sont toujours à l’écran (6 contrôles)
-10:55:45   OK  jamais d’écran vide ni de compteur
-10:55:49 []
-10:55:51 photo 13 avant_toucher
-10:55:52 photo 14 video_pendant
-10:55:52   ✗✗  une vidéo s’ouvre pendant la mise à jour : ('RIEN', 0)
-10:55:52 mise à jour encore en cours : False
-10:55:57 petite fenêtre None
-10:56:00 absent : Fermer
-10:56:02 absent : Fermer la vidéo
-10:56:03 photo 15 fermee
-10:56:05 page fermée | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
-10:56:13 photo 16 defile_pendant
-10:56:16 en cours : False [("Des jouets dopés à l'IA, quels sont les dangers pour nos enfants ? • FRANCE 24", [159, 1005, 980, 1107]), ('Défi De Cuisine Moi vs Grand-Mère | Fantastiques Recettes de Cuisine par BaRaDa Challenge', [159, 1843, 980, 1945])]
-10:56:16   OK  mise à jour finie
-10:56:20 photo 17 defile_apres
-10:56:23 [("Des jouets dopés à l'IA, quels sont les dangers pour nos enfants ? • FRANCE 24", [159, 1005, 980, 1107]), ('Défi De Cuisine Moi vs Grand-Mère | Fantastiques Recettes de Cuisine par BaRaDa Challenge', [159, 1843, 980, 1945])] {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 3}
-10:56:23   OK  la liste n’a pas bougé sous le doigt
-10:56:23   ✗✗  le bouton « Nouvelles vidéos » n’est pas là
-10:56:38 photo 18 accueil2_0
-10:56:43 photo 19 accueil2_1
-10:56:48 photo 20 accueil2_2
-10:56:53 photo 21 accueil2_3
-10:57:36 TITRES accueil2 :
-     T|Galaxy S27 Ultra : Samsung copierai peut-être l'iPhone, mais pas seulement… (Rumeurs)
-     T|Recette pain 🥖 arabe à ma façon وصفة الخبز العربي
-     T|Des jouets dopés à l'IA, quels sont les dangers pour nos enfants ? • FRANCE 24
-     T|La Célèbre recette du GÂTEAU QUI PLEURE! Le meilleur GÂTEAU AU CHOCOLAT! Recette parfaite! 
-     T|Test iPhone 18 Pro (par un fan d'Android)
+     T|Affrontements au Bangladesh avant le retour annoncé de l'ex-Première ministre Hasina • FRANCE 24
      T|👍   Recette de pain marocain réussi et facile
-     T|النازحون في إقليم النيل الأزرق يواجهون أوضاعا صعبة
-     T|Recette pain farci marocain moelleux- aghroum noghnso
-     T|Qu'est que le rasonque, ce nouveau traitement contre le cancer du pancréas ? • FRANCE 24
-     T|أول تجربة للوحش الجديد🚀 Samsung S26 ULTRA | ايه الجنان ده🤯🔥🔥
-     T|Un traitement révolutionnaire contre le cancer du pancréas disponible "dès janvier" • FRANCE 24
-     T|TEST du GALAXY S26 ULTRA : la vérité qui dérange
-     T|ضربات جوية حكومية مركزة تستهدف تعزيزات الحوثيين في تعز
-     T|بعد مشاكل OpenCode.. جربت البديل المجاني Freebuff للبرمجة بالذكاء الاصطناعي (هل يستاهل فعلاً؟)
-     T|Cyberattaque : Macron presse l'Iran de cesser les "actions hostiles" contre la France • FRANCE 24
-     T|Arrêtez de payer ChatGPT: cette IA locale est gratuite & illimité
-10:57:36 ===== 3. tirer pour actualiser
-10:57:42      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 0.3}
-10:57:44 photo 22 tire_0.3
-10:57:45      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 3.6}
-10:57:46      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 4.4}
-10:57:46      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 5.0}
-10:57:48 photo 23 tire_5.0
-10:57:48   OK  la liste reste là aussi en tirant pour actualiser
-10:57:48 ===== 4. Reels
-10:58:02 photo 24 reels
-10:58:22 TITRES reels :
-     T|ممكن تشتركوا بقناتي لتشوفوا اطيب الوصفات والطبخات السورية والعربية #اكلات_سريعة#طبخات_رمضانيه
-     T|BÛCHE APÉRITIVE ✨ La préférée de mon papa ♥️ la recette complète dans le 1er commentaire 😘
-     T|NASA Moon Base Update (Aug. 4, 2026)
-     T|Pain Marocain 🇲🇦 Fait Maison à la Semoule Fine | Facile et Moelleux 🍞✨
-     T|قضية الظهيرة | تحذير أممي: العطش يهدد 900 ألف شخص بتعز
-     T|سلبيات وايجابيات سامسونج جالكسي S26 الترا
-     T|iPHONE 18 PRO MAX vs SAMSUNG S26 ULTRA 🔥 Qui a les meilleures performances ? 💪
-     T|Le Nigéria ferme sa frontière avec le Niger face à l'afflux des réfugiés Mahamid • FRANCE 24
-     T|Comment réparer écran de téléphone, facilement ?
-     T|SpaceX admits limiting Starlink in Ukraine | DW News
-     T|كوباية رز واحدة عملت منها أختراع محدش هيتوقعه 🍚
-     T|ما أهم الملفات التي تطرق لها اجتماع الإحاطة بين آيزنكوت ونتنياهو
-10:58:22   OK  12 Reels
-10:58:35 ===== 5. recherche
-10:58:37 page vidéo : fermée
-10:58:57 photo 25 recherche_0
-10:59:02 photo 26 recherche_1
-10:59:07 photo 27 recherche_2
-10:59:12 photo 28 recherche_3
-10:59:14 TITRES recherche :
-     T|TAJINE D’AGNEAU AUX LÉGUMES 🥕🥔 Recette facile - Deli Cuisine
-     T|Les recettes de Julie Andrieu : Tajine à la marocaine
-     T|Tajine de poulet aux olives et citrons confits
+     T|Blizzard et fortes pluies : Une tempête gâche les fêtes de Noël aux États-Unis • FRANCE 24
+11:15:42   OK  13 vidéos dans l’accueil
+11:15:42 [(511,), (16,)]
+11:15:42 ===== 2. ouverture suivante, deux heures après : la liste reste là pendant la mise à jour
+11:15:43 vidéos retirées, pour en avoir de nouvelles : 40
+11:15:43      {'ligne': False, 'liste': False, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 0.2}
+11:15:45 photo 10 mise_a_jour_0.2
+11:15:47      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 2, 't': 3.9}
+11:15:49      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 5.5}
+11:15:49      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 6.3}
+11:15:53 photo 11 mise_a_jour_6.3
+11:15:54      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 10.8}
+11:15:55      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 11.5}
+11:15:55      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 12.3}
+11:15:58 photo 12 mise_a_jour_12.3
+11:15:59      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 15.8}
+11:16:00   OK  pendant la mise à jour, des vidéos sont toujours à l’écran (7 contrôles)
+11:16:00   OK  jamais d’écran vide ni de compteur
+11:16:04 []
+11:16:05 photo 13 avant_toucher
+11:16:31 photo 14 video_pendant
+11:16:31   ✗✗  une vidéo s’ouvre pendant la mise à jour : ('RIEN', 0)
+11:16:31 mise à jour encore en cours : False
+11:16:37 petite fenêtre None
+11:16:41 absent : Fermer
+11:16:46 absent : Fermer la vidéo
+11:16:47 photo 15 fermee
+11:16:49 page fermée | aucun drapeau
+11:16:57 photo 16 defile_pendant
+11:16:59 en cours : False []
+11:16:59   OK  mise à jour finie
+11:17:04 photo 17 defile_apres
+11:17:06 [] {'ligne': False, 'liste': False, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0}
+11:17:06   OK  la liste n’a pas bougé sous le doigt
+11:17:06   ✗✗  le bouton « Nouvelles vidéos » n’est pas là
+11:17:21 photo 18 accueil2_0
+11:17:26 photo 19 accueil2_1
+11:17:31 photo 20 accueil2_2
+11:17:35 photo 21 accueil2_3
+11:18:18 TITRES accueil2 :
+11:18:18 ===== 3. tirer pour actualiser
+11:18:24      {'ligne': False, 'liste': False, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 0.0}
+11:18:25 photo 22 tire_0.0
+11:18:26      {'ligne': False, 'liste': False, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 1.7}
+11:18:27      {'ligne': False, 'liste': False, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 2.3}
+11:18:27      {'ligne': False, 'liste': False, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 2.9}
+11:18:28 photo 23 tire_2.9
+11:18:28      {'ligne': False, 'liste': False, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 3.9}
+11:18:29      {'ligne': False, 'liste': False, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 4.6}
+11:18:29   ✗✗  la liste reste là aussi en tirant pour actualiser
+11:18:29 ===== 4. Reels
+11:18:41 photo 24 reels
+11:19:02 TITRES reels :
+11:19:02   ✗✗  0 Reels
+11:19:09 ===== 5. recherche
+11:19:11 page vidéo : fermée
+11:19:13 barre de recherche de l’accueil absente : ['Silencieux', 'Système Android', '•', 'Il y a 6\xa0minutes', 'Réduire', 'Configurer AT Translated Set 2 keyboard', '•', 'Il y a 6\xa0minutes', 'Appuyez pour sélectionner la langue et la disposition', 'Développer', 'Console série activée', '•']
+11:19:26 photo 25 recherche_0
+11:19:31 photo 26 recherche_1
+11:19:36 photo 27 recherche_2
+11:19:40 photo 28 recherche_3
+11:19:42 TITRES recherche :
+11:19:42   ✗✗  résultats de recherche
+11:19:46 ===== 6. sous une vidéo
+11:19:46 ouvre la vidéo 0
+11:19:53 touche Afficher les infos
+11:19:58 touche TOUJOURS
+11:20:09 photo 29 page_video
+11:20:15 photo 30 similaires
+11:20:20 photo 31 similaires_0
+11:20:28 photo 32 similaires_1
+11:20:35 photo 33 similaires_2
+11:20:37 TITRES similaires :
      T|Tajine de kefta aux œufs : le tajine rapide, prêt en 30 minutes
-     T|le secret de tajine comme au Maroc - LE VRAI GOÛT TRADITIONNEL !
-     T|Tajine au Poulet et aux Légumes | Une recette facile et succulente
-10:59:14   OK  résultats de recherche
-10:59:19 ===== 6. sous une vidéo
-10:59:19 ouvre la vidéo 0
-10:59:27 touche Afficher les infos
-10:59:31 touche TOUJOURS
-10:59:43 photo 29 page_video
-10:59:48 photo 30 similaires
-10:59:52 photo 31 similaires_0
-10:59:59 photo 32 similaires_1
-11:00:09 photo 33 similaires_2
-11:00:11 TITRES similaires :
-     T|Samsung Galaxy S20 S21 S22 S23 S24 S25 S26 Ultras Boot Animation, Alarm Clock Alerts, Incoming Call
-     T|Samsung Galaxy S27 Ultra - Finally.. This Is Now Confirmed!
-11:00:18 petite fenêtre [449, 1782, 1054, 2122]
-11:00:26 touche Fermer
-11:00:27 photo 34 fermee
-11:00:29 page fermée | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
-11:00:29 ===== 7. réglages
-11:00:38 touche Personnaliser
-11:00:41 photo 35 personnaliser
-11:00:43 ['Revenir en haut de la page', 'Personnaliser', 'Couleurs', 'Couleur principale', 'Turquoise (KMS)', 'Couleur de fond', 'Bleu nuit (KMS)', 'Remettre les couleurs KMS', 'Turquoise sur bleu nuit', 'Accueil', 'Proposer des vidéos', 'Des vidéos et des Reels sur les sujets que tu regardes, entre ceux de tes abonnements. Les chaînes que tu regardes le plus passent devant', 'Langues proposées d’abord', 'Arabe, Français', 'Langues proposées ensuite', 'Anglais, Espagnol', 'Lecteur vidéo', 'Petite vidéo flottante', 'Quand tu réduis une vidéo, elle continue dans une petite fenêtre que tu déplaces avec le doigt', 'Quand je quitte l’appli pendant une vidéo', 'La vidéo continue dans une petite fenêtre']
-11:00:43   OK  les langues sont affichées
-11:00:48 photo 36 choix_langues
-11:00:50 [('Arabe', 'true'), ('Français', 'true'), ('Anglais', 'false'), ('Espagnol', 'false'), ('Néerlandais', 'false'), ('Allemand', 'false'), ('Italien', 'false'), ('Portugais', 'false'), ('Turc', 'false')]
-11:00:53 touche Espagnol
-11:00:54 photo 37 espagnol_coche
-11:00:58 touche OK
-11:00:59 photo 38 apres_choix
-11:01:01 ['Revenir en haut de la page', 'Personnaliser', 'Couleurs', 'Couleur principale', 'Turquoise (KMS)', 'Couleur de fond', 'Bleu nuit (KMS)', 'Remettre les couleurs KMS', 'Turquoise sur bleu nuit', 'Accueil', 'Proposer des vidéos', 'Des vidéos et des Reels sur les sujets que tu regardes, entre ceux de tes abonnements. Les chaînes que tu regardes le plus passent devant', 'Langues proposées d’abord', 'Arabe, Français, Espagnol', 'Langues proposées ensuite', 'Anglais', 'Lecteur vidéo', 'Petite vidéo flottante', 'Quand tu réduis une vidéo, elle continue dans une petite fenêtre que tu déplaces avec le doigt', 'Quand je quitte l’appli pendant une vidéo', 'La vidéo continue dans une petite fenêtre']
-11:01:01   OK  l’espagnol est passé dans les premières
-11:01:01   OK  et plus dans les suivantes
-11:01:06 photo 39 choix_ensuite
-11:01:08 ['Anglais', 'Néerlandais', 'Allemand', 'Italien', 'Portugais', 'Turc']
-11:01:08   OK  la deuxième liste ne montre pas les premières
-11:01:11 touche Annuler
-11:01:18 touche Arabe
-11:01:22 touche Français
-11:01:25 touche Espagnol
-11:01:28 touche OK
-11:01:29 photo 40 aucune_langue
-11:01:31   OK  il en faut au moins une : rien ne change
-11:01:50 photo 41 accueil_espagnol
-11:01:54 photo 42 accueil_es_0
-11:01:59 photo 43 accueil_es_1
-11:02:04 photo 44 accueil_es_2
-11:02:09 photo 45 accueil_es_3
-11:02:27 TITRES accueil_es :
-     T|Galaxy S27 Ultra : Samsung copierai peut-être l'iPhone, mais pas seulement… (Rumeurs)
-     T|Recette Œufs Bénédicte   | benet elyoum | بنة اليوم
+     T|TAJINE D’AGNEAU AUX LÉGUMES 🥕🥔 Recette facile - Deli Cuisine
+     T|Tajine de légumes, la recette facile
+     T|TAGINE POULET AUX OLIVES RAPIDE / FACILE ET TROP BON 😉
+     T|RECETTE DE TAJINE FACILE, RAPIDE ET DÉLICIEUX ! AU POULET, PETITS POIS, CAROTTES ET POMMES DE TERRE
+11:20:43 petite fenêtre [449, 1782, 1054, 2122]
+11:20:49 touche Fermer
+11:20:50 photo 34 fermee
+11:20:52 page fermée | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+11:20:52 ===== 7. réglages
+11:21:02 touche Personnaliser
+11:21:04 photo 35 personnaliser
+11:21:06 ['Revenir en haut de la page', 'Personnaliser', 'Couleurs', 'Couleur principale', 'Turquoise (KMS)', 'Couleur de fond', 'Bleu nuit (KMS)', 'Remettre les couleurs KMS', 'Turquoise sur bleu nuit', 'Accueil', 'Proposer des vidéos', 'Des vidéos et des Reels sur les sujets que tu regardes, entre ceux de tes abonnements. Les chaînes que tu regardes le plus passent devant', 'Langues proposées d’abord', 'Arabe, Français', 'Langues proposées ensuite', 'Anglais, Espagnol', 'Lecteur vidéo', 'Petite vidéo flottante', 'Quand tu réduis une vidéo, elle continue dans une petite fenêtre que tu déplaces avec le doigt', 'Quand je quitte l’appli pendant une vidéo', 'La vidéo continue dans une petite fenêtre']
+11:21:06   OK  les langues sont affichées
+11:21:11 photo 36 choix_langues
+11:21:13 [('Arabe', 'true'), ('Français', 'true'), ('Anglais', 'false'), ('Espagnol', 'false'), ('Néerlandais', 'false'), ('Allemand', 'false'), ('Italien', 'false'), ('Portugais', 'false'), ('Turc', 'false')]
+11:21:17 touche Espagnol
+11:21:17 photo 37 espagnol_coche
+11:21:22 touche OK
+11:21:22 photo 38 apres_choix
+11:21:25 ['Revenir en haut de la page', 'Personnaliser', 'Couleurs', 'Couleur principale', 'Turquoise (KMS)', 'Couleur de fond', 'Bleu nuit (KMS)', 'Remettre les couleurs KMS', 'Turquoise sur bleu nuit', 'Accueil', 'Proposer des vidéos', 'Des vidéos et des Reels sur les sujets que tu regardes, entre ceux de tes abonnements. Les chaînes que tu regardes le plus passent devant', 'Langues proposées d’abord', 'Arabe, Français, Espagnol', 'Langues proposées ensuite', 'Anglais', 'Lecteur vidéo', 'Petite vidéo flottante', 'Quand tu réduis une vidéo, elle continue dans une petite fenêtre que tu déplaces avec le doigt', 'Quand je quitte l’appli pendant une vidéo', 'La vidéo continue dans une petite fenêtre']
+11:21:25   OK  l’espagnol est passé dans les premières
+11:21:25   OK  et plus dans les suivantes
+11:21:30 photo 39 choix_ensuite
+11:21:32 ['Anglais', 'Néerlandais', 'Allemand', 'Italien', 'Portugais', 'Turc']
+11:21:32   OK  la deuxième liste ne montre pas les premières
+11:21:35 touche Annuler
+11:21:42 touche Arabe
+11:21:45 touche Français
+11:21:49 touche Espagnol
+11:21:52 touche OK
+11:21:53 photo 40 aucune_langue
+11:21:55   OK  il en faut au moins une : rien ne change
+11:22:14 photo 41 accueil_espagnol
+11:22:17 photo 42 accueil_es_0
+11:22:22 photo 43 accueil_es_1
+11:22:27 photo 44 accueil_es_2
+11:22:32 photo 45 accueil_es_3
+11:22:51 TITRES accueil_es :
+     T|Rumeurs Samsung Galaxy S27 Ultra : toutes les nouveautés, les fuites et le prix !
+     T|علاش تشري البطبوط في رمضان وأنت عندك الهشوار! بدون عجن ولا دالك حضريه بدون لمس العجين أحسن من الزنقة
      T|Des jouets dopés à l'IA, quels sont les dangers pour nos enfants ? • FRANCE 24
-     T|La Célèbre recette du GÂTEAU QUI PLEURE! Le meilleur GÂTEAU AU CHOCOLAT! Recette parfaite! 
+     T|Pain maison : la recette facile pour faire son pain soi-même
      T|Test iPhone 18 Pro (par un fan d'Android)
      T|Slimane - La Recette (Traducción al Español)
-     T|النازحون في إقليم النيل الأزرق يواجهون أوضاعا صعبة
-     T|👍   Recette de pain marocain réussi et facile
-     T|Qu'est que le rasonque, ce nouveau traitement contre le cancer du pancréas ? • FRANCE 24
-11:02:30      journal 10:55:30.119  3394  3394 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
-11:02:30      journal 10:55:31.396  7729  7814 W ediashield.tube: Long monitor contention with owner RxCachedThreadScheduler-1 (7812) at okhttp3.Dispatcher org.schabi.newpipe.local.feed.KmsSuggestions.tastes(android.content.Context, boolean)(r8-m
-11:02:30      journal 10:55:32.501  7729  7729 I Choreographer: Skipped 118 frames!  The application may be doing too much work on its main thread.
-11:02:30      journal 10:55:33.541  7729  7729 I Choreographer: Skipped 55 frames!  The application may be doing too much work on its main thread.
-11:02:30      journal 10:55:34.163  7729  7729 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
-11:02:30      journal 10:55:35.447  7729  7729 I Choreographer: Skipped 61 frames!  The application may be doing too much work on its main thread.
-11:02:30      journal 10:58:39.203  3770  3770 I Choreographer: Skipped 69 frames!  The application may be doing too much work on its main thread.
-11:02:30      journal 10:58:45.191  3770  3770 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
-11:02:30      journal 10:59:20.081  7729  7729 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
-11:02:30      journal 10:59:20.768  7729  7729 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
-11:02:30      journal 10:59:30.214  7729  7729 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
-11:02:30      journal 10:59:32.297  7729  7729 I Choreographer: Skipped 97 frames!  The application may be doing too much work on its main thread.
-11:02:30      journal 10:59:34.130  7729  7729 I Choreographer: Skipped 78 frames!  The application may be doing too much work on its main thread.
-11:02:30      journal 10:59:34.786  7729  7729 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
-11:02:30      journal 10:59:35.719  7729  7729 I Choreographer: Skipped 55 frames!  The application may be doing too much work on its main thread.
-11:02:30      journal 11:00:12.066  7729  7729 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
-11:02:30      journal 11:01:33.162  7729  7729 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
-11:02:30   OK  l'appli n'a pas planté
+     T|L'Éthiopie joue-t-elle un rôle dans la guerre au Soudan ? • FRANCE 24
+     T|Samsung S26 Ultra Review || بعد ١٠٠ يوم أستخدام !!
+     T|Sénégal : l'Ofnac ouvre une enquête anti-corruption après les propos d'Ousmane Sonko
+11:22:53      journal 11:15:45.716  7425  7425 I Choreographer: Skipped 66 frames!  The application may be doing too much work on its main thread.
+11:22:53      journal 11:15:46.436  7425  7425 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+11:22:53      journal 11:15:47.536  7425  7425 I Choreographer: Skipped 66 frames!  The application may be doing too much work on its main thread.
+11:22:53      journal 11:15:48.793  7425  7425 I Choreographer: Skipped 66 frames!  The application may be doing too much work on its main thread.
+11:22:53      journal 11:17:08.178  2939  2939 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+11:22:53      journal 11:17:09.226  2939  2939 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+11:22:53      journal 11:19:48.248  7425  7425 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+11:22:53      journal 11:19:57.429  7425  7425 I Choreographer: Skipped 52 frames!  The application may be doing too much work on its main thread.
+11:22:53      journal 11:19:58.728  7425  7425 I Choreographer: Skipped 69 frames!  The application may be doing too much work on its main thread.
+11:22:53      journal 11:19:59.304  7425  7425 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+11:22:53      journal 11:21:52.382  2939  2939 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+11:22:53      journal 11:21:57.231  7425  7425 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+11:22:53   OK  l'appli n'a pas planté
 
-21 contrôles, 3 à revoir
- ✗ 11 vidéos dans l’accueil
+21 contrôles, 5 à revoir
  ✗ une vidéo s’ouvre pendant la mise à jour : ('RIEN', 0)
  ✗ le bouton « Nouvelles vidéos » n’est pas là
+ ✗ la liste reste là aussi en tirant pour actualiser
+ ✗ 0 Reels
+ ✗ résultats de recherche
