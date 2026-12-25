@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.TextView
+import android.widget.Toast
 import androidx.annotation.ColorRes
 import androidx.annotation.Keep
 import androidx.annotation.StringRes
@@ -14,6 +15,9 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.preference.Preference
 import org.schabi.newpipe.R
+import org.schabi.newpipe.local.feed.KmsLanguages
+import org.schabi.newpipe.local.feed.KmsReelsLoader
+import org.schabi.newpipe.local.feed.KmsSuggestions
 import org.schabi.newpipe.util.KmsTheme
 
 /** KMS : page « Personnaliser » : couleurs de l'appli et menus. */
@@ -45,6 +49,46 @@ class KmsCustomizeSettingsFragment : BasePreferenceFragment() {
             KmsTheme.reset(context)
             refresh()
         }
+
+        showLanguages()
+        setup("kms_pick_languages_first", null) { pickLanguages(true) }
+        setup("kms_pick_languages_then", null) { pickLanguages(false) }
+    }
+
+    private fun names(languages: Set<String>): String = KmsLanguages.CHOICES.filter { it in languages }
+        .joinToString(", ") { KmsLanguages.name(requireContext(), it) }
+        .ifEmpty { getString(R.string.kms_languages_none) }
+
+    private fun showLanguages() {
+        val now = KmsSuggestions.languages(requireContext())
+        findPreference<Preference>("kms_pick_languages_first")?.summary = names(now.first)
+        findPreference<Preference>("kms_pick_languages_then")?.summary = names(now.then)
+    }
+
+    /** Langues proposées d'abord, ou ensuite (sans celles qui le sont déjà d'abord) */
+    private fun pickLanguages(first: Boolean) {
+        val context = requireContext()
+        val now = KmsSuggestions.languages(context)
+        val choices = KmsLanguages.CHOICES.filter { first || it !in now.first }
+        val picked = (if (first) now.first else now.then).toMutableSet()
+        AlertDialog.Builder(context)
+            .setTitle(if (first) R.string.kms_languages_first else R.string.kms_languages_then)
+            .setMultiChoiceItems(
+                choices.map { KmsLanguages.name(context, it) }.toTypedArray(),
+                BooleanArray(choices.size) { choices[it] in picked }
+            ) { _, which, checked -> if (checked) picked.add(choices[which]) else picked.remove(choices[which]) }
+            .setPositiveButton(R.string.ok) { _, _ ->
+                if (first && picked.isEmpty()) {
+                    Toast.makeText(context, R.string.kms_languages_one, Toast.LENGTH_LONG).show()
+                    return@setPositiveButton
+                }
+                KmsLanguages.save(context, if (first) picked else now.first, if (first) now.then else picked)
+                KmsSuggestions.languagesChanged(context)
+                KmsReelsLoader.languagesChanged(context)
+                showLanguages()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun setup(key: String, summary: String?, click: () -> Unit) {

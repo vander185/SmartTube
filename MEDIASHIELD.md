@@ -132,3 +132,18 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
   chaîne suivie. Dans « Tous », les abonnements vraiment regardés passent devant, avec une suggestion après chaque vidéo. Dernière
   liste gardée sur le téléphone (`KmsListCache.kt`) pour un accueil immédiat. Essais : `app/src/test/.../KmsInterestsTest.kt`, `KmsMenuTest.kt`.
   Sauvegarde d'avant ces cinq points : branche `sauvegarde-mobile-2026-12-25-avant-suggestions-et-menus`.
+- **Langues proposées** (25/12/2026, demande d'Ahmed) : arabe et français d'abord, puis anglais et espagnol ; les autres langues ne sont
+  plus proposées (les abonnements restent tous là). `local/feed/KmsLanguages.kt` reconnaît la langue d'un titre (alphabet, puis
+  `res/raw/kms_words.txt`, tirée de wordfreq, données CC BY-SA 4.0, citée dans « À propos » → licences) ; suggestions, Reels et vidéos similaires sont
+  rangés avec. Réglages : Personnaliser → Accueil, « Langues proposées d'abord » et « Langues proposées ensuite ». Première installation :
+  la langue du téléphone et celles déjà regardées ; après une mise à jour d'un téléphone en français, arabe, anglais ou espagnol : le choix d'Ahmed.
+- **Vrais titres** (25/12/2026) : sans compte, YouTube traduit une partie des titres en anglais (71 % de titres d'origine), donc une vidéo arabe passait
+  pour anglaise. `util/KmsOriginalTitles.kt` demande la recherche, les chaînes et les pages vidéo en zoulou, langue vers laquelle YouTube ne
+  traduit rien (98 %), et remet en anglais les dates et mentions que l'extracteur lit. Un panneau d'aide (numéros d'urgence), une
+  erreur ou une limite d'âge inconnue est redemandé en anglais. Perdu : la mention « chaîne du service public » sous une vidéo (RFI, PBS).
+- **Accueil sans écran de chargement** (25/12/2026, signalé par Ahmed avec une capture « 23/27 ») : la liste reste affichée et utilisable
+  pendant la recherche des nouveautés, avec seulement un trait fin sous les menus. Si on a déjà fait défiler, la nouvelle liste attend la
+  pastille « ↑ Nouvelles vidéos » en haut (elle reste jusqu'à ce qu'on la touche ou qu'on remonte). Formes grises seulement au tout premier démarrage. `FeedFragment.kt`, `FeedViewModel.loaded`.
+- **Messages au nom de KMS Tube** (25/12/2026) : notifications, mises à jour et erreurs disaient encore « NewPipe » (fr, ar, nl, es, en). La
+  licence, les liens et les remerciements NewPipe restent.
+  Sauvegarde d'avant ces quatre points : branche `sauvegarde-mobile-2026-12-25-avant-langues`.

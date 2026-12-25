@@ -19,6 +19,7 @@
 
 package org.schabi.newpipe.local.feed
 
+import android.animation.ObjectAnimator
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
@@ -35,6 +36,9 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.AlphaAnimation
+import android.view.animation.Animation
+import android.view.animation.DecelerateInterpolator
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
@@ -114,6 +118,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
     // KMS : rangée de Reels en haut + menu horizontal de filtres (comme YouTube)
     private lateinit var kmsReels: KmsReelsHeaderAdapter
     private var kmsReelsTask: io.reactivex.rxjava3.disposables.Disposable? = null
+    private var kmsLine: ObjectAnimator? = null
     private var kmsLastState: FeedState.LoadedState? = null
     private var kmsSuggestionsTask: io.reactivex.rxjava3.disposables.Disposable? = null
     private var kmsSuggestionsOn = true
@@ -132,6 +137,13 @@ class FeedFragment : BaseStateFragment<FeedState>() {
     }
 
     private var lastNewItemsCount = 0
+
+    // KMS : une liste plus récente attend que la personne ait fini de parcourir celle qui est à l'écran
+    private var kmsWaiting = false
+    private var kmsWaitingSince: OffsetDateTime? = null
+    private var kmsShowNow = false // le changement vient d'elle : pas d'attente
+    private var kmsFilled = false // des vidéos ont été mises dans l'écran actuel
+    private var kmsLanguagesShown = "" // langues préférées, voir KmsLanguages
 
     init {
         setHasOptionsMenu(true)
@@ -180,6 +192,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
                     if (tryGetNewItemsLoadedButton()?.isVisible == true) {
                         hideNewItemsLoaded(true)
                     }
+                    if (kmsWaiting) kmsShowList(kmsWaitingSince)
                 }
             }
         })
@@ -193,6 +206,8 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             )
         }
         feedBinding.itemsList.adapter = ConcatAdapter(kmsReels, groupAdapter)
+        kmsFilled = false
+        kmsLanguagesShown = KmsLanguages.saved(requireContext())
         setupListViewMode()
         kmsSetupChips()
     }
@@ -317,19 +332,61 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             )
     }
 
-    /** KMS : ajoute (ou enlève) les suggestions sans bouger la liste */
+    /** KMS : ajoute (ou enlève) les suggestions */
     private fun kmsShowSuggestions() {
-        if (_feedBinding == null || isRefreshing || kmsChip != 0) return
+        if (_feedBinding == null || kmsChip != 0) return
         if (kmsSuggestionsOn && kmsSuggestionsShown == KmsSuggestions.version) return // déjà affichées
-        kmsLastState?.let { st -> groupAdapter.updateAsync(kmsFilter(st.items), false, null) }
+        kmsShowList(null)
+        kmsSomethingArrived()
     }
 
     private fun kmsApplyFilter() {
         if (_feedBinding == null || !::kmsReels.isInitialized) return
         kmsReels.visible = kmsChip == 0 || kmsChip == 1
         kmsReels.gridMode = kmsChip == 1
-        kmsLastState?.let { st -> groupAdapter.updateAsync(kmsFilter(st.items), false, null) }
+        kmsShowNow = true
+        kmsShowList(null)
         feedBinding.itemsList.scrollToPosition(0)
+    }
+
+    /**
+     * KMS : met la liste à jour. Si la personne est en train de la parcourir, rien ne bouge sous son doigt :
+     * un bouton propose les nouvelles vidéos, et elles s'affichent aussi dès qu'elle revient tout en haut.
+     *
+     * @param since met en valeur les vidéos plus récentes
+     */
+    private fun kmsShowList(since: OffsetDateTime?) {
+        val state = kmsLastState ?: return
+        val items = kmsFilter(state.items)
+        val scrolled = feedBinding.itemsList.canScrollVertically(-1)
+        if (scrolled && !kmsShowNow && groupAdapter.itemCount > 0) {
+            kmsWaiting = true
+            kmsWaitingSince = kmsWaitingSince ?: since
+            val shown = (0 until groupAdapter.itemCount)
+                .mapNotNullTo(HashSet()) { (groupAdapter.getItem(it) as? StreamItem)?.streamWithState?.stream?.url }
+            if (items.any { it.streamWithState.stream.url !in shown }) showNewItemsLoaded()
+            return
+        }
+        kmsShowNow = false
+        kmsWaiting = false
+        kmsWaitingSince = null
+        val atTop = !scrolled && groupAdapter.itemCount > 0
+        groupAdapter.updateAsync(items, false) {
+            if (_feedBinding == null) return@updateAsync
+            since?.let { highlightNewItemsAfter(it) }
+            // sinon, sans la rangée de Reels, les nouvelles vidéos arriveraient au-dessus de l'écran
+            if (atTop) feedBinding.itemsList.scrollToPosition(0)
+        }
+    }
+
+    /** KMS : ni vidéo, ni suggestion, ni Reel */
+    private fun kmsHasNothing(): Boolean = kmsLastState?.items.isNullOrEmpty() && !kmsReels.hasReels() &&
+        !(groupId == FeedGroupEntity.GROUP_ALL_ID && KmsSuggestions.hasSome(requireContext()))
+
+    /** KMS : « rien à voir ici » s'efface quand des Reels ou des suggestions arrivent */
+    private fun kmsSomethingArrived() {
+        kmsShowSkeleton()
+        if (emptyStateView?.isVisible == true && !kmsHasNothing()) hideLoading()
     }
 
     /** KMS : charge les Reels (une fois par heure, ou en tirant pour actualiser), voir KmsReelsLoader */
@@ -351,6 +408,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
                     if (_feedBinding != null && (list.isNotEmpty() || !found)) {
                         found = list.isNotEmpty()
                         kmsReels.setReels(list)
+                        kmsSomethingArrived()
                     }
                 },
                 {
@@ -375,6 +433,16 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             kmsApplyFilter()
         }
 
+        // KMS : langues changées dans Paramètres > Personnaliser
+        val languages = KmsLanguages.saved(requireContext())
+        if (languages != kmsLanguagesShown) {
+            kmsLanguagesShown = languages
+            kmsShowNow = true
+            kmsLastState?.let { kmsLoadReels(it.items, true) }
+            KmsReelsHeaderAdapter.disposeQuietly(kmsSuggestionsTask)
+            kmsLoadSuggestions(true)
+        }
+
         // KMS : suggestions activées ou coupées dans Paramètres > Personnaliser
         if (KmsSuggestions.enabled(requireContext()) != kmsSuggestionsOn) {
             kmsLoadSuggestions(false)
@@ -390,6 +458,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
 
             setupListViewMode()
             if (viewModel.stateLiveData.value != null) {
+                kmsShowNow = true
                 handleResult(viewModel.stateLiveData.value!!)
             }
         }
@@ -426,6 +495,10 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         feedBinding.swipeRefreshLayout.setOnRefreshListener { reloadContent() }
         feedBinding.newItemsLoadedButton.setOnClickListener {
             hideNewItemsLoaded(true)
+            if (kmsWaiting) {
+                kmsShowNow = true
+                kmsShowList(kmsWaitingSince)
+            }
             feedBinding.itemsList.scrollToPosition(0)
         }
     }
@@ -492,6 +565,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
                 checkedDialogItems[which] = isChecked
             }
             .setPositiveButton(R.string.ok) { _, _ ->
+                kmsShowNow = true
                 viewModel.setSaveShowPlayedItems(checkedDialogItems[0])
                 viewModel.setSaveShowPartiallyPlayedItems(checkedDialogItems[1])
                 viewModel.setSaveShowFutureItems(checkedDialogItems[2])
@@ -527,6 +601,10 @@ class FeedFragment : BaseStateFragment<FeedState>() {
 
         KmsReelsHeaderAdapter.disposeQuietly(kmsReelsTask)
         KmsReelsHeaderAdapter.disposeQuietly(kmsSuggestionsTask)
+        kmsLine?.cancel()
+        kmsWaiting = false
+        kmsWaitingSince = null
+        feedBinding.kmsSkeleton.root.clearAnimation()
         feedBinding.itemsList.adapter = null
         _feedBinding = null
         super.onDestroyView()
@@ -536,29 +614,71 @@ class FeedFragment : BaseStateFragment<FeedState>() {
     // Handling
     // //////////////////////////////////////////////////////////////////////////
 
+    // KMS : les vidéos déjà connues restent à l'écran pendant qu'on cherche les nouvelles. Avant, elles
+    // disparaissaient derrière un compteur (« 23/27 »), à chaque ouverture de l'appli.
     override fun showLoading() {
         super.showLoading()
-        feedBinding.itemsList.animateHideRecyclerViewAllowingScrolling()
-        feedBinding.refreshRootView.animate(false, 0)
-        feedBinding.loadingProgressText.animate(true, 200)
-        feedBinding.swipeRefreshLayout.isRefreshing = true
         isRefreshing = true
+        feedBinding.itemsList.animate(true, 0)
+        feedBinding.refreshRootView.animate(true, 0)
+        feedBinding.swipeRefreshLayout.isRefreshing = false
+        kmsShowSkeleton()
     }
 
     override fun hideLoading() {
         super.hideLoading()
+        isRefreshing = false
+        kmsMoveLine(0)
         feedBinding.itemsList.animate(true, 0)
         feedBinding.refreshRootView.animate(true, 200)
-        feedBinding.loadingProgressText.animate(false, 0)
         feedBinding.swipeRefreshLayout.isRefreshing = false
-        isRefreshing = false
+        kmsShowSkeleton()
+    }
+
+    /** KMS : au tout premier chargement, la place des vidéos en gris plutôt qu'un écran vide */
+    private fun kmsShowSkeleton() {
+        val skeleton = feedBinding.kmsSkeleton.root
+        val show = isRefreshing && kmsHasNothing()
+        if (skeleton.isVisible == show) return
+        skeleton.isVisible = show
+        if (show) {
+            feedBinding.itemsList.isVisible = false
+            skeleton.startAnimation(
+                AlphaAnimation(1f, 0.45f).apply {
+                    duration = 900
+                    repeatMode = Animation.REVERSE
+                    repeatCount = Animation.INFINITE
+                }
+            )
+        } else {
+            skeleton.clearAnimation()
+            feedBinding.itemsList.isVisible = true
+        }
+    }
+
+    /** KMS : avance la ligne sous le menu, sur 1000 */
+    private fun kmsMoveLine(progress: Int) {
+        kmsLine?.cancel()
+        kmsLine = null
+        val line = feedBinding.loadingProgressBar
+        if (progress <= line.progress) {
+            line.progress = progress
+        } else {
+            kmsLine = ObjectAnimator.ofInt(line, "progress", line.progress, progress).apply {
+                duration = 600
+                interpolator = DecelerateInterpolator()
+                start()
+            }
+        }
     }
 
     override fun showEmptyState() {
         super.showEmptyState()
+        isRefreshing = false
+        kmsMoveLine(0)
+        kmsShowSkeleton()
         feedBinding.itemsList.animateHideRecyclerViewAllowingScrolling()
         feedBinding.refreshRootView.animate(true, 200)
-        feedBinding.loadingProgressText.animate(false, 0)
         feedBinding.swipeRefreshLayout.isRefreshing = false
     }
 
@@ -574,32 +694,32 @@ class FeedFragment : BaseStateFragment<FeedState>() {
 
     override fun handleError() {
         super.handleError()
+        isRefreshing = false
+        kmsMoveLine(0)
+        kmsShowSkeleton()
         feedBinding.itemsList.animateHideRecyclerViewAllowingScrolling()
         feedBinding.refreshRootView.animate(false, 0)
-        feedBinding.loadingProgressText.animate(false, 0)
         feedBinding.swipeRefreshLayout.isRefreshing = false
-        isRefreshing = false
     }
 
     private fun handleProgressState(progressState: FeedState.ProgressState) {
+        // KMS : l'écran vient d'être ouvert (ou recréé) pendant une mise à jour
+        val known = kmsLastState ?: progressState.loaded
+        if (known != null && (!kmsFilled || kmsShowNow)) {
+            if (oldestSubscriptionUpdate == null) oldestSubscriptionUpdate = known.oldestUpdate
+            kmsShowLoaded(known, null)
+        }
         showLoading()
 
-        val isIndeterminate = progressState.currentProgress == -1 &&
-            progressState.maxProgress == -1
-
-        feedBinding.loadingProgressText.text = if (!isIndeterminate) {
-            "${progressState.currentProgress}/${progressState.maxProgress}"
-        } else if (progressState.progressMessage > 0) {
-            getString(progressState.progressMessage)
-        } else {
-            "∞/∞"
-        }
-
-        feedBinding.loadingProgressBar.isIndeterminate = isIndeterminate ||
-            (progressState.maxProgress > 0 && progressState.currentProgress == 0)
-        feedBinding.loadingProgressBar.progress = progressState.currentProgress
-
-        feedBinding.loadingProgressBar.max = progressState.maxProgress
+        // de 6 % à 94 % : le début et la fin n'ont pas de mesure
+        val max = progressState.maxProgress
+        kmsMoveLine(
+            when {
+                max > 0 -> 60 + 880 * progressState.currentProgress.coerceIn(0, max) / max
+                progressState.progressMessage == R.string.feed_processing_message -> 970
+                else -> maxOf(60, feedBinding.loadingProgressBar.progress)
+            }
+        )
     }
 
     private fun showInfoItemDialog(item: StreamInfoItem) {
@@ -612,7 +732,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
 
     private val listenerStreamItem = object : OnItemClickListener, OnItemLongClickListener {
         override fun onItemClick(item: Item<*>, view: View) {
-            if (item is StreamItem && !isRefreshing) {
+            if (item is StreamItem) {
                 val stream = item.streamWithState.stream
                 NavigationHelper.openVideoDetailFragment(
                     requireContext(),
@@ -627,7 +747,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         }
 
         override fun onItemLongClick(item: Item<*>, view: View): Boolean {
-            if (item is StreamItem && !isRefreshing) {
+            if (item is StreamItem) {
                 showInfoItemDialog(item.streamWithState.stream.toStreamInfoItem())
                 return true
             }
@@ -637,29 +757,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
 
     @SuppressLint("StringFormatMatches")
     private fun handleLoadedState(loadedState: FeedState.LoadedState) {
-        val itemVersion = kmsItemVersion()
-        loadedState.items.forEach { it.itemVersion = itemVersion }
-
-        // This need to be saved in a variable as the update occurs async
-        val oldOldestSubscriptionUpdate = oldestSubscriptionUpdate
-
-        kmsLastState = loadedState
-        if (::kmsReels.isInitialized) {
-            kmsReels.visible = kmsChip == 0 || kmsChip == 1
-            kmsReels.gridMode = kmsChip == 1
-            kmsLoadReels(loadedState.items, false)
-            kmsLoadSuggestions(false)
-        }
-        groupAdapter.updateAsync(kmsFilter(loadedState.items), false) {
-            oldOldestSubscriptionUpdate?.run {
-                highlightNewItemsAfter(oldOldestSubscriptionUpdate)
-            }
-        }
-
-        listState?.run {
-            feedBinding.itemsList.layoutManager?.onRestoreInstanceState(listState)
-            listState = null
-        }
+        kmsShowLoaded(loadedState, oldestSubscriptionUpdate)
 
         val feedsNotLoaded = loadedState.notLoadedCount > 0
         feedBinding.refreshSubtitleText.isVisible = feedsNotLoaded
@@ -684,19 +782,42 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             val lastUpdate = loadedState.oldestUpdate
             if (lastUpdate == null || lastUpdate.isBefore(OffsetDateTime.now().minusMinutes(30))) {
                 reloadContent()
+                showLoading()
+                return
             }
         }
 
-        if (loadedState.items.isEmpty()) {
+        if (kmsHasNothing()) {
             showEmptyState()
         } else {
             hideLoading()
         }
     }
 
+    /** KMS : montre ces vidéos, et cherche les Reels et les suggestions qui vont avec */
+    private fun kmsShowLoaded(loaded: FeedState.LoadedState, since: OffsetDateTime?) {
+        val itemVersion = kmsItemVersion()
+        loaded.items.forEach { it.itemVersion = itemVersion }
+        kmsLastState = loaded
+        kmsFilled = true
+        kmsReels.visible = kmsChip == 0 || kmsChip == 1
+        kmsReels.gridMode = kmsChip == 1
+        kmsLoadReels(loaded.items, false)
+        kmsLoadSuggestions(false)
+        kmsShowList(since)
+        listState?.run {
+            feedBinding.itemsList.layoutManager?.onRestoreInstanceState(listState)
+            listState = null
+        }
+    }
+
     private fun handleErrorState(errorState: FeedState.ErrorState): Boolean {
         return if (errorState.error == null) {
             hideLoading()
+            false
+        } else if (!kmsHasNothing()) { // KMS : on garde les vidéos déjà là
+            hideLoading()
+            ErrorUtil.showSnackbar(this, ErrorInfo(errorState.error, UserAction.REQUESTED_FEED, "Loading feed"))
             false
         } else {
             showError(ErrorInfo(errorState.error, UserAction.REQUESTED_FEED, "Loading feed"))
@@ -788,10 +909,14 @@ class FeedFragment : BaseStateFragment<FeedState>() {
     }
 
     private fun updateRefreshViewState() {
-        feedBinding.refreshText.text = getString(
-            R.string.feed_oldest_subscription_update,
-            oldestSubscriptionUpdate?.let { Localization.relativeTime(it) } ?: "—"
-        )
+        feedBinding.refreshText.text = if (isRefreshing) {
+            getString(R.string.kms_feed_updating)
+        } else {
+            getString(
+                R.string.feed_oldest_subscription_update,
+                oldestSubscriptionUpdate?.let { Localization.relativeTime(it) } ?: "—"
+            )
+        }
     }
 
     /**
@@ -849,7 +974,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             highlightCount.coerceIn(lastNewItemsCount, groupAdapter.itemCount)
         )
 
-        if (highlightCount > 0) {
+        if (highlightCount > 0 && feedBinding.itemsList.canScrollVertically(-1)) {
             showNewItemsLoaded()
         }
 
@@ -862,13 +987,15 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             ?.slideUp(
                 250L,
                 delay = 100,
+                translationPercent = 0.04f,
                 execOnEnd = {
                     // Disabled animations would result in immediately hiding the button
                     // after it showed up
                     // Context can be null in some cases, so we have to make sure it is not null in
                     // order to avoid a NullPointerException
                     context?.let {
-                        if (DeviceUtils.hasAnimationsAnimatorDurationEnabled(it)) {
+                        // KMS : tant que la nouvelle liste attend, le bouton reste
+                        if (!kmsWaiting && DeviceUtils.hasAnimationsAnimatorDurationEnabled(it)) {
                             // Hide the new items button after 10s
                             hideNewItemsLoaded(true, 10000)
                         }

@@ -13,8 +13,13 @@ import kotlin.random.Random
  *
  * @param watched dernières vidéos regardées, de la plus récente à la plus ancienne
  * @param seen    numéros de toutes les vidéos déjà vues, à ne plus proposer
+ * @param anyAlphabet vrai si la personne a choisi ses langues : un alphabet jamais regardé n'est plus écarté
  */
-class KmsInterests(watched: List<Watched>, private val seen: Set<String> = watched.mapTo(HashSet()) { videoId(it.url) }) {
+class KmsInterests(
+    private val watched: List<Watched>,
+    private val seen: Set<String> = watched.mapTo(HashSet()) { videoId(it.url) },
+    private val anyAlphabet: Boolean = false
+) {
 
     /** @param tags mots-clés donnés par la chaîne, quand ils ont été retenus */
     class Watched(
@@ -72,6 +77,15 @@ class KmsInterests(watched: List<Watched>, private val seen: Set<String> = watch
 
     fun isEmpty() = docs.isEmpty()
 
+    /** Dans combien de vidéos regardées chaque langue revient */
+    fun languages(): Map<String, Int> = watched.mapNotNull { KmsLanguages.of(it.title, it.channel) }.groupingBy { it }.eachCount()
+
+    /** Des chansons sont regardées : un clip peut donc être proposé */
+    private val likesSongs = watched.count { isSong(it.title) } * 10 >= watched.size
+
+    /** « La recette (Clip officiel) » n'est pas une recette */
+    fun isUnwantedSong(title: String) = !likesSongs && isSong(title)
+
     fun isWatched(url: String) = videoId(url) in seen
 
     /** 0 = chaîne jamais regardée ; approche 1 quand elle l'est souvent */
@@ -95,7 +109,7 @@ class KmsInterests(watched: List<Watched>, private val seen: Set<String> = watch
 
     private fun titleScore(title: String): Double {
         val letters = alphabetsOf(title)
-        if (letters.isNotEmpty() && letters.none { it in alphabets }) return UNKNOWN_LANGUAGE
+        if (!anyAlphabet && letters.isNotEmpty() && letters.none { it in alphabets }) return UNKNOWN_LANGUAGE
         return wordsOf(title).keys.sumOf { word ->
             val known = strength(interest[word])
             if ((count[word] ?: 0) >= 2) known else known * ONCE
@@ -211,6 +225,14 @@ class KmsInterests(watched: List<Watched>, private val seen: Set<String> = watch
         // accents et voyelles arabes à part (« قُرْآن ») : ils font partie du mot, sinon il serait coupé en morceaux
         private val SPLIT = Regex("[^\\p{L}\\p{N}\\p{Mn}\\p{Mc}]+")
         private val MARKS = Regex("[\\p{Mn}\u0640]+") // et le trait qui étire les mots arabes
+
+        private val SONG = Regex(
+            "\\b(clip|vid[eé]o|audio) (officiel|oficial|ufficiale)|\\bofficial (music |lyrics? )?(video|audio|clip)|\\b(lyrics?|karaoke|karaoké)\\b|" +
+                "\\(paroles\\)|فيديو كليب|الكليب|كلمات اغنية|كلمات أغنية",
+            RegexOption.IGNORE_CASE
+        )
+
+        fun isSong(title: String): Boolean = SONG.containsMatchIn(title)
 
         fun videoId(url: String): String =
             url.substringAfter("v=", url.trimEnd('/').substringAfterLast('/')).substringBefore('&').substringBefore('?')

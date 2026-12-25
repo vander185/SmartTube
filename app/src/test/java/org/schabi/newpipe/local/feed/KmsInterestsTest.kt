@@ -8,8 +8,7 @@ import org.junit.Test
 import org.schabi.newpipe.local.feed.KmsInterests.Watched
 
 class KmsInterestsTest {
-    private fun video(title: String, channel: String = "Chaîne", seconds: Long = 600, tags: List<String> = emptyList()) =
-        Watched("https://www.youtube.com/watch?v=" + title.hashCode(), title, channel, null, seconds, tags)
+    private fun video(title: String, channel: String = "Chaîne", seconds: Long = 600, tags: List<String> = emptyList()) = Watched("https://www.youtube.com/watch?v=" + title.hashCode(), title, channel, null, seconds, tags)
 
     private val history = listOf(
         video("Recette Tajine de poulet aux olives et citron confit", "Cuisine de Fatima"),
@@ -106,5 +105,22 @@ class KmsInterestsTest {
         assertTrue(nothing.isEmpty())
         assertTrue(nothing.topics(5).isEmpty())
         assertEquals(0.0, nothing.score("Recette", null, null), 0.0)
+    }
+
+    @Test
+    fun `music clips are left out unless songs are watched`() {
+        assertTrue(interests.isUnwantedSong("Jeck & Carla - La recette (Clip officiel)"))
+        assertTrue(interests.isUnwantedSong("La recette du bonheur - Lyrics"))
+        assertFalse(interests.isUnwantedSong("La vraie recette du couscous"))
+        assertFalse(interests.isUnwantedSong("Vidéo : la recette de Choumicha"))
+        val music = KmsInterests(history + video("Soolking - Suavemente (Official Video)"))
+        assertFalse(music.isUnwantedSong("Jeck & Carla - La recette (Clip officiel)"))
+    }
+
+    @Test
+    fun `a chosen language is not refused because it was never watched`() {
+        val arabic = "شهيوات مغربية سهلة"
+        assertTrue(interests.score(arabic, null, null) < 0)
+        assertTrue(KmsInterests(history, anyAlphabet = true).score(arabic, null, null) >= 0)
     }
 }

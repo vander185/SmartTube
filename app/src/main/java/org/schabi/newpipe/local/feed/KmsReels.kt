@@ -77,10 +77,12 @@ object KmsReelsLoader {
     private const val PER_CHANNEL = 6
     private const val TOPICS = 5
     private const val PER_TOPIC = 10
+    private const val SEARCHES = 8 // dans les langues préférées, voir KmsLanguages
+    private const val OTHER_SEARCHES = 2 // dans les suivantes
     private const val MAX_REELS = 60
     private const val CACHE_MS = 60 * 60 * 1000L
     private const val KEEP_MS = 2 * 24 * 60 * 60 * 1000L
-    private const val CACHE_NAME = "reels"
+    private const val CACHE_NAME = "reels2" // les premières listes avaient des titres traduits en anglais
     private const val TIMEOUT_S = 20L
 
     @Volatile
@@ -96,6 +98,12 @@ object KmsReelsLoader {
         list.forEach { knownReels.add(videoId(it.url)) }
         cache = list
         cacheTime = time
+    }
+
+    /** Les langues viennent d'être changées : range tout de suite ce qui est là, en attendant mieux. */
+    fun languagesChanged(context: Context) {
+        cache = KmsLanguages.choice(context).sort(cache) { KmsLanguages.of(it.name, it.uploaderName) }
+        cacheTime = 0
     }
 
     /**
@@ -118,13 +126,15 @@ object KmsReelsLoader {
 
     private fun find(app: Context, channels: List<Pair<Int, String>>, force: Boolean): Single<List<StreamInfoItem>> {
         val tastes = KmsSuggestions.tastes(app, force)
+        val languages = KmsSuggestions.languages(app)
         val topics = tastes?.interests?.topics(TOPICS).orEmpty()
-        val byTopic = Observable.fromIterable(topics)
-            .concatMapEager({ topic ->
-                Observable.fromCallable { KmsReelSearch.search(topic.query) }
+        val byTopic = Observable.fromIterable(KmsSuggestions.searches(topics, languages, SEARCHES, OTHER_SEARCHES))
+            .concatMapEager({ search ->
+                Observable.fromCallable { KmsReelSearch.search(search.query) }
                     .timeout(TIMEOUT_S, TimeUnit.SECONDS)
                     .doOnError { Log.w("KmsReels", "search", it) }
                     .onErrorReturnItem(emptyList())
+                    .map { search.language to it }
                     .subscribeOn(Schedulers.io())
             }, 3, 1)
             .toList()
@@ -137,7 +147,7 @@ object KmsReelsLoader {
                     .subscribeOn(Schedulers.io())
             }, 4, 1)
             .toList()
-        return Single.zip(byTopic, byChannel) { first, second -> arrange(first, second, tastes) }
+        return Single.zip(byTopic, byChannel) { first, second -> arrange(first, second, tastes?.interests, languages) }
             .doOnSuccess { list ->
                 if (list.isNotEmpty()) {
                     keep(list, System.currentTimeMillis())
@@ -154,28 +164,39 @@ object KmsReelsLoader {
         return (liked + all).distinct().take(max)
     }
 
-    /** Deux Reels sur les sujets regardés, puis un d'une chaîne suivie ; jamais un Reel déjà vu. */
-    private fun arrange(
-        byTopic: List<List<StreamInfoItem>>,
+    /**
+     * Les langues préférées d'abord. Dans chacune : deux Reels sur les sujets regardés, puis un d'une chaîne
+     * suivie ; jamais un Reel déjà vu.
+     *
+     * @param byTopic résultats des recherches, avec la langue espérée
+     */
+    fun arrange(
+        byTopic: List<Pair<String?, List<StreamInfoItem>>>,
         byChannel: List<List<StreamInfoItem>>,
-        tastes: KmsSuggestions.Tastes?
+        interests: KmsInterests?,
+        languages: KmsLanguages.Choice
     ): List<StreamInfoItem> {
-        val interests = tastes?.interests
-        val topics = shuffleTogether(
-            byTopic.map { list ->
-                list.filter { interests == null || (!interests.isWatched(it.url) && interests.score(it.name, null, null) >= 0) }
-                    .take(PER_TOPIC)
+        val wanted = byTopic.map { (asked, list) ->
+            list.filter { interests == null || (!interests.isWatched(it.url) && !interests.isUnwantedSong(it.name) && interests.score(it.name, null, null) >= 0) }
+                .groupBy { languages.rank(KmsLanguages.of(it.name, it.uploaderName), asked) }
+        }
+        val followed = byChannel.map { list ->
+            list.filter { interests?.isWatched(it.url) != true }.take(PER_CHANNEL).groupBy {
+                when (val place = languages.rank(KmsLanguages.of(it.name, it.uploaderName))) {
+                    KmsLanguages.Choice.MAYBE -> KmsLanguages.Choice.FIRST // chaîne choisie par la personne
+                    KmsLanguages.Choice.NEVER -> KmsLanguages.Choice.THEN
+                    else -> place
+                }
             }
-        )
-        val followed = shuffleTogether(
-            byChannel.map { list -> list.filter { interests?.isWatched(it.url) != true }.take(PER_CHANNEL) }
-        )
+        }
         val out = LinkedHashMap<String, StreamInfoItem>()
-        val first = ArrayDeque(topics)
-        val second = ArrayDeque(followed)
-        while (out.size < MAX_REELS && (first.isNotEmpty() || second.isNotEmpty())) {
-            repeat(2) { first.removeFirstOrNull()?.let { out.putIfAbsent(videoId(it.url), it) } }
-            second.removeFirstOrNull()?.let { out.putIfAbsent(videoId(it.url), it) }
+        for (place in KmsLanguages.Choice.FIRST..KmsLanguages.Choice.THEN) {
+            val first = ArrayDeque(shuffleTogether(wanted.map { it[place].orEmpty().take(PER_TOPIC) }))
+            val second = ArrayDeque(shuffleTogether(followed.map { it[place].orEmpty() }))
+            while (out.size < MAX_REELS && (first.isNotEmpty() || second.isNotEmpty())) {
+                repeat(2) { first.removeFirstOrNull()?.let { out.putIfAbsent(videoId(it.url), it) } }
+                second.removeFirstOrNull()?.let { out.putIfAbsent(videoId(it.url), it) }
+            }
         }
         return out.values.toList()
     }

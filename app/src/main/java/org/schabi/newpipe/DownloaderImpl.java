@@ -12,6 +12,7 @@ import org.schabi.newpipe.extractor.downloader.Request;
 import org.schabi.newpipe.extractor.downloader.Response;
 import org.schabi.newpipe.extractor.exceptions.ReCaptchaException;
 import org.schabi.newpipe.util.InfoCache;
+import org.schabi.newpipe.util.KmsOriginalTitles;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -137,10 +138,25 @@ public final class DownloaderImpl extends Downloader {
     @Override
     public Response execute(@NonNull final Request request)
             throws IOException, ReCaptchaException {
+        // KMS : les listes de vidéos avec leurs vrais titres, voir KmsOriginalTitles
+        final byte[] untranslated = KmsOriginalTitles.ask(request.url(), request.dataToSend());
+        if (untranslated != null) {
+            final Response response = send(request, untranslated);
+            final String body = response.responseCode() == 200
+                    ? KmsOriginalTitles.read(response.responseBody()) : null;
+            if (body != null) {
+                return new Response(response.responseCode(), response.responseMessage(),
+                        response.responseHeaders(), body, response.latestUrl());
+            }
+        }
+        return send(request, request.dataToSend());
+    }
+
+    private Response send(@NonNull final Request request, @Nullable final byte[] dataToSend)
+            throws IOException, ReCaptchaException {
         final String httpMethod = request.httpMethod();
         final String url = request.url();
         final Map<String, List<String>> headers = request.headers();
-        final byte[] dataToSend = request.dataToSend();
 
         RequestBody requestBody = null;
         if (dataToSend != null) {

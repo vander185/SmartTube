@@ -138,4 +138,10 @@
         <item quantity="many">Supprimer %d fichiers ?</item>
         <item quantity="other">Supprimer %d fichiers ?</item>
     </plurals>
+    <string name="kms_feed_updating">Recherche de nouvelles vidéos…</string>
+    <string name="kms_new_videos">Nouvelles vidéos</string>
+    <string name="kms_languages_first">Langues proposées d’abord</string>
+    <string name="kms_languages_then">Langues proposées ensuite</string>
+    <string name="kms_languages_none">Aucune autre</string>
+    <string name="kms_languages_one">Choisis au moins une langue</string>
 </resources>
