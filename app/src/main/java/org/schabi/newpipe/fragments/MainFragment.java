@@ -63,6 +63,7 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
     private TabsManager tabsManager;
 
     private boolean hasTabsChanged = false;
+    private boolean kmsSavingTabs = false;
 
     private SharedPreferences prefs;
     private boolean youtubeRestrictedModeEnabled;
@@ -85,7 +86,7 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
                 Log.d(TAG, "TabsManager.SavedTabsChangeListener: "
                         + "onTabsChanged called, isResumed = " + isResumed());
             }
-            if (isResumed()) {
+            if (isResumed() && !kmsSavingTabs) {
                 setupTabs();
             } else {
                 hasTabsChanged = true;
@@ -342,11 +343,21 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
         kmsSaveTabs(tabs, open);
     }
 
-    /** Enregistre les onglets (la barre se refait toute seule) en restant sur l'onglet ouvert. */
+    /**
+     * Enregistre les onglets, puis refait la barre en restant sur l'onglet ouvert. Pas pendant
+     * l'enregistrement : les pages remplacées sont prévenues du changement elles aussi, et ne
+     * doivent pas avoir disparu entre-temps (l'appli s'arrêtait).
+     */
     private void kmsSaveTabs(final List<Tab> tabs, final Tab open) {
+        kmsSavingTabs = true;
         tabsManager.saveTabs(tabs);
+        kmsSavingTabs = false;
+        if (binding == null) {
+            return; // refaite au prochain affichage, voir onResume()
+        }
+        setupTabs();
         final int position = tabs.indexOf(open);
-        if (binding != null && position >= 0) {
+        if (position >= 0) {
             binding.pager.setCurrentItem(position, false);
         }
     }

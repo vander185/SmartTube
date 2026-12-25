@@ -315,7 +315,10 @@ class KmsDownloadsActivity : AppCompatActivity() {
         val input = DialogEditTextBinding.inflate(layoutInflater)
         input.dialogEditText.setHint(R.string.kms_dl_category_hint)
         input.dialogEditText.filters = arrayOf(InputFilter.LengthFilter(30))
-        old?.let { input.dialogEditText.setText(it) }
+        old?.let {
+            input.dialogEditText.setSelectAllOnFocus(true) // taper remplace l'ancien nom
+            input.dialogEditText.setText(it)
+        }
         AlertDialog.Builder(this)
             .setTitle(if (old == null) R.string.kms_dl_new_category else R.string.rename)
             .setView(input.root)

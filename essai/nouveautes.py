@@ -16,6 +16,16 @@ def porte(b, x2, y2=None, pas=7, tenir=1.0):
     i = c.index('PHOTO'); sh('; '.join(c[:i])); photo('pendant_' + str(len(bilan))); sh(c[-1]); time.sleep(1.6)
 def tenir(b):
     x, y = (b[0] + b[2]) // 2, (b[1] + b[3]) // 2; sh(f'input motionevent DOWN {x} {y}; sleep 1.0; input motionevent UP {x} {y}'); time.sleep(1.5)
+def debut(zone):
+    """remet la rangée à son début, comme on le ferait avec le doigt"""
+    z = noeud(zone); a = box(z); y = (a[1] + a[3]) // 2
+    for _ in range(3): sh(f'input swipe {a[0] + 160} {y} {a[2] - 120} {y} 180')
+    time.sleep(1.2); return dedans(nodes(), zone)
+def dossier():
+    """premier téléchargement : l'appli demande où ranger les vidéos"""
+    for _ in range(3):
+        if not cherche('Utiliser ce dossier'): return
+        tap('Movies', 3); tap('Utiliser ce dossier', 3); tap('Autoriser', 4); photo('dossier_choisi')
 def ecrire(t): sh("input text '" + t.replace(' ', '%s') + "'"); time.sleep(.8)
 def partie(f):
     if f.__name__ not in QUOI: return
@@ -58,12 +68,12 @@ def reel_infos():
 def menu():
     """menu de l'accueil : glisser, renommer, enlever"""
     propre2(); R = dedans(nodes(), 'kms_chips_scroll'); L = [t for t, _ in R]; photo('menu_avant'); dire(L); ok(len(L) >= 4, 'menu de l’accueil lu')
-    d = dict(R); cible = d['Téléchargées']; porte(d['Reels'], cible[2] - 20); R = dedans(nodes(), 'kms_chips_scroll'); L2 = [t for t, _ in R]; photo('menu_apres'); dire(L2); ok(L2.index('Reels') > L2.index('Enregistrées') and L2[0] == 'Tous', f'« Reels » a changé de place : {L2[:5]}')
+    d = dict(R); cible = d['Téléchargées']; porte(d['Reels'], cible[2] - 20); R = debut('kms_chips_scroll'); L2 = [t for t, _ in R]; photo('menu_apres'); dire(L2); ok(L2.index('Reels') > L2.index('Enregistrées') and L2[0] == 'Tous', f'« Reels » a changé de place : {L2[:5]}')
     sh(f'am force-stop {P}'); appli(12); L3 = [t for t, _ in dedans(nodes(), 'kms_chips_scroll')]; ok(L3[:4] == L2[:4], f'l’ordre est gardé après avoir relancé l’appli : {L3[:5]}')
     d = dict(dedans(nodes(), 'kms_chips_scroll')); tenir(d['Enregistrées']); photo('menu_options'); T = [texte(e) for e in tout()]; dire([t for t in T if t][-12:]); ok('Renommer' in T and 'Enlever du menu' in T, 'appui long sans bouger : options du bouton')
     e = next((e for e in tout() if texte(e) == 'Renommer'), None)
     if e is not None:
-        tape(box(e), 1.5); sh('input keycombination 113 29; input keyevent 67'); ecrire('Mes favoris'); photo('renommer'); (tap('OK', 2) or tap('Ok', 2)); L4 = [t for t, _ in dedans(nodes(), 'kms_chips_scroll')]; ok('Mes favoris' in L4, f'bouton renommé : {L4[:5]}')
+        tape(box(e), 1.5); ecrire('Mes favoris'); photo('renommer'); (tap('OK', 2) or tap('Ok', 2)); L4 = [t for t, _ in debut('kms_chips_scroll')]; ok('Mes favoris' in L4, f'bouton renommé : {L4[:5]}')
         d = dict(dedans(nodes(), 'kms_chips_scroll'))
         if 'Mes favoris' in d:
             tape(d['Mes favoris'], 3); photo('favoris_ouverts'); dire([t for t in txt()][:6]); noeud('kms_chips_scroll') is None and retour(2)
@@ -75,18 +85,19 @@ def onglets():
     propre2()
     def T(): return [(t, b) for t, b in dedans(nodes(), 'main_tab_layout')]
     R = T(); L = [t for t, _ in R]; dire(L); d = dict(R); ok(len(L) >= 3, 'onglets lus'); photo('onglets_avant')
-    porte(d[L[-1]], d[L[1]][0] + 10); time.sleep(3); R = T(); L2 = [t for t, _ in R]; photo('onglets_apres'); dire(L2); ok(L2.index(L[-1]) == 1, f'« {L[-1]} » est passé en deuxième : {L2}')
+    porte(d[L[-1]], d[L[1]][0] + 10); time.sleep(3); R = T(); L2 = [t for t, _ in R]; photo('onglets_apres'); dire(L2); ok(L[-1] in L2 and L2.index(L[-1]) == 1, f'« {L[-1]} » est passé en deuxième : {L2}')
+    for k in range(6): # l'appli s'arrêtait parfois ici : une page remplacée était encore prévenue du changement
+        a = T(); b = dict(a); n = [t for t, _ in a]; porte(b[n[-1]], b[n[0]][0] + 10 if k % 2 else b[n[1]][0] + 10, tenir=.8); time.sleep(1)
+    n = [t for t, _ in T()]; dire(n); ok(sorted(n) == sorted(L), f'sept déplacements de suite : {n}'); photo('onglets_melanges'); R = T(); L2 = [t for t, _ in R]
     d = dict(R); tenir(d[L2[2]]); photo('onglet_options'); X = [texte(e) for e in tout()]; ok('Enlever cet onglet' in X, 'appui long : options de l’onglet'); retour(1); tape(dict(T())[L2[1]], 4); photo('onglet_ouvert'); ok(P in sh('dumpsys window | grep mCurrentFocus'), 'l’onglet déplacé s’ouvre')
 
 def telecharger():
     """choisir la catégorie en téléchargeant"""
-    propre2(); reel(); e = noeud('kmsReelDownload'); ok(e is not None, 'bouton Télécharger'); tape(box(e), 4); dialogues(); photo('fenetre_telechargement'); N = nodes(); L = [t for t, _ in dedans(N, 'kms_category_scroll')]; dire(L); ok('Sans catégorie' in L and 'Tutoriels' in L, f'les catégories sont proposées : {L}')
+    propre2(); reel(); e = noeud('kmsReelDownload'); ok(e is not None, 'bouton Télécharger'); tape(box(e), 4); dialogues(); dossier(); photo('fenetre_telechargement'); N = nodes(); L = [t for t, _ in dedans(N, 'kms_category_scroll')]; dire(L); ok('Sans catégorie' in L and 'Tutoriels' in L, f'les catégories sont proposées : {L}')
     e = next((e for e in N if texte(e) == 'Tutoriels'), None); ok(e is not None and e.get('selected') == 'true', 'la catégorie donnée par YouTube est déjà choisie')
     e = next((e for e in N if 'Nouvelle catégorie' in texte(e)), None); e is not None and tape(box(e), 2); ecrire('Recettes'); photo('nouvelle_categorie'); (tap('OK', 2) or tap('Ok', 2)); N = nodes(); L = [(t, ) for t, _ in dedans(N, 'kms_category_scroll')]; dire(L); photo('categorie_choisie'); e = next((e for e in N if texte(e) == 'Recettes'), None); ok(e is not None and e.get('selected') == 'true', 'la nouvelle catégorie est créée et choisie')
     e = noeud('okay', N); e is not None and tape(box(e), 4); photo('apres_ok'); T = [nz(x) for x in txt()]; dire(T[:12])
-    for _ in range(4):
-        if tap('Utiliser ce dossier', 2) or tap('Use this folder', 2) or tap('Autoriser', 3) or tap('Allow', 3) or tap('OK', 3): photo('dossier')
-        else: break
+    dossier()
     time.sleep(8); x = sh(f'cat /data/data/{P}/shared_prefs/kms_downloads.xml'); dire(x[:900]); ok('Recettes' in x and 'category_of' in x and '&quot;:&quot;Recettes&quot;' in x, 'le téléchargement est rangé dans « Recettes »')
 
 def rangees():
@@ -94,8 +105,8 @@ def rangees():
     sh(f'am force-stop {P}'); f = f'/data/data/{P}/shared_prefs/kms_downloads.xml'; x = sh(f'cat {f}'); of = re.search(r'<string name="category_of">(.*?)</string>', x); u = sh(f'stat -c %u /data/data/{P}').strip()
     n = '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n<string name="categories">' + json.dumps(['Recettes', 'Coran', 'Enfants', 'Foot'], ensure_ascii=False).replace('"', '&quot;') + '</string>\n' + (f'<string name="category_of">{of[1]}</string>\n' if of else '') + '</map>\n'
     open('/tmp/k.xml', 'w').write(n); run('adb', 'push', '/tmp/k.xml', '/data/local/tmp/k.xml'); sh(f'cp /data/local/tmp/k.xml {f}; chown {u}:{u} {f}; chmod 660 {f}; restorecon {f}'); appli(12); tape(dict(dedans(nodes(), 'kms_chips_scroll'))['Téléchargées'], 4)
-    R = dedans(nodes(), 'kms_dl_chips_scroll'); L = [t for t, _ in R]; photo('categories_avant'); dire(L); ok(any(t.startswith('Recettes') for t in L), 'page des téléchargements ouverte'); d = dict(R); k = [t for t in L if t.startswith(('Recettes', 'Coran', 'Enfants', 'Foot'))]
-    porte(d[k[-1]] if k[-1] in d else d[k[2]], d[k[0]][0] + 12); R = dedans(nodes(), 'kms_dl_chips_scroll'); L2 = [t for t, _ in R]; photo('categories_apres'); dire(L2); ok(L2[0] == 'Tous' and L2[1] == k[-1], f'« {k[-1]} » est passée devant : {L2}'); x = sh(f'cat {f}'); dire(re.findall(r'name="categories">(.*?)<', x))
+    R = dedans(nodes(), 'kms_dl_chips_scroll'); L = [t for t, _ in R]; photo('categories_avant'); dire(L); ok(any(t.startswith('Recettes') for t in L), 'page des téléchargements ouverte'); d = dict(R); k = [t for t in L if t.startswith(('Recettes', 'Coran', 'Enfants'))] # « Foot » est coupé par le bord de l'écran
+    porte(d[k[-1]], d[k[0]][0] + 12); R = debut('kms_dl_chips_scroll'); L2 = [t for t, _ in R]; photo('categories_apres'); dire(L2); ok(L2[0] == 'Tous' and L2[1] == k[-1], f'« {k[-1]} » est passée devant : {L2}'); x = sh(f'cat {f}'); dire(re.findall(r'name="categories">(.*?)<', x))
     tenir(dict(R)[L2[2]]); photo('categorie_options'); X = [texte(e) for e in tout()]; ok('Renommer' in X and 'Supprimer la catégorie' in X, 'appui long : renommer ou supprimer'); retour(1); tape(dict(dedans(nodes(), 'kms_dl_chips_scroll'))[next(t for t in L2 if t.startswith('Recettes'))], 2); photo('recettes_ouverte'); dire([t for t in txt()][:14])
 
 HISTOIRE = [("Recette Tajine de poulet aux olives et citron confit", "Cuisine de Fatima", 600), ("Samsung Galaxy S26 Ultra : le test complet après 1 mois", "Jojol", 900), ("Pain marocain Khobz moelleux et facile", "Choumicha", 420), ("طريقة تحضير البسطيلة بالدجاج واللوز", "مطبخ أم وليد", 700), ("iPhone 18 Pro vs Galaxy S26 Ultra : lequel choisir ?", "Nowtech", 800), ("Gâteau au chocolat fondant - recette rapide", "Hervé Cuisine", 500), ("5 astuces cachées sur Android que tu ne connais pas", "Tech & Co", 45), ("Couscous royal comme au Maroc #recette #cuisine", "Miam", 50), ("Les meilleures IA gratuites en 2026", "Underscore_", 1200), ("Batbout farci à la viande hachée #ramadan #recette", "Sousoukitchen", 58), ("Harira marocaine traditionnelle, la vraie recette", "Choumicha", 640), ("Comment réparer un écran LED de TV Samsung", "Répar'TV", 760), ("Raspberry Pi : construire une borne de commande", "Hacker DIY", 990), ("Messmen feuilletés #cuisine", "Miam", 40)]

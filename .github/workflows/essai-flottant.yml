@@ -39,11 +39,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 36, nom: api36a, profil: pixel_6, quoi: "barre bouton_coller reel_infos" }
-          - { api: 36, nom: api36b, profil: pixel_6, quoi: "menu onglets telecharger rangees" }
-          - { api: 36, nom: api36c, profil: pixel_6, quoi: "suggestions" }
-          - { api: 34, nom: api34a, profil: pixel_6, quoi: "barre bouton_coller reel_infos" }
-          - { api: 30, nom: api30a, profil: pixel_6, quoi: "bouton_coller reel_infos menu onglets" }
+          - { api: 36, nom: api36b, profil: pixel_6, script: nouveautes, quoi: "menu onglets telecharger rangees" }
+          - { api: 34, nom: api34b, profil: pixel_6, script: nouveautes, quoi: "onglets telecharger rangees menu" }
+          - { api: 30, nom: api30b, profil: pixel_6, script: nouveautes, quoi: "onglets menu reel_infos" }
+          - { api: 36, nom: api36f, profil: pixel_6, script: flottant, quoi: "" }
+          - { api: 34, nom: api34f, profil: pixel_6, script: flottant, quoi: "" }
+          - { api: 30, nom: api30f, profil: pixel_4, script: flottant, quoi: "" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -68,7 +69,7 @@ jobs:
             adb root; sleep 5; adb wait-for-device
             (python3 essai/serveur.py > /dev/null 2>&1 &) ; sleep 2
             adb install -r apk/*.apk
-            mkdir -p essai/out/${{ matrix.nom }}; python3 essai/nouveautes.py essai/out/${{ matrix.nom }} > essai/out/${{ matrix.nom }}/journal.txt 2>&1 || true
+            mkdir -p essai/out/${{ matrix.nom }}; python3 essai/${{ matrix.script }}.py essai/out/${{ matrix.nom }} > essai/out/${{ matrix.nom }}/journal.txt 2>&1 || true
       - name: Résultats
         if: always()
         run: |

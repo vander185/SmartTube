@@ -77,6 +77,15 @@ class KmsInterestsTest {
     }
 
     @Test
+    fun `arabic words are the same with or without vowels`() {
+        val plain = KmsInterests.wordsOf("القرآن الكريم").keys
+        assertEquals(2, plain.size)
+        assertEquals(plain, KmsInterests.wordsOf("الْقُرْآنُ الْكَرِيمُ").keys)
+        assertEquals(plain, KmsInterests.wordsOf("الـقـرآن الكـريم كاملة").keys)
+        assertEquals(mapOf("recette" to "Recette", "tajine" to "Tajine"), KmsInterests.wordsOf("❤️Recette 1️⃣ Tajine❤️").toMap())
+    }
+
+    @Test
     fun `video and channel addresses are recognised in any form`() {
         assertEquals("LQFPu9L3Ge8", KmsInterests.videoId("https://www.youtube.com/watch?v=LQFPu9L3Ge8&t=5"))
         assertEquals("LQFPu9L3Ge8", KmsInterests.videoId("https://www.youtube.com/shorts/LQFPu9L3Ge8?feature=share"))

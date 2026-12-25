@@ -208,8 +208,9 @@ class KmsInterests(watched: List<Watched>, private val seen: Set<String> = watch
         private const val UNKNOWN_LANGUAGE = -1.0
         private const val CHANNEL_WEIGHT = 1.2
 
-        private val SPLIT = Regex("[^\\p{L}\\p{N}]+")
-        private val MARKS = Regex("\\p{Mn}+")
+        // accents et voyelles arabes à part (« قُرْآن ») : ils font partie du mot, sinon il serait coupé en morceaux
+        private val SPLIT = Regex("[^\\p{L}\\p{N}\\p{Mn}\\p{Mc}]+")
+        private val MARKS = Regex("[\\p{Mn}\u0640]+") // et le trait qui étire les mots arabes
 
         fun videoId(url: String): String =
             url.substringAfter("v=", url.trimEnd('/').substringAfterLast('/')).substringBefore('&').substringBefore('?')
@@ -221,7 +222,7 @@ class KmsInterests(watched: List<Watched>, private val seen: Set<String> = watch
         fun wordsOf(title: String): LinkedHashMap<String, String> {
             val out = LinkedHashMap<String, String>()
             val shouting = title.any { it.isLetter() } && title.none { it.isLowerCase() }
-            title.split(SPLIT).forEach { written ->
+            title.replace("\uFE0F", "").split(SPLIT).forEach { written -> // sans la marque invisible des emojis
                 if (written.isEmpty() || written.all { it.isDigit() }) return@forEach
                 val plain = simplify(written)
                 val model = plain.any { it.isDigit() } // « s26 », « ps5 », « 4k »
@@ -235,7 +236,7 @@ class KmsInterests(watched: List<Watched>, private val seen: Set<String> = watch
 
         private fun simplify(word: String): String {
             var plain = Normalizer.normalize(word.lowercase(Locale.ROOT), Normalizer.Form.NFD).replace(MARKS, "")
-                .replace("œ", "oe").replace("æ", "ae")
+                .replace("œ", "oe").replace("æ", "ae").replace('ة', 'ه').replace('ى', 'ي')
             if (plain.length >= 5 && plain.startsWith("ال")) plain = plain.substring(2)
             if (plain.length >= 5 && (plain.endsWith('s') || plain.endsWith('x')) && !plain.endsWith("ss")) {
                 plain = plain.dropLast(1)
@@ -268,7 +269,7 @@ class KmsInterests(watched: List<Watched>, private val seen: Set<String> = watch
             "the and for from with without you your are was were been being its this that these those they them their our ours his her hers him what why how when where who which not yes does did done doing can could will would should just more most very too than then there here all any some best top new first last one two three into onto over under out off about after before again ever never only also get got make made making let lets see watch easy quick simple amazing insane crazy things thing way ways people day days time",
             "het een van voor met zonder naar uit niet geen wel ook maar als dan dat die dit deze hoe wat waarom wanneer waar wie jij hij zij wij jullie mijn jouw ons onze meer meest beste nieuw nieuwe zijn was wordt worden heeft hebben kan kun kunt moet alle alles door over bij",
             "los las una unos unas del con sin por para que como cuando donde quien ser era muy mas menos mejor mejores nuevo nueva todo toda todos todas este esta estos estas hacer",
-            "في من على الى إلى عن مع هذا هذه ذلك التي الذي ما لا لم لن ان إن أن او أو ثم كل بعد قبل كيف لماذا متى اين أين هل هو هي نحن انت أنت انا أنا كان يا قد بين عند غير حتى اذا إذا كما ايضا جدا لكن فقط",
+            "في من على الى إلى عن مع هذا هذه ذلك التي الذي ما لا لم لن ان إن أن او أو ثم كل بعد قبل كيف لماذا متى اين أين هل هو هي نحن انت أنت انا أنا كان يا قد بين عند غير حتى اذا إذا كما ايضا جدا لكن فقط كامل كاملة حلقة الحلقة فيديو",
             "dyal dial lli hada hadi hadchi kifach wach chno chnou ana nta nti hna bach had kayn kayna",
             "video videos official officiel officielle clip audio lyrics lyric paroles hd uhd full complet complete integral integrale version episode episodes partie part saison season live direct replay extrait trailer teaser bande annonce short shorts reel reels viral virale trending trend fyp foryou foryoupage pourtoi tiktok youtube youtuber ytshorts youtubeshorts shortvideo shortsvideo shortsfeed subscribe subscribed abonne abonnez abonnement like likes feat prod vlog omg wow lol"
         ).flatMap { it.split(' ') }.mapTo(HashSet(), ::simplify)

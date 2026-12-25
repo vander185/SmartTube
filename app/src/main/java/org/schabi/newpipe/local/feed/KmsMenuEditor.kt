@@ -93,8 +93,8 @@ class KmsMenuEditor(private val context: Context, private val onChanged: () -> U
         input.dialogEditText.setHint(R.string.kms_menu_add_hint)
         input.dialogEditText.filters = arrayOf(InputFilter.LengthFilter(30))
         old?.let {
+            input.dialogEditText.setSelectAllOnFocus(true) // taper remplace l'ancien nom
             input.dialogEditText.setText(it)
-            input.dialogEditText.setSelection(input.dialogEditText.text?.length ?: 0)
         }
         AlertDialog.Builder(context)
             .setTitle(title)
