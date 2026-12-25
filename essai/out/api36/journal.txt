@@ -1,0 +1,36 @@
+02:57:28 avant : ['versionCode=101708561', 'minSdk=23', 'targetSdk=35', 'versionName=0.29.3-ms8561'] <string name="minimize_on_exit_key">minimize_on_exit_background_key</string>
+02:57:32 Performing Streamed Install
+Success
+02:57:32   OK  installée par-dessus la version précédente
+02:57:32 après : ['versionCode=101708594', 'minSdk=23', 'targetSdk=35', 'versionName=0.29.3-ms8594']
+02:57:32   OK  c’est bien la version publiée
+02:58:45 question fermée
+02:58:48 question fermée
+02:58:52 question fermée
+02:59:03 touche Afficher les infos
+02:59:13 touche TOUJOURS
+02:59:20 touche S'abonner
+02:59:28 absent : Afficher les infos
+02:59:36 touche S'abonner
+02:59:44 absent : Afficher les infos
+02:59:51 touche S'abonner
+03:00:46 photo 1 accueil
+03:00:48 <boolean name="enable_playback_resume" value="false" />
+03:01:05   OK  en quittant l’appli : <string name="minimize_on_exit_key">minimize_on_exit_popup_key</string>
+03:01:19 absent : Afficher les infos
+03:01:31 photo 2 vraie_video
+03:01:33 ['Lecture vidéo, durée :', 'Lire', '03:33', 'Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)', "Miniature de l'avatar de la chaine", 'Rick Astley', '4,6\xa0M abonnés', '1\u202f849\u202f581\u202f611 vues', 'J’aime', '20\xa0M', 'Ajouter à', 'Arrière-plan', 'Flottant', 'Télécharger', 'Suivant', 'Ajout auto. à la file', '04:59', 'M', 'Michael Jackson - Beat It (Official 4K Video)', 'Michael Jackson', '  •  ', '1,5\xa0Md vues • il y a 15 ans', 'Flux associés', 'Commentaires', 'Description']
+03:01:34 ('PLAYING', 21.6)
+03:01:39 photo 3 vraie_reduite
+03:01:42   OK  petite fenêtre
+03:01:50 photo 4 vraie_dehors
+03:01:50   OK  fenêtre d’Android
+03:02:06 photo 5 accueil_apres
+03:02:10 touche Ouvrir le menu
+03:02:15 touche Paramètres
+03:02:20 touche Personnaliser
+03:02:20 photo 6 personnaliser_publiee
+03:02:23   OK  le réglage « Petite vidéo flottante » est là
+03:02:23   OK  l'appli n'a pas planté
+
+7 contrôles, 0 à revoir
