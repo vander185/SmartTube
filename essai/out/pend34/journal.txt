@@ -1,55 +1,55 @@
-11:28:21 question fermée
-11:28:24 photo 1 premier_lancement
-11:28:24 réglages d’une installation neuve : []
-11:28:24   OK  installation neuve : pas de langue choisie d’office
-11:28:25 mise à jour : Performing Streamed Install
-Success ['lastUpdateTime=2026-12-25', '11:28:24', 'firstInstallTime=2026-12-25', '11:27:08']
-11:28:25 abonnements : (16,)
-11:28:25 ===== préparation
-11:28:52 photo 2 pret
-11:28:52 {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
-11:28:52 ===== A. ouvrir une vidéo pendant la mise à jour
-11:28:53 vidéos retirées : 40
-11:28:53 réseau lent qdisc netem 8001: root refcnt 5 limit 1000 delay 1.3s
+11:41:54 question fermée
+11:41:57 photo 1 premier_lancement
+11:41:57 réglages d’une installation neuve : []
+11:41:57   OK  installation neuve : pas de langue choisie d’office
+11:41:59 mise à jour : Performing Streamed Install
+Success ['lastUpdateTime=2026-12-25', '11:41:57', 'firstInstallTime=2026-12-25', '11:40:38']
+11:41:59 abonnements : (16,)
+11:41:59 ===== préparation
+11:42:38 photo 2 pret
+11:42:38 {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
+11:42:38 ===== A. ouvrir une vidéo pendant la mise à jour
+11:42:40 vidéos retirées : 40
+11:42:40 réseau lent qdisc netem 8001: root refcnt 5 limit 1000 delay 1.3s
 qdisc clsact ffff: parent ffff:fff1
-11:28:56 mise à jour commencée après 2.3 s {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
-11:28:58 photo 3 avant
-11:29:29 photo 4 ouverte
-11:29:29   OK  la mise à jour tournait quand on a touché la vidéo
-11:29:29   ✗✗  la vidéo s’ouvre et joue : ('RIEN', 0), mise à jour encore en cours pendant l’ouverture : True
-11:29:29 réseau normal qdisc mq 0: root 
+11:42:43 mise à jour commencée après 3.7 s {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
+11:42:46 photo 3 avant
+11:43:18 photo 4 ouverte
+11:43:18   OK  la mise à jour tournait quand on a touché la vidéo
+11:43:19   ✗✗  la vidéo s’ouvre et joue : ('RIEN', 0), mise à jour encore en cours pendant l’ouverture : True
+11:43:19 réseau normal qdisc mq 0: root 
 qdisc pfifo_fast 0: parent :4 bands 3 priomap  1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1
 qdisc pfifo_fast 0: parent :3 bands 3 priomap  1 2 2 2 1 2 0 0 
-11:29:44   OK  la vidéo joue toujours quand la mise à jour finit
-11:29:45 photo 5 apres_maj
-11:29:50 photo 6 reduite
-11:29:52 petite fenêtre [449, 1782, 1054, 2122]
-11:29:58 touche Fermer
-11:29:59 photo 7 fermee
-11:30:01 page fermée | vsysui=LIGHT_STATUS_BAR LIGHT_NAVIGATION_BAR
-11:30:04 photo 8 fermee
-11:30:04   OK  la liste est là après la vidéo : {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 4}
-11:30:04 ===== B. faire défiler pendant la mise à jour
-11:30:05 vidéos retirées : 40
-11:30:05 réseau lent qdisc netem 8002: root refcnt 5 limit 1000 delay 1.3s
+11:43:46   OK  la vidéo joue toujours quand la mise à jour finit
+11:43:47 photo 5 apres_maj
+11:43:52 photo 6 reduite
+11:43:55 petite fenêtre [449, 1782, 1054, 2122]
+11:44:01 touche Fermer
+11:44:02 photo 7 fermee
+11:44:04 page fermée | vsysui=LIGHT_STATUS_BAR LIGHT_NAVIGATION_BAR
+11:44:07 photo 8 fermee
+11:44:07   OK  la liste est là après la vidéo : {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 4}
+11:44:07 ===== B. faire défiler pendant la mise à jour
+11:44:08 vidéos retirées : 40
+11:44:08 réseau lent qdisc netem 8002: root refcnt 5 limit 1000 delay 1.3s
 qdisc clsact ffff: parent ffff:fff1
-11:30:08 mise à jour commencée après 2.7 s {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
-11:30:13 photo 9 defile
-11:30:13   OK  la mise à jour tourne encore après le défilement
-11:30:13 réseau normal qdisc mq 0: root 
+11:44:12 mise à jour commencée après 3.0 s {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 2}
+11:44:18 photo 9 defile
+11:44:18   OK  la mise à jour tourne encore après le défilement
+11:44:18 réseau normal qdisc mq 0: root 
 qdisc pfifo_fast 0: parent :4 bands 3 priomap  1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1
 qdisc pfifo_fast 0: parent :3 bands 3 priomap  1 2 2 2 1 2 0 0 
-11:30:24   OK  mise à jour finie
-11:30:31 photo 10 defile_fini
-11:30:33 {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': True, 'titres': 3} [('طريقة تحضير قهوة عربي تونسية بمذاق وطعم لايقاوم | RECETTE KAHWA ARBI TUNISIENNE SUPER BON', [159, 1201, 980, 1304]), ("Test iPhone 18 Pro (par un fan d'Android)", [159, 2045, 980, 2098])]
-11:30:33   OK  le bouton « Nouvelles vidéos » est là
-11:30:35 NOUVELLES VIDÉOS [362, 2009, 718, 2135]
-11:30:35   OK  bon texte
-11:30:39 photo 11 nouvelles
-11:30:41 [] {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
-11:30:41   OK  le bouton ramène en haut, sur les nouvelles vidéos
-11:30:41   OK  puis il disparaît
-11:30:41   OK  l'appli n'a pas planté
+11:44:31   OK  mise à jour finie
+11:44:38 photo 10 defile_fini
+11:44:40 {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': True, 'titres': 3} [("Des jouets dopés à l'IA, quels sont les dangers pour nos enfants ? • FRANCE 24", [159, 493, 980, 542]), ('طريقة تحضير قهوة عربي تونسية بمذاق وطعم لايقاوم | RECETTE KAHWA ARBI TUNISIENNE SUPER BON', [159, 1278, 980, 1381]), ("Test iPhone 18 Pro (par un fan d'Android)", [159, 2122, 980, 2148])]
+11:44:40   OK  le bouton « Nouvelles vidéos » est là
+11:44:42 Nouvelles vidéos [324, 519, 756, 624]
+11:44:42   OK  bon texte
+11:44:47 photo 11 nouvelles
+11:44:52 [("Des jouets dopés à l'IA, quels sont les dangers pour nos enfants ? • FRANCE 24", [159, 365, 980, 414]), ('طريقة تحضير قهوة عربي تونسية بمذاق وطعم لايقاوم | RECETTE KAHWA ARBI TUNISIENNE SUPER BON', [159, 1150, 980, 1253]), ("Test iPhone 18 Pro (par un fan d'Android)", [159, 1994, 980, 2047])] {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 7}
+11:44:52   OK  le bouton ramène en haut, sur les nouvelles vidéos
+11:44:52   OK  puis il disparaît
+11:44:52   OK  l'appli n'a pas planté
 
 12 contrôles, 1 à revoir
  ✗ la vidéo s’ouvre et joue : ('RIEN', 0), mise à jour encore en cours pendant l’ouverture : True
