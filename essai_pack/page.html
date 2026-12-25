@@ -11,22 +11,27 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);font-fa
 .wrap{max-width:1100px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 20px 32px}
 h1{margin:0;font-size:26px;font-weight:600}h1 b{color:var(--acc);font-weight:600}
 .sub{color:var(--mut);margin:6px 0 22px;font-size:15px;line-height:1.4}
-.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.app{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px}
-.app .hd{display:flex;align-items:center;gap:14px}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:16px;gap:16px}
+.app{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column}
+.app>*+*{margin-top:12px}
+.app .hd{display:flex;align-items:center}
+.app .hd>div{margin-left:14px}
 .app img{width:64px;height:64px}
 .app h2{margin:0;font-size:20px}
 .app .st{font-size:13px;color:var(--mut);margin-top:2px}
 .app .st.ok{color:var(--acc)}
-.app p{margin:0;font-size:14px;color:var(--mut);line-height:1.45;flex:1}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
+.app p{margin-bottom:0;font-size:14px;color:var(--mut);line-height:1.45;flex:1}
+.btns{display:flex;flex-wrap:wrap}
+.app .btns{margin:7px -5px -5px}
+.btns button{margin:5px}
 button{font:inherit;font-weight:600;font-size:15px;height:46px;padding:0 18px;border-radius:23px;border:2px solid var(--line);background:#1A2842;color:var(--txt);cursor:pointer;outline:none}
 button.pri{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 button.f{box-shadow:0 0 0 4px rgba(94,224,208,.45);border-color:var(--acc)}
 button:disabled{opacity:.45}
 .bar{height:6px;border-radius:3px;background:#1E2C47;overflow:hidden;display:none}
 .bar i{display:block;height:100%;width:0;background:var(--acc)}
-.all{margin-top:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.all{margin:14px -8px -8px;display:flex;align-items:center;flex-wrap:wrap}
+.all>*{margin:8px}
 .all .note{font-size:14px;color:var(--mut);flex:1;min-width:240px}
 .infos{margin-top:22px;font-size:13px;color:var(--mut);line-height:1.5}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1D3156;padding:12px 22px;border-radius:24px;font-size:15px;opacity:0;transition:opacity .2s;max-width:90vw;text-align:center}

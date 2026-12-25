@@ -69,6 +69,20 @@ class Page:
     def etat(s): return s.js("""JSON.stringify({adresse: location.href, genre: typeof KIND === 'undefined' ? null : KIND, isTV: window.KMSPackNative && KMSPackNative.isTV(), type: window.KMSPackNative && KMSPackNative.deviceType ? KMSPackNative.deviceType() : null,
       pack: PACK_VERSION, applis: [...document.querySelectorAll('.app h2')].map(e => e.textContent), etats: [...document.querySelectorAll('.app .st')].map(e => e.textContent), tout: document.getElementById('allBtn').textContent, majPack: document.getElementById('packUp').style.display !== 'none', sous: document.querySelector('.sub').textContent, mot: document.getElementById('toast').className ? document.getElementById('toast').textContent : '',
       large: document.documentElement.scrollWidth - innerWidth, taille: innerWidth + 'x' + innerHeight, ecran: devicePixelRatio, pointeurs: ['none', 'coarse', 'fine'].filter(p => matchMedia('(any-pointer:' + p + ')').matches), points: navigator.maxTouchPoints, ua: navigator.userAgent})""")
+class Lue:
+    """la page lue par l'accessibilité d'Android (images de télé : navigateur intégré non pilotable)"""
+    def __init__(s): s.w = s
+    def close(s): pass
+    def js(s, c): dire('non pilotable :', c[:60])
+    def etat(s):
+        for _ in range(8):
+            T = [t.strip() for t in textes()]
+            if any(t.startswith('KMS') for t in T): break
+            time.sleep(3)
+        A = [t for t in T if t in [v[0] for v in NOMS.values()]]; sous = next((t for t in T if t.startswith('Installe et met')), '')
+        return json.dumps(dict(adresse='', genre='tv' if 'pour la télé' in sous else 'mobile' if 'téléphone et tablette' in sous else None, applis=A, etats=[t for t in T if t.startswith(('Installée', 'Pas installée', 'Téléchargement'))], tout=next((t for t in T if t.startswith('Tout ')), ''), majPack='Mettre à jour KMS Pack' in T, sous=sous, mot=next((t for t in T if 'faite pour la télé' in t), ''), large=0), ensure_ascii=False)
+PILOTABLE = True
+def page(h=None): return Page(h) if PILOTABLE else Lue()
 def lancer(w=9): sh(f'am force-stop {P}'); sh(f'am start -n {P}/.MainActivity'); time.sleep(w)
 def installees(): L = sh('pm list packages').split(); return [k for k, (_, p) in NOMS.items() if 'package:' + p in L]
 def controle(e, quoi, pack=None):
@@ -79,6 +93,8 @@ def controle(e, quoi, pack=None):
     return e
 html = None if PUBLIEE else open(PAGE, encoding='utf8').read()
 def parcours():
+    global PILOTABLE
+    PILOTABLE = sh('getprop ro.build.type').strip() != 'user'; dire('système', sh('getprop ro.build.type').strip(), '| navigateur pilotable :', PILOTABLE)
     dire('Android', sh('getprop ro.build.version.release').strip(), sh('getprop ro.product.model').strip(), '|', sh('wm size').strip(), sh('wm density').strip())
     dire('fonctions :', re.findall(r'feature:(\S*(?:touchscreen|telephony|leanback|television|fire_tv|arc|ethernet)\S*)', sh('pm list features')))
     dire('écrans tactiles :', re.findall(r'Device \d+: (.*?)\r?\n(?:.*\n)*?\s+Sources: (.*TOUCHSCREEN.*)', sh('dumpsys input')) or re.findall(r'Sources: (.*)', sh('dumpsys input'))[:8]); dire('batterie :', re.findall(r'present: \w+', sh('dumpsys battery')))
@@ -86,19 +102,27 @@ def parcours():
     # 1. L'appli d'aujourd'hui (1.1.1), avec la nouvelle page
     if ANCIENNE != 'non':
         dire(run('adb', 'install', '-r', ANCIENNE, t=300).decode().strip()); lancer(12)
-        try: p = Page(html); photo('ancienne_appli'); controle(p.etat(), 'appli 1.1.1', pack=not PUBLIEE or None); p.w.close()
-        except Exception as e: ok(False, f'appli 1.1.1 : {e}')
+        try:
+            p = page(html); photo('ancienne_appli')
+            if PILOTABLE or PUBLIEE: controle(p.etat(), 'appli 1.1.1', pack=not PUBLIEE or None)
+            else: dire('page publiée, non remplaçable ici :', p.etat())
+            p.w.close()
+        except Exception as e: photo('ancienne_appli_ratee'); ok(False, f'appli 1.1.1 : {e}')
         if not PUBLIEE: dire(run('adb', 'uninstall', P).decode().strip())  # la clé de signature de l'essai n'est pas la vraie
     # 2. La nouvelle appli, sans internet : la page fournie avec elle
     r = run('adb', 'install', '-r', NOUVELLE, t=300).decode().strip(); dire(r); ok('Success' in r, 'nouvelle appli installée' + (' par-dessus la 1.1.1' if PUBLIEE else '')); dire(sh(f'dumpsys package {P} | grep -E "versionName|versionCode"').split())
-    sh('svc wifi disable; svc data disable; cmd connectivity airplane-mode enable'); time.sleep(4); lancer(10)
-    try: p = Page(); photo('sans_internet'); e = controle(p.etat(), 'sans internet', pack=False); ok(e['adresse'].startswith('file:'), 'sans internet : page fournie avec l’appli'); p.w.close()
-    except Exception as e: ok(False, f'sans internet : {e}')
+    sh(f'appops set {P} REQUEST_INSTALL_PACKAGES allow')
+    sh('svc wifi disable; svc data disable; cmd connectivity airplane-mode enable'); time.sleep(5); lancer(14)
+    try:
+        p = page(); photo('sans_internet'); e = controle(p.etat(), 'sans internet', pack=False)
+        if PILOTABLE: ok(e['adresse'].startswith('file:'), 'sans internet : page fournie avec l’appli')
+        p.w.close()
+    except Exception as e: photo('sans_internet_ratee'); dire(devant(), sh(f'pidof {P}'), sh('cat /proc/net/unix | grep -a devtools'), sh('logcat -d -t 80 | grep -iE "chromium|webview|kmsdigitals|lowmem|killing"')[-2500:]); ok(False, f'sans internet : {e}')
     sh('cmd connectivity airplane-mode disable; svc wifi enable; svc data enable'); time.sleep(12)
     # 3. La nouvelle appli, avec internet : tout installer, pour de vrai
-    lancer(12); p = Page(html); photo('nouvelle_appli'); controle(p.etat(), 'appli 1.1.2', pack=False)
-    sh(f'appops set {P} REQUEST_INSTALL_PACKAGES allow')
-    if GENRE == 'mobile':  # l'installation de KMS TV est refusée, même demandée directement
+    if PILOTABLE or PUBLIEE: lancer(12)   # sinon : la page fournie avec l'appli reste ouverte, internet est revenu
+    p = page(html); photo('nouvelle_appli'); controle(p.etat(), 'appli 1.1.2', pack=False)
+    if GENRE == 'mobile' and PILOTABLE:  # l'installation de KMS TV est refusée, même demandée directement
         p.js("KMSPackNative.install('tv', 'https://github.com/vander185/SmartTube/releases/download/latest/KMS_TV_universal.apk')"); time.sleep(3); e = json.loads(p.etat()); photo('kmstv_refusee')
         ok('faite pour la télé' in e['mot'], f"installation de KMS TV refusée : « {e['mot']} »"); time.sleep(3)
     if GENRE == 'tv' and not BOITIER: sh('input keyevent 23')
