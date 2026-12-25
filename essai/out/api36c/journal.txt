@@ -1,0 +1,109 @@
+08:14:29 question fermée
+08:14:40 touche Afficher les infos
+08:14:50 touche TOUJOURS
+08:14:57 touche S'abonner
+08:15:05 absent : Afficher les infos
+08:15:12 touche S'abonner
+08:15:20 absent : Afficher les infos
+08:15:27 touche S'abonner
+08:15:46 question fermée
+08:15:50 question fermée
+08:16:30 photo 1 accueil
+08:16:31 <boolean name="enable_playback_resume" value="false" />
+08:16:48   OK  en quittant l’appli : <string name="minimize_on_exit_key">minimize_on_exit_popup_key</string>
+08:16:48 ========== suggestions - suggestions et Reels d'après l'historique (cuisine, technologie)
+08:16:48 ['subscriptions', 'sqlite_sequence', 'search_history', 'streams', 'stream_history', 'stream_state', 'playlists', 'playlist_stream_join', 'remote_playlists', 'feed', 'feed_group', 'feed_group_subscription_join', 'feed_last_updated', 'room_master_table']
+08:16:48 ['uid', 'service_id', 'url', 'title', 'stream_type', 'duration', 'uploader', 'uploader_url', 'thumbnail_url', 'view_count', 'textual_upload_date', 'upload_date', 'is_upload_date_approximation'] ['stream_id', 'access_date', 'repeat_count']
+08:17:32 photo 2 accueil_suggestions
+08:17:34 photo 3 suggestions_0
+08:17:39 photo 4 suggestions_1
+08:17:44 photo 5 suggestions_2
+08:17:49 photo 6 suggestions_3
+08:18:11 photo 7 suggestions_8
+08:18:13 Ouvrir le menu
+   KMS Tube
+   Rechercher
+   Afficher/Cacher les flux
+   Plus d'options
+   Tous
+   Reels
+   Enregistrées
+   Téléchargées
+   Vidéos
+   Dernière mise à jour du flux : il y a 1 minute
+   Appetizer Yule Log ✨ My dad's favorite ♥️ Full recipe in the first comment 😘
+   27 k vues
+   Samsung Galaxy S25 Ultra Screen Replacement #smartphone #repair
+   1,2 k vues
+   5 life-changing Linux tips
+   1,7 M vues
+   06:24
+   Nouveautés
+   Abonnements
+   En direct
+   Playlists enregistrées
+   Playlists
+   F
+   Anthropic's best model now comes with a very long naughty list...
+   Fireship
+     •  
+   2,4 M vues • il y a 2 jours
+   04:33
+   L
+   Gâteau au yaourt en 1 minute . Bon et moelleux. Recette facile et rapide
+   Les délices de Maha
+   Suggestion • 5,9 M vues • il y a 5 ans
+   05:19
+   Did Anthropic just kill Rust?
+   1,9 M vues • il y a 3 jours
+   04:57
+   C
+   Batbouts, Recette Traditionnelle du Pain Marocain Qui Fera Fondre Vos Papilles !
+   Cooking by Kam
+   Suggestion • 7,9 k vues • il y a 2 ans
+   00:39
+   LOFI PRO Headphones - Yours Now (Launch trailer)
+   Lofi Girl
+   313 k vues • il y a 2 mois
+   16:07
+   T
+   Samsung Galaxy S26 Ultra, One Year Later | Already Creaking?
+   Tech Spurt
+   Suggestion • 228 k vues • il y a 3 jours
+   06:06
+   Computers have 11 years left to learn how to count...
+   2,3 M vues • il y a 6 jours
+   24:36
+   E
+   Ces 7 IA GRATUITES de Google sont surpuissantes ! (Plus besoin de payer)
+   Elliott Pierret
+   Suggestion • 122 k vues • il y a 9 mois
+   05:36
+   Jensen's worst month just got even worse...
+   1,8 M vues • il y a 1 semaine
+   10:07
+   م
+   بسطيلة بالدجاج واللوز  معلكة ولذيذة بطريقة ساهلة وعملية recette pastilla poulet amande
+   ماجدة برادة  majda berrada
+   Suggestion • 1,3 M vues • il y a 2 ans
+   23:06
+   M
+   I Recreated Video Games in Real Life
+   MrBeast
+   71 M vues • il y a 1 semaine
+08:18:13   OK  des suggestions entre les vidéos des abonnements : 5
+08:18:13   OK  elles parlent de ce qui a été regardé
+08:18:14      journal 08:16:49.890  7777  7777 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+08:18:14      journal 08:16:51.072  7777  7777 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+08:18:14 -rw-------  1 u0_a216 u0_a216_cache 32110 2026-12-25 08:16 kms_list_reels
+-rw-------  1 u0_a216 u0_a216_cache 56810 2026-12-25 08:16 kms_list_suggestions
+
+08:18:20 photo 8 relance_5s
+08:18:22 ['Ouvrir le menu', 'KMS Tube', 'Rechercher', 'Rechercher', 'Afficher/Cacher les flux', "Plus d'options", 'Tous', 'Reels', 'Enregistrées', 'Téléchargées', 'Vidéos', 'Dernière mise à jour du flux : il y a 2 minutes', 'Reels', "Appetizer Yule Log ✨ My dad's favorite ♥️ Full recipe in the first comment 😘", '27\xa0k vues', 'Samsung Galaxy S25 Ultra Screen Replacement #smartphone #repair', '1,2\xa0k vues', '5 life-changing Linux tips', '1,7\xa0M vues', '06:24', 'Nouveautés', 'Nouveautés', 'Abonnements', 'Abonnements', 'En direct']
+08:18:43 photo 9 actualise
+08:18:45 ['Ouvrir le menu', 'KMS Tube', 'Rechercher', 'Rechercher', 'Afficher/Cacher les flux', "Plus d'options", 'Tous', 'Reels', 'Enregistrées', 'Téléchargées', 'Vidéos', 'Dernière mise à jour du flux : il y a 2 minutes', 'Reels', "Appetizer Yule Log ✨ My dad's favorite ♥️ Full recipe in the first comment 😘", '27\xa0k vues', 'Pain Marocain 🇲🇦 Fait Maison à la Semoule Fine | Facile et Moelleux 🍞✨', '607\xa0k vues', '5 life-changing Linux tips', '1,7\xa0M vues', '06:24', 'Nouveautés', 'Nouveautés', 'Abonnements', 'Abonnements', 'En direct']
+08:19:00 photo 10 reel_propose
+08:19:02 Reel proposé : ('PLAYING', 9.4) Tajine de poulet aux olives et citron confit : la recette facile de ma grand-mèr
+08:19:02   OK  l'appli n'a pas planté
+
+4 contrôles, 0 à revoir
