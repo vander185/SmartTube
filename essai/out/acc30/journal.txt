@@ -1,215 +1,207 @@
-10:52:48 question fermée
-10:52:51 question fermée
-10:52:55 question fermée
-10:52:57 photo 1 premier_lancement
-10:52:57 réglages d’une installation neuve : []
-10:52:57   OK  installation neuve : pas de langue choisie d’office
-10:52:58 mise à jour : Performing Streamed Install
-Success ['firstInstallTime=2026-12-25', '10:51:35', 'lastUpdateTime=2026-12-25', '10:52:57']
-10:52:58 abonnements : (16,)
-10:52:58 ===== 1. tout premier chargement
-10:52:59      {'ligne': False, 'liste': False, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 0.8}
-10:53:00 photo 2 tout_premier_0.8
-10:53:00      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 2.0}
-10:53:01      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 2.8}
-10:53:02      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 3.5}
-10:53:02 photo 3 tout_premier_3.5
-10:53:03      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 4.9}
-10:53:04      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 5.6}
-10:53:05      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 6.3}
-10:53:05 photo 4 tout_premier_6.3
-10:53:06      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 7.5}
-10:53:07      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 8.2}
-10:53:07      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 8.8}
-10:53:09 photo 5 tout_premier_8.8
-10:53:10      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 11.3}
-10:53:10      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 11.9}
-10:53:11      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 12.6}
-10:53:13 photo 6 tout_premier_12.6
-10:53:13   OK  place des vidéos en gris au tout premier chargement
-10:53:13   OK  plus de compteur « 23/27 »
-10:53:13   OK  premier chargement fini
-10:53:26 photo 7 apres_premier
-10:53:26 {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
-10:53:26 ['<set name="kms_languages_then">\n        <string>en</string>\n        <string>es</string>\n    </set>', '<set name="kms_languages_first">\n        <string>ar</string>\n        <string>fr</string>\n    </set>']
-10:53:26   OK  après une mise à jour : arabe et français d’abord
-10:53:28 photo 8 accueil_0
-10:53:32 photo 9 accueil_1
-10:53:37 photo 10 accueil_2
-10:53:41 photo 11 accueil_3
-10:54:14 TITRES accueil :
-     T|Galaxy S27 Ultra : Samsung copierai peut-être l'iPhone, mais pas seulement… (Rumeurs)
+11:13:27 question fermée
+11:13:31 question fermée
+11:13:35 question fermée
+11:13:36 photo 1 premier_lancement
+11:13:36 réglages d’une installation neuve : []
+11:13:36   OK  installation neuve : pas de langue choisie d’office
+11:13:38 mise à jour : Performing Streamed Install
+Success ['firstInstallTime=2026-12-25', '11:12:12', 'lastUpdateTime=2026-12-25', '11:13:36']
+11:13:39 abonnements : (16,)
+11:13:39 ===== 1. tout premier chargement
+11:13:39      {'ligne': False, 'liste': False, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 0.7}
+11:13:40 photo 2 tout_premier_0.7
+11:13:42      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 2.8}
+11:13:42      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 3.7}
+11:13:43      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 4.5}
+11:13:45 photo 3 tout_premier_4.5
+11:13:45      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 6.7}
+11:13:46      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 7.4}
+11:13:47      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 8.2}
+11:13:48 photo 4 tout_premier_8.2
+11:13:49      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 9.9}
+11:13:49      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 10.7}
+11:13:50      {'ligne': True, 'liste': True, 'gris': True, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 11.4}
+11:13:51 photo 5 tout_premier_11.4
+11:13:52      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 13.1}
+11:13:53      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 13.9}
+11:13:53   OK  place des vidéos en gris au tout premier chargement
+11:13:53   OK  plus de compteur « 23/27 »
+11:14:01   OK  premier chargement fini
+11:14:14 photo 6 apres_premier
+11:14:14 {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
+11:14:14 ['<set name="kms_languages_then">\n        <string>en</string>\n        <string>es</string>\n    </set>', '<set name="kms_languages_first">\n        <string>ar</string>\n        <string>fr</string>\n    </set>']
+11:14:14   OK  après une mise à jour : arabe et français d’abord
+11:14:16 photo 7 accueil_0
+11:14:21 photo 8 accueil_1
+11:14:26 photo 9 accueil_2
+11:14:30 photo 10 accueil_3
+11:15:05 TITRES accueil :
+     T|Rumeurs Samsung Galaxy S27 Ultra : toutes les nouveautés, les fuites et le prix !
+     T|علاش تشري البطبوط في رمضان وأنت عندك الهشوار! بدون عجن ولا دالك حضريه بدون لمس العجين أحسن من الزنقة
+     T|Des jouets dopés à l'IA, quels sont les dangers pour nos enfants ? • FRANCE 24
+     T|Poulet Mayo || Une Delicieuse Recette du Poulet Mayonnaise || Recette Congolaise
+     T|Test iPhone 18 Pro (par un fan d'Android)
+     T|👍   Recette de pain marocain réussi et facile
+     T|L'Éthiopie joue-t-elle un rôle dans la guerre au Soudan ? • FRANCE 24
+     T|recette de pain marocain batbout express facile et moelleux
+     T|Sénégal : l'Ofnac ouvre une enquête anti-corruption après les propos d'Ousmane Sonko
+     T|جالكسي اس 26 الترا .. بعد التجربة الكاملة المميزات والعيوب والسعر رأي رقمي في هاتف Galaxy S26 Ultra
+     T|Affrontements au Bangladesh avant le retour annoncé de l'ex-Première ministre Hasina • FRANCE 24
+     T|Galaxy S26 Ultra : Toujours le ROI des smartphones Android ? Notre TEST complet
+     T|Blizzard et fortes pluies : Une tempête gâche les fêtes de Noël aux États-Unis • FRANCE 24
+     T|أسهل طريقة لإنشاء فيديوهات بالذكاء الاصطناعي مجانًا! تعلّم كتابة Prompt وطرق الربح من المحتوى
+11:15:05   OK  14 vidéos dans l’accueil
+11:15:05 [(510,), (16,)]
+11:15:05 ===== 2. ouverture suivante, deux heures après : la liste reste là pendant la mise à jour
+11:15:06 vidéos retirées, pour en avoir de nouvelles : 40
+11:15:06      {'ligne': False, 'liste': False, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 0.6}
+11:15:07 photo 11 mise_a_jour_0.6
+11:15:08      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 2, 't': 2.0}
+11:15:09      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 3.4}
+11:15:10      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 4.1}
+11:15:12 photo 12 mise_a_jour_4.1
+11:15:13      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 7.0}
+11:15:13      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 7.7}
+11:15:14      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 8.5}
+11:15:17 photo 13 mise_a_jour_8.5
+11:15:17      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 11.6}
+11:15:18      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 12.2}
+11:15:19      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 12.9}
+11:15:20 photo 14 mise_a_jour_12.9
+11:15:20      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 14.6}
+11:15:21      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 15.2}
+11:15:22      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 15.8}
+11:15:22 photo 15 mise_a_jour_15.8
+11:15:23   OK  pendant la mise à jour, des vidéos sont toujours à l’écran (8 contrôles)
+11:15:23   OK  jamais d’écran vide ni de compteur
+11:15:23 mise à jour déjà finie : pas d’essai pendant
+11:15:23   OK  finie
+11:15:43 photo 16 accueil2_0
+11:15:48 photo 17 accueil2_1
+11:15:53 photo 18 accueil2_2
+11:15:58 photo 19 accueil2_3
+11:16:40 TITRES accueil2 :
+     T|Rumeurs Samsung Galaxy S27 Ultra : toutes les nouveautés, les fuites et le prix !
+     T|Recette pain 🥖 arabe à ma façon وصفة الخبز العربي
+     T|Des jouets dopés à l'IA, quels sont les dangers pour nos enfants ? • FRANCE 24
+     T|Chocolat chaud maison : la recette FACILE et ONCTUEUSE en 5 minutes !
+     T|Test iPhone 18 Pro (par un fan d'Android)
+     T|بسطيلة بالدجاج واللوز  معلكة ولذيذة بطريقة ساهلة وعملية recette pastilla poulet amande
+     T|L'Éthiopie joue-t-elle un rôle dans la guerre au Soudan ? • FRANCE 24
+     T|جالكسي اس 26 الترا .. بعد التجربة الكاملة المميزات والعيوب والسعر رأي رقمي في هاتف Galaxy S26 Ultra
+     T|Sénégal : l'Ofnac ouvre une enquête anti-corruption après les propos d'Ousmane Sonko
+     T|iPhone 18 Pro Max VS Galaxy S26 Ultra : le Gros Comparatif !
+     T|Affrontements au Bangladesh avant le retour annoncé de l'ex-Première ministre Hasina • FRANCE 24
+     T|أسهل طريقة لإنشاء فيديوهات بالذكاء الاصطناعي مجانًا! تعلّم كتابة Prompt وطرق الربح من المحتوى
+     T|من القوة الدولية إلى الشرطة الفلسطينية.. ما السيناريوهات المقبلة في غزة؟
+     T|Arrêtez de payer ChatGPT: cette IA locale est gratuite & illimité
+     T|Fêter Noël en sécurité à Madagascar : un task force contre la criminalité • FRANCE 24
+     T|أهم الاوامر لينيكس - Decouvrire les lignes de commande Linux | Raspberry-Pi | DarNet
+     T|Blizzard et fortes pluies : Une tempête gâche les fêtes de Noël aux États-Unis • FRANCE 24
+     T|Comment construire ton premier robot avec un Raspberry pi? – niveau débutant
+11:16:40 ===== 3. tirer pour actualiser
+11:16:53      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 0.1}
+11:16:54 photo 20 tire_0.1
+11:16:55      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 2.0}
+11:16:56      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 2.8}
+11:16:56      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 3.4}
+11:16:57 photo 21 tire_3.4
+11:16:58      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 4.8}
+11:16:58   OK  la liste reste là aussi en tirant pour actualiser
+11:16:58 ===== 4. Reels
+11:17:18 photo 22 reels
+11:17:37 TITRES reels :
+     T|كوباية رز واحدة عملت منها أختراع محدش هيتوقعه 🍚
+     T|Astuce, fête de Noël #food #artculinaire #recette #bonnecuisine #cuisine #recettefacile
+     T|NASA Moon Base Update (Aug. 4, 2026)
+     T|Un Raspberry Pi peut-il remplacer tout votre équipement de jeu sur PC ?
+     T|سلبيات وايجابيات سامسونج جالكسي S26 الترا
+     T|Le Nigéria ferme sa frontière avec le Niger face à l'afflux des réfugiés Mahamid • FRANCE 24
+     T|LA VÉRITÉ SUR iPHONE 18 PRO MAX vs SAMSUNG S26 ULTRA 🤫
+     T|Pain Marocain 🇲🇦 Fait Maison à la Semoule Fine | Facile et Moelleux 🍞✨
+     T|وزارة الدفاع الروسية: نرد بشكل مناسب على جميع انتهاكات أوكرانيا للهدنة
+     T|Samsung S26 Ultra vs S26 Plus
+     T|Ebola : le Kenya annonce la fin de l’épidémie sur son territoire • FRANCE 24
+     T|ميني تشيز كيك بلا بيض بلا كريمة بلا ماسكاربون😱 بتلات نكهات ساهل وسريع 😋
+11:17:37   OK  12 Reels
+11:17:56 ===== 5. recherche
+11:17:57 page vidéo : fermée
+11:18:17 photo 23 recherche_0
+11:18:22 photo 24 recherche_1
+11:18:27 photo 25 recherche_2
+11:18:32 photo 26 recherche_3
+11:18:34 TITRES recherche :
+     T|TAJINE D’AGNEAU AUX LÉGUMES 🥕🥔 Recette facile - Deli Cuisine
+     T|JE CUISINE MON TAJINE PRÉFÉRÉ | 10 min de préparation (Taghazout Maroc 🇲🇦 ) - Claire
+     T|Tajine de poulet aux olives et citrons confits
+     T|Tajine au Poulet et aux Légumes | Une recette facile et succulente
+     T|Les recettes de Julie Andrieu : Tajine à la marocaine
+     T|Voici comment préparer un TAJINE PARFAIT 🍖Sauce onctueuse et viande ULTRA TENDRE 😍
+11:18:34   OK  résultats de recherche
+11:18:39 ===== 6. sous une vidéo
+11:18:39 ouvre la vidéo 0
+11:18:46 touche Afficher les infos
+11:18:50 touche TOUJOURS
+11:19:01 photo 27 page_video
+11:19:07 photo 28 similaires
+11:19:12 photo 29 similaires_0
+11:19:18 photo 30 similaires_1
+11:19:28 photo 31 similaires_2
+11:19:30 TITRES similaires :
+     T|Tajine de kefta aux œufs : le tajine rapide, prêt en 30 minutes
+     T|TAJINE D’AGNEAU AUX LÉGUMES 🥕🥔 Recette facile - Deli Cuisine
+     T|TAGINE POULET AUX OLIVES RAPIDE / FACILE ET TROP BON 😉
+     T|Tajine de légumes, la recette facile
+11:19:36 petite fenêtre [448, 1582, 1053, 1922]
+11:19:43 touche Fermer
+11:19:44 photo 32 fermee
+11:19:45 page fermée | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+11:19:45 ===== 7. réglages
+11:19:54 touche Personnaliser
+11:19:56 photo 33 personnaliser
+11:19:57 ['Revenir en haut de la page', 'Personnaliser', 'Couleurs', 'Couleur principale', 'Turquoise (KMS)', 'Couleur de fond', 'Bleu nuit (KMS)', 'Remettre les couleurs KMS', 'Turquoise sur bleu nuit', 'Accueil', 'Proposer des vidéos', 'Des vidéos et des Reels sur les sujets que tu regardes, entre ceux de tes abonnements. Les chaînes que tu regardes le plus passent devant', 'Langues proposées d’abord', 'Arabe, Français', 'Langues proposées ensuite', 'Anglais, Espagnol', 'Lecteur vidéo', 'Petite vidéo flottante', 'Quand tu réduis une vidéo, elle continue dans une petite fenêtre que tu déplaces avec le doigt']
+11:19:57   OK  les langues sont affichées
+11:20:02 photo 34 choix_langues
+11:20:03 [('Arabe', 'true'), ('Français', 'true'), ('Anglais', 'false'), ('Espagnol', 'false'), ('Néerlandais', 'false'), ('Allemand', 'false'), ('Italien', 'false'), ('Portugais', 'false'), ('Turc', 'false')]
+11:20:06 touche Espagnol
+11:20:07 photo 35 espagnol_coche
+11:20:11 touche OK
+11:20:11 photo 36 apres_choix
+11:20:13 ['Revenir en haut de la page', 'Personnaliser', 'Couleurs', 'Couleur principale', 'Turquoise (KMS)', 'Couleur de fond', 'Bleu nuit (KMS)', 'Remettre les couleurs KMS', 'Turquoise sur bleu nuit', 'Accueil', 'Proposer des vidéos', 'Des vidéos et des Reels sur les sujets que tu regardes, entre ceux de tes abonnements. Les chaînes que tu regardes le plus passent devant', 'Langues proposées d’abord', 'Arabe, Français, Espagnol', 'Langues proposées ensuite', 'Anglais', 'Lecteur vidéo', 'Petite vidéo flottante', 'Quand tu réduis une vidéo, elle continue dans une petite fenêtre que tu déplaces avec le doigt']
+11:20:13   OK  l’espagnol est passé dans les premières
+11:20:13   OK  et plus dans les suivantes
+11:20:17 photo 37 choix_ensuite
+11:20:19 ['Anglais', 'Néerlandais', 'Allemand', 'Italien', 'Portugais', 'Turc']
+11:20:19   OK  la deuxième liste ne montre pas les premières
+11:20:22 touche Annuler
+11:20:28 touche Arabe
+11:20:31 touche Français
+11:20:34 touche Espagnol
+11:20:37 touche OK
+11:20:37 photo 38 aucune_langue
+11:20:39   OK  il en faut au moins une : rien ne change
+11:20:59 photo 39 accueil_espagnol
+11:21:01 photo 40 accueil_es_0
+11:21:06 photo 41 accueil_es_1
+11:21:11 photo 42 accueil_es_2
+11:21:15 photo 43 accueil_es_3
+11:21:33 TITRES accueil_es :
+     T|Rumeurs Samsung Galaxy S27 Ultra : toutes les nouveautés, les fuites et le prix !
      T|طريقة تحضير قهوة عربي تونسية بمذاق وطعم لايقاوم | RECETTE KAHWA ARBI TUNISIENNE SUPER BON
      T|Des jouets dopés à l'IA, quels sont les dangers pour nos enfants ? • FRANCE 24
      T|Défi De Cuisine Moi vs Grand-Mère | Fantastiques Recettes de Cuisine par BaRaDa Challenge
      T|Test iPhone 18 Pro (par un fan d'Android)
-     T|LES 50 FONCTIONS CACHÉES DES SAMSUNG S26 ULTRA ET NOUVEAUTÉS QUE TU DOIS CONNAÎTRE 🤫
-     T|النازحون في إقليم النيل الأزرق يواجهون أوضاعا صعبة
-     T|جالكسي اس 26 الترا .. مراجعة اهم المميزات و المواصفات و السعر و العيوب Galaxy S26 Ultra
-     T|Qu'est que le rasonque, ce nouveau traitement contre le cancer du pancréas ? • FRANCE 24
-     T|Galaxy S26 Ultra : Toujours le ROI des smartphones Android ? Notre TEST complet
-     T|Un traitement révolutionnaire contre le cancer du pancréas disponible "dès janvier" • FRANCE 24
-     T|👍   Recette de pain marocain réussi et facile
-     T|ضربات جوية حكومية مركزة تستهدف تعزيزات الحوثيين في تعز
-     T|Recette de pain marocain, (batbout/matlou3)! Facile et hyper moelleux !
-     T|Cyberattaque : Macron presse l'Iran de cesser les "actions hostiles" contre la France • FRANCE 24
-     T|بسطيلة بالدجاج واللوز  معلكة ولذيذة بطريقة ساهلة وعملية recette pastilla poulet amande
-10:54:14   OK  16 vidéos dans l’accueil
-10:54:14 [(509,), (16,)]
-10:54:14 ===== 2. ouverture suivante, deux heures après : la liste reste là pendant la mise à jour
-10:54:15 vidéos retirées, pour en avoir de nouvelles : 40
-10:54:15      {'ligne': False, 'liste': False, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 0, 't': 0.5}
-10:54:16 photo 12 mise_a_jour_0.5
-10:54:17      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 1.8}
-10:54:18      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 2.8}
-10:54:18      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 3.4}
-10:54:21 photo 13 mise_a_jour_3.4
-10:54:21      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 6.5}
-10:54:22      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 7.2}
-10:54:23      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 7.8}
-10:54:24 photo 14 mise_a_jour_7.8
-10:54:25      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 10.0}
-10:54:26      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 10.6}
-10:54:26      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 2, 't': 11.3}
-10:54:27 photo 15 mise_a_jour_11.3
-10:54:28      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 12.6}
-10:54:28      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 13.2}
-10:54:29      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 13.8}
-10:54:29 photo 16 mise_a_jour_13.8
-10:54:30      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 15.0}
-10:54:31      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 15.6}
-10:54:31   OK  pendant la mise à jour, des vidéos sont toujours à l’écran (8 contrôles)
-10:54:31   OK  jamais d’écran vide ni de compteur
-10:54:31 mise à jour déjà finie : pas d’essai pendant
-10:54:31   OK  finie
-10:54:50 photo 17 accueil2_0
-10:54:55 photo 18 accueil2_1
-10:54:59 photo 19 accueil2_2
-10:55:03 photo 20 accueil2_3
-10:55:44 TITRES accueil2 :
-     T|Rumeurs Samsung Galaxy S27 Ultra : toutes les nouveautés, les fuites et le prix !
-     T|وصفة الكريب خفيف لذيذ ناجح 💯 بمقادير مضبوطة  recette des crêpes
-     T|Des jouets dopés à l'IA, quels sont les dangers pour nos enfants ? • FRANCE 24
-     T|La Célèbre recette du GÂTEAU QUI PLEURE! Le meilleur GÂTEAU AU CHOCOLAT! Recette parfaite! 
-     T|Test iPhone 18 Pro (par un fan d'Android)
-     T|Comprendre les Agents IA en 10 minutes
-     T|النازحون في إقليم النيل الأزرق يواجهون أوضاعا صعبة
-     T|Arrêtez de payer ChatGPT: cette IA locale est gratuite & illimité
-     T|Qu'est que le rasonque, ce nouveau traitement contre le cancer du pancréas ? • FRANCE 24
-     T|المراجعة الجزائرية 🇩🇿 لوحش سامسونغ الجديد Galaxy S26 Ultra ‼️ميزات لن تجدها في هاتف آخر💪🏽
-     T|Un traitement révolutionnaire contre le cancer du pancréas disponible "dès janvier" • FRANCE 24
-     T|iPhone 18 Pro Max VS Galaxy S26 Ultra : le Gros Comparatif !
-     T|ضربات جوية حكومية مركزة تستهدف تعزيزات الحوثيين في تعز
-     T|بسطيلة بالدجاج واللوز  معلكة ولذيذة بطريقة ساهلة وعملية recette pastilla poulet amande
-     T|Cyberattaque : Macron presse l'Iran de cesser les "actions hostiles" contre la France • FRANCE 24
-     T|Pain arabe au four ultra moelleux
-     T|الجزيرة توثق غزة في 2026.. خط أصفر يزحف وسواتر ترسخ وقائع جديدة وقتل لا يتوقف
-     T|Recette de batbout  marocain très moelleux 💯👌 البطوط لمغربي خفيف
-     T|Premier League : l'étrange Noël de Manchester United, entre crise et festivités • FRANCE 24
-10:55:44 ===== 3. tirer pour actualiser
-10:55:56      {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 0.1}
-10:55:57 photo 21 tire_0.1
-10:55:58      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 1.6}
-10:55:58      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 2.3}
-10:55:59      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 2.9}
-10:56:00 photo 22 tire_2.9
-10:56:00      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 4.2}
-10:56:01      {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1, 't': 4.8}
-10:56:01   OK  la liste reste là aussi en tirant pour actualiser
-10:56:01 ===== 4. Reels
-10:56:20 photo 23 reels
-10:56:39 TITRES reels :
-     T|عندك تمر وجوز؟ سوّي حلى القهوة هذا بدون فرن ولا سكر مضاف! 😍☕ #food #من_الموجود #recipe #مذاق_أسلوبي
-     T|BÛCHE APÉRITIVE ✨ La préférée de mon papa ♥️ la recette complète dans le 1er commentaire 😘
-     T|NASA Moon Base Update (Aug. 4, 2026)
-     T|متغيّرش شاشة S22 Ultra قبل ما تشوف ده | اصلاح شاشة كاملة بالفريم
-     T|Comment réparer écran de téléphone, facilement ?
-     T|ما أهم الملفات التي تطرق لها اجتماع الإحاطة بين آيزنكوت ونتنياهو
-     T|سلبيات وايجابيات سامسونج جالكسي S26 الترا
-     T|LA VÉRITÉ SUR iPHONE 18 PRO MAX vs SAMSUNG S26 ULTRA 🤫
-     T|Le Nigéria ferme sa frontière avec le Niger face à l'afflux des réfugiés Mahamid • FRANCE 24
-     T|بسطيلات الدجاج
-     T|بطبوط منفوخ و خفيف في المقلاة فقط! لازم تجربوه!
-     T|SpaceX admits limiting Starlink in Ukraine | DW News
-     T|Samsung S26 Ultra vs S26 Plus
-     T|ممكن تشتركوا بقناتي لتشوفوا اطيب الوصفات والطبخات السورية والعربية #اكلات_سريعة#طبخات_رمضانيه
-10:56:39   OK  14 Reels
-10:56:56 ===== 5. recherche
-10:56:58 page vidéo : fermée
-10:57:17 photo 24 recherche_0
-10:57:22 photo 25 recherche_1
-10:57:27 photo 26 recherche_2
-10:57:31 photo 27 recherche_3
-10:57:34 TITRES recherche :
-     T|le secret de tajine comme au Maroc - LE VRAI GOÛT TRADITIONNEL !
-     T|TAJINE D’AGNEAU AUX LÉGUMES 🥕🥔 Recette facile - Deli Cuisine
-     T|Tajine au Poulet et aux Légumes | Une recette facile et succulente
-     T|RECETTE DE TAJINE FACILE, RAPIDE ET DÉLICIEUX ! AU POULET, PETITS POIS, CAROTTES ET POMMES DE TERRE
-     T|Tajine marocain très bonne recette facile et rapide
-     T|Tajine de poulet aux olives et citrons confits
-     T|COMMENT PRÉPARER UN BON TAJINE  MAROCAIN AU POULET, POMMES DE TERRE ET OLIVES RAPIDE ET FACILE
-10:57:34   OK  résultats de recherche
-10:57:39 ===== 6. sous une vidéo
-10:57:39 ouvre la vidéo 0
-10:57:46 touche Afficher les infos
-10:57:50 touche TOUJOURS
-10:58:00 photo 28 page_video
-10:58:05 photo 29 similaires
-10:58:08 photo 30 similaires_0
-10:58:13 photo 31 similaires_1
-10:58:19 photo 32 similaires_2
-10:58:22 TITRES similaires :
-     T|Samsung Galaxy S27 Ultra - Finally.. This Is Now Confirmed!
-     T|Samsung Galaxy S27 Ultra - 4 Big Updates You Need To Know
-     T|Samsung Galaxy Z TriFold 2 - Huawei Proved Samsung RIGHT!
-     T|Samsung Galaxy S27 Ultra & S27 - Not Just About Speed ANYMORE!
-     T|Galaxy Tab S10 Lite | Don't Buy One Until You Watch This!
-10:58:31 petite fenêtre [448, 1582, 1053, 1922]
-10:58:37 touche Fermer
-10:58:38 photo 33 fermee
-10:58:39 page fermée | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
-10:58:39 ===== 7. réglages
-10:58:48 touche Personnaliser
-10:58:50 photo 34 personnaliser
-10:58:52 ['Revenir en haut de la page', 'Personnaliser', 'Couleurs', 'Couleur principale', 'Turquoise (KMS)', 'Couleur de fond', 'Bleu nuit (KMS)', 'Remettre les couleurs KMS', 'Turquoise sur bleu nuit', 'Accueil', 'Proposer des vidéos', 'Des vidéos et des Reels sur les sujets que tu regardes, entre ceux de tes abonnements. Les chaînes que tu regardes le plus passent devant', 'Langues proposées d’abord', 'Arabe, Français', 'Langues proposées ensuite', 'Anglais, Espagnol', 'Lecteur vidéo', 'Petite vidéo flottante', 'Quand tu réduis une vidéo, elle continue dans une petite fenêtre que tu déplaces avec le doigt']
-10:58:52   OK  les langues sont affichées
-10:58:56 photo 35 choix_langues
-10:58:57 [('Arabe', 'true'), ('Français', 'true'), ('Anglais', 'false'), ('Espagnol', 'false'), ('Néerlandais', 'false'), ('Allemand', 'false'), ('Italien', 'false'), ('Portugais', 'false'), ('Turc', 'false')]
-10:59:00 touche Espagnol
-10:59:00 photo 36 espagnol_coche
-10:59:05 touche OK
-10:59:05 photo 37 apres_choix
-10:59:06 ['Revenir en haut de la page', 'Personnaliser', 'Couleurs', 'Couleur principale', 'Turquoise (KMS)', 'Couleur de fond', 'Bleu nuit (KMS)', 'Remettre les couleurs KMS', 'Turquoise sur bleu nuit', 'Accueil', 'Proposer des vidéos', 'Des vidéos et des Reels sur les sujets que tu regardes, entre ceux de tes abonnements. Les chaînes que tu regardes le plus passent devant', 'Langues proposées d’abord', 'Arabe, Français, Espagnol', 'Langues proposées ensuite', 'Anglais', 'Lecteur vidéo', 'Petite vidéo flottante', 'Quand tu réduis une vidéo, elle continue dans une petite fenêtre que tu déplaces avec le doigt']
-10:59:06   OK  l’espagnol est passé dans les premières
-10:59:06   OK  et plus dans les suivantes
-10:59:11 photo 38 choix_ensuite
-10:59:12 ['Anglais', 'Néerlandais', 'Allemand', 'Italien', 'Portugais', 'Turc']
-10:59:12   OK  la deuxième liste ne montre pas les premières
-10:59:15 touche Annuler
-10:59:22 touche Arabe
-10:59:25 touche Français
-10:59:27 touche Espagnol
-10:59:30 touche OK
-10:59:30 photo 39 aucune_langue
-10:59:32   OK  il en faut au moins une : rien ne change
-10:59:52 photo 40 accueil_espagnol
-10:59:54 photo 41 accueil_es_0
-10:59:58 photo 42 accueil_es_1
-11:00:02 photo 43 accueil_es_2
-11:00:07 photo 44 accueil_es_3
-11:00:25 TITRES accueil_es :
-     T|Rumeurs Samsung Galaxy S27 Ultra : toutes les nouveautés, les fuites et le prix !
-     T|وصفة الكريب خفيف لذيذ ناجح 💯 بمقادير مضبوطة  recette des crêpes
-     T|Des jouets dopés à l'IA, quels sont les dangers pour nos enfants ? • FRANCE 24
-     T|Défi De Cuisine Moi vs Grand-Mère | Fantastiques Recettes de Cuisine par BaRaDa Challenge
-     T|Test iPhone 18 Pro (par un fan d'Android)
      T|Slimane - La Recette (Traducción al Español)
-     T|النازحون في إقليم النيل الأزرق يواجهون أوضاعا صعبة
-     T|👍   Recette de pain marocain réussi et facile
-     T|Qu'est que le rasonque, ce nouveau traitement contre le cancer du pancréas ? • FRANCE 24
-     T|recette de pain marocain batbout express facile et moelleux
-11:00:25      journal 10:54:16.495 10456 10456 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
-11:00:25      journal 10:56:59.328  5549  5549 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
-11:00:25   OK  l'appli n'a pas planté
+     T|L'Éthiopie joue-t-elle un rôle dans la guerre au Soudan ? • FRANCE 24
+     T|المراجعة الجزائرية 🇩🇿 لوحش سامسونغ الجديد Galaxy S26 Ultra ‼️ميزات لن تجدها في هاتف آخر💪🏽
+     T|Sénégal : l'Ofnac ouvre une enquête anti-corruption après les propos d'Ousmane Sonko
+     T|iPhone 18 Pro Max VS Galaxy S26 Ultra : le Gros Comparatif !
+11:21:34      journal 11:15:05.997 10284 10284 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+11:21:34      journal 11:15:06.642 10284 10284 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+11:21:34      journal 11:15:07.229 10284 10284 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+11:21:34      journal 11:15:08.554 10284 10284 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+11:21:34      journal 11:17:59.003  5277  5277 I Choreographer: Skipped 66 frames!  The application may be doing too much work on its main thread.
+11:21:34      journal 11:18:05.538  5277  5277 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+11:21:34   OK  l'appli n'a pas planté
 
 18 contrôles, 0 à revoir
