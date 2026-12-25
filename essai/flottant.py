@@ -334,10 +334,11 @@ def course():
         if not b: photo(f'course_{k}_pas_reduite'); dire('écran lu :', txt()[:6]); time.sleep(2); b = carte()
         ok(b, f'réduite : {b}')
     # Android 14 et avant : revenir moins de 0,8 s après être sorti bloque la petite fenêtre du téléphone lui-même (corrigé dans Android 15)
-    debut = .2 if int(sh('getprop ro.build.version.sdk') or 0) >= 35 else 1; ouvre(3, 11)
-    for k in range(6):
-        sh(f"input keyevent 3; sleep {debut + .25 * k}; am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {P}/org.schabi.newpipe.MainActivity"); time.sleep(5)
-        e = lecteur(); i = photo(f'aller_retour_{k}'); ok(e[0] == 'PLAYING' and not epingle(), f'aller-retour {k} : {e}'); m = bouge(zone()); ok(m > .4, f"l'image bouge : {m}")
+    neuf = int(sh('getprop ro.build.version.sdk') or 0) >= 35; ouvre(3, 11)
+    for k in range(12 if neuf else 6):
+        d = .3 + .1 * k if neuf else 1 + .25 * k; sh(f"input keyevent 3; sleep {d:.2f}; am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {P}/org.schabi.newpipe.MainActivity"); time.sleep(5.5)
+        if not sh('dumpsys window | grep mCurrentFocus').count(P): photo(f'aller_retour_{k}_reste_dehors'); dire(f'aller-retour {k} ({d:.2f} s) : l’accueil du téléphone est resté devant, petite fenêtre : {epingle()}'); appli(5)
+        e = lecteur(); i = photo(f'aller_retour_{k}'); ok(e[0] == 'PLAYING' and not epingle(), f'aller-retour {k} ({d:.2f} s) : {e}'); m = bouge(zone()); ok(m > .4, f"l'image bouge : {m}")
 
 def lien():
     """un lien YouTube touché dans une autre appli pendant que la fenêtre d'Android est ouverte"""
