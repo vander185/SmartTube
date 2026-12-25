@@ -1,58 +1,49 @@
-06:00:28 système userdebug | navigateur pilotable : True
-06:00:28 Android 9 Android SDK built for x86_64 | Physical size: 1080x1920 Physical density: 420
-06:00:28 fonctions : ['android.hardware.telephony', 'android.hardware.telephony.gsm', 'android.hardware.touchscreen', 'android.hardware.touchscreen.multitouch', 'android.hardware.touchscreen.multitouch.distinct', 'android.hardware.touchscreen.multitouch.jazzhand']
-06:00:28 écrans tactiles : ['0x00000301', '0x80005103', '0x00000101']
-06:00:28 batterie : ['present: true']
-06:00:35 Performing Streamed Install
+06:11:46 système userdebug | navigateur pilotable : True | page remplaçable : False
+06:11:46 Android 9 Android SDK built for x86_64 | Physical size: 1080x1920 Physical density: 420
+06:11:46 fonctions : ['android.hardware.telephony', 'android.hardware.telephony.gsm', 'android.hardware.touchscreen', 'android.hardware.touchscreen.multitouch', 'android.hardware.touchscreen.multitouch.distinct', 'android.hardware.touchscreen.multitouch.jazzhand']
+06:11:46 écrans tactiles : ['0x00000301', '0x80005103', '0x00000101']
+06:11:46 batterie : ['present: true']
+06:11:47 Performing Streamed Install
 Success
-06:00:47 refusé : Fetch.enable {'code': -32601, 'message': "'Fetch.enable' wasn't found"}
-06:00:52 photo 1 ancienne_appli
-06:00:52 appli 1.1.1 {"adresse": "https://vander185.github.io/kms/pack/", "genre": null, "isTV": false, "type": null, "pack": "1.1.1", "applis": ["KMS Tube", "KMS Player", "KMS Athan", "KMS TV"], "etats": ["Pas installée", "Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": false, "sous": "Installe et met à jour les applis KMS sur cet appareil. Android demande de confirmer chaque installation.", "mot": "", "large": 0, "taille": "412x660", "ecran": 2.625, "pointeurs": ["fine"], "points": 5, "ua": "Mozilla/5.0 (Linux; Android 9; Android SDK built for x86_64 Build/PSR1.180720.122; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/69.0.3497.100 Mobile Safari/537.36"}
-06:00:52   ✗✗  appli 1.1.1 : l'appareil est reconnu (None)
-06:00:52   ✗✗  appli 1.1.1 : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan', 'KMS TV']
-06:00:52   ✗✗  appli 1.1.1 : KMS TV n’est pas montrée
-06:00:52   OK  appli 1.1.1 : rien ne déborde
-06:00:52   ✗✗  appli 1.1.1 : bouton « Mettre à jour KMS Pack » présent
-06:00:52 Success
-06:00:54 Performing Streamed Install
+06:11:59 photo 1 ancienne_appli
+06:11:59 page publiée, non remplaçable ici : {"adresse":"https://vander185.github.io/kms/pack/","genre":null,"isTV":false,"type":null,"pack":"1.1.1","applis":["KMS Tube","KMS Player","KMS Athan","KMS TV"],"etats":["Pas installée","Pas installée","Pas installée","Pas installée"],"tout":"Tout installer (3)","majPack":false,"sous":"Installe et met à jour les applis KMS sur cet appareil. Android demande de confirmer chaque installation.","mot":"","large":0,"taille":"412x660","ecran":2.625,"pointeurs":["fine"],"points":5,"ua":"Mozilla/5.0 (Linux; Android 9; Android SDK built for x86_64 Build/PSR1.180720.122; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/69.0.3497.100 Mobile Safari/537.36"}
+06:12:00 Success
+06:12:01 Performing Streamed Install
 Success
-06:00:54   OK  nouvelle appli installée
-06:00:54 ['versionCode=4', 'minSdk=21', 'targetSdk=34', 'versionName=1.1.2']
-06:01:14 photo 2 sans_internet
-06:01:14 sans internet {"adresse": "file:///android_asset/www/index.html", "genre": "mobile", "isTV": false, "type": "mobile", "pack": "1.1.2", "applis": ["KMS Tube", "KMS Player", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": false, "sous": "Installe et met à jour les applis KMS pour téléphone et tablette. Android demande de confirmer chaque installation.", "mot": "", "large": 0, "taille": "412x660", "ecran": 2.625, "pointeurs": ["fine"], "points": 5, "ua": "Mozilla/5.0 (Linux; Android 9; Android SDK built for x86_64 Build/PSR1.180720.122; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/69.0.3497.100 Mobile Safari/537.36"}
-06:01:14   OK  sans internet : l'appareil est reconnu (mobile)
-06:01:14   OK  sans internet : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan']
-06:01:14   OK  sans internet : KMS TV n’est pas montrée
-06:01:14   OK  sans internet : rien ne déborde
-06:01:14   OK  sans internet : bouton « Mettre à jour KMS Pack » absent
-06:01:14   OK  sans internet : page fournie avec l’appli
-06:01:39 refusé : Fetch.enable {'code': -32601, 'message': "'Fetch.enable' wasn't found"}
-06:01:43 photo 3 nouvelle_appli
-06:01:43 appli 1.1.2 {"adresse": "https://vander185.github.io/kms/pack/", "genre": null, "isTV": false, "type": "mobile", "pack": "1.1.1", "applis": ["KMS Tube", "KMS Player", "KMS Athan", "KMS TV"], "etats": ["Pas installée", "Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": false, "sous": "Installe et met à jour les applis KMS sur cet appareil. Android demande de confirmer chaque installation.", "mot": "", "large": 0, "taille": "412x660", "ecran": 2.625, "pointeurs": ["fine"], "points": 5, "ua": "Mozilla/5.0 (Linux; Android 9; Android SDK built for x86_64 Build/PSR1.180720.122; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/69.0.3497.100 Mobile Safari/537.36"}
-06:01:43   ✗✗  appli 1.1.2 : l'appareil est reconnu (None)
-06:01:43   ✗✗  appli 1.1.2 : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan', 'KMS TV']
-06:01:43   ✗✗  appli 1.1.2 : KMS TV n’est pas montrée
-06:01:43   OK  appli 1.1.2 : rien ne déborde
-06:01:43   OK  appli 1.1.2 : bouton « Mettre à jour KMS Pack » absent
-06:01:46 photo 4 kmstv_refusee
-06:01:46   OK  installation de KMS TV refusée : « KMS TV est faite pour la télé : elle ne s'installe pas sur un téléphone ou une tablette. »
-06:08:53 installateur ouvert pour : [] | installées : []
-06:08:53   ✗✗  « Tout installer » a installé []
-06:08:53   OK  KMS TV n'est pas installée
-06:08:53   OK  KMS TV jamais proposée
-06:08:56 ['Pas installée', 'Pas installée', 'Pas installée', 'Pas installée'] Tout installer (3)
-06:08:56 photo 5 tout_installe
-06:08:56   ✗✗  les trois applis sont affichées comme installées
-06:08:56 fichiers téléchargés : ['']
-06:08:56   OK  KMS Pack n'a pas planté
+06:12:01   OK  nouvelle appli installée
+06:12:01 ['versionCode=4', 'minSdk=21', 'targetSdk=34', 'versionName=1.1.2']
+06:12:18 photo 2 sans_internet
+06:12:18 sans internet {"adresse": "file:///android_asset/www/index.html", "genre": "mobile", "isTV": false, "type": "mobile", "pack": "1.1.2", "applis": ["KMS Tube", "KMS Player", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": false, "sous": "Installe et met à jour les applis KMS pour téléphone et tablette. Android demande de confirmer chaque installation.", "mot": "", "large": 0, "taille": "412x660", "ecran": 2.625, "pointeurs": ["fine"], "points": 5, "ua": "Mozilla/5.0 (Linux; Android 9; Android SDK built for x86_64 Build/PSR1.180720.122; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/69.0.3497.100 Mobile Safari/537.36"}
+06:12:18   OK  sans internet : l'appareil est reconnu (mobile)
+06:12:18   OK  sans internet : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan']
+06:12:18   OK  sans internet : KMS TV n’est pas montrée
+06:12:18   OK  sans internet : rien ne déborde
+06:12:18   OK  sans internet : bouton « Mettre à jour KMS Pack » absent
+06:12:18   OK  sans internet : « Installe et met à jour les applis KMS pour téléphone et tablette. Andr »
+06:12:18   OK  sans internet : page fournie avec l’appli
+06:12:24 photo 3 nouvelle_appli
+06:12:24 appli 1.1.2 {"adresse": "file:///android_asset/www/index.html", "genre": "mobile", "isTV": false, "type": "mobile", "pack": "1.1.2", "applis": ["KMS Tube", "KMS Player", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": false, "sous": "Installe et met à jour les applis KMS pour téléphone et tablette. Android demande de confirmer chaque installation.", "mot": "", "large": 0, "taille": "412x660", "ecran": 2.625, "pointeurs": ["fine"], "points": 5, "ua": "Mozilla/5.0 (Linux; Android 9; Android SDK built for x86_64 Build/PSR1.180720.122; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/69.0.3497.100 Mobile Safari/537.36"}
+06:12:24   OK  appli 1.1.2 : l'appareil est reconnu (mobile)
+06:12:24   OK  appli 1.1.2 : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan']
+06:12:24   OK  appli 1.1.2 : KMS TV n’est pas montrée
+06:12:24   OK  appli 1.1.2 : rien ne déborde
+06:12:24   OK  appli 1.1.2 : bouton « Mettre à jour KMS Pack » absent
+06:12:27 photo 4 kmstv_refusee
+06:12:27   OK  installation de KMS TV refusée : « KMS TV est faite pour la télé : elle ne s'installe pas sur un téléphone ou une tablette. »
+06:12:38 photo 5 installe_KMS_Tube
+06:12:43 fini : KMS Tube | ['App installed.', 'DONE', 'OPEN']
+06:12:50 photo 6 installe_KMS_Player
+06:12:55 fini : KMS Player | ['App installed.', 'DONE', 'OPEN']
+06:12:59 photo 7 installe_KMS_Athan
+06:13:05 fini : KMS Athan | ['App installed.', 'DONE', 'OPEN']
+06:13:09 installateur ouvert pour : ['KMS Tube', 'KMS Player', 'KMS Athan'] | installées : ['tel', 'player', 'adhan']
+06:13:09   OK  « Tout installer » a installé ['tel', 'player', 'adhan']
+06:13:09   OK  KMS TV n'est pas installée
+06:13:09   OK  KMS TV jamais proposée
+06:13:12 ['Installée · version 0.29.3-ms8594', 'Installée · version 1.0.16', 'Installée · version 1.9.15'] Tout mettre à jour
+06:13:12 photo 8 tout_installe
+06:13:12   OK  les trois applis sont affichées comme installées
+06:13:12 fichiers téléchargés : ['total 29048', 'drwx--S--- 2 u0_a87 u0_a87_cache     4096 2026-12-25 06:12 .', 'drwxrws--x 5 u0_a87 u0_a87_cache     4096 2026-12-25 06:12 ..', '-rw------- 1 u0_a87 u0_a87_cache  4845653 2026-12-25 06:12 adhan.apk', '-rw------- 1 u0_a87 u0_a87_cache  6279282 2026-12-25 06:12 player.apk', '-rw------- 1 u0_a87 u0_a87_cache 18600252 2026-12-25 06:12 tel.apk', '']
+06:13:12   OK  KMS Pack n'a pas planté
 
-23 contrôles, 9 à revoir
- ✗ appli 1.1.1 : l'appareil est reconnu (None)
- ✗ appli 1.1.1 : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan', 'KMS TV']
- ✗ appli 1.1.1 : KMS TV n’est pas montrée
- ✗ appli 1.1.1 : bouton « Mettre à jour KMS Pack » présent
- ✗ appli 1.1.2 : l'appareil est reconnu (None)
- ✗ appli 1.1.2 : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan', 'KMS TV']
- ✗ appli 1.1.2 : KMS TV n’est pas montrée
- ✗ « Tout installer » a installé []
- ✗ les trois applis sont affichées comme installées
+19 contrôles, 0 à revoir
