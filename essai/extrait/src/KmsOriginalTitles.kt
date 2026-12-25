@@ -31,10 +31,17 @@ object KmsOriginalTitles {
         return if (list && ENGLISH in text) text.replaceFirst(ENGLISH, NEUTRAL).encodeToByteArray() else null
     }
 
+    // chaîne fermée, playlist introuvable… : l'extracteur en cherche la raison dans le message anglais
+    private const val ERROR = "\"alertRenderer\":{\"type\":\"ERROR\""
+
+    // limite d'âge d'une vidéo : l'adresse de l'aide est toujours là, même si la phrase change un jour
+    private const val AGE_HELP = "?p=age_restrictions"
+    private const val AGE = "Ividiyo ekhawulelwe ubudala"
+
     /** La réponse, avec ses dates en anglais, ou null s'il vaut mieux poser la question en anglais. */
     @JvmStatic
     fun read(text: String): String? {
-        if (PANELS.any { it in text }) return null
+        if (PANELS.any { it in text } || ERROR in text || (AGE_HELP in text && AGE !in text)) return null
         val out = StringBuilder(text.length)
         var done = 0
         while (true) {
@@ -49,11 +56,28 @@ object KmsOriginalTitles {
             done = end
         }
         out.append(text, done, text.length)
-        return out.toString()
-            .replace("\"Akukho kubukwa\"", "\"No views\"")
-            .replace("\"BUKHOMA\"", "\"LIVE\"")
+        return WORDS.fold(out.toString()) { all, (zulu, english) -> all.replace(zulu, english) }
             .replace(DATE_TEXT) { "\"dateText\":{\"simpleText\":\"${day(it.groupValues[1])}\"" }
+            .replace(SOON) {
+                val (year, month, day, hour) = it.destructured
+                "\"text\":{\"content\":\"Scheduled for $day/$month/$year, $hour\""
+            }
     }
+
+    private val WORDS = listOf(
+        "\"Akukho kubukwa\"" to "\"No views\"",
+        "\"BUKHOMA\"" to "\"LIVE\"",
+        "\"[Ividiyo esusiwe]\"" to "\"[Deleted video]\"",
+        "\"[Ividiyo eyimfihlo]\"" to "\"[Private video]\"",
+        AGE to "Age-restricted video",
+        "\"Imiksi\"" to "\"Mix\"",
+        "\"Imiksi • " to "\"Mix • ",
+        "\"Imiksi - " to "\"Mix - ",
+        "\"Imiksi – " to "\"Mix – "
+    )
+
+    // « Kuhlelelwe umhlaka-2026-12-28 11:00 » : diffusion à venir
+    private val SOON = Regex("\"text\":\\{\"content\":\"[A-Z][a-z]*(?:[ -][a-z]+)*-(\\d{4})-(\\d\\d)-(\\d\\d),? (\\d\\d:\\d\\d)\"")
 
     private const val PAST = "dlule" // « edlule », « ezedlule », « odlule » : il y a…
     private val DATE = Regex("(Kusakazwe )?(?:[a-z]+ )?(?:[a-z]+-)?(\\d+)?[a-z ]*dlule\\.?", RegexOption.IGNORE_CASE)

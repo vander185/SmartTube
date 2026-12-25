@@ -52,29 +52,37 @@ fun cherche(q: String, f: List<String>) = SearchInfo.getInfo(yt, yt.searchQHFact
 fun chaine(u: String): Page { val c = ChannelInfo.getInfo(yt, u); val T = c.tabs.filter { t -> t.contentFilters.any { it in listOf("videos", "shorts", "livestreams", "playlists") } }.map { ChannelTabInfo.getInfo(yt, it) }; return Page(T.flatMap { it.relatedItems }, c.errors + T.flatMap { it.errors }, "${c.name} ${c.subscriberCount} abonnés, onglets ${c.tabs.map { it.contentFilters.first() }}, « ${c.description?.take(50)} »") }
 fun video(i: String): Page { val s = StreamInfo.getInfo(yt, "https://www.youtube.com/watch?v=$i"); return Page(s.relatedItems, s.errors, "${s.likeCount} j'aime, ${s.viewCount} vues, ${s.uploaderSubscriberCount} abonnés, âge ${s.ageLimit}, ${s.streamSegments.size} chapitres ${s.streamSegments.firstOrNull()?.title}, « ${s.description?.content?.take(60)?.replace("\n", " ")} », ${s.metaInfo.size} panneaux") }
 
+
+fun commentaires(i: String): String { val c = org.schabi.newpipe.extractor.comments.CommentsInfo.getInfo(yt, "https://www.youtube.com/watch?v=$i"); return "${c.commentsCount} commentaires, coupés ${c.isCommentsDisabled}, page de ${c.relatedItems.size}, sans date ${c.relatedItems.count { it.uploadDate == null }}, 1er : ${c.relatedItems.firstOrNull()?.textualUploadDate} ${c.relatedItems.firstOrNull()?.likeCount} j'aime, erreurs ${c.errors.size}" }
+val RESTE = Regex("(?i)\\b(imiksi|amavidiyo|ukubukwa|kubukwa|ababhalisile|edlule|ezedlule|bukhoma|ividiyo|isiteshi|abalindile|obukele|kuhlelelwe|okuseza)\\b")
+
 fun main() {
     NewPipe.init(Net, Localization("fr", "BE"), ContentCountry("BE"))
-    val D = LinkedHashMap<String, () -> Page>()
-    listOf("recette tajine", "recette facile four", "galaxy s26 ultra", "شهيوات مغربية", "astuce téléphone", "actualités belgique", "vaccin covid", "élection président").forEach { q -> D["V $q"] = { cherche(q, listOf("videos")) } }
-    listOf("choumicha", "mrbeast", "lofi").forEach { q -> D["TOUT $q"] = { cherche(q, emptyList()) } }
-    listOf("UCxFddzDyfOslMAfG900Bvgw", "UC6joDErOGcFJC1vHNSfsYQg", "UCBJycsmduvYEL83R_U4JriQ", "UC6gp7J28ytBm_u9rxXICDAA", "UCSJ4gkVC6NrvII8umztf0Ow").forEach { u -> D["CHAÎNE $u"] = { chaine("https://www.youtube.com/channel/$u") } }
-    D["LISTE"] = { val p = PlaylistInfo.getInfo(yt, "https://www.youtube.com/playlist?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI"); Page(p.relatedItems, p.errors, "${p.name} ${p.streamCount}") }
-    D["DIRECT"] = { val k = yt.kioskList; val e = k.getExtractorById("live", null); e.fetchPage(); val i = KioskInfo.getInfo(e); Page(i.relatedItems, i.errors) }
-    listOf("UGsvfsrP2fo", "0yVOub4EvmU", "WfVAYkuqzJI", "nfHRMqqO578", "jfKfPfyJRdk", "o6muwQTMGxY", "HtVdAasjOgU", "6kLq3WMV1nU", "Tq92D6wQ1mg").forEach { i -> D["VIDÉO $i"] = { video(i) } }
-    val ex = Executors.newFixedThreadPool(5); val R = ConcurrentHashMap<Pair<Boolean, String>, Page>()
-    for (v in listOf(false, true)) { Net.vrais = v; D.map { (n, f) -> ex.submit { for (k in 0..1) try { R[v to n] = f(); break } catch (e: Exception) { println("échec ${if (v) "vrais titres" else "anglais"} $n : ${e.toString().take(170)}"); Thread.sleep(1500) } } }.forEach { it.get() } }
-    val S = { p: Page? -> p?.items?.filterIsInstance<StreamInfoItem>() ?: emptyList() }
-    val ids = R.values.flatMap { S(it) }.map { id(it.url) }.distinct(); val O = ConcurrentHashMap<String, String>(); ids.map { i -> ex.submit { oembed(i)?.let { O[i] = it } } }.forEach { it.get() }
-    println("${ids.size} vidéos, ${O.size} titres d'origine ; ${Net.changees} demandes changées, ${Net.redemandees} redemandées")
-    for (v in listOf(false, true)) {
-        println("\n########## ${if (v) "VRAIS TITRES" else "AVANT"}"); var b = 0; var n = 0
-        for (k in D.keys) {
-            val p = R[v to k] ?: continue; val s = S(p); val c = s.filter { O.containsKey(id(it.url)) }; val g = c.count { net(it.name) == net(O[id(it.url)]!!) }; b += g; n += c.size; val ref = S(R[false to k]).associateBy { id(it.url) }; val m = s.filter { !it.isShortFormContent && ref.containsKey(id(it.url)) }
-            val dates = m.count { val x = it.uploadDate; val y = ref[id(it.url)]!!.uploadDate; if (x == null || y == null) (x == null) == (y == null) else abs(Duration.between(x.instant, y.instant).toHours()).let { h -> h <= 26 || h * 10 <= abs(Duration.between(y.instant, Instant.now()).toHours()) } }
-            val vues = m.count { val x = it.viewCount; val y = ref[id(it.url)]!!.viewCount; x == y || (x > 0 && y > 0 && abs(x - y) * 20 <= y) }
-            println("%-34s titres d'origine %3d/%3d | sans date %d | mêmes vidéos %d : dates justes %d, vues justes %d | directs %d | courts %d | chaînes %s | erreurs %d %s | %s".format(k.take(34), g, c.size, s.count { it.uploadDate == null && !it.isShortFormContent }, m.size, dates, vues, s.count { it.streamType.name.contains("LIVE") }, s.count { it.isShortFormContent }, p.items.filterIsInstance<ChannelInfoItem>().map { it.subscriberCount }.take(3), p.errors.size, p.errors.map { it.message?.take(80) }.distinct().take(2), p.note.take(230)))
-        }
-        println("TOTAL $b/$n")
+    val ex = Executors.newFixedThreadPool(6)
+    val sources = listOf("recette tajine", "galaxy s26 ultra", "شهيوات", "actualités belgique", "vaccin covid", "nasa live", "minecraft", "quran", "football résumé", "documentaire animaux", "premiere bande annonce", "lofi", "news", "cocomelon", "humour").map { q -> ex.submit<List<String>> { try { cherche(q, emptyList()).items.filterIsInstance<StreamInfoItem>().map { id(it.url) }.take(9) } catch (e: Exception) { println("$q $e"); emptyList() } } }.flatMap { it.get() }.distinct()
+    println("${sources.size} pages de vidéos")
+    class Fiche(val i: String, val s: StreamInfo?, val e: String?)
+    fun fiches() = sources.map { i -> ex.submit<Fiche> { try { Fiche(i, StreamInfo.getInfo(yt, "https://www.youtube.com/watch?v=$i"), null) } catch (e: Exception) { Fiche(i, null, e.toString().take(160)) } } }.map { it.get() }
+    Net.vrais = false; val A = fiches(); Net.vrais = true; val Z = fiches(); println("${Net.changees} demandes changées, ${Net.redemandees} redemandées"); var bon = 0
+    A.zip(Z).forEach { (a, z) ->
+        if (a.s == null || z.s == null) { println("  ${a.i} | ${a.e} | ${z.e}"); return@forEach }
+        val f = { s: StreamInfo -> "aime ${s.likeCount} | vues ${s.viewCount} | abonnés ${s.uploaderSubscriberCount} | âge ${s.ageLimit} | chapitres ${s.streamSegments.size} | chaîne ${s.uploaderName} | vérifiée ${s.isUploaderVerified} | panneaux ${s.metaInfo.size} | erreurs ${s.errors.map { it.message?.take(90) }.distinct()} | similaires ${s.relatedItems.size}" }
+        val x = f(a.s).replace(Regex("similaires \\d+"), ""); val y = f(z.s).replace(Regex("similaires \\d+"), "")
+        if (x == y && z.s.relatedItems.isNotEmpty() == a.s.relatedItems.isNotEmpty()) bon++ else println("  DIFFÉRENT ${a.i}\n     ${f(a.s)}\n     ${f(z.s)}")
     }
+    println("pages identiques : $bon sur ${A.size}")
+    val tous = Z.flatMap { it.s?.relatedItems ?: emptyList() }; println("similaires : ${tous.size}, sans date ${tous.filterIsInstance<StreamInfoItem>().count { it.uploadDate == null && !it.streamType.name.contains("LIVE") }}, à venir ${tous.filterIsInstance<StreamInfoItem>().count { it.contentAvailability.name == "UPCOMING" }}, textes restés en zoulou : ${tous.map { it.name + " / " + ((it as? StreamInfoItem)?.let { s -> s.uploaderName + " / " + s.textualUploadDate } ?: "") }.filter { RESTE.containsMatchIn(it) }.take(8)}")
+    val c = listOf("0yVOub4EvmU", "nfHRMqqO578", "UGsvfsrP2fo", "o6muwQTMGxY", "6kLq3WMV1nU", "Tq92D6wQ1mg")
+    for (v in listOf(false, true)) { Net.vrais = v; println("== ${if (v) "vrais titres" else "avant"}")
+        c.forEach { i -> println("  commentaires $i : " + try { commentaires(i) } catch (e: Exception) { e.toString().take(150) }) }
+        c.take(4).forEach { i -> println("  mix $i : " + try { val p = PlaylistInfo.getInfo(yt, "https://www.youtube.com/watch?v=$i&list=RD$i"); "${p.name}, ${p.relatedItems.size} vidéos, ${p.streamCount}" } catch (e: Exception) { e.toString().take(150) }) }
+        listOf("UCGC2GkVvvkgyyLhpv4bOKmg", "UC0000000000000000000000").forEach { u -> println("  chaîne fermée : " + try { chaine("https://www.youtube.com/channel/$u").note } catch (e: Exception) { e.toString().take(170) }) }
+        println("  chaîne à venir : " + try { val p = chaine("https://www.youtube.com/channel/UCLA_DiR1FfKNvjuUpBHmylQ"); p.items.filterIsInstance<StreamInfoItem>().filter { it.contentAvailability.name == "UPCOMING" }.map { "${it.name} | ${it.textualUploadDate} | ${it.uploadDate?.instant}" }.toString() + " erreurs " + p.errors.map { it.message?.take(100) }.distinct() } catch (e: Exception) { e.toString().take(170) })
+    }
+    Net.vrais = false; val listes = listOf("best songs 2012", "top hits 2015", "rap français 2016", "funny videos 2014", "football highlights 2018", "anasheed", "recettes").map { q -> ex.submit<List<String>> { cherche(q, listOf("playlists")).items.map { it.url }.take(12) } }.flatMap { try { it.get() } catch (e: Exception) { println(e); emptyList() } }.distinct()
+    fun lit(u: String) = try { PlaylistInfo.getInfo(yt, u) } catch (e: Exception) { println("  $u ${e.toString().take(140)}"); null }
+    val L1 = listes.map { u -> ex.submit<PlaylistInfo?> { lit(u) } }.map { it.get() }; Net.vrais = true; val L2 = listes.map { u -> ex.submit<PlaylistInfo?> { lit(u) } }.map { it.get() }; var pareil = 0
+    L1.zip(L2).forEach { (a, z) -> if (a == null || z == null) return@forEach; if (a.name == z.name && a.streamCount == z.streamCount && a.relatedItems.map { it.url } == z.relatedItems.map { it.url } && a.errors.size == z.errors.size) pareil++ else println("  liste ${a.name} → ${z.name} | ${a.streamCount} ${z.streamCount} | ${a.relatedItems.size} ${z.relatedItems.size} | ${z.relatedItems.map { it.name }.filter { it.startsWith("[") }.take(3)} | ${z.errors.map { it.message?.take(90) }.distinct().take(2)}") }
+    println("listes identiques : $pareil sur ${listes.size} ; textes restés en zoulou : ${L2.filterNotNull().flatMap { l -> l.relatedItems.map { it.name } + l.name }.filter { RESTE.containsMatchIn(it) }.take(6)}")
     ex.shutdown()
 }
