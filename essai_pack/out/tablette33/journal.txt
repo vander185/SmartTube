@@ -1,0 +1,71 @@
+06:23:44 système userdebug | navigateur pilotable : True | page remplaçable : True
+06:23:44 Android 13 sdk_gphone64_x86_64 | Physical size: 2560x1800 Physical density: 320
+06:23:44 fonctions : ['android.hardware.telephony', 'android.hardware.telephony.data', 'android.hardware.telephony.gsm', 'android.hardware.telephony.ims', 'android.hardware.telephony.radio.access', 'android.hardware.telephony.subscription', 'android.hardware.touchscreen', 'android.hardware.touchscreen.multitouch', 'android.hardware.touchscreen.multitouch.distinct', 'android.hardware.touchscreen.multitouch.jazzhand']
+06:23:44 écrans tactiles : [('virtio_input_multi_touch_11', 'TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_10', 'TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_9', 'TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_3', 'TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_8', 'TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_6', 'TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_5', 'TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_2', 'TOUCHSCREEN | STYLUS'), ('AT Translated Set 2 keyboard', 'TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_7', 'TOUCHSCREEN | STYLUS'), ('virtio_input_multi_touch_4', 'TOUCHSCREEN | STYLUS')]
+06:23:45 batterie : ['present: true']
+06:23:46 Performing Streamed Install
+Success
+06:24:05 photo 1 ancienne_appli
+06:24:05 appli 1.1.1 {"adresse": "https://vander185.github.io/kms/pack/", "genre": "mobile", "isTV": false, "type": null, "pack": "1.1.2", "applis": ["KMS Tube", "KMS Player", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": true, "sous": "Installe et met à jour les applis KMS pour téléphone et tablette. Android demande de confirmer chaque installation.", "mot": "", "large": 0, "taille": "1280x816", "ecran": 2, "pointeurs": ["fine"], "points": 5, "ua": "Mozilla/5.0 (Linux; Android 13; sdk_gphone64_x86_64 Build/TE1A.240213.009; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.123 Safari/537.36"}
+06:24:05   OK  appli 1.1.1 : l'appareil est reconnu (mobile)
+06:24:05   OK  appli 1.1.1 : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan']
+06:24:05   OK  appli 1.1.1 : KMS TV n’est pas montrée
+06:24:05   OK  appli 1.1.1 : rien ne déborde
+06:24:05   OK  appli 1.1.1 : bouton « Mettre à jour KMS Pack » présent
+06:24:05 Success
+06:24:06 Serving...
+Performing Incremental Install
+Success
+Install command complete in 1140 ms
+06:24:06   OK  nouvelle appli installée
+06:24:06 ['versionCode=4', 'minSdk=21', 'targetSdk=34', 'versionName=1.1.2']
+06:25:11 photo 2 sans_internet_ratee
+06:25:13 com.google.android.apps.nexuslauncher   90  6004  6038 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.kmsdigitals.pack/app_webview/variations_seed_new"
+12-25 06:24:10.190  6004  6038 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.kmsdigitals.pack/app_webview/variations_seed"
+12-25 06:24:10.230   517   553 I ActivityManager: Start proc 6043:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.kmsdigitals.pack/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:24:10.290  6004  6068 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.kmsdigitals.pack/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 06:24:10.356   517  1676 D CoreBackPreview: Window{ee38a9b u0 com.kmsdigitals.pack/com.kmsdigitals.pack.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@afeb213, mPriority=0}
+12-25 06:24:10.770   517   541 W ziparchive: Unable to open '/data/app/~~hYC-Gs7Utl5_k1YMK0T36w==/com.kmsdigitals.pack-dAK19Zthr4OKpyEYqVHPNg==/base.dm': No such file or directory
+12-25 06:24:10.770   517   541 I ActivityTaskManager: Displayed com.kmsdigitals.pack/.MainActivity: +1s258ms
+12-25 06:24:10.792  1583  1583 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.kmsdigitals.pack fieldId=-1 fieldName=null extras=null}, false)
+12-25 06:24:10.847   517  1781 D CoreBackPreview: Window{97362e3 u0 Splash Screen com.kmsdigitals.pack EXITING}: Setting back callback null
+12-25 06:24:10.851   517  1774 W InputManager-JNI: Input channel object '97362e3 Splash Screen com.kmsdigitals.pack (client)' was disposed without first being removed with the input manager!
+12-25 06:24:15.371  5038  5038 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_FULLY_REMOVED for com.kmsdigitals.pack for u0
+12-25 06:24:15.377  1694  2200 D MediaProvider: Deleted 0 Android/media items belonging to com.kmsdigitals.pack on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-25 06:24:15.378  1694  2200 D MediaGrants: Removed 0 media_grants for com.kmsdigitals.pack. Reason: Package orphaned
+12-25 06:24:15.487  6004  6381 D ProfileInstaller: Installing profile for com.kmsdigitals.pack
+12-25 06:24:15.607   517  1605 I ActivityManager: Killing 6004:com.kmsdigitals.pack/u0a175 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+12-25 06:24:15.659   517   539 I WindowManager: WIN DEATH: Window{ee38a9b u0 com.kmsdigitals.pack/com.kmsdigitals.pack.MainActivity}
+12-25 06:24:15.659   517   539 W InputManager-JNI: Input channel object 'ee38a9b com.kmsdigitals.pack/com.kmsdigitals.pack.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 06:24:15.662   517  1677 W ActivityManager: Scheduling restart of crashed service com.kmsdigitals.pack/org.chromium.content.app.SandboxedProcessService0:0 in 300923ms for connection
+12-25 06:24:15.663   517  1676 W ActivityTaskManager: Force removing ActivityRecord{3dbcc57 u0 com.kmsdigitals.pack/.MainActivity} t10}: app died, no saved state
+
+06:25:13   ✗✗  sans internet : navigateur intégré introuvable
+06:25:35 photo 3 nouvelle_appli
+06:25:35 appli 1.1.2 {"adresse": "https://vander185.github.io/kms/pack/", "genre": "mobile", "isTV": false, "type": "mobile", "pack": "1.1.2", "applis": ["KMS Tube", "KMS Player", "KMS Athan"], "etats": ["Pas installée", "Pas installée", "Pas installée"], "tout": "Tout installer (3)", "majPack": false, "sous": "Installe et met à jour les applis KMS pour téléphone et tablette. Android demande de confirmer chaque installation.", "mot": "", "large": 0, "taille": "1280x816", "ecran": 2, "pointeurs": ["fine"], "points": 5, "ua": "Mozilla/5.0 (Linux; Android 13; sdk_gphone64_x86_64 Build/TE1A.240213.009; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.123 Safari/537.36"}
+06:25:35   OK  appli 1.1.2 : l'appareil est reconnu (mobile)
+06:25:35   OK  appli 1.1.2 : applis montrées = ['KMS Tube', 'KMS Player', 'KMS Athan']
+06:25:35   OK  appli 1.1.2 : KMS TV n’est pas montrée
+06:25:35   OK  appli 1.1.2 : rien ne déborde
+06:25:35   OK  appli 1.1.2 : bouton « Mettre à jour KMS Pack » absent
+06:25:39 photo 4 kmstv_refusee
+06:25:39   OK  installation de KMS TV refusée : « KMS TV est faite pour la télé : elle ne s'installe pas sur un téléphone ou une tablette. »
+06:25:46 bouton non lu par Android, touché par la page []
+06:25:56 photo 5 installe_KMS_Tube
+06:26:02 fini : KMS Tube | ['App installed.', 'Done', 'Open']
+06:26:08 photo 6 installe_KMS_Player
+06:26:14 fini : KMS Player | ['App installed.', 'Done', 'Open']
+06:26:20 photo 7 installe_KMS_Athan
+06:26:26 fini : KMS Athan | ['App installed.', 'Done', 'Open']
+06:26:31 installateur ouvert pour : ['KMS Tube', 'KMS Player', 'KMS Athan'] | installées : ['tel', 'player', 'adhan']
+06:26:31   OK  « Tout installer » a installé ['tel', 'player', 'adhan']
+06:26:31   OK  KMS TV n'est pas installée
+06:26:31   OK  KMS TV jamais proposée
+06:26:34 ['Installée · version 0.29.3-ms8594', 'Installée · version 1.0.16', 'Installée · version 1.9.15'] Tout mettre à jour
+06:26:35 photo 8 tout_installe
+06:26:35   OK  les trois applis sont affichées comme installées
+06:26:35 fichiers téléchargés : ['total 29068', 'drwx--S--- 2 u0_a175 u0_a175_cache     4096 2026-12-25 06:26 .', 'drwxrws--x 4 u0_a175 u0_a175_cache     4096 2026-12-25 06:25 ..', '-rw------- 1 u0_a175 u0_a175_cache  4845653 2026-12-25 06:26 adhan.apk', '-rw------- 1 u0_a175 u0_a175_cache  6279282 2026-12-25 06:26 player.apk', '-rw------- 1 u0_a175 u0_a175_cache 18600252 2026-12-25 06:25 tel.apk', '']
+06:26:35   OK  KMS Pack n'a pas planté
+
+18 contrôles, 1 à revoir
+ ✗ sans internet : navigateur intégré introuvable
