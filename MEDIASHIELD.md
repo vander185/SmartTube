@@ -146,4 +146,6 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
   pastille « ↑ Nouvelles vidéos » en haut (elle reste jusqu'à ce qu'on la touche ou qu'on remonte). Formes grises seulement au tout premier démarrage. `FeedFragment.kt`, `FeedViewModel.loaded`.
 - **Messages au nom de KMS Tube** (25/12/2026) : notifications, mises à jour et erreurs disaient encore « NewPipe » (fr, ar, nl, es, en). La
   licence, les liens et les remerciements NewPipe restent.
-  Sauvegarde d'avant ces quatre points : branche `sauvegarde-mobile-2026-12-25-avant-langues`.
+- **Écran d'ouverture bleu nuit** (25/12/2026) : sur un téléphone en mode clair, l'appli s'ouvrait encore sur le rouge de NewPipe
+  (`drawable-v23/splash_background.xml`, `Base.OpeningTheme`).
+  Sauvegarde d'avant ces cinq points : branche `sauvegarde-mobile-2026-12-25-avant-langues`.
