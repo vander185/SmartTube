@@ -55,10 +55,10 @@ fun main() {
     val ref = HashMap<String, StreamInfoItem>(); demandes.keys.forEach { n -> R["en-GB" to n]?.items?.filterIsInstance<StreamInfoItem>()?.forEach { ref[id(it.url)] = it } }
     for (l in langues) {
         val P = demandes.keys.mapNotNull { n -> R[l to n]?.let { n to it } }; val S = P.flatMap { it.second.items }.filterIsInstance<StreamInfoItem>(); val C = P.flatMap { it.second.items }.filterIsInstance<ChannelInfoItem>()
-        val connus = S.filter { id(it.url) in O }; val bons = connus.count { net(it.name) == net(O[id(it.url)]!!) }; val longs = S.filter { !it.isShortFormContent }
-        val memes = longs.filter { id(it.url) in ref }
+        val connus = S.filter { O.containsKey(id(it.url)) }; val bons = connus.count { net(it.name) == net(O[id(it.url)]!!) }; val longs = S.filter { !it.isShortFormContent }
+        val memes = longs.filter { ref.containsKey(id(it.url)) }
         val dates = memes.count { val a = it.uploadDate; val b = ref[id(it.url)]!!.uploadDate; if (a == null || b == null) (a == null) == (b == null) else { val x = abs(java.time.Duration.between(a.instant, b.instant).toHours()); x <= 26 || x * 10 <= abs(java.time.Duration.between(b.instant, java.time.Instant.now()).toHours()) } }
-        val vues = memes.count { val a = it.viewCount; val b = ref[id(it.url)]!!.viewCount; a == b || (a > 0 && b > 0 && abs(a - b) * 20 <= b) }; val sh = S.filter { it.isShortFormContent }; val msh = sh.filter { id(it.url) in ref }; val vsh = msh.count { val a = it.viewCount; val b = ref[id(it.url)]!!.viewCount; a == b || (a > 0 && b > 0 && abs(a - b) * 10 <= b) }
+        val vues = memes.count { val a = it.viewCount; val b = ref[id(it.url)]!!.viewCount; a == b || (a > 0 && b > 0 && abs(a - b) * 20 <= b) }; val sh = S.filter { it.isShortFormContent }; val msh = sh.filter { ref.containsKey(id(it.url)) }; val vsh = msh.count { val a = it.viewCount; val b = ref[id(it.url)]!!.viewCount; a == b || (a > 0 && b > 0 && abs(a - b) * 10 <= b) }
         println("%-6s titres d'origine %3d/%3d | dates lues %3d/%3d, justes %3d/%3d | vues justes %3d/%3d, Reels %d/%d | abonnés %s | listes %d | erreurs %d %s".format(l, bons, connus.size, longs.count { it.uploadDate != null }, longs.size, dates, memes.size, vues, memes.size, vsh, msh.size, C.map { it.subscriberCount }.distinct().take(4), P.flatMap { it.second.items }.count { it is PlaylistInfoItem }, P.sumOf { it.second.errors.size }, P.flatMap { it.second.errors }.map { it.message?.take(90) }.distinct().take(2)))
         println("         ex. dates ${longs.mapNotNull { it.textualUploadDate }.distinct().shuffled(kotlin.random.Random(1)).take(6)} ; changés ${connus.filter { net(it.name) != net(O[id(it.url)]!!) }.map { it.name.take(40) }.distinct().take(3)}")
     }
