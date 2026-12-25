@@ -28,3 +28,4 @@ print('\n===== chaînes fermées, vidéos retirées')
 for b in ('UCk1SpWNzOs4MYmr0uICEntg', 'UC0000000000000000000000', 'UCqwUrj10mAEsqezcItqvwEw', 'UCGC2GkVvvkgyyLhpv4bOKmg'):
     for h in ('en-GB', 'zu'):
         d = json.dumps(parcourir('', None, dict(browseId=b), h, 'browse'), ensure_ascii=False); print(b, h, len(d), re.findall(r'"alertRenderer": .{0,260}', d)[:1])
+# relance
