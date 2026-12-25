@@ -53,4 +53,4 @@ jobs:
           mkdir -p essai/out/${{ matrix.nom }}; cp essai/serveur.log essai/out/${{ matrix.nom }}/ || true
           git config user.name kms-build; git config user.email kms-build@users.noreply.github.com
           git add -f essai/out/${{ matrix.nom }}; git commit -qm "Résultats de l'essai (${{ matrix.nom }})" || exit 0
-          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((i*4)); done
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && break; sleep $((i*4)); done
