@@ -1,0 +1,60 @@
+08:59:16 question fermée
+08:59:20 question fermée
+08:59:23 question fermée
+08:59:34 touche Afficher les infos
+08:59:44 touche TOUJOURS
+08:59:51 touche S'abonner
+08:59:59 absent : Afficher les infos
+09:00:06 touche S'abonner
+09:00:13 absent : Afficher les infos
+09:00:20 touche S'abonner
+09:01:15 photo 1 accueil
+09:01:16 <boolean name="enable_playback_resume" value="false" />
+09:01:33   OK  en quittant l’appli : <string name="minimize_on_exit_key">minimize_on_exit_popup_key</string>
+09:01:33 ========== telecharger - choisir la catégorie en téléchargeant
+09:01:49 ouvre la vidéo 1
+09:01:54 absent : Afficher les infos
+09:02:03 lecteur ('PLAYING', 10.0) | page [0, 0, 1080, 2274]
+09:02:03 photo 2 reel
+09:02:05   OK  bouton Télécharger
+09:02:10 photo 3 fenetre_telechargement
+09:02:11 ['Sans catégorie', 'Tutoriels', '+ Nouvelle catégorie']
+09:02:11   OK  les catégories sont proposées : ['Sans catégorie', 'Tutoriels', '+ Nouvelle catégorie']
+09:02:11   OK  la catégorie donnée par YouTube est déjà choisie
+09:02:16 photo 4 nouvelle_categorie
+09:02:20 touche OK
+09:02:22 [('Sans catégorie',), ('Tutoriels',), ('Recettes',), ('+ Nouvelle catégorie',)]
+09:02:22 photo 5 categorie_choisie
+09:02:22   OK  la nouvelle catégorie est créée et choisie
+09:02:27 photo 6 apres_ok
+09:02:29 ['sdk_gphone_x86_64', 'fichiers sur sdk_gphone_x86_64', 'liste', 'sdk_gphone_x86_64', 'nouveau dossier', 'trier par...', "plus d'options", "impossible d'utiliser ce dossier", 'pour protéger votre vie privée, choisissez un autre dossier', 'créer un dossier', 'alarms', 'android']
+09:02:30 dossiers visibles : ["plus d'options", "impossible d'utiliser ce dossier", 'pour protéger votre vie privée, choisissez un autre dossier', 'créer un dossier', 'alarms', 'android', 'audiobooks', 'dcim', 'documents', 'download', 'movies', 'music', 'notifications', 'pictures', 'podcasts', 'ringtones', 'utiliser ce dossier'] | bouton actif false
+09:02:36 dossiers visibles : ["plus d'options", "impossible d'utiliser ce dossier", 'pour protéger votre vie privée, choisissez un autre dossier', 'créer un dossier', 'alarms', 'android', 'audiobooks', 'dcim', 'documents', 'download', 'movies', 'music', 'android', 'audiobooks', 'dcim', 'documents', 'utiliser ce dossier'] | bouton actif false
+09:02:43 dossiers visibles : ["plus d'options", "impossible d'utiliser ce dossier", 'pour protéger votre vie privée, choisissez un autre dossier', 'créer un dossier', 'alarms', 'android', 'audiobooks', 'dcim', 'documents', 'alarms', 'android', 'pictures', 'dcim', 'documents', 'utiliser ce dossier'] | bouton actif false
+09:02:49 dossiers visibles : ["plus d'options", "impossible d'utiliser ce dossier", 'pour protéger votre vie privée, choisissez un autre dossier', 'créer un dossier', 'alarms', 'android', 'audiobooks', 'dcim', 'documents', 'alarms', 'notifications', 'audiobooks', 'dcim', 'documents', 'utiliser ce dossier'] | bouton actif false
+09:02:55 dossiers visibles : ["plus d'options", "impossible d'utiliser ce dossier", 'pour protéger votre vie privée, choisissez un autre dossier', 'créer un dossier', 'alarms', 'android', 'audiobooks', 'dcim', 'alarms', 'android', 'audiobooks', 'podcasts', 'documents', 'utiliser ce dossier'] | bouton actif false
+09:03:01 dossiers visibles : ["plus d'options", "impossible d'utiliser ce dossier", 'pour protéger votre vie privée, choisissez un autre dossier', 'créer un dossier', 'alarms', 'android', 'audiobooks', 'dcim', 'documents', 'download', 'movies', 'alarms', 'android', 'audiobooks', 'dcim', 'documents', 'utiliser ce dossier'] | bouton actif false
+09:03:13 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="categories">[&quot;Recettes&quot;]</string>
+    <string name="removed_categories">[]</string>
+</map>
+
+09:03:13   ✗✗  le téléchargement est rangé dans « Recettes »
+09:03:13 ========== rangees - page des téléchargements : glisser les catégories
+09:03:44 photo 7 categories_avant
+09:03:44 ['Tous', 'Recettes (0)', 'Coran (0)', 'Enfants (0)', 'Foot (0)']
+09:03:44   OK  page des téléchargements ouverte
+09:03:49 photo 8 pendant_7
+09:03:58 photo 9 categories_apres
+09:03:58 ['Tous', 'Enfants (0)', 'Recettes (0)', 'Coran (0)', 'Foot (0)']
+09:03:58   OK  « Enfants (0) » est passée devant : ['Tous', 'Enfants (0)', 'Recettes (0)', 'Coran (0)', 'Foot (0)']
+09:03:58 ['[&quot;Enfants&quot;,&quot;Recettes&quot;,&quot;Coran&quot;,&quot;Foot&quot;]']
+09:04:02 photo 10 categorie_options
+09:04:04   OK  appui long : renommer ou supprimer
+09:04:10 photo 11 recettes_ouverte
+09:04:11 ['Revenir en haut de la page', 'Mes vidéos téléchargées', "Plus d'options", 'Tous', 'Enfants (0)', 'Recettes (0)', 'Coran (0)', 'Foot (0)', 'Pas encore de vidéo téléchargée : appuie sur «\xa0Télécharger\xa0» sur une vidéo']
+09:04:11   OK  l'appli n'a pas planté
+
+10 contrôles, 1 à revoir
+ ✗ le téléchargement est rangé dans « Recettes »
