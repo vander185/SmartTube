@@ -1,0 +1,36 @@
+02:57:30 avant : ['versionCode=101708561', 'minSdk=23', 'targetSdk=35', 'versionName=0.29.3-ms8561'] <string name="minimize_on_exit_key">minimize_on_exit_background_key</string>
+02:57:31 Performing Streamed Install
+Success
+02:57:31   OK  installée par-dessus la version précédente
+02:57:31 après : ['versionCode=101708594', 'minSdk=23', 'targetSdk=35', 'versionName=0.29.3-ms8594']
+02:57:31   OK  c’est bien la version publiée
+02:58:42 question fermée
+02:58:45 question fermée
+02:58:49 question fermée
+02:58:59 touche Afficher les infos
+02:59:10 touche TOUJOURS
+02:59:17 touche S'abonner
+02:59:24 absent : Afficher les infos
+02:59:31 touche S'abonner
+02:59:39 absent : Afficher les infos
+02:59:46 touche S'abonner
+03:00:41 photo 1 accueil
+03:00:42 <boolean name="enable_playback_resume" value="false" />
+03:00:59   OK  en quittant l’appli : <string name="minimize_on_exit_key">minimize_on_exit_popup_key</string>
+03:01:12 absent : Afficher les infos
+03:01:24 photo 2 vraie_video
+03:01:25 ['Lecture vidéo, durée :', 'Lire', '03:33', 'Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)', "Miniature de l'avatar de la chaine", 'Rick Astley', '4,6\xa0M abonnés', '1\u202f849\u202f581\u202f611 vues', 'J’aime', '20\xa0M', 'Ajouter à', 'Arrière-plan', 'Flottant', 'Télécharger', 'Suivant', 'Ajout auto. à la file', '03:24', 'R', 'Rick Astley - Together Forever (Official HD Video)', 'Rick Astley', '  •  ', '29\xa0M vues • il y a 7 ans', 'Flux associés', 'Commentaires', 'Description']
+03:01:25 ('PLAYING', 19.2)
+03:01:34 photo 3 vraie_reduite
+03:01:35   OK  petite fenêtre
+03:01:42 photo 4 vraie_dehors
+03:01:42   OK  fenêtre d’Android
+03:01:57 photo 5 accueil_apres
+03:02:01 touche Ouvrir le menu
+03:02:06 touche Paramètres
+03:02:11 touche Personnaliser
+03:02:11 photo 6 personnaliser_publiee
+03:02:13   OK  le réglage « Petite vidéo flottante » est là
+03:02:13   OK  l'appli n'a pas planté
+
+7 contrôles, 0 à revoir
