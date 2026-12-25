@@ -2,7 +2,7 @@ name: Essai de la petite fenêtre (téléphone virtuel)
 on:
   push:
     branches: [ "essai-flottant" ]
-    paths: [ "essai/flottant.py", "essai/publiee.py", "app/**" ]
+    paths: [ "essai/*.py", "app/**" ]
 permissions:
   contents: write
 concurrency:
@@ -39,9 +39,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 34, profil: pixel_6 }
           - { api: 36, profil: pixel_6 }
-          - { api: 30, profil: pixel_4 }
+          - { api: 34, profil: pixel_6 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -65,9 +64,8 @@ jobs:
             adb root; sleep 5; adb wait-for-device
             if [ ${{ matrix.api }} = 35 ]; then adb shell wm size 1600x1000; adb shell wm density 240; sleep 20; fi
             (python3 essai/serveur.py > /dev/null 2>&1 &) ; sleep 2
-            curl -sL -o ancienne.apk https://www.kmsgen.com/applications/KMS-Tube.apk; curl -sL -o nouvelle.apk https://github.com/vander185/SmartTube/releases/download/mobile-latest/KMS.apk; ls -la *.apk
-            adb install ancienne.apk; adb shell am start -n com.mediashield.tube/org.schabi.newpipe.MainActivity; sleep 40; adb shell am force-stop com.mediashield.tube
-            mkdir -p essai/out/api${{ matrix.api }}; python3 essai/publiee.py essai/out/api${{ matrix.api }} > essai/out/api${{ matrix.api }}/journal.txt 2>&1 || true
+            adb install -r apk/*.apk
+            mkdir -p essai/out/api${{ matrix.api }}; python3 essai/barre.py essai/out/api${{ matrix.api }} > essai/out/api${{ matrix.api }}/journal.txt 2>&1 || true
       - name: Résultats
         if: always()
         run: |
