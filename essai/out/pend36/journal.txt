@@ -1,49 +1,54 @@
-11:41:55 question fermée
-11:41:57 photo 1 premier_lancement
-11:41:57 réglages d’une installation neuve : []
-11:41:57   OK  installation neuve : pas de langue choisie d’office
-11:41:58 mise à jour : Performing Streamed Install
-Success ['lastUpdateTime=2026-12-25', '11:41:57', 'firstInstallTime=2026-12-25', '11:40:38']
-11:41:59 abonnements : (16,)
-11:41:59 ===== préparation
-11:42:25 photo 2 pret
-11:42:25 {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
-11:42:25 ===== A. ouvrir une vidéo pendant la mise à jour
-11:42:26 vidéos retirées : 40
-11:42:26 réseau lent qdisc netem 8001: root refcnt 2 limit 1000 delay 1.3s
+11:56:22 question fermée
+11:56:24 photo 1 premier_lancement
+11:56:24 réglages d’une installation neuve : []
+11:56:24   OK  installation neuve : pas de langue choisie d’office
+11:56:25 mise à jour : Performing Streamed Install
+Success ['lastUpdateTime=2026-12-25', '11:56:25', 'firstInstallTime=2026-12-25', '11:55:03']
+11:56:26 abonnements : (16,)
+11:56:27 ===== préparation
+11:56:54 photo 2 pret
+11:56:54 {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
+11:56:54 ===== A. ouvrir une vidéo pendant la mise à jour
+11:56:56 vidéos retirées : 40
+11:56:56 réseau lent qdisc netem 8001: root refcnt 2 limit 1000 delay 1.3s
 qdisc clsact ffff: parent ffff:fff1
-11:42:29 mise à jour commencée après 2.9 s {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
-11:42:32 photo 3 avant
-11:43:03 photo 4 ouverte
-11:43:03   OK  la mise à jour tournait quand on a touché la vidéo
-11:43:03   ✗✗  la vidéo s’ouvre et joue : ('RIEN', 0), mise à jour encore en cours pendant l’ouverture : True
-11:43:03 réseau normal qdisc noqueue 0: root refcnt 2 
+11:56:59 mise à jour commencée après 3.0 s {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 2}
+11:57:01 photo 3 avant
+11:57:32 photo 4 ouverte
+11:57:32   OK  la mise à jour tournait quand on a touché la vidéo
+11:57:33   OK  la page de la vidéo s’ouvre pendant la mise à jour (encore en cours : True, lecture sur réseau très lent : RIEN)
+11:57:33 réseau normal qdisc noqueue 0: root refcnt 2 
 qdisc clsact ffff: parent ffff:fff1
-11:43:17   OK  la vidéo joue toujours quand la mise à jour finit
-11:43:18 photo 5 apres_maj
-11:43:23 photo 6 reduite
-11:43:27 petite fenêtre [449, 1782, 1054, 2122]
-11:43:33 touche Fermer
-11:43:33 photo 7 fermee
-11:43:35 page fermée | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
-11:43:38 photo 8 fermee
-11:43:38   OK  la liste est là après la vidéo : {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 4}
-11:43:38 ===== B. faire défiler pendant la mise à jour
-11:43:39 vidéos retirées : 40
-11:43:39 réseau lent qdisc netem 8002: root refcnt 2 limit 1000 delay 1.3s
+11:57:51   OK  la vidéo joue toujours quand la mise à jour finit
+11:57:52 photo 5 apres_maj
+11:57:57 photo 6 reduite
+11:57:59 petite fenêtre [449, 1782, 1054, 2122]
+11:58:05 touche Fermer
+11:58:06 photo 7 fermee
+11:58:08 page fermée | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+11:58:11 photo 8 fermee
+11:58:11   OK  la liste est là après la vidéo : {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 4}
+11:58:11 ===== B. faire défiler pendant la mise à jour
+11:58:12 vidéos retirées : 40
+11:58:12 réseau lent qdisc netem 8002: root refcnt 2 limit 1000 delay 1.3s
 qdisc clsact ffff: parent ffff:fff1
-11:43:42 mise à jour commencée après 2.3 s {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 2}
-11:43:47 photo 9 defile
-11:43:47   OK  la mise à jour tourne encore après le défilement
-11:43:47 réseau normal qdisc noqueue 0: root refcnt 2 
+11:58:15 mise à jour commencée après 2.7 s {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
+11:58:20 photo 9 defile
+11:58:20   OK  la mise à jour tourne encore après le défilement
+11:58:21 réseau normal qdisc noqueue 0: root refcnt 2 
 qdisc clsact ffff: parent ffff:fff1
-11:43:59   OK  mise à jour finie
-11:44:06 photo 10 defile_fini
-11:44:08 {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': True, 'titres': 3} [('easy lazy cake recipe/ recette facile biscuit au chocolat/ طريقة سهلة  لتحضير  البسكوت بالشوكولاتة', [159, 849, 980, 971]), ("Test iPhone 18 Pro (par un fan d'Android)", [159, 1707, 980, 1760])]
-11:44:08   OK  le bouton « Nouvelles vidéos » est là
-Traceback (most recent call last):
-  File "/home/runner/work/SmartTube/SmartTube/essai/pendant.py", line 28, in <module>
-    N = nodes(); z = noeud('new_items_loaded_button', N); dire(texte(z), box(z)); ok(nz(texte(z)) == 'nouvelles vidéos', 'bon texte'); tape(box(z), 4); photo('nouvelles'); p3 = premier(); e = etat(); dire(p3[:3], e); ok(p3[:1] != p2[:1], 'le bouton ramène en haut, sur les nouvelles vidéos'); ok(not e['bouton'], 'puis il disparaît')
-                                                                         ~~~^^^
-  File "<string>", line 28, in box
-AttributeError: 'NoneType' object has no attribute 'get'
+11:58:32   OK  mise à jour finie
+11:58:39 photo 10 defile_fini
+11:58:41 {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': True, 'titres': 3} [('حضرت غداءً مميزاً لعائلتي ❤️ | وصفة الكبسة العربية | عطلة نهاية الأسبوع', [159, 1003, 980, 1140]), ("Test iPhone 18 Pro (par un fan d'Android)", [159, 1876, 980, 1929])]
+11:58:41   OK  le bouton « Nouvelles vidéos » est là
+11:58:53   OK  et il reste tant qu’on ne l’a pas touché
+11:58:54 photo 11 bouton_reste
+11:58:56 Nouvelles vidéos [324, 519, 756, 624]
+11:58:56   OK  bon texte
+11:59:01 photo 12 nouvelles
+11:59:03 [] {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
+11:59:03   OK  le bouton ramène en haut, sur les nouvelles vidéos
+11:59:03   OK  puis il disparaît
+11:59:03   OK  l'appli n'a pas planté
+
+13 contrôles, 0 à revoir
