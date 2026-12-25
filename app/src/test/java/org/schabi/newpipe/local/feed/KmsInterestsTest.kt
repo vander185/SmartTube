@@ -8,8 +8,7 @@ import org.junit.Test
 import org.schabi.newpipe.local.feed.KmsInterests.Watched
 
 class KmsInterestsTest {
-    private fun video(title: String, channel: String = "Chaîne", seconds: Long = 600, tags: List<String> = emptyList()) =
-        Watched("https://www.youtube.com/watch?v=" + title.hashCode(), title, channel, null, seconds, tags)
+    private fun video(title: String, channel: String = "Chaîne", seconds: Long = 600, tags: List<String> = emptyList()) = Watched("https://www.youtube.com/watch?v=" + title.hashCode(), title, channel, null, seconds, tags)
 
     private val history = listOf(
         video("Recette Tajine de poulet aux olives et citron confit", "Cuisine de Fatima"),

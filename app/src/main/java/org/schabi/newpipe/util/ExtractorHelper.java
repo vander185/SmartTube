@@ -145,12 +145,20 @@ public final class ExtractorHelper {
                     .setIsVideoOnly(false).setResolution(r).build());
         }
         i.setVideoStreams(l);
-        try { // des vidéos similaires, de vrais résultats en plusieurs langues
+        try { // des vidéos similaires, de vrais résultats : anglais, puis français, puis arabe
             final org.schabi.newpipe.extractor.StreamingService yt = NewPipe.getService(serviceId);
-            i.setRelatedItems(SearchInfo.getInfo(yt, yt.getSearchQHFactory()
-                    .fromQuery("samsung galaxy", List.of("videos"), "")).getRelatedItems());
+            final java.util.List<org.schabi.newpipe.extractor.InfoItem> all =
+                    new java.util.ArrayList<>();
+            for (final String q : new String[]{"easy cake recipe", "samsung galaxy",
+                "recette tajine facile", "شهيوات مغربية"}) {
+                final java.util.List<org.schabi.newpipe.extractor.InfoItem> r = SearchInfo.getInfo(
+                        yt, yt.getSearchQHFactory()
+                        .fromQuery(q, java.util.List.of("videos"), "")).getRelatedItems();
+                all.addAll(r.subList(0, Math.min(6, r.size())));
+            }
+            i.setRelatedItems(all);
         } catch (final Exception e) {
-            Log.w(TAG, "essai", e);
+            android.util.Log.e("ESSAI", "similaires", e);
         }
         return i;
     }

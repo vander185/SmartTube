@@ -1,0 +1,15 @@
+{
+  "uniqueId": "io.github.rspeer:wordfreq",
+  "artifactVersion": "3.1.1",
+  "name": "wordfreq",
+  "description": "Lists of common words, used to recognize the language of a video title (the list in the app is a shortened, reworked version).",
+  "website": "https://github.com/rspeer/wordfreq",
+  "developers": [
+    {
+      "name": "Robyn Speer"
+    }
+  ],
+  "licenses": [
+    "CC-BY-SA-4.0"
+  ]
+}

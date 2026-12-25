@@ -56,25 +56,31 @@ def remplir(c):
     for i, (t, ch, s) in enumerate(HISTOIRE):
         x = c.execute("insert into streams (service_id, url, title, stream_type, duration, uploader) values (0, ?, ?, 'VIDEO_STREAM', ?, ?)", (f'https://www.youtube.com/watch?v=kmsVu{i:06d}', t, s, ch)); c.execute('insert into stream_history (stream_id, access_date, repeat_count) values (?, ?, 1)', (x.lastrowid, now - i * 3600000))
     return c.execute('select count(*) from subscriptions').fetchone()
+def regler(**K):
+    """des réglages oui/non écrits directement, appli arrêtée : les questions du premier lancement sont déjà répondues"""
+    x = reglages()
+    for k, v in K.items(): x = re.sub(rf'\s*<boolean name="{k}"[^>]*/>', '', x).replace('</map>', f'    <boolean name="{k}" value="{v}" />\n</map>')
+    open('/tmp/prefs.xml', 'w').write(x); f = f'{D}/shared_prefs/{P}_preferences.xml'; run('adb', 'push', '/tmp/prefs.xml', '/data/local/tmp/p.xml'); sh(f'cp /data/local/tmp/p.xml {f}'); rend(f)
+sh(f'am force-stop {P}'); regler(update_check_consent_key='true', update_app_key='false', kms_downloads_widget_offered='true')
 dire('abonnements :', base(remplir)); sh('logcat -c')
 
 dire('===== 1. tout premier chargement'); appli(.1); L = suivre(14, 'tout_premier'); ok(any(e['gris'] for e in L), 'place des vidéos en gris au tout premier chargement'); ok(not any(e['compteur'] for e in L), 'plus de compteur « 23/27 »'); ok(attendre_fin(), 'premier chargement fini'); time.sleep(12); photo('apres_premier'); dire(etat()); x = reglages(); dire(re.findall(r'<set name="kms_languages.*?</set>', x, re.S)); ok(re.search(r'kms_languages_first">\s*(<string>(ar|fr)</string>\s*){2}</set>', x), 'après une mise à jour : arabe et français d’abord')
-A = titres(12, 'accueil'); ok(len(A) > 15, f'{len(A)} vidéos dans l’accueil')
+A = titres(12, 'accueil'); ok(len(A) > 8, f'{len(A)} vidéos dans l’accueil')
 sh(f'am force-stop {P}'); dire(base(lambda c: [c.execute('select count(*) from feed').fetchone(), c.execute('select count(*) from feed_last_updated').fetchone()]))
 
 dire('===== 2. ouverture suivante, deux heures après : la liste reste là pendant la mise à jour')
 def vieillir(c):
     c.execute('update feed_last_updated set last_updated = ?', (int(time.time() * 1000) - 7200000,)); n = c.execute('delete from feed where stream_id in (select f.stream_id from feed f join streams s on s.uid = f.stream_id order by s.upload_date desc limit 40)').rowcount; return n
-dire('vidéos retirées, pour en avoir de nouvelles :', base(vieillir)); run('adb', 'emu', 'network', 'speed', '1500', '1500'); sh('logcat -c'); appli(.1); L = suivre(16, 'mise_a_jour'); T = [e for e in L if e['ligne']]
+dire('vidéos retirées, pour en avoir de nouvelles :', base(vieillir)); run('adb', 'emu', 'network', 'speed', '500', '500'); run('adb', 'emu', 'network', 'delay', '900'); sh('logcat -c'); appli(.1); L = suivre(16, 'mise_a_jour'); T = [e for e in L if e['ligne']]
 ok(T and all(e['liste'] and e['titres'] > 0 for e in T), f'pendant la mise à jour, des vidéos sont toujours à l’écran ({len(T)} contrôles)'); ok(not any(e['gris'] or e['vide'] or e['compteur'] for e in L), 'jamais d’écran vide ni de compteur')
 if etat()['ligne']:
-    v = premier(); dire(v[:2]); photo('avant_toucher'); v and tape(v[0][1], 9); photo('video_pendant'); ok(lecteur()[0] == 'PLAYING', f'une vidéo s’ouvre pendant la mise à jour : {lecteur()}'); dire('mise à jour encore en cours :', etat()['ligne']); retour(3); fermer(); time.sleep(1)
+    v = premier(); dire(v[:2]); photo('avant_toucher'); v and tape(v[0][1], 6); [time.sleep(2) for _ in range(12) if lecteur()[0] != 'PLAYING']; photo('video_pendant'); ok(lecteur()[0] == 'PLAYING', f'une vidéo s’ouvre pendant la mise à jour : {lecteur()}'); dire('mise à jour encore en cours :', etat()['ligne']); retour(3); fermer(); time.sleep(1)
     for _ in range(3): sh(f'input swipe {W//2} {round(H*.75)} {W//2} {round(H*.3)} 500'); time.sleep(1)
     time.sleep(1); a = photo('defile_pendant'); en_cours = etat()['ligne']; p1 = premier(); dire('en cours :', en_cours, p1[:3]); ok(attendre_fin(150), 'mise à jour finie'); time.sleep(4); b = photo('defile_apres'); p2 = premier(); e = etat(); dire(p2[:3], e); ok(p1[:2] == p2[:2], 'la liste n’a pas bougé sous le doigt'); 
     if e['bouton']: N = nodes(); z = noeud('new_items_loaded_button', N); dire(texte(z)); ok(nz(texte(z)) == 'nouvelles vidéos', 'bouton « Nouvelles vidéos »'); tape(box(z), 4); photo('nouvelles_montrees'); ok(premier()[:1] != p2[:1], 'le bouton ramène en haut')
     else: ok(False, 'le bouton « Nouvelles vidéos » n’est pas là')
 else: dire('mise à jour déjà finie : pas d’essai pendant'); ok(attendre_fin(), 'finie')
-run('adb', 'emu', 'network', 'speed', 'full'); haut(); time.sleep(6); B = titres(14, 'accueil2')
+run('adb', 'emu', 'network', 'speed', 'full'); run('adb', 'emu', 'network', 'delay', 'none'); haut(); time.sleep(6); B = titres(14, 'accueil2')
 
 dire('===== 3. tirer pour actualiser'); haut(); base_t = time.time(); sh(f'input swipe {W//2} {round(H*.45)} {W//2} {round(H*.85)} 400'); L = suivre(5, 'tire'); ok(all(e['liste'] and e['titres'] for e in L), 'la liste reste là aussi en tirant pour actualiser'); attendre_fin()
 

@@ -8,8 +8,7 @@ import org.junit.Test
 class KmsOriginalTitlesTest {
     private val url = "https://www.youtube.com/youtubei/v1/"
     private fun body(rest: String) = """{"context":{"client":{"hl":"en-GB","gl":"BE"}},$rest}""".toByteArray()
-    private fun ask(endpoint: String, rest: String) =
-        KmsOriginalTitles.ask("$url$endpoint?prettyPrint=false", body(rest))?.decodeToString()
+    private fun ask(endpoint: String, rest: String) = KmsOriginalTitles.ask("$url$endpoint?prettyPrint=false", body(rest))?.decodeToString()
 
     @Test
     fun `lists are asked without translation`() {

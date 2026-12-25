@@ -63,7 +63,7 @@ class KmsLanguagesTest {
             assertEquals(setOf("fr"), it.first)
             assertEquals(setOf("en", "es"), it.then)
         }
-        assertEquals(setOf("ar", "fr"), KmsLanguages.defaults("fr", mapOf("ar" to 1, "en" to 40)).first + "ar")
+        assertEquals("un peu d'anglais ne suffit pas", setOf("ar", "fr"), KmsLanguages.defaults("fr", mapOf("ar" to 20, "en" to 2, "fr" to 10)).first)
         assertEquals(setOf("ar", "fr", "en"), KmsLanguages.defaults("fr", mapOf("ar" to 1, "en" to 40)).first)
         assertEquals(setOf("fr", "nl"), KmsLanguages.defaults("nl", mapOf("fr" to 2, "en" to 3, "nl" to 30)).first)
         assertEquals("langue inconnue : pas de tri", emptySet<String>(), KmsLanguages.defaults("ja", emptyMap()).first)
@@ -76,8 +76,10 @@ class KmsLanguagesTest {
         val found = KmsSuggestions.searches(listOf(topic("recette tajine"), topic("galaxy s26 ultra"), topic("شهيوات مغربية")), asked, 10, 2)
         assertEquals(
             listOf(
-                "recette tajine بالعربي" to "ar", "recette tajine" to "fr",
-                "galaxy s26 ultra بالعربي" to "ar", "galaxy s26 ultra en français" to "fr",
+                "recette tajine بالعربي" to "ar",
+                "recette tajine" to "fr",
+                "galaxy s26 ultra بالعربي" to "ar",
+                "galaxy s26 ultra en français" to "fr",
                 "شهيوات مغربية" to "ar"
             ),
             found.take(5).map { it.query to it.language }
@@ -88,8 +90,7 @@ class KmsLanguagesTest {
         assertEquals(listOf("recette tajine" to null), KmsSuggestions.searches(listOf(topic("recette tajine")), Choice(emptySet(), emptySet()), 10, 2).map { it.query to it.language })
     }
 
-    private fun reel(title: String) =
-        StreamInfoItem(ServiceList.YouTube.serviceId, "https://www.youtube.com/watch?v=" + title.hashCode(), title, StreamType.VIDEO_STREAM)
+    private fun reel(title: String) = StreamInfoItem(ServiceList.YouTube.serviceId, "https://www.youtube.com/watch?v=" + title.hashCode(), title, StreamType.VIDEO_STREAM)
 
     @Test
     fun `reels in preferred languages come first`() {
@@ -101,8 +102,14 @@ class KmsLanguagesTest {
         val byChannel = listOf(listOf(reel("Mon chat est trop drôle"), reel("My cat is so funny today"), reel("Wow 🔥")))
         assertEquals(
             listOf(
-                "Une recette facile pour ce soir", "وصفة سهلة", "Mon chat est trop drôle", "Cake 😍", "Wow 🔥",
-                "How to cook a perfect steak", "The easiest cake in the world", "My cat is so funny today"
+                "Une recette facile pour ce soir",
+                "وصفة سهلة",
+                "Mon chat est trop drôle",
+                "Cake 😍",
+                "Wow 🔥",
+                "How to cook a perfect steak",
+                "The easiest cake in the world",
+                "My cat is so funny today"
             ),
             KmsReelsLoader.arrange(byTopic, byChannel, null, asked).map { it.name }
         )
