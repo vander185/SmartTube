@@ -2,7 +2,7 @@
 import sys, os
 exec(open(os.path.dirname(os.path.abspath(__file__)) + '/barre.py').read().split('\npreparer()\n')[0])
 import sqlite3, json
-QUOI = (os.environ.get('QUOI') or 'barre bouton_coller reel_infos menu onglets telecharger rangees suggestions').split()
+QUOI = (os.environ.get('QUOI') or 'complet barre bouton_coller reel_infos menu onglets telecharger rangees suggestions').split()
 def texte(e): return (e.get('text') or e.get('content-desc') or '') if e is not None else ''
 def dedans(N, zone):
     """les boutons d'une rangée, de gauche à droite"""
@@ -106,6 +106,16 @@ def telecharger():
     dossier()
     time.sleep(8); x = sh(f'cat /data/data/{P}/shared_prefs/kms_downloads.xml'); dire(x[:900]); ok('Recettes' in x and 'category_of' in x and '&quot;:&quot;Recettes&quot;' in x, 'le téléchargement est rangé dans « Recettes »')
 
+def complet():
+    """le téléchargement va au bout, et la vidéo est dans sa catégorie"""
+    telecharger()
+    for k in range(8):
+        time.sleep(6); x = sh('ls -la /sdcard/Movies/ | tail -3'); dire(x.strip()[-160:])
+        if re.search(r' [0-9]{6,} ', x): break
+    time.sleep(6); sh(f'am start -n {P}/org.schabi.newpipe.download.KmsDownloadsActivity'); time.sleep(6); photo('page_apres'); N = nodes(); T = [texte(e) for e in N if texte(e)]; dire(T[:16]); ok('Recettes (1)' in T, 'la page montre « Recettes (1) »')
+    b = cherche('Recettes (1)', N); b and tape(b, 3); photo('recettes_avec_video'); T = [texte(e) for e in nodes() if texte(e)]; dire(T[:16]); ok(any('Tajine' in t for t in T), 'la vidéo est dans « Recettes »')
+    b = next((box(e) for e in nodes() if 'Tajine' in texte(e)), None); b and tape(b, 8); photo('video_lue'); dire('lecteur', lecteur()); ok(lecteur()[0] == 'PLAYING', 'la vidéo téléchargée se lit')
+
 def rangees():
     """page des téléchargements : glisser les catégories"""
     sh(f'am force-stop {P}'); f = f'/data/data/{P}/shared_prefs/kms_downloads.xml'; x = sh(f'cat {f}'); of = re.search(r'<string name="category_of">(.*?)</string>', x); u = sh(f'stat -c %u /data/data/{P}').strip()
@@ -135,6 +145,6 @@ def suggestions():
     b = noeud('kms_reels_list'); 
     if b is not None: b = box(b); tape([b[0] + 40, b[1] + 60, b[0] + 340, b[1] + 420], 12); photo('reel_propose'); dire('Reel proposé :', lecteur(), texte(noeud('kmsReelTitle'))[:80])
 preparer()
-for f in (barre, bouton_coller, reel_infos, menu, onglets, telecharger, rangees, suggestions): partie(f)
+for f in (barre, bouton_coller, reel_infos, menu, onglets, telecharger, complet, rangees, suggestions): partie(f)
 open(O + 'crash.txt', 'w').write(sh('logcat -d -b crash')[-9000:]); ok(P not in open(O + 'crash.txt').read(), "l'appli n'a pas planté")
 print(f'\n{len(bilan)} contrôles, {len([1 for c, m in bilan if not c])} à revoir'); [print(' ✗', m) for c, m in bilan if not c]

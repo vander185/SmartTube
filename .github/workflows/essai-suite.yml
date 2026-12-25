@@ -16,8 +16,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 36, nom: api36t, profil: pixel_6, script: nouveautes, quoi: "telecharger rangees" }
-          - { api: 30, nom: api30t, profil: pixel_6, script: nouveautes, quoi: "telecharger rangees" }
+          - { api: 36, nom: api36t, profil: pixel_6, script: nouveautes, quoi: "complet" }
+          - { api: 34, nom: api34t, profil: pixel_6, script: nouveautes, quoi: "complet" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache/restore@v4
