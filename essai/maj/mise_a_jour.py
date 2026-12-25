@@ -27,7 +27,7 @@ def puces():
 def nouveautes_onglet():
     n = dict(dedans(nodes(), 'main_tab_layout')).get('Nouveautés'); n and tape(n, 3)
 def telechargees(nom):
-    sh(f'am start -n {P}/org.schabi.newpipe.download.KmsDownloadsActivity'); time.sleep(6); photo('page_' + nom); T = [texte(e) for e in nodes() if texte(e)]; dire(T[:18]); b = cherche('Recettes (1)'); ok(b, f'{nom} : « Recettes (1) » est là'); ok('Coran' in T and 'Enfants' in T, f'{nom} : les autres catégories aussi')
+    sh(f'am start -n {P}/org.schabi.newpipe.download.KmsDownloadsActivity'); time.sleep(6); photo('page_' + nom); T = [texte(e) for e in nodes() if texte(e)]; dire(T[:18]); b = cherche('Recettes (1)'); ok(b, f'{nom} : « Recettes (1) » est là'); ok(all(any(t.split(' (')[0] == c for t in T) for c in ('Coran', 'Enfants')), f'{nom} : les autres catégories aussi')
     if b: tape(b, 3); T = [texte(e) for e in nodes() if texte(e)]; ok(any('Tajine' in t for t in T), f'{nom} : la vidéo est dans « Recettes »'); photo('recettes_' + nom); v = next((box(e) for e in nodes() if 'Tajine' in texte(e)), None); v and tape(v, 6); i = photo('lue_' + nom); m = bouge([200, 700, W - 200, H - 700]); ok(m > 1, f"{nom} : la vidéo téléchargée se lit, l'image bouge : {m}"); retour(2)
     retour(2); retour(2)
 def verifier(nom):
@@ -60,10 +60,10 @@ def histoire(c):
         r = c.execute("insert into streams (service_id, url, title, stream_type, duration, uploader) values (0, ?, ?, 'VIDEO_STREAM', ?, ?)", (f'https://www.youtube.com/watch?v=kmsVu{i:06d}', t, s, ch)); c.execute('insert into stream_history (stream_id, access_date, repeat_count) values (?, ?, 1)', (r.lastrowid, now - i * 3600000))
 base('newpipe.db', histoire); avant = compte(); dire('ancienne version :', installee(), avant)
 appli(16); dialogues(); nouveautes_onglet(); photo('accueil_ancienne'); L1 = puces(); dire(L1); ok('cuisine marocaine' in L1 and 'Musique' not in L1, 'ancienne version : son menu est bien celui-là'); telechargees('ancienne')
-x = verifier('ancienne'); ok('KMS.apk' in x, 'ancienne version : le bouton trouve la nouvelle et ouvre son téléchargement')
-sh('cmd statusbar expand-notifications'); time.sleep(2); photo('notifications'); dire([t for t in txt() if t][:30]); sh('cmd statusbar collapse'); accueil(2)
+x = verifier('ancienne'); ok('github.com' in x, 'ancienne version : le bouton trouve la nouvelle et ouvre son téléchargement')
+sh('cmd statusbar expand-notifications'); time.sleep(2); photo('notifications'); T = [t for t in txt() if t]; dire(T[:30]); ok(any('0.29.3-ms8605' in t for t in T), 'ancienne version : une notification propose aussi la nouvelle'); sh('cmd statusbar collapse'); accueil(2)
 # 2. la mise à jour, avec l'appli ouverte comme chez lui
-appli(5); r = run('adb', 'install', '-r', 'nouvelle.apk', t=300).decode(); dire(r.strip()); ok('Success' in r, 'installée par-dessus la version précédente'); v = installee(); dire('après :', v); ok('0.29.3-ms8604' in v, 'c’est bien la version publiée')
+appli(5); r = run('adb', 'install', '-r', 'nouvelle.apk', t=300).decode(); dire(r.strip()); ok('Success' in r, 'installée par-dessus la version précédente'); v = installee(); dire('après :', v); ok('0.29.3-ms8605' in v, 'c’est bien la version publiée')
 # 3. tout est resté
 apres = compte(); dire('nouvelle version :', apres); ok(apres == avant, f'abonnements et historique gardés : {avant} puis {apres}')
 sh('logcat -c -b all')
@@ -77,6 +77,6 @@ appli(12); dialogues(); nouveautes_onglet(); photo('accueil_nouvelle'); L2 = puc
 sh(f'am force-stop {P}'); appli(45); dialogues(); photo('suggestions_0')
 for k in range(1, 5): sh(f'input swipe {W//2} {round(H*.75)} {W//2} {round(H*.3)} 500'); time.sleep(1.5); photo(f'suggestions_{k}')
 T = ' '.join(txt()); dire(T[:900])
-x = verifier('nouvelle'); ok('KMS.apk' not in x, 'nouvelle version : elle ne se repropose pas elle-même')
+x = verifier('nouvelle'); ok('github.com' not in x, 'nouvelle version : elle ne se repropose pas elle-même')
 open(O + 'crash.txt', 'w').write(sh('logcat -d -b crash')[-9000:]); ok(P not in open(O + 'crash.txt').read(), "l'appli n'a pas planté")
 print(f'\n{len(bilan)} contrôles, {len([1 for c, m in bilan if not c])} à revoir'); [print(' ✗', m) for c, m in bilan if not c]
