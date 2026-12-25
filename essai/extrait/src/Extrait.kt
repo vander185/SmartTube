@@ -48,8 +48,8 @@ fun main() {
     listOf("choumicha", "mrbeast").forEach { q -> demandes["TOUT $q"] = { l -> cherche(q, l, emptyList()) } }
     chaines.values.forEach { u -> demandes["ONGLET $u"] = { l -> onglet(u, "videos", l) } }; demandes["SHORTS"] = { l -> onglet(chaines.values.first(), "shorts", l) }
     val ex = Executors.newFixedThreadPool(5); val R = ConcurrentHashMap<Pair<String, String>, Page>(); val rate = ConcurrentHashMap<String, String>()
-    langues.flatMap { l -> demandes.map { (n, f) -> ex.submit { val loc = Localization.fromLocalizationCode(l).get(); for (k in 0..2) try { R[l to n] = f(loc); break } catch (e: Exception) { rate["$l $n"] = e.toString().take(150); Thread.sleep(1500L * (k + 1)) } } } }.forEach { it.get() }
-    rate.filterKeys { k -> R.keys.none { "${it.first} ${it.second}" == k } }.forEach { println("échec $it") }
+    langues.flatMap { l -> demandes.map { (n, f) -> ex.submit { val loc = if (l == "en-GB") base else Localization(l, null); for (k in 0..2) try { R[l to n] = f(loc); break } catch (e: Exception) { rate["$l $n"] = e.toString().take(150); Thread.sleep(1500L * (k + 1)) } } } }.forEach { it.get() }
+    rate.filterKeys { k -> R.keys.none { "${it.first} ${it.second}" == k } }.forEach { if (it.key.contains("SHORTS")) println("échec $it") }
     val ids = R.values.flatMap { p -> p.items.filterIsInstance<StreamInfoItem>().map { id(it.url) } }.distinct(); val O = ConcurrentHashMap<String, String>()
     ids.map { i -> ex.submit { oembed(i)?.let { O[i] = it } } }.forEach { it.get() }; println("${ids.size} vidéos, ${O.size} titres d'origine")
     val ref = HashMap<String, StreamInfoItem>(); demandes.keys.forEach { n -> R["en-GB" to n]?.items?.filterIsInstance<StreamInfoItem>()?.forEach { ref[id(it.url)] = it } }
