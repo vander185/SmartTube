@@ -1,31 +1,22 @@
-KmsLanguagesTest > without a choice, the phone and the history decide FAILED
-    java.lang.AssertionError at KmsLanguagesTest.kt:66
-
-25 tests completed, 1 failed
-
-> Task :app:testDebugUnitTest FAILED
-
-[Incubating] Problems report is available at: file:///home/runner/work/SmartTube/SmartTube/build/reports/problems/problems-report.html
---
-BUILD FAILED in 2m 12s
+BUILD SUCCESSFUL in 3m 1s
 66 actionable tasks: 66 executed
 Configuration cache entry stored.
 ----
+w: file:///home/runner/work/SmartTube/SmartTube/app/src/test/java/org/schabi/newpipe/settings/ImportAllCombinationsTest.kt:102:54 'fun loadSerializedPrefs(zipFile: StoredFileHelper, preferences: SharedPreferences): Unit' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
+w: file:///home/runner/work/SmartTube/SmartTube/app/src/test/java/org/schabi/newpipe/settings/ImportAllCombinationsTest.kt:110:69 'fun exportHasSerializedPrefs(zipFile: StoredFileHelper): Boolean' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
+w: file:///home/runner/work/SmartTube/SmartTube/app/src/test/java/org/schabi/newpipe/settings/ImportAllCombinationsTest.kt:112:54 'fun loadSerializedPrefs(zipFile: StoredFileHelper, preferences: SharedPreferences): Unit' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
+w: file:///home/runner/work/SmartTube/SmartTube/app/src/test/java/org/schabi/newpipe/settings/ImportExportManagerTest.kt:153:53 'fun exportHasSerializedPrefs(zipFile: StoredFileHelper): Boolean' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
+w: file:///home/runner/work/SmartTube/SmartTube/app/src/test/java/org/schabi/newpipe/settings/ImportExportManagerTest.kt:160:54 'fun exportHasSerializedPrefs(zipFile: StoredFileHelper): Boolean' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
+w: file:///home/runner/work/SmartTube/SmartTube/app/src/test/java/org/schabi/newpipe/settings/ImportExportManagerTest.kt:173:42 'fun loadSerializedPrefs(zipFile: StoredFileHelper, preferences: SharedPreferences): Unit' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
+w: file:///home/runner/work/SmartTube/SmartTube/app/src/test/java/org/schabi/newpipe/settings/ImportExportManagerTest.kt:188:46 'fun loadSerializedPrefs(zipFile: StoredFileHelper, preferences: SharedPreferences): Unit' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
 
-25 tests completed, 1 failed
-
-> Task :app:testDebugUnitTest FAILED
+> Task :app:compressDebugUnitTestJavaRes
+> Task :app:extractDebugUnitTestJavaRes
+> Task :app:compileDebugUnitTestJavaWithJavac
+> Task :app:copyRoomSchemas NO-SOURCE
+> Task :app:testDebugUnitTest
 
 [Incubating] Problems report is available at: file:///home/runner/work/SmartTube/SmartTube/build/reports/problems/problems-report.html
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:testDebugUnitTest'.
-> There were failing tests. See the report at: file:///home/runner/work/SmartTube/SmartTube/app/build/reports/tests/testDebugUnitTest/index.html
-
-* Try:
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -33,7 +24,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 2m 12s
+BUILD SUCCESSFUL in 3m 1s
 66 actionable tasks: 66 executed
 Configuration cache entry stored.
 ----
@@ -50,10 +41,10 @@ org.schabi.newpipe.local.feed.KmsInterestsTest essais 12 ratés 0 erreurs 0
     ok topics come from several videos first
     ok empty history gives nothing
     ok languages never watched are refused
-org.schabi.newpipe.local.feed.KmsLanguagesTest essais 6 ratés 1 erreurs 0
+org.schabi.newpipe.local.feed.KmsLanguagesTest essais 6 ratés 0 erreurs 0
     ok each topic is searched in each preferred language
     ok reels in preferred languages come first
-    RATÉ without a choice, the phone and the history decide
+    ok without a choice, the phone and the history decide
     ok preferred languages first, then the others
     ok the language of a title is recognized
     ok an arabic channel with an english title is arabic
