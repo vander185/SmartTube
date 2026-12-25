@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>KMS TV</title>
+<script src="js/boot.js"></script>
+<script>KMSBoot.css();</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="player" class="hidden">
+  <video id="video"></video>
+  <div id="pbar" class="pbar">
+    <div class="ptitle" id="ptitle"></div>
+    <div class="pchan" id="pchan"></div>
+    <div class="ptrack"><i id="pfill"></i><b id="pdot"></b></div>
+    <div class="pline">
+      <div class="pctl"><svg id="pico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span><span id="pcur">0:00</span> / <span id="pdur">0:00</span></span></div>
+      <div class="phint">OK : pause · ◀ ▶ : 10 s · ▲ ▼ : 1 min · Retour : quitter</div>
+    </div>
+  </div>
+  <div id="pspin" class="spin"></div>
+</div>
+<div id="toast"></div>
+<script src="lib/shaka-player.compiled.js"></script>
+<script>KMSBoot.scripts();</script>
+</body>
+</html>
