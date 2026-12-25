@@ -107,16 +107,26 @@
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
+    <!-- KMS : au-dessus de la liste, une pastille de couleur qui ramène en haut -->
     <Button
         android:id="@+id/new_items_loaded_button"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignBottom="@id/swipeRefreshLayout"
+        android:layout_height="40dp"
+        android:layout_alignTop="@id/swipeRefreshLayout"
         android:layout_centerHorizontal="true"
-        android:layout_marginBottom="5sp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/kms_new_videos_bg"
+        android:drawableStart="@drawable/kms_ic_up"
+        android:drawablePadding="6dp"
+        android:elevation="6dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="18dp"
+        android:stateListAnimator="@null"
         android:text="@string/kms_new_videos"
-        android:textSize="12sp"
-        android:theme="@style/ServiceColoredButton"
+        android:textAllCaps="false"
+        android:textColor="?attr/kmsOnAccent"
+        android:textSize="14sp"
+        android:textStyle="bold"
         android:visibility="gone"
         tools:visibility="visible" />
 

@@ -987,6 +987,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             ?.slideUp(
                 250L,
                 delay = 100,
+                translationPercent = 0.04f,
                 execOnEnd = {
                     // Disabled animations would result in immediately hiding the button
                     // after it showed up
