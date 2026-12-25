@@ -1,0 +1,62 @@
+09:25:09 == preparer - langue, abonnements pour avoir une liste derrière
+09:26:20 question fermée
+09:26:31 touche Afficher les infos
+09:26:41 touche TOUJOURS
+09:26:49 touche S'abonner
+09:26:57 absent : Afficher les infos
+09:27:04 touche S'abonner
+09:27:12 absent : Afficher les infos
+09:27:19 touche S'abonner
+09:27:37 question fermée
+09:27:41 question fermée
+09:28:21 photo 1 accueil
+09:28:22 <boolean name="enable_playback_resume" value="false" />
+09:28:39   OK  en quittant l’appli : <string name="minimize_on_exit_key">minimize_on_exit_popup_key</string>
+09:28:39      évènement configuration_changed: 536894968
+09:28:39      évènement configuration_changed: 8
+09:28:39      évènement configuration_changed: 512
+09:28:39      évènement configuration_changed: 268435456
+09:28:39      évènement configuration_changed: 536871936
+09:28:39      évènement configuration_changed: 1024
+09:28:39      évènement configuration_changed: -2147483648
+09:28:39      évènement configuration_changed: 3
+09:28:39      évènement configuration_changed: 536871936
+09:28:39      évènement configuration_changed: -2147483648
+09:28:39      évènement configuration_changed: 536871936
+09:28:39      évènement configuration_changed: 536894968
+09:28:39      évènement configuration_changed: 8
+09:28:39      évènement configuration_changed: 512
+09:28:39      évènement configuration_changed: 268435456
+09:28:39      évènement configuration_changed: 3
+09:28:39      évènement configuration_changed: 536871936
+09:28:39      évènement configuration_changed: 536871936
+09:28:39      évènement configuration_changed: -2147483648
+09:28:39      évènement wm_create_activity: [0,95335587,7,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
+09:28:39      évènement wm_on_create_called: [95335587,org.schabi.newpipe.MainActivity,performCreate,988]
+09:28:39      évènement wm_create_activity: [0,205246872,11,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
+09:28:39      évènement wm_on_create_called: [205246872,org.schabi.newpipe.MainActivity,performCreate,351]
+09:28:39      évènement wm_create_activity: [0,223464201,12,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
+09:28:39      évènement wm_on_create_called: [223464201,org.schabi.newpipe.MainActivity,performCreate,362]
+09:28:40 == pincer - agrandir et rapetisser à deux doigts (option rallumée)
+09:28:54 ouvre la vidéo 0
+09:29:01 absent : Afficher les infos
+09:29:13   OK  option rallumée : petite fenêtre
+09:29:20 photo 2 agrandie_deux_doigts
+09:29:20   OK  plus grande : [449, 1782, 1054, 2122] puis [26, 1544, 1054, 2122]
+09:29:20   OK  image entière : GHDB
+09:29:20   OK  elle reste dans l’écran
+09:29:25 photo 3 rapetissee
+09:29:25   OK  plus petite : [26, 1850, 510, 2122]
+09:29:25   OK  image entière : GHDB
+09:29:29   OK  l'image bouge : 7.0
+09:29:43 ouvre la vidéo 0
+09:29:51 absent : Afficher les infos
+09:30:07 photo 4 taille_gardee
+09:30:07   OK  taille gardée après avoir relancé l’appli : [26, 1850, 510, 2122]
+09:30:07      évènement wm_create_activity: [0,55974947,13,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
+09:30:07      évènement wm_on_create_called: [55974947,org.schabi.newpipe.MainActivity,performCreate,324]
+09:30:07      évènement wm_create_activity: [0,86461105,15,com.mediashield.tube/org.schabi.newpipe.MainActivity,android.intent.action.MAIN,NULL,NULL,268435456]
+09:30:07      évènement wm_on_create_called: [86461105,org.schabi.newpipe.MainActivity,performCreate,334]
+09:30:07   OK  l'appli n'a pas planté
+
+10 contrôles, 0 à revoir
