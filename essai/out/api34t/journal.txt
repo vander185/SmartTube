@@ -1,0 +1,66 @@
+08:48:01 question fermée
+08:48:12 touche Afficher les infos
+08:48:22 touche TOUJOURS
+08:48:29 touche S'abonner
+08:48:38 absent : Afficher les infos
+08:48:45 touche S'abonner
+08:48:53 absent : Afficher les infos
+08:49:00 touche S'abonner
+08:49:19 question fermée
+08:49:22 question fermée
+08:50:02 photo 1 accueil
+08:50:03 <boolean name="enable_playback_resume" value="false" />
+08:50:21   OK  en quittant l’appli : <string name="minimize_on_exit_key">minimize_on_exit_popup_key</string>
+08:50:21 ========== telecharger - choisir la catégorie en téléchargeant
+08:50:37 ouvre la vidéo 1
+08:50:43 absent : Afficher les infos
+08:50:52 lecteur ('PLAYING', 9.8) | page [0, 0, 1080, 2400]
+08:50:53 photo 2 reel
+08:50:55   OK  bouton Télécharger
+08:51:00 photo 3 fenetre_telechargement
+08:51:02 ['Sans catégorie', 'Tutoriels', '+ Nouvelle catégorie']
+08:51:02   OK  les catégories sont proposées : ['Sans catégorie', 'Tutoriels', '+ Nouvelle catégorie']
+08:51:02   OK  la catégorie donnée par YouTube est déjà choisie
+08:51:09 photo 4 nouvelle_categorie
+08:51:13 touche OK
+08:51:15 [('Sans catégorie',), ('Tutoriels',), ('Recettes',), ('+ Nouvelle catégorie',)]
+08:51:15 photo 5 categorie_choisie
+08:51:15   OK  la nouvelle catégorie est créée et choisie
+08:51:20 photo 6 apres_ok
+08:51:25 ['sdk_gphone64_x86_64', 'fichiers sur sdk_gphone64_x86_64', 'liste', 'sdk_gphone64_x86_64', 'nouveau dossier', 'trier par...', "plus d'options", "impossible d'utiliser ce dossier", 'pour protéger votre vie privée, choisissez un autre dossier', 'créer un dossier', 'alarms', 'android']
+08:51:38 absent : Movies
+08:51:43 touche Utiliser ce dossier
+08:51:46 absent : Autoriser
+08:51:46 photo 7 dossier_choisi
+08:51:51 absent : Movies
+08:51:59 touche Utiliser ce dossier
+08:52:02 absent : Autoriser
+08:52:02 photo 8 dossier_choisi
+08:52:07 absent : Movies
+08:52:20 touche Utiliser ce dossier
+08:52:23 absent : Autoriser
+08:52:23 photo 9 dossier_choisi
+08:52:31 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="categories">[&quot;Recettes&quot;]</string>
+    <string name="removed_categories">[]</string>
+</map>
+
+08:52:31   ✗✗  le téléchargement est rangé dans « Recettes »
+08:52:31 ========== rangees - page des téléchargements : glisser les catégories
+08:53:01 photo 10 categories_avant
+08:53:01 ['Tous', 'Recettes (0)', 'Coran (0)', 'Enfants (0)', 'Foot (0)']
+08:53:01   OK  page des téléchargements ouverte
+08:53:03 photo 11 pendant_7
+08:53:11 photo 12 categories_apres
+08:53:11 ['Tous', 'Enfants (0)', 'Recettes (0)', 'Coran (0)', 'Foot (0)']
+08:53:11   OK  « Enfants (0) » est passée devant : ['Tous', 'Enfants (0)', 'Recettes (0)', 'Coran (0)', 'Foot (0)']
+08:53:11 ['[&quot;Enfants&quot;,&quot;Recettes&quot;,&quot;Coran&quot;,&quot;Foot&quot;]']
+08:53:14 photo 13 categorie_options
+08:53:16   OK  appui long : renommer ou supprimer
+08:53:22 photo 14 recettes_ouverte
+08:53:24 ['Revenir en haut de la page', 'Mes vidéos téléchargées', "Plus d'options", 'Tous', 'Enfants (0)', 'Recettes (0)', 'Coran (0)', 'Foot (0)', 'Pas encore de vidéo téléchargée : appuie sur «\xa0Télécharger\xa0» sur une vidéo']
+08:53:24   OK  l'appli n'a pas planté
+
+10 contrôles, 1 à revoir
+ ✗ le téléchargement est rangé dans « Recettes »
