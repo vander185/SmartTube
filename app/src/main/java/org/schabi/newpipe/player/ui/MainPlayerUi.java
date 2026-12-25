@@ -68,6 +68,7 @@ import org.schabi.newpipe.player.Player;
 import org.schabi.newpipe.player.event.PlayerServiceEventListener;
 import org.schabi.newpipe.player.gesture.BasePlayerGestureListener;
 import org.schabi.newpipe.player.gesture.MainPlayerGestureListener;
+import org.schabi.newpipe.player.helper.KmsPip;
 import org.schabi.newpipe.player.helper.PlaybackParameterDialog;
 import org.schabi.newpipe.player.helper.PlayerHelper;
 import org.schabi.newpipe.player.mediaitem.MediaItemTag;
@@ -417,6 +418,13 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
                     player.useVideoAndSubtitles(false);
                     break;
                 case MINIMIZE_ON_EXIT_MODE_POPUP:
+                    // KMS : la petite fenêtre est maintenant celle d'Android (voir KmsPip). Arriver ici
+                    // veut dire qu'elle n'a pas lieu d'être (écran éteint, réglages ouverts…) : le son
+                    // continue. L'ancienne fenêtre reste pour les téléphones qui n'ont que celle-là.
+                    if (KmsPip.isSupported(context) || !Settings.canDrawOverlays(context)) {
+                        player.useVideoAndSubtitles(false);
+                        break;
+                    }
                     getParentActivity().ifPresent(activity -> {
                         player.setRecovery();
                         NavigationHelper.playOnPopupPlayer(activity, player.getPlayQueue(), true);
@@ -501,7 +509,7 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
         final Optional<StreamInfo> info = player.getCurrentStreamInfo();
         final boolean canDownload = info
                 .map(i -> !StreamTypeUtil.isLiveStream(i.getStreamType())).orElse(false);
-        final boolean reel = isFullscreen && info
+        final boolean reel = isFullscreen && !isKmsSmallWindow() && info
                 .map(i -> KmsReelsLoader.isReel(i.getUrl(), i.getDuration(), isVerticalVideo))
                 .orElse(false);
 
@@ -1027,6 +1035,7 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
 
         if (globalScreenOrientationLocked(context)
                 && isFullscreen
+                && !isKmsSmallWindow() // KMS : la forme de la petite fenêtre ne dit rien du téléphone
                 && isLandscape() == isVerticalVideo
                 && !DeviceUtils.isTv(context)
                 && !DeviceUtils.isTablet(context)) {
@@ -1068,7 +1077,18 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
         kmsUpdateButtons();
     }
 
+    @Override
+    public void kmsSetSmallWindow(final boolean small) {
+        if (small) {
+            closeItemsList(); // KMS : la file d'attente ouverte cacherait l'image
+        }
+        super.kmsSetSmallWindow(small);
+    }
+
     public void checkLandscape() {
+        if (isKmsSmallWindow()) {
+            return; // KMS : une petite fenêtre plus large que haute n'est pas un téléphone tourné
+        }
         // check if landscape is correct
         final boolean videoInLandscapeButNotInFullscreen = isLandscape()
                 && !isFullscreen

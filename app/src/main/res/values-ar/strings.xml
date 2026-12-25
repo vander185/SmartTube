@@ -313,9 +313,9 @@
     <string name="playback_reset">إعادة تعيين</string>
     <string name="minimize_on_exit_title">التصغير عند تبديل التطبيق</string>
     <string name="minimize_on_exit_summary">الإجراء عند التبديل إلى تطبيق آخر من مشغل الفيديو الرئيسي — %s</string>
-    <string name="minimize_on_exit_none_description">لا شيء</string>
-    <string name="minimize_on_exit_background_description">التصغير إلى مشغل الخلفية</string>
-    <string name="minimize_on_exit_popup_description">التصغير إلى مشغل النافذة المنبثقة</string>
+    <string name="minimize_on_exit_none_description">إيقاف الفيديو مؤقتًا</string>
+    <string name="minimize_on_exit_background_description">يستمر الصوت فقط</string>
+    <string name="minimize_on_exit_popup_description">متابعة المشاهدة في نافذة صغيرة</string>
     <string name="channels">القنوات</string>
     <string name="playlists">قوائم التشغيل</string>
     <string name="tracks">المسارات</string>

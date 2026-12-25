@@ -96,3 +96,18 @@ logiciel libre sous licence GPLv3. Cette branche contient le code source complet
   « En direct »), et « Non regardées » cache aussi les directs. `FeedFragment.kmsFilter`, `KmsSuggestions.mix`.
   Sauvegarde d'avant : branche `sauvegarde-mobile-2026-12-23-avant-accueil-sans-direct`.
 - **Essais** : branche `essai-kms`, avec un faux serveur vidéo (`essai/serveur.py`) car YouTube bloque les téléphones virtuels.
+- **Petite fenêtre flottante** (24/12/2026, demande d'Ahmed, comme YouTube Premium) : une vidéo réduite continue dans une petite
+  fenêtre. Dans l'appli : `fragments/detail/KmsFloatingVideo.kt` rétrécit la page entière et la découpe autour de l'image
+  (l'image n'est jamais déplacée dans une autre vue, sinon écran noir) ; boutons et gestes dans `views/KmsFloatPanel.kt`
+  (déplacer, deux doigts pour agrandir, toucher pour rouvrir, croix, ou la pousser dehors par le bord où elle est rangée). Une vidéo
+  choisie dans une liste pendant ce temps repart d'un historique vide (`kmsForgetPreviousVideos`) : « retour » la réduit à son
+  tour. Hors de l'appli : « picture-in-picture » d'Android, sans
+  autorisation (`player/helper/KmsPip.kt`, `MainActivity.onUserLeaveHint`), donc `configChanges` dans le manifeste et
+  `MainActivity.onConfigurationChanged` qui reconstruit l'écran quand le téléphone tourne. Réglages : Personnaliser → Lecteur
+  vidéo. Sans lecteur vidéo (audio en arrière-plan), l'ancienne barre du bas reste. Sauvegarde d'avant : branche
+  `sauvegarde-mobile-2026-12-24-avant-fenetre-flottante`. Essais : branche `essai-flottant`
+  (Android 11, 14, 15 tablette et 16 ; fausses vidéos d'essai, à ne jamais fusionner).
+  Pièges réglés, à ne pas casser : `PlayerService.onTaskRemoved` ignore la page `RouterActivity` (sinon toucher un lien YouTube
+  dans une autre appli pendant la petite fenêtre fermait KMS Tube) ; `MainActivity` attend la fin des tailles intermédiaires
+  d'Android et vérifie elle-même le retour en grand (`kmsCheckBackFromPip`) ; mode clair ou sombre choisi dans `App.onCreate`
+  (sinon icônes noires sur bleu nuit sous la vidéo, Android 15 et 16).

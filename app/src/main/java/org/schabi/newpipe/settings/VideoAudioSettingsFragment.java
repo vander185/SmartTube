@@ -12,6 +12,7 @@ import androidx.preference.ListPreference;
 import com.google.android.material.snackbar.Snackbar;
 
 import org.schabi.newpipe.R;
+import org.schabi.newpipe.player.helper.KmsPip;
 import org.schabi.newpipe.util.ListHelper;
 import org.schabi.newpipe.util.PermissionHelper;
 
@@ -36,6 +37,8 @@ public class VideoAudioSettingsFragment extends BasePreferenceFragment {
                 final String newSetting = sharedPreferences.getString(key, null);
                 if (newSetting != null
                         && newSetting.equals(getString(R.string.minimize_on_exit_popup_key))
+                        // KMS : la petite fenêtre d'Android ne demande pas d'autorisation
+                        && !KmsPip.isSupported(requireContext())
                         && !Settings.canDrawOverlays(getContext())) {
 
                     Snackbar.make(getListView(), R.string.permission_display_over_apps,

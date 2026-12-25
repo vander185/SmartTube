@@ -27,6 +27,14 @@
             app:behavior_peekHeight="0dp"
             app:layout_behavior="org.schabi.newpipe.player.gesture.CustomBottomSheetBehavior" />
 
+        <!-- KMS : boutons et gestes de la petite fenêtre flottante, voir KmsFloatingVideo -->
+        <org.schabi.newpipe.views.KmsFloatPanel
+            android:id="@+id/kms_float_panel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:elevation="24dp"
+            android:visibility="gone" />
+
     </org.schabi.newpipe.views.FocusAwareCoordinator>
 
     <include

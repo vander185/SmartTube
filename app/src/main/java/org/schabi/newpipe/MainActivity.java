@@ -27,10 +27,12 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
@@ -38,6 +40,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.webkit.WebView;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -46,6 +49,7 @@ import android.widget.Spinner;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
@@ -135,6 +139,16 @@ public class MainActivity extends AppCompatActivity {
 
     private SharedPreferences sharedPreferences;
     private SharedPreferences.Editor sharedPrefEditor;
+
+    // KMS : taille d'écran pour laquelle l'écran a été construit
+    private static final long KMS_PIP_SETTLE_MS = 700;
+    private final Handler kmsHandler = new Handler(Looper.getMainLooper());
+    private final Runnable kmsNewScreen = this::kmsRecreateIfNewScreen;
+    private final Runnable kmsBackFromPip = this::kmsCheckBackFromPip;
+    private Configuration kmsScreen;
+    private boolean kmsInPip = false;
+    private long kmsPipChangedAt = -KMS_PIP_SETTLE_MS;
+    private boolean kmsOwnPageOpening = false;
     /*//////////////////////////////////////////////////////////////////////////
     // Activity's LifeCycle
     //////////////////////////////////////////////////////////////////////////*/
@@ -164,6 +178,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         super.onCreate(savedInstanceState);
+        kmsScreen = new Configuration(getResources().getConfiguration());
         sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this);
         sharedPrefEditor = sharedPreferences.edit();
 
@@ -231,9 +246,159 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    /*//////////////////////////////////////////////////////////////////////////
+    // KMS : la vidéo continue dans une petite fenêtre quand on quitte l'appli
+    //////////////////////////////////////////////////////////////////////////*/
+
+    @Nullable
+    private VideoDetailFragment kmsVideoPage() {
+        final Fragment fragment = getSupportFragmentManager()
+                .findFragmentById(R.id.fragment_player_holder);
+        return fragment instanceof VideoDetailFragment ? (VideoDetailFragment) fragment : null;
+    }
+
+    /** @return vrai si une vidéo était regardée et continue dans la petite fenêtre */
+    private boolean kmsKeepWatching() {
+        final VideoDetailFragment page = kmsVideoPage();
+        return page != null && page.kmsEnterPip();
+    }
+
+    /** Bouton « accueil » du téléphone. Depuis Android 12, le téléphone ouvre la fenêtre seul. */
+    @Override
+    protected void onUserLeaveHint() {
+        super.onUserLeaveHint();
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && !kmsOwnPageOpening) {
+            kmsKeepWatching();
+        }
+    }
+
+    /** Ouvrir les réglages, les téléchargements, « Partager »… n'est pas « quitter l'appli ». */
+    @Override
+    public void startActivityForResult(@NonNull final Intent intent, final int requestCode,
+                                       @Nullable final Bundle options) {
+        if (Intent.ACTION_CHOOSER.equals(intent.getAction()) || (intent.getComponent() != null
+                && getPackageName().equals(intent.getComponent().getPackageName()))) {
+            kmsOwnPageOpening = true;
+            final VideoDetailFragment page = kmsVideoPage();
+            if (page != null) {
+                page.kmsSetOwnPageOpening(true);
+            }
+        }
+        super.startActivityForResult(intent, requestCode, options);
+    }
+
+    /**
+     * Pour que la vidéo ne s'arrête pas en passant dans la petite fenêtre, l'appli ne doit pas être
+     * reconstruite quand l'écran change de taille (voir « configChanges » dans le manifeste). Pour tous
+     * les autres changements (téléphone tourné, écran partagé…), on la reconstruit comme avant.
+     */
+    @Override
+    public void onConfigurationChanged(@NonNull final Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        if (kmsInPip || SystemClock.uptimeMillis() - kmsPipChangedAt < KMS_PIP_SETTLE_MS
+                || kmsIsSmallWindow(newConfig)) {
+            // en entrant dans la petite fenêtre et en la quittant, Android annonce des tailles
+            // intermédiaires : seule compte la dernière, quand tout est calme
+            kmsCheckScreenLater();
+        } else {
+            kmsRecreateIfNewScreen();
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    @Override
+    public void onPictureInPictureModeChanged(final boolean inPip,
+                                              @NonNull final Configuration newConfig) {
+        super.onPictureInPictureModeChanged(inPip, newConfig);
+        kmsInPip = inPip;
+        kmsPipChangedAt = SystemClock.uptimeMillis();
+        kmsCheckScreenLater();
+        kmsCheckBackFromPipLater();
+    }
+
+    @Override
+    public void onWindowFocusChanged(final boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            kmsCheckBackFromPipLater();
+        }
+    }
+
+    private void kmsCheckBackFromPipLater() {
+        kmsHandler.removeCallbacks(kmsBackFromPip);
+        kmsHandler.postDelayed(kmsBackFromPip, 2 * KMS_PIP_SETTLE_MS);
+    }
+
+    /**
+     * Quand on revient dans l'appli à peine sorti, il arrive qu'Android oublie de dire que la petite
+     * fenêtre est finie : la vidéo resterait agrandie sur tout l'écran. Seule une appli en grand peut
+     * être « devant » (avoir le focus), jamais la petite fenêtre.
+     */
+    private void kmsCheckBackFromPip() {
+        if (!getWindow().getDecorView().hasWindowFocus()) {
+            return;
+        }
+        final VideoDetailFragment page = kmsVideoPage();
+        if ((page != null && page.kmsBackFromPip()) || kmsInPip) {
+            Log.i(TAG, "KMS : revenu de la petite fenêtre sans avoir été prévenu");
+            kmsInPip = false;
+            kmsPipChangedAt = SystemClock.uptimeMillis();
+            kmsCheckScreenLater();
+        }
+    }
+
+    private void kmsCheckScreenLater() {
+        kmsHandler.removeCallbacks(kmsNewScreen);
+        kmsHandler.postDelayed(kmsNewScreen, KMS_PIP_SETTLE_MS);
+    }
+
+    private void kmsRecreateIfNewScreen() {
+        final Configuration now = getResources().getConfiguration();
+        final boolean sameScreen = now.orientation == kmsScreen.orientation
+                && now.screenWidthDp == kmsScreen.screenWidthDp
+                && now.screenHeightDp == kmsScreen.screenHeightDp
+                && now.smallestScreenWidthDp == kmsScreen.smallestScreenWidthDp
+                && now.screenLayout == kmsScreen.screenLayout;
+        if (sameScreen || kmsIsSmallWindow(now) || isFinishing() || isDestroyed()) {
+            return;
+        }
+        Log.i(TAG, "KMS : nouvel écran " + now.screenWidthDp + "x" + now.screenHeightDp
+                + " (avant : " + kmsScreen.screenWidthDp + "x" + kmsScreen.screenHeightDp + ")");
+        kmsHideUntilRecreated();
+        ActivityCompat.recreate(this);
+    }
+
+    /** Cette taille d'écran est-elle celle de la petite fenêtre d'Android ? */
+    private boolean kmsIsSmallWindow(@NonNull final Configuration config) {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                && (isInPictureInPictureMode()
+                || config.toString().contains("mWindowingMode=pinned"));
+    }
+
+    /**
+     * Ne dessine plus l'ancien écran, qui n'a pas le bon format, sinon on le voit clignoter. Android
+     * garde la même fenêtre pour le nouvel écran : il faut donc arrêter dès que l'ancien est détruit.
+     */
+    private void kmsHideUntilRecreated() {
+        final View decor = getWindow().getDecorView();
+        final long start = SystemClock.uptimeMillis();
+        decor.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                if (!isDestroyed() && SystemClock.uptimeMillis() - start < 1500) {
+                    return false;
+                }
+                decor.getViewTreeObserver().removeOnPreDrawListener(this);
+                return true;
+            }
+        });
+    }
+
     @Override
     protected void onStart() {
         super.onStart();
+        kmsInPip = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && isInPictureInPictureMode();
+        kmsCheckBackFromPipLater();
         sharedPrefEditor.putBoolean(KEY_IS_IN_BACKGROUND, false).apply();
         Log.d(TAG, "App moved to foreground");
     }
@@ -511,6 +676,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        kmsHandler.removeCallbacksAndMessages(null);
         if (!isChangingConfigurations()) {
             StateSaver.clearStateFiles();
         }
@@ -524,6 +690,7 @@ public class MainActivity extends AppCompatActivity {
         // Change the date format to match the selected language on resume
         Localization.initPrettyTime(Localization.resolvePrettyTime());
         super.onResume();
+        kmsOwnPageOpening = false;
 
         // Close drawer on return, and don't show animation,
         // so it looks like the drawer isn't open when the user returns to MainActivity
@@ -649,7 +816,10 @@ public class MainActivity extends AppCompatActivity {
         }
 
         if (getSupportFragmentManager().getBackStackEntryCount() == 1) {
-            finish();
+            // KMS : quitter l'appli avec « retour » pendant une vidéo : elle continue aussi
+            if (!kmsKeepWatching()) {
+                finish();
+            }
         } else {
             super.onBackPressed();
         }

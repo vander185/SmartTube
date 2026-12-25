@@ -16,12 +16,41 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import org.schabi.newpipe.R;
 
 import java.util.List;
+import java.util.function.BooleanSupplier;
 
 public class CustomBottomSheetBehavior extends BottomSheetBehavior<FrameLayout> {
 
     public CustomBottomSheetBehavior(@NonNull final Context context,
                                      @Nullable final AttributeSet attrs) {
         super(context, attrs);
+    }
+
+    // KMS : la page réduite est une petite fenêtre flottante, qui a ses propres gestes
+    private boolean kmsFloating = false;
+
+    public void setKmsFloating(final boolean floating) {
+        kmsFloating = floating;
+    }
+
+    // KMS : hors plein écran, on peut réduire la vidéo en partant de n'importe où sur l'image, donc
+    // aussi du bouton lecture au milieu (un simple toucher reste un toucher)
+    private BooleanSupplier kmsFullscreen = () -> false;
+    private final List<Integer> kmsPlayButtons = List.of(
+            R.id.playPauseButton, R.id.playPreviousButton, R.id.playNextButton);
+
+    public void setKmsFullscreen(final BooleanSupplier isFullscreen) {
+        kmsFullscreen = isFullscreen;
+    }
+
+    private boolean isKmsFloatingWindow() {
+        return kmsFloating && getState() == BottomSheetBehavior.STATE_COLLAPSED;
+    }
+
+    @Override
+    public boolean onTouchEvent(@NonNull final CoordinatorLayout parent,
+                                @NonNull final FrameLayout child,
+                                @NonNull final MotionEvent event) {
+        return !isKmsFloatingWindow() && super.onTouchEvent(parent, child, event);
     }
 
     Rect globalRect = new Rect();
@@ -35,6 +64,11 @@ public class CustomBottomSheetBehavior extends BottomSheetBehavior<FrameLayout> 
     public boolean onInterceptTouchEvent(@NonNull final CoordinatorLayout parent,
                                          @NonNull final FrameLayout child,
                                          @NonNull final MotionEvent event) {
+        if (isKmsFloatingWindow()) {
+            skippingInterception = false;
+            return false;
+        }
+
         // Drop following when action ends
         if (event.getAction() == MotionEvent.ACTION_CANCEL
                 || event.getAction() == MotionEvent.ACTION_UP) {
@@ -59,6 +93,9 @@ public class CustomBottomSheetBehavior extends BottomSheetBehavior<FrameLayout> 
                 && event.getAction() == MotionEvent.ACTION_DOWN) {
             // Without overriding scrolling will not work when user touches these elements
             for (final int element : skipInterceptionOfElements) {
+                if (kmsPlayButtons.contains(element) && !kmsFullscreen.getAsBoolean()) {
+                    continue;
+                }
                 final View view = child.findViewById(element);
                 if (view != null) {
                     final boolean visible = view.getGlobalVisibleRect(globalRect);

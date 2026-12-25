@@ -67,6 +67,12 @@
     <string name="kms_suggestions_title">Suggest videos</string>
     <string name="kms_suggestions_summary">Between your subscriptions, videos from channels you do not follow, about topics you watch</string>
     <string name="kms_suggestions_key" translatable="false">kms_suggestions</string>
+    <string name="kms_customize_player">Video player</string>
+    <string name="kms_floating_video_key" translatable="false">kms_floating_video</string>
+    <string name="kms_floating_video_title">Small floating video</string>
+    <string name="kms_floating_video_summary">When you minimize a video, it keeps playing in a small window that you can move with your finger</string>
+    <string name="kms_on_exit_title">When I leave the app during a video</string>
+    <string name="kms_float_open">Enlarge the video</string>
     <string name="kms_dl_app_label">KMS Videos</string>
     <string name="kms_dl_title">My downloaded videos</string>
     <string name="kms_dl_empty">No downloaded video yet: tap “Download” on a video</string>

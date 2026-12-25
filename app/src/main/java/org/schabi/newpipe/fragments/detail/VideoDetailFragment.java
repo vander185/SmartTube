@@ -29,6 +29,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.util.DisplayMetrics;
 import android.util.Log;
@@ -54,6 +55,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Lifecycle;
 import androidx.preference.PreferenceManager;
 
 import com.evernote.android.state.State;
@@ -99,6 +101,7 @@ import org.schabi.newpipe.player.PlayerService;
 import org.schabi.newpipe.player.PlayerType;
 import org.schabi.newpipe.player.event.OnKeyDownListener;
 import org.schabi.newpipe.player.event.PlayerServiceExtendedEventListener;
+import org.schabi.newpipe.player.gesture.CustomBottomSheetBehavior;
 import org.schabi.newpipe.player.helper.PlayerHelper;
 import org.schabi.newpipe.player.helper.PlayerHolder;
 import org.schabi.newpipe.player.playqueue.PlayQueue;
@@ -216,6 +219,12 @@ public final class VideoDetailFragment
     @Nullable
     private Disposable positionSubscriber = null;
 
+    // KMS : la page réduite, et la vidéo quand on quitte l'appli, dans une petite fenêtre
+    private KmsFloatingVideo kmsFloating;
+    private boolean kmsInPip = false;
+    private boolean kmsPipJustLeft = false;
+    private long kmsPipLeftAt = 0;
+
     private BottomSheetBehavior<FrameLayout> bottomSheetBehavior;
     private BottomSheetBehavior.BottomSheetCallback bottomSheetCallback;
     private BroadcastReceiver broadcastReceiver;
@@ -275,6 +284,7 @@ public final class VideoDetailFragment
             openVideoPlayerAutoFullscreen();
         }
         updateOverlayPlayQueueButtonVisibility();
+        kmsRefreshFloating();
     }
 
     @Override
@@ -283,6 +293,7 @@ public final class VideoDetailFragment
         // the binding could be null at this point, if the app is finishing
         if (binding != null) {
             restoreDefaultBrightness();
+            kmsRefreshFloating();
         }
     }
 
@@ -364,11 +375,29 @@ public final class VideoDetailFragment
     }
 
     @Override
+    public void onStart() {
+        super.onStart();
+        if (kmsIsInPip()) {
+            if (!kmsInPip) {
+                // KMS : l'appli a été reconstruite pendant qu'elle était dans la petite fenêtre
+                // (mode sombre automatique, langue…) : Android ne le redit pas
+                onPictureInPictureModeChanged(true);
+            }
+            // KMS : écran rallumé pendant que la vidéo est dans la petite fenêtre d'Android. L'appli
+            // n'est alors pas « reprise », et sans ceci la vidéo resterait sans image
+            activity.sendBroadcast(new Intent(ACTION_VIDEO_FRAGMENT_RESUMED));
+        }
+    }
+
+    @Override
     public void onResume() {
         super.onResume();
         if (DEBUG) {
             Log.d(TAG, "onResume() called");
         }
+        kmsPipJustLeft = false;
+        kmsSetOwnPageOpening(false);
+        kmsRefreshFloating();
 
         activity.sendBroadcast(new Intent(ACTION_VIDEO_FRAGMENT_RESUMED));
 
@@ -393,6 +422,12 @@ public final class VideoDetailFragment
     @Override
     public void onStop() {
         super.onStop();
+
+        if (kmsPipJustLeft && isPlayerAvailable() && !activity.isChangingConfigurations()) {
+            // KMS : la petite fenêtre a été fermée avec la croix : la vidéo s'arrête
+            player.pause();
+        }
+        kmsPipJustLeft = false;
 
         if (!activity.isChangingConfigurations()) {
             activity.sendBroadcast(new Intent(ACTION_VIDEO_FRAGMENT_STOPPED));
@@ -437,6 +472,10 @@ public final class VideoDetailFragment
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        if (kmsFloating != null) {
+            kmsFloating.release();
+            kmsFloating = null;
+        }
         binding = null;
     }
 
@@ -1083,6 +1122,123 @@ public final class VideoDetailFragment
                 .orElse(false);
     }
 
+    /*//////////////////////////////////////////////////////////////////////////
+    // KMS : petite fenêtre flottante, voir KmsFloatingVideo
+    //////////////////////////////////////////////////////////////////////////*/
+
+    private KmsFloatingVideo kmsNewFloating() {
+        return new KmsFloatingVideo(activity, binding, bottomSheetBehavior, bottomSheetState,
+                new KmsFloatingVideo.Host() {
+                    @Nullable
+                    @Override
+                    public Player kmsPlayer() {
+                        return player;
+                    }
+
+                    @Override
+                    public void kmsResizeVideo() {
+                        if (getView() != null) {
+                            setHeightThumbnail();
+                        }
+                    }
+
+                    @Override
+                    public void kmsFloatingChanged() {
+                        kmsUpdateReducedPage();
+                    }
+                });
+    }
+
+    /** La page réduite vient de passer de la barre du bas à la petite fenêtre, ou l'inverse. */
+    private void kmsUpdateReducedPage() {
+        if (kmsFloating == null || binding == null
+                || bottomSheetState == BottomSheetBehavior.STATE_HIDDEN) {
+            return;
+        }
+        manageSpaceAtTheBottom(false);
+        if (!kmsFloating.isFloating()) {
+            final CoordinatorLayout.LayoutParams params =
+                    (CoordinatorLayout.LayoutParams) binding.appBarLayout.getLayoutParams();
+            setOverlayLook(binding.appBarLayout, (AppBarLayout.Behavior) params.getBehavior(),
+                    kmsFloating.getOpenness());
+            setOverlayElementsClickable(bottomSheetState == BottomSheetBehavior.STATE_COLLAPSED);
+        }
+    }
+
+    private void kmsRefreshFloating() {
+        if (kmsFloating != null) {
+            kmsFloating.refresh();
+        }
+    }
+
+    private boolean kmsIsInPip() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                && activity.isInPictureInPictureMode();
+    }
+
+    /**
+     * Ouvre la petite fenêtre d'Android si une vidéo est en train d'être regardée.
+     * @return vrai si la petite fenêtre s'ouvre
+     */
+    public boolean kmsEnterPip() {
+        return kmsFloating != null && kmsFloating.enterPip();
+    }
+
+    /**
+     * Une vidéo choisie dans une liste pendant qu'une autre joue dans la petite fenêtre prend sa place :
+     * « retour » la réduit à son tour, au lieu de revenir à la page de l'ancienne, à l'arrêt. Pareil pour
+     * un lien touché dans une autre appli pendant que la vidéo est dans la petite fenêtre d'Android.
+     * (Depuis la page d'une vidéo, « retour » revient toujours à la vidéo d'avant.)
+     */
+    public void kmsForgetPreviousVideos() {
+        final boolean reduced = kmsFloating != null && kmsFloating.isFloating()
+                && bottomSheetState == BottomSheetBehavior.STATE_COLLAPSED;
+        // ouvrir un lien fait aussi quitter la petite fenêtre d'Android, juste avant ou juste après
+        final boolean inPip = kmsInPip || kmsIsInPip()
+                || SystemClock.uptimeMillis() - kmsPipLeftAt < 1500;
+        if (reduced || inPip) {
+            stack.clear();
+        }
+    }
+
+    /** @param opening vrai juste avant d'ouvrir une autre page de l'appli (réglages…) */
+    public void kmsSetOwnPageOpening(final boolean opening) {
+        if (kmsFloating != null) {
+            kmsFloating.setOwnPageOpening(opening);
+        }
+    }
+
+    @Override
+    public void onPictureInPictureModeChanged(final boolean inPip) {
+        super.onPictureInPictureModeChanged(inPip);
+        final boolean closed = kmsInPip && !inPip
+                && !getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED);
+        kmsPipJustLeft = kmsInPip && !inPip && !closed;
+        if (kmsInPip && !inPip) {
+            kmsPipLeftAt = SystemClock.uptimeMillis();
+        }
+        kmsInPip = inPip;
+        if (closed && isPlayerAvailable()) {
+            player.pause(); // fermée avec la croix
+        }
+        if (kmsFloating != null) {
+            kmsFloating.onPipChanged(inPip);
+        }
+    }
+
+    /**
+     * L'appli est en grand, voir MainActivity.
+     * @return vrai si la page se croyait encore dans la petite fenêtre
+     */
+    public boolean kmsBackFromPip() {
+        if (!kmsInPip) {
+            return false;
+        }
+        onPictureInPictureModeChanged(false);
+        kmsPipJustLeft = false;
+        return true;
+    }
+
     /** KMS : les Reels passent tout seuls en plein écran dès qu'ils sont lus. */
     private void kmsReelFullscreenIfNeeded() {
         if (!isResumed() || binding == null || !isPlayerAvailable() || !player.isPlaying()
@@ -1363,6 +1519,7 @@ public final class VideoDetailFragment
                         binding.playerPlaceholder.addView(playerUi.getBinding().getRoot());
                     }
                     playerUi.setupVideoSurfaceIfNeeded();
+                    kmsRefreshFloating();
                 }
             });
         });
@@ -1887,6 +2044,7 @@ public final class VideoDetailFragment
                                  final boolean shuffled,
                                  final PlaybackParameters parameters) {
         setOverlayPlayPauseImage(player != null && player.isPlaying());
+        kmsRefreshFloating();
 
         switch (state) {
             case Player.STATE_PLAYING:
@@ -1909,6 +2067,9 @@ public final class VideoDetailFragment
         // Progress updates every second even if media is paused. It's useless until playing
         if (!player.isPlaying() || playQueue == null) {
             return;
+        }
+        if (kmsFloating != null) {
+            kmsFloating.setProgress(currentProgress, duration);
         }
         kmsReelFullscreenIfNeeded();
 
@@ -2388,7 +2549,8 @@ public final class VideoDetailFragment
         final int peekHeight = getResources().getDimensionPixelSize(R.dimen.mini_player_height);
         final ViewGroup holder = requireActivity().findViewById(R.id.fragment_holder);
         final int newBottomPadding;
-        if (showMore) {
+        // KMS : la petite fenêtre flotte par-dessus la liste, elle ne prend pas de place en bas
+        if (showMore || (kmsFloating != null && kmsFloating.leavesFullHeight())) {
             newBottomPadding = 0;
         } else {
             newBottomPadding = peekHeight;
@@ -2411,6 +2573,8 @@ public final class VideoDetailFragment
         bottomSheetBehavior = BottomSheetBehavior.from(bottomSheetLayout);
         bottomSheetBehavior.setState(lastStableBottomSheetState);
         updateBottomSheetState(lastStableBottomSheetState);
+        ((CustomBottomSheetBehavior) bottomSheetBehavior).setKmsFullscreen(this::isFullscreen);
+        kmsFloating = kmsNewFloating();
 
         final int peekHeight = getResources().getDimensionPixelSize(R.dimen.mini_player_height);
         if (bottomSheetState != BottomSheetBehavior.STATE_HIDDEN) {
@@ -2428,6 +2592,9 @@ public final class VideoDetailFragment
             @Override
             public void onStateChanged(@NonNull final View bottomSheet, final int newState) {
                 updateBottomSheetState(newState);
+                if (kmsFloating != null) {
+                    kmsFloating.onStateChanged(newState);
+                }
 
                 switch (newState) {
                     case BottomSheetBehavior.STATE_HIDDEN:
@@ -2449,6 +2616,7 @@ public final class VideoDetailFragment
                         hideSystemUiIfNeeded();
                         // Conditions when the player should be expanded to fullscreen
                         if (DeviceUtils.isLandscape(requireContext())
+                                && !kmsIsInPip() // KMS
                                 && isPlayerAvailable()
                                 && player.isPlaying()
                                 && !isFullscreen()
@@ -2494,6 +2662,9 @@ public final class VideoDetailFragment
 
             @Override
             public void onSlide(@NonNull final View bottomSheet, final float slideOffset) {
+                if (kmsFloating != null) {
+                    kmsFloating.onSlide(slideOffset);
+                }
                 setOverlayLook(binding.appBarLayout, behavior, slideOffset);
             }
         };
@@ -2534,6 +2705,9 @@ public final class VideoDetailFragment
                 ? R.drawable.ic_pause
                 : R.drawable.ic_play_arrow;
         binding.overlayPlayPauseButton.setImageResource(drawable);
+        if (kmsFloating != null) {
+            kmsFloating.setPlaying(playerIsPlaying);
+        }
     }
 
     private void setOverlayLook(final AppBarLayout appBar,
@@ -2542,6 +2716,10 @@ public final class VideoDetailFragment
         // SlideOffset < 0 when mini player is about to close via swipe.
         // Stop animation in this case
         if (behavior == null || slideOffset < 0) {
+            return;
+        }
+        // KMS : pas de barre quand la page se réduit en petite fenêtre
+        if (kmsFloating != null && kmsFloating.isFloating()) {
             return;
         }
         binding.overlayLayout.setAlpha(Math.min(MAX_OVERLAY_ALPHA, 1 - slideOffset));

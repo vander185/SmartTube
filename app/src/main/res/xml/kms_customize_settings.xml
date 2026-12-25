@@ -42,6 +42,29 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:title="@string/kms_customize_player"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="@string/kms_floating_video_key"
+            android:summary="@string/kms_floating_video_summary"
+            android:title="@string/kms_floating_video_title"
+            app:iconSpaceReserved="false"
+            app:singleLineTitle="false" />
+
+        <ListPreference
+            android:defaultValue="@string/minimize_on_exit_value"
+            android:entries="@array/minimize_on_exit_action_description"
+            android:entryValues="@array/minimize_on_exit_action_key"
+            android:key="@string/minimize_on_exit_key"
+            android:title="@string/kms_on_exit_title"
+            app:iconSpaceReserved="false"
+            app:singleLineTitle="false"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:title="@string/kms_customize_menus"
         app:iconSpaceReserved="false">
 

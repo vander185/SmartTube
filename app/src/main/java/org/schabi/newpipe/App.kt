@@ -32,11 +32,13 @@ import org.schabi.newpipe.extractor.NewPipe
 import org.schabi.newpipe.extractor.downloader.Downloader
 import org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor
 import org.schabi.newpipe.ktx.hasAssignableCause
+import org.schabi.newpipe.player.helper.KmsPip
 import org.schabi.newpipe.settings.NewPipeSettings
 import org.schabi.newpipe.util.BridgeStateSaverInitializer
 import org.schabi.newpipe.util.Localization
 import org.schabi.newpipe.util.ServiceHelper
 import org.schabi.newpipe.util.StateSaver
+import org.schabi.newpipe.util.ThemeHelper
 import org.schabi.newpipe.util.image.ImageStrategy
 import org.schabi.newpipe.util.image.PreferredImageQuality
 import org.schabi.newpipe.util.potoken.PoTokenProviderImpl
@@ -95,6 +97,10 @@ open class App :
 
         // Initialize settings first because other initializations can use its values
         NewPipeSettings.initSettings(this)
+        KmsPip.setDefaultOnce(this)
+        // KMS : clair ou sombre, à décider avant d'ouvrir le premier écran. Sinon, sur un téléphone en mode
+        // clair (Android 15 et 16), les icônes de la page vidéo restent noires sur le fond bleu nuit
+        ThemeHelper.setDayNightMode(this)
 
         NewPipe.init(
             getDownloader(),

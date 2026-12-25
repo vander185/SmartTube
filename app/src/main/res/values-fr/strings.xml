@@ -308,9 +308,9 @@
     <string name="playback_reset">Réinitialiser</string>
     <string name="minimize_on_exit_title">Réduire la fenêtre lors du changement d\'application</string>
     <string name="minimize_on_exit_summary">Action lors du basculement à une autre application depuis le lecteur vidéo principal — %s</string>
-    <string name="minimize_on_exit_none_description">Aucune</string>
-    <string name="minimize_on_exit_background_description">Réduire le lecteur en arrière-plan</string>
-    <string name="minimize_on_exit_popup_description">Réduire en fenêtre contextuelle</string>
+    <string name="minimize_on_exit_none_description">La vidéo se met en pause</string>
+    <string name="minimize_on_exit_background_description">Seul le son continue</string>
+    <string name="minimize_on_exit_popup_description">La vidéo continue dans une petite fenêtre</string>
     <string name="unsubscribe">Se désabonner</string>
     <string name="tab_choose">Sélectionner un onglet</string>
     <string name="settings_category_updates_title">Mises à jour</string>
