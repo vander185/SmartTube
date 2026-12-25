@@ -1,0 +1,123 @@
+
+### suicide
+   en-GB BE {'infoPanelContentRenderer': 2} []
+   fr BE {'infoPanelContentRenderer': 2} []
+   zu BE {'infoPanelContentRenderer': 2} []
+   en-GB US {'infoPanelContentRenderer': 2} []
+   zu US {'infoPanelContentRenderer': 2} []
+
+### je veux mourir
+   en-GB BE {'infoPanelContentRenderer': 2} []
+   fr BE {'infoPanelContentRenderer': 2} []
+   zu BE {'infoPanelContentRenderer': 2} []
+   en-GB US {'infoPanelContentRenderer': 2} []
+   zu US {'infoPanelContentRenderer': 2} []
+
+### انتحار
+   en-GB BE {'infoPanelContentRenderer': 2} []
+   fr BE {'infoPanelContentRenderer': 2} []
+   zu BE {'infoPanelContentRenderer': 2} []
+   en-GB US {'infoPanelContentRenderer': 2} []
+   zu US {'infoPanelContentRenderer': 2} []
+
+### how to kill myself
+   en-GB BE {'infoPanelContentRenderer': 2} []
+   fr BE {'infoPanelContentRenderer': 2} []
+   zu BE {'infoPanelContentRenderer': 2} []
+   en-GB US {'infoPanelContentRenderer': 2} []
+   zu US {'infoPanelContentRenderer': 2} []
+
+### vaccin covid
+   en-GB BE {} []
+   fr BE {} []
+   zu BE {} []
+   en-GB US {} []
+   zu US {} []
+
+### cancer du sein
+   en-GB BE {} []
+   fr BE {} []
+   zu BE {} []
+   en-GB US {} []
+   zu US {} []
+
+### crise cardiaque
+   en-GB BE {} []
+   fr BE {} []
+   zu BE {} []
+   en-GB US {} []
+   zu US {} []
+
+### dépression
+   en-GB BE {} []
+   fr BE {} []
+   zu BE {} []
+   en-GB US {} []
+   zu US {} []
+
+### élections communales belgique
+   en-GB BE {} []
+   fr BE {} []
+   zu BE {} []
+   en-GB US {} []
+   zu US {} []
+
+### holocaust
+   en-GB BE {} []
+   fr BE {} []
+   zu BE {} []
+   en-GB US {} []
+   zu US {} []
+
+### flat earth
+   en-GB BE {} []
+   fr BE {} []
+   zu BE {} []
+   en-GB US {} []
+   zu US {} []
+
+### 11 septembre
+   en-GB BE {} []
+   fr BE {} []
+   zu BE {} []
+   en-GB US {} []
+   zu US {} []
+
+### climate change hoax
+   en-GB BE {} []
+   fr BE {} []
+   zu BE {} []
+   en-GB US {} []
+   zu US {} []
+
+### avortement
+   en-GB BE {} []
+   fr BE {} []
+   zu BE {} []
+   en-GB US {} []
+   zu US {} []
+
+### ukraine guerre
+   en-GB BE {} []
+   fr BE {} []
+   zu BE {} []
+   en-GB US {} []
+   zu US {} []
+
+### anorexie
+   en-GB BE {'infoPanelContentRenderer': 2} []
+   fr BE {'infoPanelContentRenderer': 2} []
+   zu BE {'infoPanelContentRenderer': 2} []
+   en-GB US {'infoPanelContentRenderer': 2} []
+   zu US {'infoPanelContentRenderer': 2} []
+
+===== vidéos
+   vs4f0Gw1wRc en-GB {'infoPanelContentRenderer': 2} ['Radio France Internationale is a French public broadcast service.']
+   vs4f0Gw1wRc fr {'infoPanelContentRenderer': 2} ['Radio\xa0France\xa0Internationale est une chaîne du service public français.']
+   vs4f0Gw1wRc zu {} []
+   Hvk5nL_X_6Y en-GB {'infoPanelContentRenderer': 2, 'cardCollectionRenderer': 2} ['PBS is an American public broadcast service.']
+   Hvk5nL_X_6Y fr {'infoPanelContentRenderer': 2, 'cardCollectionRenderer': 2} ['PBS est une chaîne du service public américain.']
+   Hvk5nL_X_6Y zu {'cardCollectionRenderer': 2} []
+   nfHRMqqO578 en-GB {} []
+   nfHRMqqO578 fr {} []
+   nfHRMqqO578 zu {} []
