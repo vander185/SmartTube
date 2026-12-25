@@ -1,0 +1,63 @@
+name: Essai de KMS Pack (téléphone, tablette, télé, boîtier)
+on:
+  push:
+    branches: [ "essai-flottant" ]
+    paths: [ "essai_pack/**", ".github/workflows/essai-pack.yml" ]
+permissions:
+  contents: write
+concurrency:
+  group: essai-pack
+  cancel-in-progress: true
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nom: telephone36, api: 36, cible: google_apis, arch: x86_64, profil: pixel_6, genre: mobile }
+          - { nom: telephone30, api: 30, cible: google_apis, arch: x86_64, profil: pixel_4, genre: mobile }
+          - { nom: tablette34, api: 34, cible: google_apis, arch: x86_64, profil: pixel_tablet, genre: mobile }
+          - { nom: tele34, api: 34, cible: android-tv, arch: x86, profil: tv_1080p, genre: tv }
+          - { nom: googletv34, api: 34, cible: google-tv, arch: x86, profil: tv_1080p, genre: tv }
+          - { nom: tele30, api: 30, cible: android-tv, arch: x86, profil: tv_1080p, genre: tv }
+          - { nom: boitier30, api: 30, cible: google_apis, arch: x86_64, profil: pixel_4, genre: tv, plus: boitier }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip3 install --break-system-packages -q pillow websocket-client || pip3 install -q pillow websocket-client
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Applis
+        run: |
+          curl -sSL -o ancienne.apk "https://vander185.github.io/kmspack.apk"
+          curl -sSL -o brute.apk "https://raw.githubusercontent.com/vander185/vander185.github.io/kms-pack-android/out/KMSPack-unsigned.apk"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          keytool -genkeypair -keystore essai.jks -storepass essai123 -keypass essai123 -alias essai -keyalg RSA -keysize 2048 -validity 100 -dname "CN=essai" 2>/dev/null
+          "$BT/zipalign" -f -p 4 brute.apk aligne.apk && "$BT/apksigner" sign --ks essai.jks --ks-pass pass:essai123 --key-pass pass:essai123 --out nouvelle.apk aligne.apk
+          "$BT/aapt" dump badging nouvelle.apk | head -3; ls -la *.apk
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.cible }}
+          arch: ${{ matrix.arch }}
+          profile: ${{ matrix.profil }}
+          ram-size: 4096M
+          cores: 4
+          disk-size: 6000M
+          disable-animations: true
+          pre-emulator-launch-script: |
+            if [ "${{ matrix.plus }}" = boitier ]; then for f in ~/.android/avd/*.avd/config.ini; do sed -i -E '/^(hw.screen|hw.battery|hw.lcd.width|hw.lcd.height|hw.lcd.density|hw.initialOrientation|skin.*|showDeviceFrame)[ ]*=/d' $f; printf 'hw.screen=no-touch\nhw.battery=no\nhw.lcd.width=1280\nhw.lcd.height=720\nhw.lcd.density=160\nhw.initialOrientation=landscape\nskin.name=1280x720\nskin.path=1280x720\n' >> $f; cat $f; done; fi
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            adb root; sleep 5; adb wait-for-device
+            if [ "${{ matrix.plus }}" = boitier ]; then adb shell dumpsys battery set present 0; fi
+            mkdir -p essai_pack/out/${{ matrix.nom }}; python3 essai_pack/pack.py essai_pack/out/${{ matrix.nom }} ${{ matrix.genre }} ancienne.apk nouvelle.apk essai_pack/page.html ${{ matrix.plus }} > essai_pack/out/${{ matrix.nom }}/journal.txt 2>&1 || true
+      - name: Résultats
+        if: always()
+        run: |
+          git config user.name kms-build; git config user.email kms-build@users.noreply.github.com
+          mkdir -p essai_pack/out; git add -f essai_pack/out; git commit -qm "Essai de KMS Pack : ${{ matrix.nom }}" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((i*4)); done

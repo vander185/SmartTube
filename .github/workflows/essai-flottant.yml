@@ -2,7 +2,7 @@ name: Essai de la petite fenêtre (téléphone virtuel)
 on:
   push:
     branches: [ "essai-flottant" ]
-    paths-ignore: [ "essai/out/**" ]
+    paths: [ "essai/flottant.py", "essai/publiee.py", "app/**" ]
 permissions:
   contents: write
 concurrency:

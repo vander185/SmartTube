@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KMS Pack</title>
+<style>
+:root{--bg:#0B1424;--card:#14213A;--line:#23365A;--txt:#EAF2FF;--mut:#B9C7DD;--acc:#5EE0D0;--gold:#F6C76A}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);font-family:Inter,Roboto,'Segoe UI',Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 20px 32px}
+h1{margin:0;font-size:26px;font-weight:600}h1 b{color:var(--acc);font-weight:600}
+.sub{color:var(--mut);margin:6px 0 22px;font-size:15px;line-height:1.4}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.app{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.app .hd{display:flex;align-items:center;gap:14px}
+.app img{width:64px;height:64px}
+.app h2{margin:0;font-size:20px}
+.app .st{font-size:13px;color:var(--mut);margin-top:2px}
+.app .st.ok{color:var(--acc)}
+.app p{margin:0;font-size:14px;color:var(--mut);line-height:1.45;flex:1}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;font-size:15px;height:46px;padding:0 18px;border-radius:23px;border:2px solid var(--line);background:#1A2842;color:var(--txt);cursor:pointer;outline:none}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+button.f{box-shadow:0 0 0 4px rgba(94,224,208,.45);border-color:var(--acc)}
+button:disabled{opacity:.45}
+.bar{height:6px;border-radius:3px;background:#1E2C47;overflow:hidden;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.all{margin-top:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.all .note{font-size:14px;color:var(--mut);flex:1;min-width:240px}
+.infos{margin-top:22px;font-size:13px;color:var(--mut);line-height:1.5}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1D3156;padding:12px 22px;border-radius:24px;font-size:15px;opacity:0;transition:opacity .2s;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+html.tv .apps{grid-template-columns:repeat(3,minmax(0,1fr))}
+html:not(.tv) .apps{grid-template-columns:repeat(2,minmax(0,1fr))}
+html:not(.tv) .app:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:900px){html.mobile .apps{grid-template-columns:repeat(3,minmax(0,1fr))}html.mobile .app:last-child:nth-child(odd){grid-column:auto}}
+@media (max-width:760px){html:not(.tv) .apps{grid-template-columns:1fr}.wrap{padding-left:14px;padding-right:14px}}
+@media (min-width:1200px){html{font-size:22px}}
+@media (min-width:1200px){.wrap{max-width:1500px}h1{font-size:40px}.sub{font-size:21px}.app{padding:28px;border-radius:28px}.app img{width:96px;height:96px}.app h2{font-size:30px}.app .st{font-size:19px}.app p{font-size:20px}button{font-size:22px;height:66px;padding:0 28px;border-radius:33px}.all .note{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>KMS <b>Pack</b></h1>
+  <div class="sub" id="sub"></div>
+  <div class="apps" id="apps"></div>
+  <div class="all"><button class="pri" id="allBtn" data-act="all">Tout installer</button><button id="packUp" data-act="pack" style="display:none">Mettre à jour KMS Pack</button><span class="note" id="allNote"></span></div>
+  <div class="infos">Ahmed El Farissi · www.kmsgen.com · contact@kmsgen.com</div>
+</div>
+<div id="toast"></div>
+<script>
+'use strict';
+var PACK_VERSION='1.1.2';
+/* sur : 'tel' = appli pour téléphone, 'tv' = appli pour télé, rien = les deux */
+var APPS=[
+ {id:'tel',sur:'tel',name:'KMS Tube',pkg:'com.mediashield.tube',img:'img/tel.png',url:'https://github.com/vander185/SmartTube/releases/download/mobile-latest/KMS.apk',desc:'YouTube sans publicité, pour le téléphone et la tablette.'},
+ {id:'player',name:'KMS Player',pkg:'com.kmsdigitals.player',img:'img/player.png',url:'https://vander185.github.io/kms.apk',desc:'Lecteur IPTV : TV en direct, films, séries, guide TV, replay.'},
+ {id:'tv',sur:'tv',name:'KMS TV',pkg:'be.mediashield.tv',img:'img/tv.png',url:'https://github.com/vander185/SmartTube/releases/download/latest/KMS_TV_universal.apk',desc:'YouTube sans publicité, pour la télé (Android TV / Google TV).'},
+ {id:'adhan',name:'KMS Athan',pkg:'com.kmsdigitals.adhan',img:'img/adhan.png',url:'https://vander185.github.io/adhan.apk',desc:'Horaires de prière de votre mosquée (Mawaqit), calendrier islamique, Coran, Qibla et notification discrète.'}
+];
+var N=window.KMSPackNative||null, queue=[], busy=null, updating=false;
+/* L'appareil : 'tv' (télé ou boîtier TV), 'mobile' (téléphone ou tablette), 'pc' (page ouverte sur un ordinateur) */
+function ask(q){try{return matchMedia(q).matches}catch(e){return false}}
+var KIND=(function(){
+  var ua=navigator.userAgent||'',points=navigator.maxTouchPoints||0;
+  if(N){
+    try{if(N.deviceType)return N.deviceType()==='tv'?'tv':'mobile'}catch(e){}
+    try{if(N.isTV())return 'tv'}catch(e){}
+    /* KMS Pack 1.1.1 et avant : un boîtier TV qui ne se déclare pas n'a aucun écran tactile */
+    return ask('(any-pointer:none)')||(!points&&ask('(any-pointer:fine)')&&!ask('(any-pointer:coarse)'))?'tv':'mobile';
+  }
+  if(/\bTV\b|SmartTV|GoogleTV|BRAVIA|CrKey|\bAFT[A-Z0-9]+\b/i.test(ua))return 'tv';
+  if(/Android|iPhone|iPad|iPod/i.test(ua)||(points&&ask('(pointer:coarse)')))return 'mobile';
+  return 'pc';
+})(), TV=KIND==='tv';
+/* KMS TV n'existe que sur une télé, KMS Tube que sur un téléphone ou une tablette : ailleurs, ni affichée, ni téléchargée, ni installée */
+if(KIND!=='pc')APPS=APPS.filter(function(a){return !a.sur||a.sur===(TV?'tv':'tel')});
+document.documentElement.className=KIND;
+document.getElementById('sub').textContent=KIND==='pc'
+  ?'Ouvrez cette page sur votre téléphone, votre tablette ou votre télé Android : KMS Pack y installe les applis KMS faites pour l\'appareil.'
+  :'Installe et met à jour les applis KMS pour '+(TV?'la télé':'téléphone et tablette')+'. Android demande de confirmer chaque installation.';
+function packOld(){
+  var v=N?ver({pkg:'com.kmsdigitals.pack'}):'';if(!v)return false;
+  var a=v.split('.'),b=PACK_VERSION.split('.');
+  for(var i=0;i<3;i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d<0}
+  return false;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},3500)}
+function ver(a){if(!N)return '';try{return N.installedVersion(a.pkg)||''}catch(e){return ''}}
+function render(){
+  var html=APPS.map(function(a){
+    var v=ver(a), b=busy===a.id;
+    return '<div class="app"><div class="hd"><img src="'+a.img+'" alt=""><div><h2>'+a.name+'</h2><div class="st'+(v?' ok':'')+'" id="st-'+a.id+'">'+(b?'Téléchargement…':v?'Installée · version '+esc(v):'Pas installée')+'</div></div></div>'+
+     '<p>'+a.desc+'</p><div class="bar" id="bar-'+a.id+'"'+(b?' style="display:block"':'')+'><i></i></div><div class="btns">'+
+     '<button class="'+(v?'':'pri')+'" data-act="install" data-id="'+a.id+'"'+(busy?' disabled':'')+'>'+(v?'Mettre à jour':'Installer')+'</button>'+
+     (v?'<button data-act="open" data-id="'+a.id+'">Ouvrir</button>':'')+'</div></div>';
+  }).join('');
+  document.getElementById('apps').innerHTML=html;
+  var missing=APPS.filter(function(a){return !ver(a)}).length,pu=document.getElementById('packUp');
+  pu.style.display=packOld()?'':'none';pu.disabled=!!busy;
+  document.getElementById('allBtn').textContent=!N?'Télécharger l\'appli KMS Pack':missing?'Tout installer ('+missing+')':'Tout mettre à jour';
+  document.getElementById('allBtn').disabled=!!busy;
+  document.getElementById('allNote').textContent=N?'Après chaque installation, revenez dans KMS Pack : l\'appli suivante démarre toute seule.':'Avec l\'appli KMS Pack, les applis s\'installent à la suite et se mettent à jour facilement.';
+  focusRestore();
+}
+function byId(id){for(var i=0;i<APPS.length;i++)if(APPS[i].id===id)return APPS[i]}
+function install(a){
+  if(!N){location.href=a.url;return}
+  busy=a.id;render();
+  try{N.install(a.id,a.url)}catch(e){busy=null;render();toast('Erreur : '+e.message)}
+}
+window.KMSPackProgress=function(id,p){var b=document.querySelector('#bar-'+id+' i'),s=document.getElementById('st-'+id);if(b)b.style.width=p+'%';if(s)s.textContent='Téléchargement… '+p+' %'};
+window.KMSPackDone=function(id,err){
+  busy=null;
+  if(err){queue=[];toast(err)}
+  render();
+};
+/* Retour dans l'appli après l'installateur Android : appli suivante */
+window.KMSPackResume=function(){
+  if(busy)return;
+  render();
+  while(!updating&&queue.length&&ver(byId(queue[0])))queue.shift();
+  if(queue.length){var a=byId(queue.shift());setTimeout(function(){install(a)},600)}
+};
+function act(el){
+  var a=el.getAttribute('data-act'),app=byId(el.getAttribute('data-id'));
+  if(a==='install'){queue=[];install(app)}
+  else if(a==='pack'){queue=[];install({id:'pack',url:'https://vander185.github.io/kmspack.apk'})}
+  else if(a==='open'){try{N.open(app.pkg)}catch(e){}}
+  else if(a==='all'&&!N){location.href='https://vander185.github.io/kmspack.apk'}
+  else if(a==='all'){
+    var miss=APPS.filter(function(x){return !ver(x)});
+    updating=!miss.length;
+    queue=(miss.length?miss:APPS).map(function(x){return x.id});
+    install(byId(queue.shift()));
+  }
+}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(b&&!b.disabled)act(b)});
+/* Télécommande : flèches + OK */
+var fKey=null;
+function btns(){return Array.prototype.slice.call(document.querySelectorAll('button')).filter(function(b){return !b.disabled&&b.offsetParent})}
+function setF(b){btns().forEach(function(x){x.classList.toggle('f',x===b)});if(b){fKey=(b.getAttribute('data-act')||'')+'|'+(b.getAttribute('data-id')||'');b.scrollIntoView({block:'nearest'})}}
+function focusRestore(){var l=btns(),m=l.filter(function(b){return (b.getAttribute('data-act')||'')+'|'+(b.getAttribute('data-id')||'')===fKey})[0];if(fKey!==null||TV)setF(m||document.getElementById('allBtn')&&!document.getElementById('allBtn').disabled&&document.getElementById('allBtn')||l[0])}
+document.addEventListener('keydown',function(e){
+  var k=e.keyCode,l=btns();if(!l.length)return;
+  var cur=l.filter(function(b){return b.classList.contains('f')})[0];
+  if(k===13&&cur){e.preventDefault();act(cur);return}
+  if([37,38,39,40].indexOf(k)<0)return;
+  e.preventDefault();
+  if(!cur){setF(l[0]);return}
+  var r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,best=null,bd=1e9;
+  l.forEach(function(b){if(b===cur)return;var q=b.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,dx=x-cx,dy=y-cy;
+    var ok=k===37?dx<-5:k===39?dx>5:k===38?dy<-5:dy>5;if(!ok)return;
+    var d=(k===37||k===39)?Math.abs(dx)+Math.abs(dy)*3:Math.abs(dy)+Math.abs(dx)*0.5;if(d<bd){bd=d;best=b}});
+  if(best)setF(best);
+});
+render();
+if(TV)setF(document.getElementById('allBtn'));
+</script>
+</body>
+</html>
