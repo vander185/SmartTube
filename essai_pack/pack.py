@@ -81,7 +81,7 @@ class Lue:
             time.sleep(3)
         A = [t for t in T if t in [v[0] for v in NOMS.values()]]; sous = next((t for t in T if t.startswith('Installe et met')), '')
         return json.dumps(dict(adresse='', genre='tv' if 'pour la télé' in sous else 'mobile' if 'téléphone et tablette' in sous else None, applis=A, etats=[t for t in T if t.startswith(('Installée', 'Pas installée', 'Téléchargement'))], tout=next((t for t in T if t.startswith('Tout ')), ''), majPack='Mettre à jour KMS Pack' in T, sous=sous, mot=next((t for t in T if 'faite pour la télé' in t), ''), large=0), ensure_ascii=False)
-PILOTABLE = True
+PILOTABLE = True; REMPLACE = True  # REMPLACE : le navigateur intégré accepte qu'on lui serve la nouvelle page à l'adresse de l'ancienne
 def page(h=None): return Page(h) if PILOTABLE else Lue()
 def lancer(w=9): sh(f'am force-stop {P}'); sh(f'am start -n {P}/.MainActivity'); time.sleep(w)
 def installees(): L = sh('pm list packages').split(); return [k for k, (_, p) in NOMS.items() if 'package:' + p in L]
@@ -93,8 +93,8 @@ def controle(e, quoi, pack=None):
     return e
 html = None if PUBLIEE else open(PAGE, encoding='utf8').read()
 def parcours():
-    global PILOTABLE
-    PILOTABLE = sh('getprop ro.build.type').strip() != 'user'; dire('système', sh('getprop ro.build.type').strip(), '| navigateur pilotable :', PILOTABLE)
+    global PILOTABLE, REMPLACE
+    PILOTABLE = sh('getprop ro.build.type').strip() != 'user'; REMPLACE = PILOTABLE and int(sh('getprop ro.build.version.sdk').strip()) >= 30; dire('système', sh('getprop ro.build.type').strip(), '| navigateur pilotable :', PILOTABLE, '| page remplaçable :', REMPLACE)
     dire('Android', sh('getprop ro.build.version.release').strip(), sh('getprop ro.product.model').strip(), '|', sh('wm size').strip(), sh('wm density').strip())
     dire('fonctions :', re.findall(r'feature:(\S*(?:touchscreen|telephony|leanback|television|fire_tv|arc|ethernet)\S*)', sh('pm list features')))
     dire('écrans tactiles :', re.findall(r'Device \d+: (.*?)\r?\n(?:.*\n)*?\s+Sources: (.*TOUCHSCREEN.*)', sh('dumpsys input')) or re.findall(r'Sources: (.*)', sh('dumpsys input'))[:8]); dire('batterie :', re.findall(r'present: \w+', sh('dumpsys battery')))
@@ -103,8 +103,8 @@ def parcours():
     if ANCIENNE != 'non':
         dire(run('adb', 'install', '-r', ANCIENNE, t=300).decode().strip()); lancer(12)
         try:
-            p = page(html); photo('ancienne_appli')
-            if PILOTABLE or PUBLIEE: controle(p.etat(), 'appli 1.1.1', pack=not PUBLIEE or None)
+            p = page(html if REMPLACE else None); photo('ancienne_appli')
+            if REMPLACE or PUBLIEE: controle(p.etat(), 'appli 1.1.1', pack=not PUBLIEE or None)
             else: dire('page publiée, non remplaçable ici :', p.etat())
             p.w.close()
         except Exception as e: photo('ancienne_appli_ratee'); ok(False, f'appli 1.1.1 : {e}')
@@ -112,21 +112,23 @@ def parcours():
     # 2. La nouvelle appli, sans internet : la page fournie avec elle
     r = run('adb', 'install', '-r', NOUVELLE, t=300).decode().strip(); dire(r); ok('Success' in r, 'nouvelle appli installée' + (' par-dessus la 1.1.1' if PUBLIEE else '')); dire(sh(f'dumpsys package {P} | grep -E "versionName|versionCode"').split())
     sh(f'appops set {P} REQUEST_INSTALL_PACKAGES allow')
-    sh('svc wifi disable; svc data disable; cmd connectivity airplane-mode enable'); time.sleep(5); lancer(14)
+    sh('settings put global http_proxy 127.0.0.1:9'); time.sleep(3); lancer(14)
     try:
         p = page(); photo('sans_internet'); e = controle(p.etat(), 'sans internet', pack=False)
+        ok('pour ' in e['sous'] and 'cet appareil' not in e['sous'], f"sans internet : « {e['sous'][:70]} »")
         if PILOTABLE: ok(e['adresse'].startswith('file:'), 'sans internet : page fournie avec l’appli')
         p.w.close()
-    except Exception as e: photo('sans_internet_ratee'); dire(devant(), sh(f'pidof {P}'), sh('cat /proc/net/unix | grep -a devtools'), sh('logcat -d -t 80 | grep -iE "chromium|webview|kmsdigitals|lowmem|killing"')[-2500:]); ok(False, f'sans internet : {e}')
-    sh('cmd connectivity airplane-mode disable; svc wifi enable; svc data enable'); time.sleep(12)
+    except Exception as e: photo('sans_internet_ratee'); dire(devant(), sh(f'pidof {P}'), sh('cat /proc/net/unix | grep -a devtools'), sh('logcat -d | grep -iE "kmsdigitals|chromium.*pack|ActivityTaskManager.*pack"')[-3500:]); ok(False, f'sans internet : {e}')
+    sh('settings put global http_proxy :0'); time.sleep(6)
     # 3. La nouvelle appli, avec internet : tout installer, pour de vrai
-    if PILOTABLE or PUBLIEE: lancer(12)   # sinon : la page fournie avec l'appli reste ouverte, internet est revenu
-    p = page(html); photo('nouvelle_appli'); controle(p.etat(), 'appli 1.1.2', pack=False)
+    if REMPLACE or PUBLIEE: lancer(12)   # sinon : la page fournie avec l'appli reste ouverte, internet est revenu
+    p = page(html if REMPLACE else None); photo('nouvelle_appli'); controle(p.etat(), 'appli 1.1.2', pack=False)
     if GENRE == 'mobile' and PILOTABLE:  # l'installation de KMS TV est refusée, même demandée directement
         p.js("KMSPackNative.install('tv', 'https://github.com/vander185/SmartTube/releases/download/latest/KMS_TV_universal.apk')"); time.sleep(3); e = json.loads(p.etat()); photo('kmstv_refusee')
         ok('faite pour la télé' in e['mot'], f"installation de KMS TV refusée : « {e['mot']} »"); time.sleep(3)
     if GENRE == 'tv' and not BOITIER: sh('input keyevent 23')
     else:
+        p.js("document.getElementById('allBtn').scrollIntoView({block:'center'})"); time.sleep(2)
         N = nodes(); b = next((x for x in N if (x.get('text') or '').startswith('Tout installer')), None)
         if b is None: dire('bouton non lu par Android, touché par la page', textes(N)[:20]); p.js("document.getElementById('allBtn').click()")
         else: tape(b, 1)
@@ -140,12 +142,16 @@ def parcours():
                 if nom not in vus: vus.append(nom); photo('installe_' + re.sub(r'\W+', '_', nom))
                 tape(b, 4); continue
             b = bouton(['Done', 'Terminé', 'OK'], N)
-            if b is not None: dire('installée :', nom); tape(b, 3); continue
+            if b is not None: dire('fini :', nom, '|', [t for t in T if not t.startswith('KMS')][:4]); tape(b, 3); continue
             b = bouton(['More details', 'Plus de détails', 'Continue', 'Continuer', 'Allow', 'Autoriser'], N)
             if b is not None: dire('question :', T[:8]); tape(b, 2); continue
         if set(installees()) >= set(ATTENDU) and P in av: break
         time.sleep(2)
     I = installees(); dire('installateur ouvert pour :', vus, '| installées :', I); ok(sorted(I) == sorted(ATTENDU), f'« Tout installer » a installé {I}'); ok(EXCLU not in I, f"{NOMS[EXCLU][0]} n'est pas installée"); ok(not any(v.startswith(NOMS[EXCLU][0]) for v in vus), f'{NOMS[EXCLU][0]} jamais proposée')
+    for k in ATTENDU:  # pourquoi une appli manque-t-elle ?
+        if k not in I:
+            u = {'tel': 'https://github.com/vander185/SmartTube/releases/download/mobile-latest/KMS.apk', 'tv': 'https://github.com/vander185/SmartTube/releases/download/latest/KMS_TV_universal.apk', 'player': 'https://vander185.github.io/kms.apk', 'adhan': 'https://vander185.github.io/adhan.apk'}[k]
+            run('curl', '-sSL', '-o', '/tmp/manque.apk', u, t=300); q = subprocess.run(['adb', 'install', '-r', '/tmp/manque.apk'], capture_output=True, timeout=300); dire('manque', k, '| installation directe :', (q.stdout + q.stderr).decode('utf-8', 'replace')[-400:], '| place :', sh('df -h /data | tail -1').strip())
     time.sleep(3); e = json.loads(p.etat()); dire(e['etats'], e['tout']); photo('tout_installe'); ok(e['tout'] == 'Tout mettre à jour' and all('Installée' in x for x in e['etats']), 'les trois applis sont affichées comme installées')
     dire('fichiers téléchargés :', sh(f'ls -la /data/data/{P}/cache/apk').split('\n'))
 try: parcours()
