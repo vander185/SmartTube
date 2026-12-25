@@ -1,0 +1,53 @@
+11:28:50 question fermée
+11:28:53 photo 1 premier_lancement
+11:28:53 réglages d’une installation neuve : []
+11:28:53   OK  installation neuve : pas de langue choisie d’office
+11:28:55 mise à jour : Performing Streamed Install
+Success ['lastUpdateTime=2026-12-25', '11:28:54', 'firstInstallTime=2026-12-25', '11:27:31']
+11:28:56 abonnements : (16,)
+11:28:56 ===== préparation
+11:29:24 photo 2 pret
+11:29:24 {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
+11:29:24 ===== A. ouvrir une vidéo pendant la mise à jour
+11:29:25 vidéos retirées : 40
+11:29:25 réseau lent qdisc netem 8001: root refcnt 2 limit 1000 delay 1.3s
+qdisc clsact ffff: parent ffff:fff1
+11:29:28 mise à jour commencée après 3.0 s {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
+11:29:31 photo 3 avant
+11:30:03 photo 4 ouverte
+11:30:03   OK  la mise à jour tournait quand on a touché la vidéo
+11:30:03   ✗✗  la vidéo s’ouvre et joue : ('RIEN', 0), mise à jour encore en cours pendant l’ouverture : True
+11:30:03 réseau normal qdisc noqueue 0: root refcnt 2 
+qdisc clsact ffff: parent ffff:fff1
+11:30:20   OK  la vidéo joue toujours quand la mise à jour finit
+11:30:21 photo 5 apres_maj
+11:30:26 photo 6 reduite
+11:30:28 petite fenêtre [449, 1782, 1054, 2122]
+11:30:34 touche Fermer
+11:30:35 photo 7 fermee
+11:30:37 page fermée | vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+11:30:40 photo 8 fermee
+11:30:40   OK  la liste est là après la vidéo : {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 4}
+11:30:40 ===== B. faire défiler pendant la mise à jour
+11:30:41 vidéos retirées : 40
+11:30:41 réseau lent qdisc netem 8002: root refcnt 2 limit 1000 delay 1.3s
+qdisc clsact ffff: parent ffff:fff1
+11:30:44 mise à jour commencée après 2.6 s {'ligne': True, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 1}
+11:30:50 photo 9 defile
+11:30:50   OK  la mise à jour tourne encore après le défilement
+11:30:50 réseau normal qdisc noqueue 0: root refcnt 2 
+qdisc clsact ffff: parent ffff:fff1
+11:31:03   OK  mise à jour finie
+11:31:09 photo 10 defile_fini
+11:31:11 {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': True, 'titres': 3} [('طريقة تحضير قهوة عربي تونسية بمذاق وطعم لايقاوم | RECETTE KAHWA ARBI TUNISIENNE SUPER BON', [159, 1186, 980, 1303]), ("Test iPhone 18 Pro (par un fan d'Android)", [159, 2055, 980, 2108])]
+11:31:11   OK  le bouton « Nouvelles vidéos » est là
+11:31:13 NOUVELLES VIDÉOS [362, 2009, 718, 2135]
+11:31:13   OK  bon texte
+11:31:20 photo 11 nouvelles
+11:31:23 [('طريقة تحضير قهوة عربي تونسية بمذاق وطعم لايقاوم | RECETTE KAHWA ARBI TUNISIENNE SUPER BON', [159, 1058, 980, 1175]), ("Test iPhone 18 Pro (par un fan d'Android)", [159, 1927, 980, 1980])] {'ligne': False, 'liste': True, 'gris': False, 'vide': False, 'compteur': False, 'bouton': False, 'titres': 7}
+11:31:23   OK  le bouton ramène en haut, sur les nouvelles vidéos
+11:31:23   OK  puis il disparaît
+11:31:23   OK  l'appli n'a pas planté
+
+12 contrôles, 1 à revoir
+ ✗ la vidéo s’ouvre et joue : ('RIEN', 0), mise à jour encore en cours pendant l’ouverture : True
