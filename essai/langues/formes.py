@@ -24,22 +24,25 @@ def blocs(n, out):
                 if i: out[(k, i)] = f
             else: blocs(v, out)
     return out
-RECENT = {'heure': 'EgQIARAB', 'jour': 'EgQIAhAB', 'semaine': 'EgQIAxAB', 'mois': 'EgQIBBAB', 'direct': 'EgJAAQ%3D%3D', 'date': 'CAI%3D', 'tout': None}
-Q = [('news', 'heure'), ('actualités', 'heure'), ('news', 'jour'), ('recette', 'jour'), ('foot', 'semaine'), ('gaming', 'semaine'), ('recette', 'mois'), ('music', 'direct'), ('news', 'direct'), ('cuisine', 'date'), ('mrbeast', 'tout'), ('premiere', 'date'), ('قرآن', 'direct'), ('recette', 'tout'), ('maroc', 'jour')]
-B = [dict(browseId=c, params=p) for c in ('UCX6OQ3DkcsbYNE6H8uQQuVA', 'UCSJ4gkVC6NrvII8umztf0Ow', 'UCXuqSBlHAE6Xw-yeJA0Tunw', 'UCsBjURrPoezykLs9EqgamOA', 'UCBJycsmduvYEL83R_U4JriQ', 'UCCj956IF62FbT7Gouszaj9w') for p in ('EgZ2aWRlb3PyBgQKAjoA', 'EgZzaG9ydHPyBgUKA5oBAA%3D%3D', 'EgdzdHJlYW1z8gYECgJ6AA%3D%3D')]
-HL = ('en-GB', 'zu', 'az')
-with cf.ThreadPoolExecutor(6) as ex:
-    F = {(('q',) + q, h): ex.submit(parcourir, q[0], RECENT[q[1]], None, h) for q in Q for h in HL}; F.update({(('b', b['browseId'], b['params']), h): ex.submit(parcourir, '', None, b, h, 'browse') for b in B for h in HL}); R = {k: blocs(f.result(), {}) for k, f in F.items()}
 forme = lambda t: re.sub(r'\d+([.,\u00a0\u202f ]\d+)*', 'N', t).replace('\u00a0', '⍽').replace('\u202f', '⍽')
-for h in ('zu', 'az'):
-    M = collections.defaultdict(collections.Counter)
-    for (d, l), r in R.items():
-        if l != 'en-GB': continue
-        for k, f in r.items():
-            g = R[(d, h)].get(k)
-            if not g: continue
-            for c, t in f.items():
-                if c in g and re.search(r'\d|No |LIVE|SHORTS|watching|PREM', t) and not re.search(r'title', c): M[(k[0], re.sub(r'\[\d+\]', '[]', c)[-60:], forme(t))][(g[c] if len(g[c]) < 70 else g[c][:70])] += 1
-    print(f'\n################ {h}')
-    for (k, c, t), v in sorted(M.items(), key=lambda x: (x[0][0], x[0][1], -sum(x[1].values()))):
-        if sum(v.values()) >= 1 and len(t) < 60: print(f'{k[:16]:16} {c[-44:]:44} {t[:46]:46} ← {[x for x, _ in v.most_common(2)]}')
+if __name__ == '__main__':
+    RECENT = {'heure': 'EgQIARAB', 'jour': 'EgQIAhAB', 'semaine': 'EgQIAxAB', 'mois': 'EgQIBBAB', 'direct': 'EgJAAQ%3D%3D', 'date': 'CAI%3D', 'tout': None}
+    Q = [('news', 'heure'), ('actualités', 'heure'), ('news', 'jour'), ('recette', 'jour'), ('foot', 'semaine'), ('gaming', 'semaine'), ('recette', 'mois'), ('music', 'direct'), ('news', 'direct'), ('cuisine', 'date'), ('mrbeast', 'tout'), ('premiere', 'date'), ('قرآن', 'direct'), ('recette', 'tout'), ('maroc', 'jour')]
+    B = [dict(browseId=c, params=p) for c in ('UCX6OQ3DkcsbYNE6H8uQQuVA', 'UCSJ4gkVC6NrvII8umztf0Ow', 'UCXuqSBlHAE6Xw-yeJA0Tunw', 'UCsBjURrPoezykLs9EqgamOA', 'UCBJycsmduvYEL83R_U4JriQ', 'UCCj956IF62FbT7Gouszaj9w') for p in ('EgZ2aWRlb3PyBgQKAjoA', 'EgZzaG9ydHPyBgUKA5oBAA%3D%3D', 'EgdzdHJlYW1z8gYECgJ6AA%3D%3D')]
+    HL = ('en-GB', 'zu', 'az')
+    with cf.ThreadPoolExecutor(6) as ex:
+        F = {(('q',) + q, h): ex.submit(parcourir, q[0], RECENT[q[1]], None, h) for q in Q for h in HL}; F.update({(('b', b['browseId'], b['params']), h): ex.submit(parcourir, '', None, b, h, 'browse') for b in B for h in HL}); R = {k: blocs(f.result(), {}) for k, f in F.items()}
+    forme = lambda t: re.sub(r'\d+([.,\u00a0\u202f ]\d+)*', 'N', t).replace('\u00a0', '⍽').replace('\u202f', '⍽')
+    for h in ('zu', 'az'):
+        M = collections.defaultdict(collections.Counter)
+        for (d, l), r in R.items():
+            if l != 'en-GB': continue
+            for k, f in r.items():
+                g = R[(d, h)].get(k)
+                if not g: continue
+                for c, t in f.items():
+                    if c in g and re.search(r'\d|No |LIVE|SHORTS|watching|PREM', t) and not re.search(r'title', c): M[(k[0], re.sub(r'\[\d+\]', '[]', c)[-60:], forme(t))][(g[c] if len(g[c]) < 70 else g[c][:70])] += 1
+        print(f'\n################ {h}')
+        for (k, c, t), v in sorted(M.items(), key=lambda x: (x[0][0], x[0][1], -sum(x[1].values()))):
+            if sum(v.values()) >= 1 and len(t) < 60: print(f'{k[:16]:16} {c[-44:]:44} {t[:46]:46} ← {[x for x, _ in v.most_common(2)]}')
+
